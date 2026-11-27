@@ -1,0 +1,159 @@
+package com.hameduddin.asmaulhusna;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** All saved settings and positions, in one place. Name indexes are 0-based (0 = Ar-Rahman). */
+public final class Prefs {
+    public static final int ROTATE_OFF = 0;
+    public static final int ROTATE_DAILY = 1;
+    public static final int ROTATE_WEEKLY = 2;
+
+    private final SharedPreferences sp;
+
+    public Prefs(Context c) {
+        sp = c.getApplicationContext().getSharedPreferences("asma_prefs", Context.MODE_PRIVATE);
+    }
+
+    // ---- Class range: the names covered so far. Widgets and flashcards cycle within it. ----
+    public int rangeFrom() { return clamp(sp.getInt("range_from", 0)); }
+    public int rangeTo() { return Math.max(rangeFrom(), clamp(sp.getInt("range_to", Names.count() - 1))); }
+    public int rangeLen() { return rangeTo() - rangeFrom() + 1; }
+
+    public void setRange(int from, int to) {
+        from = clamp(from);
+        to = clamp(to);
+        if (to < from) { int t = from; from = to; to = t; }
+        sp.edit().putInt("range_from", from).putInt("range_to", to).apply();
+    }
+
+    /** Maps a position within the class range (wrapping around) to a name index. */
+    public int nameAt(int offset) {
+        return SetMath.nameAt(rangeFrom(), rangeLen(), offset);
+    }
+
+    // ---- Widget behaviour ----
+    public int rotation() { return sp.getInt("rotation", ROTATE_DAILY); }
+    public void setRotation(int r) { sp.edit().putInt("rotation", r).apply(); }
+
+    public boolean hideByDefault() { return sp.getBoolean("hide_default", false); }
+    public void setHideByDefault(boolean b) { sp.edit().putBoolean("hide_default", b).apply(); }
+
+    /** A new widget starts at the set currently open in the app's flashcards. */
+    public int widgetStart(int id) { return sp.getInt("w_start_" + id, cardSetStart()); }
+    public void setWidgetStart(int id, int v) { sp.edit().putInt("w_start_" + id, v).apply(); }
+
+    public boolean widgetHidden(int id) { return sp.getBoolean("w_hide_" + id, hideByDefault()); }
+    public void setWidgetHidden(int id, boolean b) { sp.edit().putBoolean("w_hide_" + id, b).apply(); }
+
+    public long widgetPeriod(int id) { return sp.getLong("w_period_" + id, -1L); }
+    public void setWidgetPeriod(int id, long p) { sp.edit().putLong("w_period_" + id, p).apply(); }
+
+    public void deleteWidget(int id) {
+        sp.edit().remove("w_start_" + id).remove("w_hide_" + id).remove("w_period_" + id).apply();
+    }
+
+    // ---- Flashcards in the app ----
+    public int cardSetSize() {
+        int s = sp.getInt("card_set_size", 3);
+        return (s == 3 || s == 5 || s == 9) ? s : 3;
+    }
+    public void setCardSetSize(int s) { sp.edit().putInt("card_set_size", s).apply(); }
+
+    /** Position (within the class range) of the first card of the current set. */
+    public int cardSetStart() { return sp.getInt("card_set_start", 0); }
+    public void setCardSetStart(int v) { sp.edit().putInt("card_set_start", v).apply(); }
+
+    public int cardInSet() { return sp.getInt("card_in_set", 0); }
+    public void setCardInSet(int v) { sp.edit().putInt("card_in_set", v).apply(); }
+
+    // ---- Sets screen (mirrors the widget grid) ----
+    public int gridSize() {
+        int s = sp.getInt("grid_size", 9);
+        return (s == 3 || s == 5 || s == 9) ? s : 9;
+    }
+    public void setGridSize(int s) { sp.edit().putInt("grid_size", s).apply(); }
+
+    /** Position (within the class range) of the first name shown on the Sets screen. */
+    public int gridStart() { return sp.getInt("grid_start", 0); }
+    public void setGridStart(int v) { sp.edit().putInt("grid_start", v).apply(); }
+
+    public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
+    public void setGridHidden(boolean b) { sp.edit().putBoolean("grid_hidden", b).apply(); }
+
+    // ---- Audio ----
+    /** Times to play the selection; 0 = loop. */
+    public int repeat() { return sp.getInt("repeat", 1); }
+    public void setRepeat(int r) { sp.edit().putInt("repeat", r).apply(); }
+
+    // ---- Personal notes, kept only on this phone ----
+    public String note(int idx) { return sp.getString("note_" + idx, ""); }
+    public void setNote(int idx, String s) { sp.edit().putString("note_" + idx, s).apply(); }
+
+    // ---- Appearance ----
+    public int themeIndex() { return sp.getInt("theme", 0); }
+    public void setThemeIndex(int i) { sp.edit().putInt("theme", i).apply(); }
+    public Theme theme() { return Theme.get(themeIndex()); }
+
+    /** -1 = same as the app. */
+    public int widgetThemeIndex() { return sp.getInt("widget_theme", -1); }
+    public void setWidgetThemeIndex(int i) { sp.edit().putInt("widget_theme", i).apply(); }
+    public Theme widgetTheme() {
+        int i = widgetThemeIndex();
+        return i < 0 ? theme() : Theme.get(i);
+    }
+
+    /** Widget background opacity, 0 (fully see-through) to 100 (solid). */
+    public int widgetOpacity() { return sp.getInt("widget_opacity", 95); }
+    public void setWidgetOpacity(int v) { sp.edit().putInt("widget_opacity", Math.max(0, Math.min(100, v))).apply(); }
+
+    /** Opacity of the name cards inside the widget, 0 to 100. */
+    public int cardOpacity() { return sp.getInt("card_opacity", 100); }
+    public void setCardOpacity(int v) { sp.edit().putInt("card_opacity", Math.max(0, Math.min(100, v))).apply(); }
+
+    public int textScaleIndex() { return sp.getInt("text_scale", 1); }
+    public void setTextScaleIndex(int i) { sp.edit().putInt("text_scale", i).apply(); }
+    public float textScale() {
+        int i = textScaleIndex();
+        return Theme.TEXT_SCALES[(i >= 0 && i < Theme.TEXT_SCALES.length) ? i : 1];
+    }
+
+    /** Arabic font in the app (Theme.FONT_NAMES). */
+    public int arabicFont() { return sp.getInt("arabic_font", 0); }
+    public void setArabicFont(int i) { sp.edit().putInt("arabic_font", i).apply(); }
+
+    /** Widget text colours (Theme.COLORS index, 0 = theme colours). */
+    public int widgetArabicColor() { return sp.getInt("w_ar_color", 0); }
+    public void setWidgetArabicColor(int i) { sp.edit().putInt("w_ar_color", i).apply(); }
+    public int widgetTextColor() { return sp.getInt("w_text_color", 0); }
+    public void setWidgetTextColor(int i) { sp.edit().putInt("w_text_color", i).apply(); }
+
+    // ---- Quiz progress ----
+    public Mastery mastery() { return Mastery.decode(sp.getString("mastery", ""), Names.count()); }
+    public void setMastery(Mastery m) { sp.edit().putString("mastery", m.encode()).apply(); }
+    public int answered() { return sp.getInt("answered", 0); }
+    public void setAnswered(int n) { sp.edit().putInt("answered", n).apply(); }
+    public int quizMode() { return sp.getInt("quiz_mode", QuizEngine.ARABIC_TO_MEANING); }
+    public void setQuizMode(int m) { sp.edit().putInt("quiz_mode", m).apply(); }
+
+    // ---- Dhikr counter totals ----
+    public int dhikrTotal(int idx) { return sp.getInt("dhikr_" + idx, 0); }
+    public void setDhikrTotal(int idx, int v) { sp.edit().putInt("dhikr_" + idx, v).apply(); }
+    /** Target for the counter: 0 = no target. */
+    public int dhikrTarget() { return sp.getInt("dhikr_target", 33); }
+    public void setDhikrTarget(int v) { sp.edit().putInt("dhikr_target", v).apply(); }
+
+    // ---- Name of the day notification ----
+    public boolean dailyOn() { return sp.getBoolean("daily_on", false); }
+    public void setDailyOn(boolean b) { sp.edit().putBoolean("daily_on", b).apply(); }
+    /** Minutes after midnight. */
+    public int dailyTime() { return sp.getInt("daily_time", 7 * 60); }
+    public void setDailyTime(int m) { sp.edit().putInt("daily_time", m).apply(); }
+
+    public boolean introSeen() { return sp.getBoolean("intro_seen", false); }
+    public void setIntroSeen() { sp.edit().putBoolean("intro_seen", true).apply(); }
+
+    public boolean inRange(int idx) { return idx >= rangeFrom() && idx <= rangeTo(); }
+
+    private static int clamp(int i) { return Math.max(0, Math.min(Names.count() - 1, i)); }
+}

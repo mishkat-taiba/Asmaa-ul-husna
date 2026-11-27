@@ -1,0 +1,54 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace = "com.hameduddin.asmaulhusna"
+    compileSdk = 36
+
+    defaultConfig {
+        // The Play Store app ID. It is PERMANENT after the first upload to Google Play,
+        // so set your final choice here before that (e.g. "com.yourchannel.asmaulhusna").
+        applicationId = "com.hameduddin.asmaulhusna"
+        minSdk = 26
+        targetSdk = 36
+        // Increase versionCode by 1 for every upload to Google Play.
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    // The release (Play Store) build is signed with your upload key.
+    // The key and passwords come from GitHub secrets, never from files in the project.
+    val keystorePath = System.getenv("UPLOAD_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("upload") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("UPLOAD_KEY_ALIAS")
+                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("upload")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError = false
+    }
+}
+
+dependencies {
+    // Unit tests only (app/src/test). Nothing is added to the app itself.
+    testImplementation("junit:junit:4.13.2")
+}

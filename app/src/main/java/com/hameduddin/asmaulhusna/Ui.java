@@ -1,0 +1,186 @@
+package com.hameduddin.asmaulhusna;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** Small helpers for building screens in code, with the app's colours. */
+public final class Ui {
+    public final int bg, card, primary, accent, text, sub, divider;
+    public final boolean dark;
+    /** Multiplier for name text (the Text size setting). */
+    public final float scale;
+    private final Context ctx;
+    private android.graphics.Typeface arabicFace;
+
+    public Ui(Context c) {
+        ctx = c;
+        Prefs p = new Prefs(c);
+        Theme t = p.theme();
+        bg = t.bg; card = t.card; primary = t.primary; accent = t.accent;
+        text = t.text; sub = t.sub; divider = t.divider; dark = t.dark;
+        scale = p.textScale();
+        int f = p.arabicFont();
+        if (f > 0 && f < Theme.FONT_RES.length) {
+            try { arabicFace = c.getResources().getFont(Theme.FONT_RES[f]); } catch (Exception ignored) { }
+        }
+    }
+
+    /** The chosen Arabic font, or null for the phone default. */
+    public android.graphics.Typeface arabicFace() { return arabicFace; }
+
+    /** Arabic text in the chosen font, scaled by the Text size setting. */
+    public TextView arabic(String s, float sp, int color) {
+        TextView tv = name(s, sp, color, false);
+        if (arabicFace != null) tv.setTypeface(arabicFace);
+        tv.setIncludeFontPadding(true);
+        return tv;
+    }
+
+    /** Same, with an explicit font (for previews in Settings). */
+    public TextView arabicIn(int font, String s, float sp, int color) {
+        TextView tv = centered(s, sp, color, false);
+        if (font > 0 && font < Theme.FONT_RES.length) {
+            try { tv.setTypeface(ctx.getResources().getFont(Theme.FONT_RES[font])); } catch (Exception ignored) { }
+        }
+        return tv;
+    }
+
+    /** Colours the window and status/navigation bar icons to match the theme. */
+    @SuppressWarnings("deprecation")
+    public void applyWindow(android.app.Activity a) {
+        android.view.Window w = a.getWindow();
+        w.getDecorView().setBackgroundColor(bg);
+        if (Build.VERSION.SDK_INT < 35) {
+            w.setStatusBarColor(bg);
+            w.setNavigationBarColor(bg);
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController c = w.getInsetsController();
+            if (c != null) {
+                int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(dark ? 0 : mask, mask);
+            }
+        } else {
+            int f = 0;
+            if (!dark) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            w.getDecorView().setSystemUiVisibility(f);
+        }
+    }
+
+    /** Text for names (Arabic, transliteration, meaning), scaled by the Text size setting. */
+    public TextView name(String s, float sp, int color, boolean bold) {
+        TextView tv = centered(s, sp * scale, color, bold);
+        return tv;
+    }
+
+    public int dp(float v) {
+        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v,
+                ctx.getResources().getDisplayMetrics()));
+    }
+
+    public TextView text(String s, float sp, int color, boolean bold) {
+        TextView tv = new TextView(ctx);
+        tv.setText(s);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        tv.setTextColor(color);
+        if (bold) tv.setTypeface(Typeface.DEFAULT_BOLD);
+        return tv;
+    }
+
+    public TextView centered(String s, float sp, int color, boolean bold) {
+        TextView tv = text(s, sp, color, bold);
+        tv.setGravity(Gravity.CENTER);
+        return tv;
+    }
+
+    public GradientDrawable pill(int fill, int stroke, int radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fill);
+        g.setCornerRadius(dp(radiusDp));
+        if (stroke != 0) g.setStroke(dp(stroke == accent ? 2 : 1), stroke);
+        return g;
+    }
+
+    public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
+        TextView c = centered(label, 14, selected ? Color.WHITE : text, true);
+        c.setPadding(dp(12), dp(8), dp(12), dp(8));
+        c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : divider, 22));
+        c.setOnClickListener(l);
+        return c;
+    }
+
+    public TextView smallButton(String label, View.OnClickListener l) {
+        TextView b = centered(label, 14, primary, true);
+        b.setPadding(dp(14), dp(10), dp(14), dp(10));
+        b.setBackground(pill(card, divider, 22));
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    public TextView bigButton(String label, View.OnClickListener l) {
+        TextView b = centered(label, 15, Color.WHITE, true);
+        b.setPadding(dp(12), dp(14), dp(12), dp(14));
+        b.setBackground(pill(primary, 0, 22));
+        b.setOnClickListener(l);
+        b.setLayoutParams(margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
+        return b;
+    }
+
+    public LinearLayout.LayoutParams weight() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        lp.setMargins(dp(4), dp(6), dp(4), dp(6));
+        return lp;
+    }
+
+    public LinearLayout.LayoutParams margins(int width, int h, int v) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(h), dp(v), dp(h), dp(v));
+        return lp;
+    }
+
+    public LinearLayout row() {
+        LinearLayout r = new LinearLayout(ctx);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        return r;
+    }
+
+    public LinearLayout column() {
+        LinearLayout c = new LinearLayout(ctx);
+        c.setOrientation(LinearLayout.VERTICAL);
+        return c;
+    }
+
+    /** Pads a full-screen root view so content clears the status and navigation bars. */
+    public static void applyInsets(View root) {
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            // On wide screens (tablets, unfolded foldables) keep content in a readable column.
+            int screenDp = v.getResources().getConfiguration().screenWidthDp;
+            int extra = screenDp > 680 ? Math.round((screenDp - 640) / 2f
+                    * v.getResources().getDisplayMetrics().density) : 0;
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets i = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(i.left + extra, i.top, i.right + extra, i.bottom);
+            } else {
+                @SuppressWarnings("deprecation")
+                int l = insets.getSystemWindowInsetLeft(), t = insets.getSystemWindowInsetTop(),
+                        r = insets.getSystemWindowInsetRight(), b = insets.getSystemWindowInsetBottom();
+                v.setPadding(l + extra, t, r + extra, b);
+            }
+            return insets;
+        });
+    }
+}

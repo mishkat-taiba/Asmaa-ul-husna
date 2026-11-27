@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Eight-pointed star: two overlapping squares -->
+    <path
+        android:fillColor="#D6B377"
+        android:pathData="M32,32 L76,32 L76,76 L32,76 Z M54,22.9 L85.1,54 L54,85.1 L22.9,54 Z" />
+    <path
+        android:fillColor="#1F4D3A"
+        android:pathData="M54,44 A10,10 0 1,1 53.99,44 Z" />
+</vector>

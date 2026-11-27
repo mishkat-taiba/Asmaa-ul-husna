@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: eight-pointed star with a hole (white silhouette). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,22.9 L63.1,32 L76,32 L76,44.9 L85.1,54 L76,63.1 L76,76 L63.1,76 L54,85.1 L44.9,76 L32,76 L32,63.1 L22.9,54 L32,44.9 L32,32 L44.9,32 Z M54,44 A10,10 0 1,0 54.01,44 Z" />
+</vector>

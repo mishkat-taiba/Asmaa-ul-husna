@@ -1,0 +1,17 @@
+# Privacy Policy: Asma ul Husna
+
+Last updated: 27 November 2026
+
+Asma ul Husna is a learning app for the 99 Names of Allah.
+
+**Data collected:** none. The app does not collect, store on any server, share or sell any personal or device information. It has no accounts, no advertising and no analytics.
+
+**Data on your device:** the app saves only your own settings and personal notes on your phone. They are never uploaded. Uninstalling the app removes them.
+
+**Internet use:** the app may download an updated file of class notes from GitHub. It sends no personal information. As with any web request, GitHub's servers see your device's IP address.
+
+**Notifications:** the optional "Name of the day" notification is created on your phone. Nothing is sent to us.
+
+**Children:** the app collects no data from anyone, including children.
+
+**Contact:** [your email address]

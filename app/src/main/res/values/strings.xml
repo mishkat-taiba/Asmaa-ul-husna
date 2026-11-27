@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Asma ul Husna</string>
+    <string name="widget_title">Names %1$d–%2$d</string>
+    <string name="widget_title_preview">Names 1–9</string>
+    <string name="hide">Hide</string>
+    <string name="show">Show</string>
+    <string name="prev_symbol">‹</string>
+    <string name="next_symbol">›</string>
+    <string name="widget3_desc">3 names at a time. Tap Hide to test yourself.</string>
+    <string name="widget5_desc">5 names at a time. Tap Hide to test yourself.</string>
+    <string name="widget9_desc">9 names at a time. Tap Hide to test yourself.</string>
+    <!-- Optional: web address of content.json so class notes update without a new app release.
+         Example: https://raw.githubusercontent.com/YOUR-USERNAME/asma-ul-husna/main/app/src/main/assets/content.json -->
+    <string name="content_url" translatable="false">https://raw.githubusercontent.com/mishkat-taiba/Asmaa-ul-husna/main/app/src/main/assets/content.json</string>
+</resources>

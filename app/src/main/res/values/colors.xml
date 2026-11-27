@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme -->
+    <color name="bg">#FAF6EE</color>
+    <color name="card">#FFFFFF</color>
+    <color name="primary">#1F4D3A</color>
+    <color name="accent">#A8803F</color>
+    <color name="text">#1D2521</color>
+    <color name="subtext">#5E6A63</color>
+    <color name="divider">#E4DCCB</color>
+
+    <!-- Widgets -->
+    <color name="w_bg">#FFFAF6EE</color>
+    <color name="w_card">#FFFFFFFF</color>
+    <color name="w_ar">#1F4D3A</color>
+    <color name="w_text">#1D2521</color>
+    <color name="w_sub">#5E6A63</color>
+    <color name="w_accent">#A8803F</color>
+    <color name="w_ripple">#33A8803F</color>
+</resources>

@@ -1,0 +1,996 @@
+{
+  "version": 1,
+  "_how_to_edit": "Fill in the fields for each name. n 0 is Allah, n 1 to 99 are the Names. Leave a field empty to show 'To be added.' Increase 'version' by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line inside a field.",
+  "groups_note": "Names by need: each group lists name numbers (0 = Allah). Draft groupings for the teacher to review.",
+  "introduction": {
+    "title": "Al-Asma ul-Husna",
+    "subtitle": "The Most Beautiful Names of Allah",
+    "sections": [
+      {
+        "heading": "The Most Beautiful Names",
+        "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
+        "text": "To Allah belong the most beautiful names, so call upon Him by them.",
+        "reference": "Surah Al-A'raf 7:180"
+      },
+      {
+        "heading": "The promise",
+        "arabic": "إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ",
+        "text": "The Prophet ﷺ said: \"Allah has ninety-nine names, one hundred less one. Whoever enumerates them will enter Paradise.\"",
+        "reference": "Sahih al-Bukhari and Sahih Muslim"
+      },
+      {
+        "heading": "What \"enumerating\" them means",
+        "arabic": "",
+        "text": "Classical scholars explained ahsaha as more than counting: learning the Names by heart, understanding their meanings, affirming what they teach about Allah, calling upon Him by them, and letting them shape how we live.",
+        "reference": ""
+      },
+      {
+        "heading": "About this list",
+        "arabic": "",
+        "text": "The sequence follows our class handout. It begins with the Name Allah, followed by the 99 Names in the order of the narration of Imam al-Tirmidhi.",
+        "reference": ""
+      },
+      {
+        "heading": "How to use this app",
+        "arabic": "",
+        "text": "Sets: study 3, 5 or 9 names at a time, in the same grid as your widget.\nCards: test yourself one name at a time.\nDetails: tap any name for its explanation, where it is from, a du'a and class notes. Swipe for the next name.\nWidgets: keep a set on your home screen or lock screen. Tap a name to open it here.",
+        "reference": ""
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Mercy and love",
+      "note": "When you need His mercy, kindness and care.",
+      "names": [
+        1,
+        2,
+        47,
+        82,
+        30,
+        42,
+        79
+      ]
+    },
+    {
+      "title": "Forgiveness",
+      "note": "When seeking forgiveness and turning back to Him.",
+      "names": [
+        14,
+        34,
+        80,
+        81,
+        32
+      ]
+    },
+    {
+      "title": "Provision and ease",
+      "note": "When asking for provision, openings and relief.",
+      "names": [
+        17,
+        16,
+        18,
+        21,
+        88,
+        89,
+        39
+      ]
+    },
+    {
+      "title": "Protection and safety",
+      "note": "When afraid or asking to be kept safe.",
+      "names": [
+        38,
+        7,
+        6,
+        5,
+        52,
+        90,
+        55
+      ]
+    },
+    {
+      "title": "Guidance",
+      "note": "When asking for guidance and clarity.",
+      "names": [
+        94,
+        98,
+        93,
+        18
+      ]
+    },
+    {
+      "title": "He hears and answers",
+      "note": "When making du'a.",
+      "names": [
+        44,
+        26,
+        27,
+        43,
+        50
+      ]
+    },
+    {
+      "title": "Strength in hardship",
+      "note": "When facing difficulty.",
+      "names": [
+        53,
+        54,
+        8,
+        9,
+        69,
+        70,
+        99
+      ]
+    },
+    {
+      "title": "Knowledge and wisdom",
+      "note": "When you need understanding or a decision.",
+      "names": [
+        19,
+        31,
+        46,
+        57
+      ]
+    },
+    {
+      "title": "Justice",
+      "note": "When wronged, or seeking fairness.",
+      "names": [
+        28,
+        29,
+        86,
+        40,
+        87
+      ]
+    },
+    {
+      "title": "Creation and life",
+      "note": "Reflecting on creation, life and resurrection.",
+      "names": [
+        11,
+        12,
+        13,
+        95,
+        58,
+        59,
+        60,
+        61,
+        49
+      ]
+    },
+    {
+      "title": "Majesty and greatness",
+      "note": "Glorifying Him.",
+      "names": [
+        3,
+        84,
+        85,
+        37,
+        33,
+        41,
+        10,
+        78,
+        36,
+        48
+      ]
+    },
+    {
+      "title": "Oneness and eternity",
+      "note": "Affirming His oneness and that He remains.",
+      "names": [
+        66,
+        67,
+        68,
+        62,
+        63,
+        73,
+        74,
+        96,
+        97
+      ]
+    }
+  ],
+  "names": [
+    {
+      "n": 0,
+      "name": "Allah",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 1,
+      "name": "Ar-Rahman",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 2,
+      "name": "Ar-Raheem",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 3,
+      "name": "Al-Malik",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 4,
+      "name": "Al-Quddus",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 5,
+      "name": "As-Salam",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 6,
+      "name": "Al-Mu'min",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 7,
+      "name": "Al-Muhaymin",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 8,
+      "name": "Al-'Aziz",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 9,
+      "name": "Al-Jabbar",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 10,
+      "name": "Al-Mutakabbir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 11,
+      "name": "Al-Khaliq",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 12,
+      "name": "Al-Bari",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 13,
+      "name": "Al-Musawwir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 14,
+      "name": "Al-Ghaffar",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 15,
+      "name": "Al-Qahhar",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 16,
+      "name": "Al-Wahhab",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 17,
+      "name": "Ar-Razzaq",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 18,
+      "name": "Al-Fattah",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 19,
+      "name": "Al-'Alim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 20,
+      "name": "Al-Qabid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 21,
+      "name": "Al-Basit",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 22,
+      "name": "Al-Khafid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 23,
+      "name": "Ar-Rafi'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 24,
+      "name": "Al-Mu'izz",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 25,
+      "name": "Al-Mudhill",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 26,
+      "name": "As-Sami'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 27,
+      "name": "Al-Basir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 28,
+      "name": "Al-Hakam",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 29,
+      "name": "Al-'Adl",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 30,
+      "name": "Al-Latif",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 31,
+      "name": "Al-Khabir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 32,
+      "name": "Al-Halim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 33,
+      "name": "Al-'Azim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 34,
+      "name": "Al-Ghafur",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 35,
+      "name": "Ash-Shakur",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 36,
+      "name": "Al-'Ali",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 37,
+      "name": "Al-Kabir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 38,
+      "name": "Al-Hafiz",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 39,
+      "name": "Al-Muqit",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 40,
+      "name": "Al-Hasib",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 41,
+      "name": "Al-Jalil",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 42,
+      "name": "Al-Karim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 43,
+      "name": "Ar-Raqib",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 44,
+      "name": "Al-Mujib",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 45,
+      "name": "Al-Wasi'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 46,
+      "name": "Al-Hakim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 47,
+      "name": "Al-Wadud",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 48,
+      "name": "Al-Majid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 49,
+      "name": "Al-Ba'ith",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 50,
+      "name": "Ash-Shahid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 51,
+      "name": "Al-Haqq",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 52,
+      "name": "Al-Wakil",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 53,
+      "name": "Al-Qawi",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 54,
+      "name": "Al-Matin",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 55,
+      "name": "Al-Wali",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 56,
+      "name": "Al-Hamid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 57,
+      "name": "Al-Muhsi",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 58,
+      "name": "Al-Mubdi'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 59,
+      "name": "Al-Mu'id",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 60,
+      "name": "Al-Muhyi",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 61,
+      "name": "Al-Mumit",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 62,
+      "name": "Al-Hayy",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 63,
+      "name": "Al-Qayyum",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 64,
+      "name": "Al-Wajid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 65,
+      "name": "Al-Maajid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 66,
+      "name": "Al-Wahid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 67,
+      "name": "Al-Ahad",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 68,
+      "name": "As-Samad",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 69,
+      "name": "Al-Qadir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 70,
+      "name": "Al-Muqtadir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 71,
+      "name": "Al-Muqaddim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 72,
+      "name": "Al-Mu'akhkhir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 73,
+      "name": "Al-Awwal",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 74,
+      "name": "Al-Akhir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 75,
+      "name": "Az-Zahir",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 76,
+      "name": "Al-Batin",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 77,
+      "name": "Al-Waali",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 78,
+      "name": "Al-Muta'ali",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 79,
+      "name": "Al-Barr",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 80,
+      "name": "At-Tawwab",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 81,
+      "name": "Al-'Afuww",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 82,
+      "name": "Ar-Ra'uf",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 83,
+      "name": "Al-Muntaqim",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 84,
+      "name": "Malik al-Mulk",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 85,
+      "name": "Dhu al-Jalal wa-l-Ikram",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 86,
+      "name": "Al-Muqsit",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 87,
+      "name": "Al-Jami'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 88,
+      "name": "Al-Ghani",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 89,
+      "name": "Al-Mughni",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 90,
+      "name": "Al-Mani'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 91,
+      "name": "Ad-Darr",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 92,
+      "name": "An-Nafi'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 93,
+      "name": "An-Nur",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 94,
+      "name": "Al-Hadi",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 95,
+      "name": "Al-Badi'",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 96,
+      "name": "Al-Baqi",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 97,
+      "name": "Al-Warith",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 98,
+      "name": "Ar-Rashid",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    },
+    {
+      "n": 99,
+      "name": "As-Sabur",
+      "explanation": "",
+      "source": "",
+      "dua": "",
+      "class_notes": ""
+    }
+  ]
+}
