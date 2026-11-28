@@ -101,6 +101,35 @@ public class LogicTest {
         assertEquals(100, seen.size());
     }
 
+    @Test public void setsAreFixedBlocksWithoutLooping() {
+        int len = 99; // names 1..99
+        assertEquals(0, SetMath.setStart(5, 9, len));
+        assertEquals(90, SetMath.lastSetStart(9, len));
+        assertEquals(9, SetMath.nextSet(0, 9, len));
+        assertEquals(-1, SetMath.nextSet(90, 9, len));
+        assertEquals(-1, SetMath.prevSet(0, 9, len));
+        assertEquals(81, SetMath.prevSet(90, 9, len));
+        assertEquals(9, SetMath.setLength(90, 9, len));
+        // Sets of 5 over 99: last set holds 4
+        assertEquals(95, SetMath.lastSetStart(5, len));
+        assertEquals(4, SetMath.setLength(95, 5, len));
+        // Widgets cycle by whole sets
+        assertEquals(0, SetMath.nextSetCycling(95, 5, len));
+        assertEquals(95, SetMath.prevSetCycling(0, 5, len));
+        // A misaligned old position snaps to its set
+        assertEquals(18, SetMath.setStart(20, 9, len));
+        // Walking forward visits every name exactly once, then stops
+        Set<Integer> seen = new HashSet<>();
+        int s = 0, steps = 0;
+        while (s >= 0) {
+            for (int i = 0; i < SetMath.setLength(s, 9, len); i++) assertTrue(seen.add(s + i));
+            s = SetMath.nextSet(s, 9, len);
+            steps++;
+        }
+        assertEquals(99, seen.size());
+        assertEquals(11, steps);
+    }
+
     @Test public void weeklyPeriodChangesOnSunday() {
         // 2026-11-28 is a Saturday, 2026-11-29 a Sunday.
         long sat = java.time.LocalDate.of(2026, 11, 28).toEpochDay();
@@ -264,7 +293,8 @@ public class LogicTest {
     @Test public void milestones() {
         assertEquals(0, Milestones.reached(Milestones.KNOWN_STEPS, 0));
         assertEquals(1, Milestones.reached(Milestones.KNOWN_STEPS, 1));
-        assertEquals(6, Milestones.reached(Milestones.KNOWN_STEPS, 100));
+        assertEquals(6, Milestones.reached(Milestones.KNOWN_STEPS, 99));
+        assertEquals(5, Milestones.reached(Milestones.KNOWN_STEPS, 98));
         assertEquals("10 names learned", Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 9, 10));
         assertNull(Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 10, 11));
         assertNull(Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 11, 10));

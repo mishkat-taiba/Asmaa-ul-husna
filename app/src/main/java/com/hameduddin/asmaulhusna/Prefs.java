@@ -16,7 +16,8 @@ public final class Prefs {
     }
 
     // ---- Class range: the names covered so far. Widgets and flashcards cycle within it. ----
-    public int rangeFrom() { return clamp(sp.getInt("range_from", 0)); }
+    /** The Name Allah (index 0) is shown on its own, so study ranges cover the 99 Names (1..99). */
+    public int rangeFrom() { return clamp(sp.getInt("range_from", 1)); }
     public int rangeTo() { return Math.max(rangeFrom(), clamp(sp.getInt("range_to", Names.count() - 1))); }
     public int rangeLen() { return rangeTo() - rangeFrom() + 1; }
 
@@ -41,6 +42,9 @@ public final class Prefs {
 
     /** A new widget starts at the set currently open in the app's flashcards. */
     public int widgetStart(int id) { return sp.getInt("w_start_" + id, cardSetStart()); }
+
+    /** The widget's set start, snapped to a whole set of n (older versions allowed any position). */
+    public int widgetSetStart(int id, int n) { return SetMath.setStart(SetMath.wrap(widgetStart(id), rangeLen()), n, rangeLen()); }
     public void setWidgetStart(int id, int v) { sp.edit().putInt("w_start_" + id, v).apply(); }
 
     public boolean widgetHidden(int id) { return sp.getBoolean("w_hide_" + id, hideByDefault()); }
@@ -102,7 +106,7 @@ public final class Prefs {
     public int cardSetSize() { return gridSize(); }
 
     /** Position (within the class range) of the first card of the current set. */
-    public int cardSetStart() { return sp.getInt("card_set_start", 0); }
+    public int cardSetStart() { return SetMath.setStart(sp.getInt("card_set_start", 0), cardSetSize(), rangeLen()); }
     public void setCardSetStart(int v) { sp.edit().putInt("card_set_start", v).apply(); }
 
     public int cardInSet() { return sp.getInt("card_in_set", 0); }
@@ -117,6 +121,7 @@ public final class Prefs {
 
     /** Position (within the class range) of the first name shown on the Sets screen. */
     public int gridStart() { return sp.getInt("grid_start", 0); }
+    public int gridSetStart(int n) { return SetMath.setStart(gridStart(), n, rangeLen()); }
     public void setGridStart(int v) { sp.edit().putInt("grid_start", v).apply(); }
 
     public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
@@ -193,5 +198,5 @@ public final class Prefs {
 
     public boolean inRange(int idx) { return idx >= rangeFrom() && idx <= rangeTo(); }
 
-    private static int clamp(int i) { return Math.max(0, Math.min(Names.count() - 1, i)); }
+    private static int clamp(int i) { return Math.max(1, Math.min(Names.count() - 1, i)); }
 }

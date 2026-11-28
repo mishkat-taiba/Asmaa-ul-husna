@@ -43,6 +43,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10;
     private int introPage = 0;
+    private String shownKey = "";
+    /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
+    private boolean navigating;
     private static final int REQ_NOTIFY = 7;
 
     private Prefs prefs;
@@ -50,6 +53,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private FrameLayout content;
     private TextView subtitle;
     private TextView pageTitle;
+    private TextView menuButton;
     private LinearLayout drawer;
     private View scrim;
     private boolean drawerOpen;
@@ -82,16 +86,24 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
         bar.setPadding(ui.dp(8), ui.dp(6), ui.dp(12), ui.dp(2));
-        TextView menuButton = ui.centered("\u2630", 24, ui.primary, false);
+        menuButton = ui.centered("\u2630", 24, ui.primary, false);
         menuButton.setContentDescription("Menu");
         menuButton.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
-        menuButton.setOnClickListener(v -> openDrawer(true));
+        menuButton.setMinWidth(ui.dp(44));
+        menuButton.setOnClickListener(v -> {
+            if (isSubPage()) goBackInMore(); else openDrawer(true);
+        });
         bar.addView(menuButton);
         pageTitle = ui.text("", 18, ui.text, true);
         pageTitle.setPadding(ui.dp(6), 0, 0, 0);
         bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView mark = ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 18 / ui.scale, ui.primary);
-        bar.addView(mark);
+        android.widget.ImageView mark = new android.widget.ImageView(this);
+        mark.setImageResource(R.drawable.logo_star);
+        mark.setColorFilter(ui.accent);
+        mark.setContentDescription("Asma ul Husna");
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30));
+        mlp.rightMargin = ui.dp(4);
+        bar.addView(mark, mlp);
         root.addView(bar);
         subtitle = ui.text("", 12, ui.sub, false);
         subtitle.setPadding(ui.dp(20), 0, ui.dp(20), ui.dp(6));
@@ -147,8 +159,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         d.setElevation(ui.dp(12));
         d.setPadding(ui.dp(8), ui.dp(16), ui.dp(8), ui.dp(16));
         d.setClickable(true); // taps on empty space don't fall through to the page
-        TextView head = ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 26 / ui.scale, ui.primary);
-        head.setPadding(0, ui.dp(8), 0, ui.dp(8));
+        LinearLayout head = ui.logo(false, 18);
+        head.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12));
         d.addView(head);
         for (int i = 0; i < MENU_LABELS.length; i++) {
             final int item = i;
@@ -168,7 +180,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             TextView t = ui.text(MENU_LABELS[i], 17, ui.text, false);
             t.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
             t.setTag(i);
-            t.setOnClickListener(v -> { openDrawer(false); goToMenuItem(item); });
+            t.setOnClickListener(v -> { openDrawer(false); navigating = true; goToMenuItem(item); });
             d.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         return d;
@@ -201,6 +213,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                     default: return 7;
                 }
         }
+    }
+
+    private boolean isSubPage() {
+        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage >= PAGE_S_CLASS);
     }
 
     private String pageTitleText() {
@@ -252,6 +268,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     /** Back closes the menu, goes up from a group to the list of groups, else returns to Sets. On Sets it leaves the app. */
     private boolean goBackInMore() {
         if (drawerOpen) { openDrawer(false); return true; }
+        navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
         if (tab == TAB_MORE && morePage >= PAGE_S_CLASS) { showMore(PAGE_SETTINGS); return true; }
         if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
@@ -328,14 +345,22 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private void showTab(int t) {
-        // Keep the scroll position when redrawing the same page (e.g. after changing a setting).
+        // Keep the scroll position only when the very same page redraws itself (e.g. after changing
+        // a setting). Going to any other page, or opening a page again from the menu, starts at the top.
+        String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex : "");
         int keepScroll = 0;
-        if (t == tab && content.getChildCount() > 0 && content.getChildAt(0) instanceof ScrollView) {
+        if (key.equals(shownKey) && !navigating && content.getChildCount() > 0 && content.getChildAt(0) instanceof ScrollView) {
             keepScroll = content.getChildAt(0).getScrollY();
         }
+        navigating = false;
+        shownKey = key;
         tab = t;
         if (t != TAB_SETS) widgetSetSize = 0;
         pageTitle.setText(pageTitleText());
+        // On a page reached from another page, the menu button becomes a back arrow.
+        menuButton.setText(isSubPage() ? "\u2039" : "\u2630");
+        menuButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, isSubPage() ? 34 : 24);
+        menuButton.setContentDescription(isSubPage() ? "Back" : "Menu");
         if (t != TAB_MORE || morePage != PAGE_GROUP) prefs.setLast(t, morePage);
         content.removeAllViews();
         View page;
@@ -385,10 +410,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         page.setPadding(ui.dp(20), ui.dp(24), ui.dp(20), ui.dp(24));
         page.setBackground(ui.pill(ui.card, ui.divider, 24));
         if (introPage == 0) {
-            TextView ar = ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 40, ui.primary);
-            ar.setPadding(0, 0, 0, ui.dp(12));
-            page.addView(ar);
-            page.addView(ui.centered(in == null ? "Al-Asma ul-Husna" : in.optString("title", "Al-Asma ul-Husna"), 22, ui.text, true));
+            LinearLayout logo = ui.logo(true, 24);
+            logo.setPadding(0, 0, 0, ui.dp(18));
+            page.addView(logo);
             String sub = in == null ? "The Most Beautiful Names of Allah" : in.optString("subtitle", "");
             if (!sub.isEmpty()) page.addView(ui.centered(sub, 16, ui.sub, false));
             TextView hint = ui.centered("Swipe to begin", 13, ui.accent, true);
@@ -406,8 +430,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 page.addView(h);
             }
             if (!arabic.isEmpty()) {
-                TextView ar = ui.arabic(arabic, 30, ui.primary);
-                ar.setLineSpacing(0, 1.35f);
+                TextView ar = ui.arabic(arabic, Ui.AR_BODY, ui.primary);
+                ar.setLineSpacing(0, 1.1f);
                 ar.setPadding(0, 0, 0, ui.dp(14));
                 page.addView(ar);
             }
@@ -484,26 +508,27 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildSets() {
         int n = widgetSetSize > 0 ? widgetSetSize : prefs.gridSize();
         int len = prefs.rangeLen();
-        int start = NamesWidgetProvider.wrap(prefs.gridStart(), len);
+        int start = prefs.gridSetStart(n);
+        int count = SetMath.setLength(start, n, len);
         boolean hidden = prefs.gridHidden();
         int playing = AudioPlayer.get(this).currentIndex();
 
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 14);
 
+        int[] names = new int[count];
+        for (int i = 0; i < count; i++) names[i] = prefs.nameAt(start + i);
 
-        int[] names = new int[n];
-        for (int i = 0; i < n; i++) names[i] = prefs.nameAt(start + i);
-
-        // Navigation row, laid out like the widget header
+        // Navigation: fixed sets, stopping at the first and last (no looping)
+        int prev = SetMath.prevSet(start, n, len), next = SetMath.nextSet(start, n, len);
+        int setNo = start / n + 1, sets = SetMath.lastSetStart(n, len) / n + 1;
         LinearLayout nav = ui.row();
-        nav.setPadding(0, ui.dp(12), 0, ui.dp(6));
-        nav.addView(ui.smallButton("‹", v -> {
-            prefs.setGridStart(NamesWidgetProvider.wrap(start - n, len));
-            showTab(TAB_SETS);
-        }));
-        nav.addView(ui.centered(Names.span(names[0], names[n - 1]), 15, ui.text, true),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        nav.setPadding(0, ui.dp(8), 0, ui.dp(6));
+        nav.addView(arrow("‹", prev >= 0, v -> { prefs.setGridStart(prev); showTab(TAB_SETS); }));
+        LinearLayout mid = ui.column();
+        mid.addView(ui.centered("Names " + Names.span(names[0], names[count - 1]), 15, ui.text, true));
+        mid.addView(ui.centered("Set " + setNo + " of " + sets, 12, ui.sub, false));
+        nav.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         nav.addView(ui.chip(hidden ? "Show" : "Hide", hidden, ui.accent, v -> {
             prefs.setGridHidden(!hidden);
             showTab(TAB_SETS);
@@ -511,28 +536,25 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nextLp.setMargins(ui.dp(6), 0, 0, 0);
-        nav.addView(ui.smallButton("›", v -> {
-            prefs.setGridStart(NamesWidgetProvider.wrap(start + n, len));
-            showTab(TAB_SETS);
-        }), nextLp);
+        nav.addView(arrow("›", next >= 0, v -> { prefs.setGridStart(next); showTab(TAB_SETS); }), nextLp);
         col.addView(nav);
 
-        // The grid
+        // The grid: every box the same size
         if (n == 5) {
             for (int idx : names) col.addView(listTile(idx, hidden, idx == playing),
                     ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
         } else {
             int perRow = 3;
-            float arSize = n == 3 ? 30 : 22;
-            for (int r = 0; r < n / perRow; r++) {
+            int tileH = Math.round(ui.dp(n == 3 ? 150 : 112) * Math.max(1f, ui.scale));
+            for (int r = 0; r * perRow < count; r++) {
                 LinearLayout row = ui.row();
                 row.setBaselineAligned(false);
                 for (int c = 0; c < perRow; c++) {
-                    int idx = names[r * perRow + c];
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+                    int k = r * perRow + c;
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, tileH, 1);
                     lp.setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
-                    View tile = gridTile(idx, arSize, n == 3, hidden, idx == playing);
-                    tile.setMinimumHeight(ui.dp(n == 3 ? 170 : 120) + Math.round((ui.scale - 1) * ui.dp(60)));
+                    View tile = k < count ? gridTile(names[k], n == 3, hidden, names[k] == playing)
+                            : new android.widget.Space(this);
                     row.addView(tile, lp);
                 }
                 col.addView(row);
@@ -548,18 +570,33 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return scroll;
     }
 
-    private View gridTile(int idx, float arSize, boolean roomy, boolean hidden, boolean playing) {
+    /** ‹ or › button that greys out when there is nowhere to go. */
+    private TextView arrow(String label, boolean enabled, View.OnClickListener l) {
+        TextView b = ui.smallButton(label, enabled ? l : null);
+        b.setEnabled(enabled);
+        b.setAlpha(enabled ? 1f : 0.3f);
+        return b;
+    }
+
+    private View gridTile(int idx, boolean roomy, boolean hidden, boolean playing) {
         LinearLayout t = ui.column();
         t.setGravity(Gravity.CENTER);
-        t.setPadding(ui.dp(6), ui.dp(roomy ? 18 : 10), ui.dp(6), ui.dp(roomy ? 18 : 10));
+        t.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(6));
         t.setBackground(ui.pill(ui.card, playing ? ui.accent : ui.divider, 16));
         t.addView(ui.centered(Names.num(idx), 11, ui.accent, true));
-        TextView ar = ui.arabic(Names.arabic(idx), arSize, ui.primary);
-        ar.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        t.addView(ar);
-        TextView tr = ui.name(Names.translit(idx), roomy ? 14 : 12, ui.text, true);
-        TextView en = ui.name(Names.meaning(idx), roomy ? 13 : 11, ui.sub, false);
-        if (!roomy) { en.setMaxLines(2); }
+        // Arabic shrinks to fit long names (e.g. Dhu al-Jalal wa-l-Ikram) so every box stays the same size
+        TextView ar = ui.arabic(Names.arabic(idx), roomy ? Ui.AR_GRID_3 : Ui.AR_GRID_9, ui.primary);
+        ar.setMaxLines(1);
+        int maxSp = Math.round((roomy ? Ui.AR_GRID_3 : Ui.AR_GRID_9) * ui.scale);
+        ar.setAutoSizeTextTypeUniformWithConfiguration(10, Math.max(11, maxSp), 1, TypedValue.COMPLEX_UNIT_SP);
+        t.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(ui.dp(roomy ? 44 : 34) * ui.scale)));
+        TextView tr = ui.name(Names.translit(idx), roomy ? 13 : 11, ui.text, true);
+        tr.setMaxLines(1);
+        tr.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        TextView en = ui.name(Names.meaning(idx), roomy ? 12 : 10, ui.sub, false);
+        en.setMaxLines(2);
+        en.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tr.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
         en.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
         t.addView(tr);
@@ -582,7 +619,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         mid.addView(tr);
         mid.addView(en);
         row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView ar = ui.arabic(Names.arabic(idx), 28, ui.primary);
+        TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_LIST, ui.primary);
         ar.setPadding(ui.dp(8), 0, 0, 0);
         row.addView(ar);
         row.setOnClickListener(v -> openDetail(idx));
@@ -635,21 +672,23 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         revealed = false;
     }
 
-    private void moveSet(int delta) {
+    /** Moves to the next or previous set; stops at the first and last (no looping). */
+    private boolean moveSet(int delta) {
         int n = prefs.cardSetSize();
-        int sets = setCount();
-        int s = prefs.cardSetStart() / n;
-        s = ((s + delta) % sets + sets) % sets;
-        prefs.setCardSetStart(s * n);
+        int len = prefs.rangeLen();
+        int s = delta > 0 ? SetMath.nextSet(prefs.cardSetStart(), n, len) : SetMath.prevSet(prefs.cardSetStart(), n, len);
+        if (s < 0) return false;
+        prefs.setCardSetStart(s);
         prefs.setCardInSet(0);
         order = null;
         revealed = false;
+        return true;
     }
 
     private void moveCard(int delta) {
         int pos = prefs.cardInSet() + delta;
         if (pos >= cardsInCurrentSet()) { moveSet(1); return; }
-        if (pos < 0) { moveSet(-1); prefs.setCardInSet(cardsInCurrentSet() - 1); return; }
+        if (pos < 0) { if (moveSet(-1)) prefs.setCardInSet(cardsInCurrentSet() - 1); return; }
         prefs.setCardInSet(pos);
         revealed = false;
     }
@@ -673,11 +712,14 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int lastName = prefs.nameAt(prefs.cardSetStart() + cardsInCurrentSet() - 1);
         LinearLayout setRow = ui.row();
         setRow.setPadding(0, ui.dp(12), 0, ui.dp(8));
-        setRow.addView(ui.smallButton("‹ Set", v -> { moveSet(-1); showTab(TAB_CARDS); }));
+        int nn = prefs.cardSetSize();
+        setRow.addView(arrow("‹ Set", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(-1); showTab(TAB_CARDS); }));
         setRow.addView(ui.centered("Set " + (prefs.cardSetStart() / n + 1) + " of " + setCount()
                         + "\n" + Names.span(firstName, lastName), 14, ui.text, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        setRow.addView(ui.smallButton("Set ›", v -> { moveSet(1); showTab(TAB_CARDS); }));
+        setRow.addView(arrow("Set ›", SetMath.nextSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(1); showTab(TAB_CARDS); }));
         col.addView(setRow);
 
         // Card chips: jump within the set
@@ -702,9 +744,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         card.setBackground(ui.pill(ui.card, ui.divider, 24));
         card.setElevation(ui.dp(2));
         card.addView(ui.centered(Names.position(idx), 13, ui.accent, true));
-        TextView ar = ui.arabic(Names.arabic(idx), 52, ui.primary);
+        TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         ar.setPadding(0, ui.dp(18), 0, ui.dp(18));
-        ar.setLineSpacing(0, 1.15f);
+        ar.setLineSpacing(0, 1.0f);
         card.addView(ar);
         if (revealed) {
             card.addView(ui.name(Names.translit(idx), 26, ui.text, true));
@@ -803,7 +845,19 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         results.removeAllViews();
         Mastery m = prefs.mastery();
         int shown = 0;
-        for (int i = 0; i < Names.count(); i++) {
+        // The Name Allah heads the list, on its own and unnumbered
+        if (query.trim().isEmpty() || Search.matches(0, query)) {
+            LinearLayout head = ui.column();
+            head.setGravity(Gravity.CENTER);
+            head.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+            head.setBackground(ui.pill(ui.card, ui.accent, 18));
+            head.addView(ui.arabic(Names.arabic(0), Ui.AR_CARD, ui.primary));
+            head.addView(ui.centered(Names.translit(0) + "  ·  " + Names.meaning(0), 14, ui.sub, false));
+            head.setOnClickListener(v -> openDetail(0));
+            results.addView(head, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+            shown++;
+        }
+        for (int i = 1; i < Names.count(); i++) {
             if (!Search.matches(i, query)) continue;
             View row = listTile(i, false, false);
             row.setAlpha(prefs.inRange(i) ? 1f : 0.5f);
@@ -838,14 +892,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
     }
 
-    private View backLink() {
-        TextView b = ui.smallButton("‹ Names by need", v -> goBackInMore());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(0, 0, 0, ui.dp(8));
-        b.setLayoutParams(lp);
-        return b;
-    }
 
     // ---- Names by need ----
 
@@ -891,7 +937,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildGroup() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(backLink());
         org.json.JSONArray groups = Content.groups(this);
         org.json.JSONObject g = groups == null ? null : groups.optJSONObject(groupIndex);
         if (g == null) {
@@ -913,8 +958,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             c.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
             c.setBackground(ui.pill(ui.card, ui.accent, 16));
             c.addView(ui.text("Du'a", 14, ui.accent, true));
-            TextView ar = ui.arabic(dua.optString("arabic", ""), 26, ui.primary);
-            ar.setLineSpacing(0, 1.35f);
+            TextView ar = ui.arabic(dua.optString("arabic", ""), Ui.AR_BODY, ui.primary);
+            ar.setLineSpacing(0, 1.1f);
             ar.setPadding(0, ui.dp(8), 0, ui.dp(8));
             c.addView(ar);
             String tr = dua.optString("translation", "");
@@ -950,12 +995,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
         Mastery m = prefs.mastery();
-        int knownAll = m.knownCount(0, Names.count() - 1);
+        int knownAll = m.knownCount(1, Names.count() - 1);
         int knownRange = m.knownCount(prefs.rangeFrom(), prefs.rangeTo());
 
         col.addView(ui.text("My progress", 20, ui.primary, true));
         col.addView(progressBar("Class range", knownRange, prefs.rangeLen()));
-        col.addView(progressBar("All names", knownAll, Names.count()));
+        col.addView(progressBar("All 99 names", knownAll, Names.count() - 1));
         TextView answered = ui.text(prefs.answered() + " quiz questions answered", 14, ui.sub, false);
         answered.setPadding(0, ui.dp(4), 0, ui.dp(8));
         col.addView(answered);
@@ -964,12 +1009,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView key = ui.text("Each square is a name: empty = new, light = practising, full = learned.", 13, ui.sub, false);
         key.setPadding(0, ui.dp(8), 0, ui.dp(4));
         col.addView(key);
-        int perRow = 10;
-        for (int r = 0; r * perRow < Names.count(); r++) {
+        int perRow = 9; // 99 names = 11 rows of 9
+        for (int r = 0; r * perRow < Names.count() - 1; r++) {
             LinearLayout row = ui.row();
             for (int c = 0; c < perRow; c++) {
-                int idx = r * perRow + c;
-                TextView sq = ui.centered(idx < Names.count() ? (idx == 0 ? "ﷲ" : String.valueOf(idx)) : "", 11, ui.text, false);
+                int idx = 1 + r * perRow + c;
+                TextView sq = ui.centered(idx < Names.count() ? String.valueOf(idx) : "", 11, ui.text, false);
                 if (idx < Names.count()) {
                     int lvl = m.level(idx);
                     int fill = lvl >= Mastery.KNOWN ? ui.primary : lvl > 0 ? (ui.accent & 0x00FFFFFF) | 0x55000000 : ui.card;
@@ -1076,8 +1121,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ScrollView scroll = scrollColumn(col, 20);
         col.addView(sectionTitle("Class range"));
         col.addView(body("The names covered in class so far. Sets, flashcards, quiz and widgets use only these."));
-        String[] labels = new String[Names.count()];
-        for (int i = 0; i < labels.length; i++) labels[i] = i == 0 ? "Allah" : i + "  " + Names.translit(i);
+        String[] labels = new String[Names.count() - 1]; // names 1..99
+        for (int i = 0; i < labels.length; i++) labels[i] = (i + 1) + "  " + Names.translit(i + 1);
         NumberPicker from = picker(labels, prefs.rangeFrom());
         NumberPicker to = picker(labels, prefs.rangeTo());
         LinearLayout pickers = ui.row();
@@ -1126,7 +1171,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             sw.setGravity(Gravity.CENTER);
             sw.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(8));
             sw.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
-            sw.addView(ui.arabicIn(i, "الرَّحْمَٰنُ", 26, ui.primary));
+            sw.addView(ui.arabicIn(i, "الرَّحْمَٰنُ", Ui.AR_SAMPLE, ui.primary));
             sw.addView(ui.centered(Theme.FONT_NAMES[i], 12, sel ? ui.accent : ui.sub, true));
             sw.setOnClickListener(v -> { prefs.setArabicFont(k); recreateKeepingTab(); });
             fontItems.add(sw);
@@ -1259,8 +1304,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     private NumberPicker picker(String[] labels, int value) {
         NumberPicker p = new NumberPicker(this);
-        p.setMinValue(0);
-        p.setMaxValue(labels.length - 1);
+        p.setMinValue(1);
+        p.setMaxValue(labels.length);
         p.setDisplayedValues(labels);
         p.setValue(value);
         p.setWrapSelectorWheel(false);

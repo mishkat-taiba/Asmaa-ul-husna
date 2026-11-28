@@ -33,6 +33,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     private Ui ui;
     private int idx;
     private int dhikrCount; // this visit only; the all-time total is saved
+    private static final int PLAY_RED = 0xFFC0392B;
     private ScrollView scroll;
     private LinearLayout body;
     private TextView counter;
@@ -184,29 +185,35 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         playButton = null;
         counter.setText(Names.position(idx));
 
-        TextView ar = ui.arabic(Names.arabic(idx), 60, ui.primary);
-        ar.setOnClickListener(v -> togglePlay()); // tap the name to hear it
-        ar.setPadding(0, ui.dp(16), 0, ui.dp(10));
-        ar.setLineSpacing(0, 1.15f);
-        body.addView(ar);
-        // Transliteration, with a small play button when a recording exists
-        LinearLayout nameRow = ui.row();
-        nameRow.setGravity(android.view.Gravity.CENTER);
-        nameRow.addView(ui.name(Names.translit(idx), 26, ui.text, true));
-        {
-            playButton = ui.centered("", 13, ui.primary, true);
-            playButton.setContentDescription("Play recitation");
-            playButton.setBackground(ui.pill(ui.card, ui.divider, 24));
-            playButton.setOnClickListener(v -> togglePlay());
-            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
-            plp.setMargins(ui.dp(10), 0, 0, 0);
-            nameRow.addView(playButton, plp);
-            updatePlayButton();
-        }
-        body.addView(nameRow);
-        TextView meaning = ui.name(Names.meaning(idx), 19, ui.sub, false);
-        meaning.setPadding(0, ui.dp(4), 0, ui.dp(12));
-        body.addView(meaning);
+        // Arabic, transliteration and meaning: centred, with the same gap between each.
+        // Tapping the Arabic plays the recitation; a small red play icon sits at the right edge.
+        int gap = ui.dp(6);
+        android.widget.FrameLayout head = new android.widget.FrameLayout(this);
+        LinearLayout names = ui.column();
+        names.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        names.setPadding(ui.dp(36), ui.dp(12), ui.dp(36), 0);
+        TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_DETAIL, ui.primary);
+        ar.setOnClickListener(v -> togglePlay());
+        names.addView(ar);
+        TextView tr = ui.name(Names.translit(idx), 24, ui.text, true);
+        tr.setPadding(0, gap, 0, 0);
+        names.addView(tr);
+        TextView meaning = ui.name(Names.meaning(idx), 18, ui.sub, false);
+        meaning.setPadding(0, gap, 0, ui.dp(12));
+        names.addView(meaning);
+        head.addView(names, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        playButton = ui.centered("", 18, PLAY_RED, false);
+        playButton.setContentDescription("Play recitation");
+        playButton.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
+        playButton.setOnClickListener(v -> togglePlay());
+        android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.END | android.view.Gravity.TOP);
+        plp.topMargin = ui.dp(22);
+        head.addView(playButton, plp);
+        updatePlayButton();
+        body.addView(head);
 
         // Quiz level and share
         LinearLayout info = ui.row();

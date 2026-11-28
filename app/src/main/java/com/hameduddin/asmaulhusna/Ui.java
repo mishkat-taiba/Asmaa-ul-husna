@@ -17,6 +17,10 @@ import android.widget.TextView;
 /** Small helpers for building screens in code, with the app's colours. */
 public final class Ui {
     public final int bg, card, primary, accent, text, sub, divider;
+
+    // One set of Arabic sizes (sp) used everywhere; the Text size setting scales them together.
+    public static final float AR_DETAIL = 40, AR_CARD = 38, AR_QUIZ = 36, AR_INTRO_TITLE = 32,
+            AR_GRID_3 = 26, AR_LIST = 22, AR_BODY = 22, AR_OPTION = 22, AR_GRID_9 = 20, AR_SAMPLE = 22;
     public final boolean dark;
     /** Multiplier for name text (the Text size setting). */
     public final float scale;
@@ -36,6 +40,42 @@ public final class Ui {
         }
     }
 
+    /**
+     * The Asma ul Husna logo: gold star with "Asma ul Husna" and "أسماء الله الحسنى".
+     * stacked = star above the words (opening page); otherwise star beside them (menu, headers).
+     */
+    public LinearLayout logo(boolean stacked, float englishSp) {
+        LinearLayout box = stacked ? column() : row();
+        box.setGravity(Gravity.CENTER);
+        android.widget.ImageView star = new android.widget.ImageView(ctx);
+        star.setImageResource(R.drawable.logo_star);
+        star.setColorFilter(accent);
+        star.setContentDescription(null);
+        int starPx = dp(stacked ? englishSp * 3.2f : englishSp * 2.6f);
+        LinearLayout words = column();
+        words.setGravity(stacked ? Gravity.CENTER_HORIZONTAL : Gravity.START);
+        TextView en = new TextView(ctx);
+        en.setText("Asma ul Husna");
+        en.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp);
+        en.setTextColor(primary);
+        en.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        en.setIncludeFontPadding(false);
+        TextView ar = new TextView(ctx);
+        ar.setText("أسماء الله الحسنى");
+        ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.1f);
+        ar.setTextColor(accent);
+        try { ar.setTypeface(ctx.getResources().getFont(R.font.amiri_bold)); } catch (Exception ignored) { }
+        ar.setIncludeFontPadding(false);
+        ar.setPadding(0, dp(englishSp * 0.35f), 0, 0);
+        words.addView(en);
+        words.addView(ar);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(starPx, starPx);
+        if (stacked) slp.bottomMargin = dp(englishSp * 0.8f); else slp.rightMargin = dp(englishSp * 0.7f);
+        box.addView(star, slp);
+        box.addView(words);
+        return box;
+    }
+
     /** The chosen Arabic font, or null for the phone default. */
     public android.graphics.Typeface arabicFace() { return arabicFace; }
 
@@ -43,7 +83,9 @@ public final class Ui {
     public TextView arabic(String s, float sp, int color) {
         TextView tv = name(s, sp, color, false);
         if (arabicFace != null) tv.setTypeface(arabicFace);
-        tv.setIncludeFontPadding(true);
+        // Amiri has very tall built-in line spacing; trim it so gaps around Arabic match the rest.
+        tv.setIncludeFontPadding(false);
+        tv.setPadding(0, dp(4), 0, dp(2));
         return tv;
     }
 

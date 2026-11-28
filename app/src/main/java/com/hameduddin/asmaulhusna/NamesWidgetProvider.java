@@ -79,10 +79,10 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         int n = size();
         switch (action) {
             case ACTION_NEXT:
-                p.setWidgetStart(id, wrap(p.widgetStart(id) + n, p.rangeLen()));
+                p.setWidgetStart(id, SetMath.nextSetCycling(p.widgetSetStart(id, n), n, p.rangeLen()));
                 break;
             case ACTION_PREV:
-                p.setWidgetStart(id, wrap(p.widgetStart(id) - n, p.rangeLen()));
+                p.setWidgetStart(id, SetMath.prevSetCycling(p.widgetSetStart(id, n), n, p.rangeLen()));
                 break;
             case ACTION_TOGGLE:
                 p.setWidgetHidden(id, !p.widgetHidden(id));
@@ -102,8 +102,10 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         long now = currentPeriod(mode);
         long last = p.widgetPeriod(id);
         if (mode != Prefs.ROTATE_OFF && last >= 0 && now > last) {
-            long steps = Math.min(now - last, 1000);
-            p.setWidgetStart(id, wrap((int) (p.widgetStart(id) + steps * n), p.rangeLen()));
+            long steps = Math.min(now - last, 400);
+            int start = p.widgetSetStart(id, n);
+            for (long k = 0; k < steps; k++) start = SetMath.nextSetCycling(start, n, p.rangeLen());
+            p.setWidgetStart(id, start);
         }
         p.setWidgetPeriod(id, now);
     }
@@ -125,7 +127,8 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
     static RemoteViews build(Context ctx, AppWidgetManager mgr, int id, int n, int layout,
                              Class<? extends NamesWidgetProvider> cls) {
         Prefs p = new Prefs(ctx);
-        int start = p.widgetStart(id);
+        int start = p.widgetSetStart(id, n);
+        int count = SetMath.setLength(start, n, p.rangeLen()); // the last set can be shorter
         boolean hidden = p.widgetHiddenSetting(id);
         Theme t = p.widgetTheme(id);
         int arSel = p.widgetArabicColor(id), txSel = p.widgetTextColor(id);
@@ -161,6 +164,11 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
 
         int first = -1, last = -1;
         for (int i = 0; i < n; i++) {
+            if (i >= count) { // empty place in a short last set
+                rv.setViewVisibility(CELL[i], View.INVISIBLE);
+                continue;
+            }
+            rv.setViewVisibility(CELL[i], View.VISIBLE);
             int idx = p.nameAt(start + i);
             if (i == 0) first = idx;
             last = idx;
@@ -262,7 +270,7 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, cls));
         Prefs p = new Prefs(ctx);
         for (int id : ids) {
-            p.setWidgetStart(id, wrap(p.widgetStart(id), p.rangeLen()));
+            p.setWidgetStart(id, p.widgetSetStart(id, n));
             maybeRotate(ctx, id, n);
             render(ctx, mgr, id, n, layout, cls);
         }

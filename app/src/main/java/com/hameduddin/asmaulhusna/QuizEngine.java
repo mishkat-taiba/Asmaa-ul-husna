@@ -15,7 +15,8 @@ public final class QuizEngine {
     public static final int TRANSLIT_TO_ARABIC = 2;
     public static final int LISTEN_TO_ARABIC = 3;
 
-    public static final String[] MODE_NAMES = {"Arabic → meaning", "Meaning → Arabic", "Transliteration → Arabic", "Listen → Arabic"};
+    /** Short, equal-length labels so the four quiz buttons are the same size. "English" = transliteration. */
+    public static final String[] MODE_NAMES = {"Arabic → Meaning", "Meaning → Arabic", "English → Arabic", "Listen → Arabic"};
 
     public static final class Question {
         public final int mode;

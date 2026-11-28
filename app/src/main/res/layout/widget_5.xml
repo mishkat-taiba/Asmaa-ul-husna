@@ -105,7 +105,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text=""
+                android:text="1"
                 android:textColor="@color/w_accent"
                 android:textSize="11sp" />
 
@@ -122,7 +122,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Allah"
+                android:text="Ar-Rahman"
                 android:textColor="@color/w_text"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -135,7 +135,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="The One True God"
+                android:text="The Most Gracious"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp"
                 android:textAlignment="viewStart" />
@@ -148,7 +148,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="اللّٰهُ"
+                android:text="الرَّحْمَٰنُ"
                 android:textColor="@color/w_ar"
                 android:textSize="22sp"
                 android:layout_marginStart="8dp" />
@@ -184,7 +184,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="1"
+                android:text="2"
                 android:textColor="@color/w_accent"
                 android:textSize="11sp" />
 
@@ -201,7 +201,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Ar-Rahman"
+                android:text="Ar-Raheem"
                 android:textColor="@color/w_text"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -214,7 +214,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="The Most Gracious"
+                android:text="The Especially Merciful"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp"
                 android:textAlignment="viewStart" />
@@ -227,7 +227,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="الرَّحْمَٰنُ"
+                android:text="الرَّحِيمُ"
                 android:textColor="@color/w_ar"
                 android:textSize="22sp"
                 android:layout_marginStart="8dp" />
@@ -263,7 +263,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="2"
+                android:text="3"
                 android:textColor="@color/w_accent"
                 android:textSize="11sp" />
 
@@ -280,7 +280,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Ar-Raheem"
+                android:text="Al-Malik"
                 android:textColor="@color/w_text"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -293,7 +293,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="The Especially Merciful"
+                android:text="The King"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp"
                 android:textAlignment="viewStart" />
@@ -306,7 +306,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="الرَّحِيمُ"
+                android:text="الْمَلِكُ"
                 android:textColor="@color/w_ar"
                 android:textSize="22sp"
                 android:layout_marginStart="8dp" />
@@ -342,7 +342,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="3"
+                android:text="4"
                 android:textColor="@color/w_accent"
                 android:textSize="11sp" />
 
@@ -359,7 +359,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Al-Malik"
+                android:text="Al-Quddus"
                 android:textColor="@color/w_text"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -372,7 +372,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="The King"
+                android:text="The Most Holy"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp"
                 android:textAlignment="viewStart" />
@@ -385,7 +385,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="الْمَلِكُ"
+                android:text="الْقُدُّوسُ"
                 android:textColor="@color/w_ar"
                 android:textSize="22sp"
                 android:layout_marginStart="8dp" />
@@ -421,7 +421,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="4"
+                android:text="5"
                 android:textColor="@color/w_accent"
                 android:textSize="11sp" />
 
@@ -438,7 +438,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Al-Quddus"
+                android:text="As-Salam"
                 android:textColor="@color/w_text"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -451,7 +451,7 @@
                 android:gravity="start"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="The Most Holy"
+                android:text="The Source of Peace"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp"
                 android:textAlignment="viewStart" />
@@ -464,7 +464,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="الْقُدُّوسُ"
+                android:text="السَّلَامُ"
                 android:textColor="@color/w_ar"
                 android:textSize="22sp"
                 android:layout_marginStart="8dp" />

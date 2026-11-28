@@ -4,10 +4,10 @@ package com.hameduddin.asmaulhusna;
 public final class Milestones {
     private Milestones() {}
 
-    public static final int[] KNOWN_STEPS = {1, 10, 25, 50, 75, 100};
+    public static final int[] KNOWN_STEPS = {1, 10, 25, 50, 75, 99};
     public static final String[] KNOWN_LABELS = {
             "First name learned", "10 names learned", "25 names learned",
-            "50 names learned", "75 names learned", "All names learned, with the Name Allah"};
+            "50 names learned", "75 names learned", "All 99 names learned"};
 
     public static final int[] ANSWER_STEPS = {10, 100, 500, 1000};
     public static final String[] ANSWER_LABELS = {

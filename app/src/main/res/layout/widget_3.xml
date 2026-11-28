@@ -109,7 +109,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text=""
+                android:text="1"
                 android:textColor="@color/w_accent"
                 android:textSize="10sp" />
 
@@ -120,7 +120,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="اللّٰهُ"
+                android:text="الرَّحْمَٰنُ"
                 android:textColor="@color/w_ar"
                 android:textSize="26sp" />
 
@@ -131,7 +131,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Allah"
+                android:text="Ar-Rahman"
                 android:textColor="@color/w_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -143,7 +143,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="The One True God"
+                android:text="The Most Gracious"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp" />
             </LinearLayout>
@@ -177,7 +177,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="1"
+                android:text="2"
                 android:textColor="@color/w_accent"
                 android:textSize="10sp" />
 
@@ -188,7 +188,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="الرَّحْمَٰنُ"
+                android:text="الرَّحِيمُ"
                 android:textColor="@color/w_ar"
                 android:textSize="26sp" />
 
@@ -199,7 +199,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Ar-Rahman"
+                android:text="Ar-Raheem"
                 android:textColor="@color/w_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -211,7 +211,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="The Most Gracious"
+                android:text="The Especially Merciful"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp" />
             </LinearLayout>
@@ -245,7 +245,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="2"
+                android:text="3"
                 android:textColor="@color/w_accent"
                 android:textSize="10sp" />
 
@@ -256,7 +256,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="الرَّحِيمُ"
+                android:text="الْمَلِكُ"
                 android:textColor="@color/w_ar"
                 android:textSize="26sp" />
 
@@ -267,7 +267,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Ar-Raheem"
+                android:text="Al-Malik"
                 android:textColor="@color/w_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -279,7 +279,7 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:text="The Especially Merciful"
+                android:text="The King"
                 android:textColor="@color/w_sub"
                 android:textSize="11sp" />
             </LinearLayout>

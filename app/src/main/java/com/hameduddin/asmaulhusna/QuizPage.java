@@ -72,7 +72,7 @@ public final class QuizPage {
         chosen = pos;
         boolean right = pos == q.correctPos;
         Mastery m = p.mastery();
-        int knownBefore = m.knownCount(0, Names.count() - 1);
+        int knownBefore = m.knownCount(1, Names.count() - 1);
         m.record(q.answer, right);
         p.setMastery(m);
         int answeredBefore = p.answered();
@@ -81,7 +81,7 @@ public final class QuizPage {
         if (right) sessionRight++;
 
         String milestone = Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS,
-                knownBefore, m.knownCount(0, Names.count() - 1));
+                knownBefore, m.knownCount(1, Names.count() - 1));
         if (milestone == null) {
             milestone = Milestones.newlyReached(Milestones.ANSWER_STEPS, Milestones.ANSWER_LABELS,
                     answeredBefore, answeredBefore + 1);
@@ -148,7 +148,11 @@ public final class QuizPage {
                 q = null;
                 refresh.run();
             });
-            chip.setPadding(ui.dp(6), ui.dp(10), ui.dp(6), ui.dp(10));
+            chip.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+            chip.setMaxLines(1);
+            chip.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
+            chip.setMinHeight(ui.dp(44));
+            chip.setGravity(android.view.Gravity.CENTER);
             modes.add(chip);
         }
         col.addView(ui.grid(modes, 2));
@@ -175,7 +179,7 @@ public final class QuizPage {
         switch (q.mode) {
             case QuizEngine.ARABIC_TO_MEANING:
                 card.addView(ui.centered("What does this name mean?", 13, ui.accent, true));
-                card.addView(ui.arabic(Names.arabic(idx), 48, ui.primary));
+                card.addView(ui.arabic(Names.arabic(idx), Ui.AR_QUIZ, ui.primary));
                 break;
             case QuizEngine.MEANING_TO_ARABIC:
                 card.addView(ui.centered("Which name means:", 13, ui.accent, true));
@@ -207,7 +211,7 @@ public final class QuizPage {
                 if (i == q.correctPos) { fill = RIGHT; stroke = 0; color = Color.WHITE; }
                 else if (i == chosen) { fill = WRONG; stroke = 0; color = Color.WHITE; }
             }
-            TextView b = arabicOptions ? ui.arabic(text, 28, color) : ui.name(text, 17, color, true);
+            TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 17, color, true);
             b.setPadding(ui.dp(12), ui.dp(arabicOptions ? 6 : 14), ui.dp(12), ui.dp(arabicOptions ? 6 : 14));
             b.setBackground(ui.pill(fill, stroke, 16));
             b.setOnClickListener(v -> { answer(p, pos); refresh.run(); });
