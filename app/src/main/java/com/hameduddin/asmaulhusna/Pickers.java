@@ -1,0 +1,121 @@
+package com.hameduddin.asmaulhusna;
+
+import android.app.Activity;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.IntConsumer;
+
+/** Settings controls shared by the app's Settings and the widget settings screen. */
+final class Pickers {
+    private Pickers() {}
+
+    /** Theme swatches, three per row. withSame adds "Same as app" (value -1). */
+    static View themes(Activity a, Ui ui, int current, boolean withSame, IntConsumer onPick) {
+        List<View> items = new ArrayList<>();
+        if (withSame) {
+            TextView same = ui.chip("Same as app", current < 0, ui.accent, v -> onPick.accept(-1));
+            same.setPadding(ui.dp(4), ui.dp(18), ui.dp(4), ui.dp(18));
+            items.add(same);
+        }
+        for (int i = 0; i < Theme.ALL.length; i++) {
+            final int k = i;
+            Theme t = Theme.ALL[i];
+            boolean sel = i == current;
+            LinearLayout sw = ui.column();
+            sw.setGravity(Gravity.CENTER);
+            sw.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(t.bg);
+            g.setCornerRadius(ui.dp(14));
+            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
+            sw.setBackground(g);
+            sw.addView(ui.centered("الله", 20, t.primary, false));
+            sw.addView(ui.centered(t.name, 12, t.accent, true));
+            sw.setOnClickListener(v -> onPick.accept(k));
+            items.add(sw);
+        }
+        return ui.grid(items, 3);
+    }
+
+    /** Colour dots, five per row. Index 0 = the theme's own colours (shown using preview). */
+    static View colors(Ui ui, String label, int current, Theme preview, IntConsumer onPick) {
+        LinearLayout wrap = ui.column();
+        TextView l = ui.text(label, 14, ui.text, true);
+        l.setPadding(0, ui.dp(6), 0, ui.dp(2));
+        wrap.addView(l);
+        List<View> items = new ArrayList<>();
+        for (int i = 0; i < Theme.COLORS.length; i++) {
+            final int k = i;
+            boolean sel = i == current;
+            LinearLayout sw = ui.column();
+            sw.setGravity(Gravity.CENTER);
+            sw.setPadding(ui.dp(2), ui.dp(4), ui.dp(2), ui.dp(4));
+            View dot = new View(wrap.getContext());
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            if (i == 0) g.setColors(new int[]{preview.primary, preview.bg});
+            else g.setColor(Theme.COLORS[i]);
+            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
+            dot.setBackground(g);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
+            dlp.gravity = Gravity.CENTER_HORIZONTAL;
+            sw.addView(dot, dlp);
+            sw.addView(ui.centered(Theme.COLOR_NAMES[i], 11, sel ? ui.accent : ui.sub, sel));
+            sw.setOnClickListener(v -> onPick.accept(k));
+            items.add(sw);
+        }
+        wrap.addView(ui.grid(items, 5));
+        return wrap;
+    }
+
+    /** 0–100% slider in steps of 10. onChange runs when the finger lifts. */
+    static View percent(Activity a, Ui ui, String label, int value, IntConsumer onChange) {
+        LinearLayout row = ui.row();
+        row.addView(ui.text(label, 14, ui.text, false), new LinearLayout.LayoutParams(ui.dp(104), ViewGroup.LayoutParams.WRAP_CONTENT));
+        SeekBar bar = new SeekBar(a);
+        bar.setMax(10);
+        bar.setProgress(Math.round(value / 10f));
+        TextView pct = ui.text(value + "%", 14, ui.sub, true);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar b, int p, boolean user) { pct.setText((p * 10) + "%"); }
+            @Override public void onStartTrackingTouch(SeekBar b) { }
+            @Override public void onStopTrackingTouch(SeekBar b) { onChange.accept(b.getProgress() * 10); }
+        });
+        row.addView(bar, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(pct, new LinearLayout.LayoutParams(ui.dp(48), ViewGroup.LayoutParams.WRAP_CONTENT));
+        return row;
+    }
+
+    /** A row of equal buttons, one selected. */
+    static View choice(Ui ui, String[] labels, int current, IntConsumer onPick) {
+        List<View> items = new ArrayList<>();
+        for (int i = 0; i < labels.length; i++) {
+            final int k = i;
+            TextView c = ui.chip(labels[i], i == current, ui.accent, v -> onPick.accept(k));
+            c.setPadding(ui.dp(4), ui.dp(10), ui.dp(4), ui.dp(10));
+            items.add(c);
+        }
+        return ui.grid(items, labels.length);
+    }
+
+    static TextView title(Ui ui, String s) {
+        TextView tv = ui.text(s, 17, ui.primary, true);
+        tv.setPadding(0, ui.dp(18), 0, ui.dp(4));
+        return tv;
+    }
+
+    static TextView note(Ui ui, String s) {
+        TextView tv = ui.text(s, 14, ui.sub, false);
+        tv.setLineSpacing(0, 1.2f);
+        tv.setPadding(0, 0, 0, ui.dp(6));
+        return tv;
+    }
+}

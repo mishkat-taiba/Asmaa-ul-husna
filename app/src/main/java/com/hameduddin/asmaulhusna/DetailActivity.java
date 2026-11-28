@@ -185,6 +185,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         counter.setText(Names.position(idx));
 
         TextView ar = ui.arabic(Names.arabic(idx), 60, ui.primary);
+        ar.setOnClickListener(v -> togglePlay()); // tap the name to hear it
         ar.setPadding(0, ui.dp(16), 0, ui.dp(10));
         ar.setLineSpacing(0, 1.15f);
         body.addView(ar);
@@ -192,13 +193,13 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout nameRow = ui.row();
         nameRow.setGravity(android.view.Gravity.CENTER);
         nameRow.addView(ui.name(Names.translit(idx), 26, ui.text, true));
-        if (AudioPlayer.hasAudio(this, idx)) {
-            playButton = ui.centered("", 16, ui.primary, true);
+        {
+            playButton = ui.centered("", 13, ui.primary, true);
             playButton.setContentDescription("Play recitation");
-            playButton.setBackground(ui.pill(ui.card, ui.accent, 24));
+            playButton.setBackground(ui.pill(ui.card, ui.divider, 24));
             playButton.setOnClickListener(v -> togglePlay());
-            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
-            plp.setMargins(ui.dp(12), 0, 0, 0);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
+            plp.setMargins(ui.dp(10), 0, 0, 0);
             nameRow.addView(playButton, plp);
             updatePlayButton();
         }
@@ -216,11 +217,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         info.addView(ui.smallButton("Share", v -> ShareImage.share(this, idx, ui)));
         body.addView(info, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
 
-        View player = videoEmbed.create(Content.get(this, idx, Content.VIDEO));
-        if (player != null) {
-            LinearLayout vc = card("Video explanation");
-            vc.addView(player);
-        }
+        LinearLayout vc = card("Video explanation");
+        vc.addView(videoEmbed.create(Content.get(this, idx, Content.VIDEO)));
 
         section("Explanation", Content.get(this, idx, Content.EXPLANATION));
         section("Where it is from", Content.get(this, idx, Content.SOURCE));
@@ -346,7 +344,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         if (p.isPlaying()) {
             p.stop();
         } else if (!p.play(new int[]{idx}, 1)) {
-            Toast.makeText(this, "No recording added for this name yet.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Recitation coming soon.", Toast.LENGTH_SHORT).show();
         }
         updatePlayButton();
     }

@@ -133,11 +133,12 @@ In `content.json`, paste a YouTube link into the name's `"video"` field, for exa
 - **Quiz**: Arabic → meaning, meaning → Arabic, transliteration → Arabic, and listening (once recordings exist). Names a student keeps missing come up more often.
 - **All**: the full list, with search by name, meaning, Arabic (with or without vowel marks) or number.
 - **More**: Introduction; Names by need (groups such as forgiveness, provision, protection); My progress (learned names, milestones); Settings.
-- **Menu**: tap ☰ at the top left for every page.
+- **Menu**: tap ☰ at the top left. Discover: Introduction, All names, Names by need. Learn: Study in sets, Flashcards, Quiz, My progress. Then Settings.
+- **Widget settings**: each widget has its own theme, transparency, text colours, rotation and test mode. They open when you add a widget, and from the widget's long-press menu (Settings or pencil), or from Settings → Widgets in the app.
 - **Details for each name**: video explanation, explanation, where it is from, du'a, class notes, my notes, a small ▶ button by the name for its recitation, a dhikr counter (targets 33, 99, 100 or none, with a vibration at the target), and **Share** as an image.
 - **Name of the day**: optional daily notification (Settings), with a name from the class range.
 
-The "Names by need" groups are in `content.json` under `"groups"`, as lists of name numbers. They are a draft for your teacher to review.
+The "Names by need" groups are in `content.json` under `"groups"`: a title, a one-line note, the name numbers, and one du'a with its source. They are a draft for your teacher to review.
 
 ---
 

@@ -156,9 +156,11 @@ public final class Ui {
         for (int i = 0; i < items.size(); i += perRow) {
             LinearLayout r = row();
             r.setGravity(Gravity.CENTER);
+            r.setBaselineAligned(false);
             for (int k = 0; k < perRow; k++) {
-                View v = i + k < items.size() ? items.get(i + k) : new View(ctx);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                // An empty cell must be a Space: a plain View stretches to all the height it is offered.
+                View v = i + k < items.size() ? items.get(i + k) : new android.widget.Space(ctx);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
                 lp.setMargins(dp(3), dp(3), dp(3), dp(3));
                 r.addView(v, lp);
             }

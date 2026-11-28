@@ -37,6 +37,18 @@
             android:showWhenLocked="true"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Widget settings: opens when a widget is added, and from the widget's long-press menu. -->
+        <activity
+            android:name=".WidgetConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Widget settings"
+            android:showWhenLocked="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Shares name images with other apps (read-only). -->
         <provider
             android:name=".ShareProvider"

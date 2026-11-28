@@ -33,73 +33,130 @@ final class VideoEmbed {
         this.ui = ui;
     }
 
-    /** Builds the player for a link, or returns null if the link is empty or not usable. */
+    /**
+     * The video box. Without a link it shows a placeholder ("coming soon"). With a YouTube link it
+     * shows the video's thumbnail and a play button; tapping plays it embedded. A .mp4 link plays
+     * in the app. Any other https link opens in the browser.
+     */
     View create(String url) {
         release();
-        if (url == null || url.trim().isEmpty() || !VideoLink.isWebLink(url)) return null;
-        url = url.trim();
+        url = url == null ? "" : url.trim();
         LinearLayout box = ui.column();
         int width = a.getResources().getDisplayMetrics().widthPixels - ui.dp(68);
         int height = Math.max(ui.dp(160), width * 9 / 16);
+        FrameLayout frame = new FrameLayout(a);
+        frame.setBackground(ui.pill(0xFF1B1F1D, 0, 14));
+        frame.setClipToOutline(true);
+        box.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
 
         String id = VideoLink.youtubeId(url);
-        if (id != null) {
-            web = new WebView(a);
-            WebSettings s = web.getSettings();
-            s.setJavaScriptEnabled(true);
-            s.setDomStorageEnabled(true);
-            s.setMediaPlaybackRequiresUserGesture(true);
-            web.setBackgroundColor(Color.BLACK);
-            web.setWebChromeClient(new WebChromeClient() {
-                @Override public void onShowCustomView(View view, CustomViewCallback cb) {
-                    enterFullscreen(view, cb);
-                }
-                @Override public void onHideCustomView() {
-                    exitFullscreen();
-                }
-            });
-            String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
-                    + "<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head><body>"
-                    + "<iframe src='https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1&rel=0&modestbranding=1'"
-                    + " referrerpolicy='strict-origin-when-cross-origin'"
-                    + " allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'"
-                    + " allowfullscreen></iframe></body></html>";
-            // A real https origin is needed: YouTube refuses to play embeds that send no referrer (error 153).
-            web.loadDataWithBaseURL("https://" + a.getPackageName() + "/", html, "text/html", "utf-8", null);
-            box.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
+        if (url.isEmpty() || !VideoLink.isWebLink(url)) {
+            addPlayOverlay(frame, "Video explanation coming soon");
+            frame.setOnClickListener(v -> Toast.makeText(a, "The video for this name has not been added yet.", Toast.LENGTH_SHORT).show());
+        } else if (id != null) {
+            android.widget.ImageView thumb = new android.widget.ImageView(a);
+            thumb.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            frame.addView(thumb, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            loadThumbnail(thumb, "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg");
+            addPlayOverlay(frame, null);
+            frame.setOnClickListener(v -> playYoutube(frame, id));
             box.addView(openButton("Open in YouTube", "https://www.youtube.com/watch?v=" + id));
         } else if (VideoLink.isVideoFile(url)) {
-            FrameLayout frame = new FrameLayout(a);
-            frame.setBackgroundColor(Color.BLACK);
-            video = new VideoView(a);
-            MediaController mc = new MediaController(a);
-            mc.setAnchorView(video);
-            video.setMediaController(mc);
-            video.setVideoURI(Uri.parse(url));
-            video.setOnPreparedListener(mp -> video.seekTo(1)); // show the first frame
-            video.setOnErrorListener((mp, what, extra) -> {
-                Toast.makeText(a, "This video could not be played.", Toast.LENGTH_SHORT).show();
-                return true;
-            });
-            FrameLayout.LayoutParams vlp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-            vlp.gravity = android.view.Gravity.CENTER;
-            frame.addView(video, vlp);
-            box.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
+            final String file = url;
+            addPlayOverlay(frame, null);
+            frame.setOnClickListener(v -> playFile(frame, file));
         } else {
-            box.addView(openButton("▶︎ Watch the video", url));
+            final String link = url;
+            addPlayOverlay(frame, "Watch the video");
+            frame.setOnClickListener(v -> open(link));
         }
         return box;
     }
 
-    private View openButton(String label, String url) {
-        TextView b = ui.smallButton(label, v -> {
+    private void addPlayOverlay(FrameLayout frame, String caption) {
+        LinearLayout o = ui.column();
+        o.setGravity(android.view.Gravity.CENTER);
+        TextView play = ui.centered("\u25B6\uFE0E", 26, Color.WHITE, false);
+        play.setBackground(ui.pill(0x99000000, 0xFFFFFFFF, 32));
+        o.addView(play, new LinearLayout.LayoutParams(ui.dp(64), ui.dp(64)));
+        if (caption != null) {
+            TextView c = ui.centered(caption, 13, 0xFFE0E0E0, false);
+            c.setPadding(0, ui.dp(10), 0, 0);
+            o.addView(c);
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.gravity = android.view.Gravity.CENTER;
+        frame.addView(o, lp);
+    }
+
+    private void loadThumbnail(android.widget.ImageView into, String url) {
+        new Thread(() -> {
             try {
-                a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-            } catch (Exception e) {
-                Toast.makeText(a, "No app can open this link.", Toast.LENGTH_SHORT).show();
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(8000);
+                android.graphics.Bitmap b;
+                try (java.io.InputStream in = c.getInputStream()) { b = android.graphics.BitmapFactory.decodeStream(in); }
+                c.disconnect();
+                if (b != null) into.post(() -> into.setImageBitmap(b));
+            } catch (Exception ignored) {
+                // Offline: the dark box with the play button is shown instead.
             }
+        }).start();
+    }
+
+    private void playYoutube(FrameLayout frame, String id) {
+        frame.removeAllViews();
+        frame.setOnClickListener(null);
+        web = new WebView(a);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false); // the user just tapped play
+        web.setBackgroundColor(Color.BLACK);
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onShowCustomView(View view, CustomViewCallback cb) { enterFullscreen(view, cb); }
+            @Override public void onHideCustomView() { exitFullscreen(); }
         });
+        String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
+                + "<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head><body>"
+                + "<iframe src='https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1&rel=0&autoplay=1'"
+                + " referrerpolicy='strict-origin-when-cross-origin'"
+                + " allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'"
+                + " allowfullscreen></iframe></body></html>";
+        // A real https origin is needed: YouTube refuses to play embeds that send no referrer (error 153).
+        web.loadDataWithBaseURL("https://" + a.getPackageName() + "/", html, "text/html", "utf-8", null);
+        frame.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private void playFile(FrameLayout frame, String url) {
+        frame.removeAllViews();
+        frame.setOnClickListener(null);
+        video = new VideoView(a);
+        MediaController mc = new MediaController(a);
+        mc.setAnchorView(video);
+        video.setMediaController(mc);
+        video.setVideoURI(Uri.parse(url));
+        video.setOnPreparedListener(mp -> video.start());
+        video.setOnErrorListener((mp, what, extra) -> {
+            Toast.makeText(a, "This video could not be played.", Toast.LENGTH_SHORT).show();
+            return true;
+        });
+        FrameLayout.LayoutParams vlp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        vlp.gravity = android.view.Gravity.CENTER;
+        frame.addView(video, vlp);
+    }
+
+    private void open(String url) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(a, "No app can open this link.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private View openButton(String label, String url) {
+        TextView b = ui.smallButton(label, v -> open(url));
         b.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
         return b;
     }

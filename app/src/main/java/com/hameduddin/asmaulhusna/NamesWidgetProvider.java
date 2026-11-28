@@ -98,7 +98,7 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
     /** Advances the widget by one set per elapsed day or week, if rotation is switched on. */
     static void maybeRotate(Context ctx, int id, int n) {
         Prefs p = new Prefs(ctx);
-        int mode = p.rotation();
+        int mode = p.rotation(id);
         long now = currentPeriod(mode);
         long last = p.widgetPeriod(id);
         if (mode != Prefs.ROTATE_OFF && last >= 0 && now > last) {
@@ -118,21 +118,31 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
 
     static void render(Context ctx, AppWidgetManager mgr, int id, int n, int layout,
                        Class<? extends NamesWidgetProvider> cls) {
+        mgr.updateAppWidget(id, build(ctx, mgr, id, n, layout, cls));
+    }
+
+    /** The widget's views. id < 0 builds a preview with the default settings (for the settings screen). */
+    static RemoteViews build(Context ctx, AppWidgetManager mgr, int id, int n, int layout,
+                             Class<? extends NamesWidgetProvider> cls) {
         Prefs p = new Prefs(ctx);
         int start = p.widgetStart(id);
-        boolean hidden = p.widgetHidden(id);
-        Theme t = p.widgetTheme();
-        int arColor = p.widgetArabicColor() > 0 ? Theme.COLORS[p.widgetArabicColor()] : t.primary;
-        int textColor = p.widgetTextColor() > 0 ? Theme.COLORS[p.widgetTextColor()] : t.text;
-        int subColor = p.widgetTextColor() > 0 ? (textColor & 0x00FFFFFF) | 0xCC000000 : t.sub;
-        int accentColor = p.widgetTextColor() > 0 ? textColor : t.accent;
+        boolean hidden = p.widgetHiddenSetting(id);
+        Theme t = p.widgetTheme(id);
+        int arSel = p.widgetArabicColor(id), txSel = p.widgetTextColor(id);
+        int arColor = arSel > 0 && arSel < Theme.COLORS.length ? Theme.COLORS[arSel] : t.primary;
+        int textColor = txSel > 0 && txSel < Theme.COLORS.length ? Theme.COLORS[txSel] : t.text;
+        int subColor = txSel > 0 ? (textColor & 0x00FFFFFF) | 0xCC000000 : t.sub;
+        int accentColor = txSel > 0 ? textColor : t.accent;
         float scale = p.textScale();
         float[] sz = baseSizes(n);
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), layout);
 
         // When the widget is resized smaller, drop the transliteration first and keep Arabic and
         // meaning; only when it gets smaller still does the meaning go too.
-        Bundle o = mgr.getAppWidgetOptions(id);
+        Bundle o = null;
+        if (id >= 0) {
+            try { o = mgr.getAppWidgetOptions(id); } catch (Exception ignored) { }
+        }
         int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
         int[] dropTranslitBelow = {0, 0, 0, 120, 0, 230, 0, 0, 0, 260};
         int[] dropMeaningBelow = {0, 0, 0, 90, 0, 170, 0, 0, 0, 190};
@@ -142,12 +152,12 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
 
         // Colours and transparency
         rv.setInt(R.id.bg_image, "setColorFilter", t.bg);
-        rv.setInt(R.id.bg_image, "setImageAlpha", p.widgetOpacity() * 255 / 100);
+        rv.setInt(R.id.bg_image, "setImageAlpha", p.widgetOpacity(id) * 255 / 100);
         rv.setTextColor(R.id.title, subColor);
         rv.setTextColor(R.id.btn_prev, accentColor);
         rv.setTextColor(R.id.btn_next, accentColor);
         rv.setTextColor(R.id.btn_toggle, accentColor);
-        int cardAlpha = p.cardOpacity() * 255 / 100;
+        int cardAlpha = p.cardOpacity(id) * 255 / 100;
 
         int first = -1, last = -1;
         for (int i = 0; i < n; i++) {
@@ -190,8 +200,39 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.btn_next, action(ctx, cls, ACTION_NEXT, id, 1));
         rv.setOnClickPendingIntent(R.id.btn_prev, action(ctx, cls, ACTION_PREV, id, 2));
         rv.setOnClickPendingIntent(R.id.btn_toggle, action(ctx, cls, ACTION_TOGGLE, id, 3));
+        return rv;
+    }
 
-        mgr.updateAppWidget(id, rv);
+    /** Size and layout for a placed widget, from which provider it belongs to. */
+    static int sizeOf(Class<?> cls) {
+        return cls == Widget3Provider.class ? 3 : cls == Widget5Provider.class ? 5 : 9;
+    }
+
+    static int layoutOf(int n) {
+        return n == 3 ? R.layout.widget_3 : n == 5 ? R.layout.widget_5 : R.layout.widget_9;
+    }
+
+    @SuppressWarnings("unchecked")
+    static Class<? extends NamesWidgetProvider> providerOf(Context ctx, int id) {
+        android.appwidget.AppWidgetProviderInfo info = AppWidgetManager.getInstance(ctx).getAppWidgetInfo(id);
+        if (info == null) return null;
+        String c = info.provider.getClassName();
+        if (c.endsWith("Widget3Provider")) return Widget3Provider.class;
+        if (c.endsWith("Widget5Provider")) return Widget5Provider.class;
+        if (c.endsWith("Widget9Provider")) return Widget9Provider.class;
+        return null;
+    }
+
+    /** All placed widgets: {id, size}. */
+    static java.util.List<int[]> placed(Context ctx) {
+        AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        Class<?>[] cls = {Widget3Provider.class, Widget5Provider.class, Widget9Provider.class};
+        int[] sizes = {3, 5, 9};
+        for (int k = 0; k < cls.length; k++) {
+            for (int id : mgr.getAppWidgetIds(new ComponentName(ctx, cls[k]))) out.add(new int[]{id, sizes[k]});
+        }
+        return out;
     }
 
     private static Intent openSet(Context ctx, int n, int start) {

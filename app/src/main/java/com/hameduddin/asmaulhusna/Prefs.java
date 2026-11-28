@@ -50,8 +50,52 @@ public final class Prefs {
     public void setWidgetPeriod(int id, long p) { sp.edit().putLong("w_period_" + id, p).apply(); }
 
     public void deleteWidget(int id) {
-        sp.edit().remove("w_start_" + id).remove("w_hide_" + id).remove("w_period_" + id).apply();
+        SharedPreferences.Editor e = sp.edit().remove("w_start_" + id).remove("w_hide_" + id).remove("w_period_" + id);
+        for (String k : PER_WIDGET) e.remove(k + "@" + id);
+        e.apply();
     }
+
+    // ---- Per-widget look. id < 0 means the defaults for new widgets. ----
+    private static final String[] PER_WIDGET = {"widget_theme", "widget_opacity", "card_opacity",
+            "w_ar_color", "w_text_color", "rotation"};
+    private static final int UNSET = Integer.MIN_VALUE;
+
+    private int perWidget(String key, int id, int fallback) {
+        if (id < 0) return fallback;
+        int v = sp.getInt(key + "@" + id, UNSET);
+        return v == UNSET ? fallback : v;
+    }
+
+    private void setPerWidget(String key, int id, int v) {
+        sp.edit().putInt(id < 0 ? key : key + "@" + id, v).apply();
+    }
+
+    public int widgetThemeIndex(int id) { return perWidget("widget_theme", id, widgetThemeIndex()); }
+    public void setWidgetThemeIndex(int id, int v) { setPerWidget("widget_theme", id, v); }
+    public Theme widgetTheme(int id) {
+        int i = widgetThemeIndex(id);
+        return i < 0 ? theme() : Theme.get(i);
+    }
+    public int widgetOpacity(int id) { return perWidget("widget_opacity", id, widgetOpacity()); }
+    public void setWidgetOpacity(int id, int v) { setPerWidget("widget_opacity", id, Math.max(0, Math.min(100, v))); }
+    public int cardOpacity(int id) { return perWidget("card_opacity", id, cardOpacity()); }
+    public void setCardOpacity(int id, int v) { setPerWidget("card_opacity", id, Math.max(0, Math.min(100, v))); }
+    public int widgetArabicColor(int id) { return perWidget("w_ar_color", id, widgetArabicColor()); }
+    public void setWidgetArabicColor(int id, int v) { setPerWidget("w_ar_color", id, v); }
+    public int widgetTextColor(int id) { return perWidget("w_text_color", id, widgetTextColor()); }
+    public void setWidgetTextColor(int id, int v) { setPerWidget("w_text_color", id, v); }
+    public int rotation(int id) { return perWidget("rotation", id, rotation()); }
+    public void setRotation(int id, int v) { setPerWidget("rotation", id, v); }
+    /** Test mode: for a placed widget its own state; for the defaults, whether new widgets start hidden. */
+    public boolean widgetHiddenSetting(int id) { return id < 0 ? hideByDefault() : widgetHidden(id); }
+    public void setWidgetHiddenSetting(int id, boolean b) {
+        if (id < 0) setHideByDefault(b); else setWidgetHidden(id, b);
+    }
+
+    // ---- Where the app was last left ----
+    public int lastTab() { return sp.getInt("last_tab", -1); }
+    public int lastPage() { return sp.getInt("last_page", 0); }
+    public void setLast(int tab, int page) { sp.edit().putInt("last_tab", tab).putInt("last_page", page).apply(); }
 
     // ---- Flashcards in the app ----
     /** Flashcards use the same "Names per set" as the Sets page (chosen in Settings). */
@@ -112,7 +156,8 @@ public final class Prefs {
     }
 
     /** Arabic font in the app (Theme.FONT_NAMES). */
-    public int arabicFont() { return sp.getInt("arabic_font", 0); }
+    /** Default 1 = Amiri, a classical Naskh close to printed Qur'ans. */
+    public int arabicFont() { return sp.getInt("arabic_font", 1); }
     public void setArabicFont(int i) { sp.edit().putInt("arabic_font", i).apply(); }
 
     /** Widget text colours (Theme.COLORS index, 0 = theme colours). */

@@ -46,6 +46,19 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Video: add a YouTube link for one name in content.json; it plays on the page, full screen works, Back exits full screen; Open in YouTube works
 - [ ] Shrink the 9-name widget: transliteration disappears first, Arabic and meaning stay
 
+## 3d. Version 1.2 changes
+- [ ] Menu: Discover (Introduction, All names, Names by need), Learn (Study in sets, Flashcards, Quiz, My progress), then Settings
+- [ ] App reopens on the page you last used
+- [ ] Introduction: swipe or Next through the pages; dots move; Begin opens Study in sets
+- [ ] Flashcards: card numbers sit in neat rows and the card shows below them (the bug in the screenshot)
+- [ ] Study in sets: boxes equal size with Arabic, transliteration and meaning
+- [ ] Name page: tap the Arabic or the small ▶ → "Recitation coming soon" (until recordings exist); video box shows a play button
+- [ ] Names by need: compact list; a group shows its du'a, then its names
+- [ ] Settings: five sections (Class, Appearance, Widgets, Name of the day, About), each short
+- [ ] Add a widget from the home screen: its settings screen opens with a live preview; changes apply at once
+- [ ] Long-press a placed widget → Settings (or pencil) opens the same screen
+- [ ] Settings → Widgets lists placed widgets, each with Settings; Edit default look changes new widgets only
+
 ## 4. Audio (once recordings are added)
 - [ ] ▶ by a name plays once; ■ stops; Listen to this set plays the set once
 - [ ] Keeps playing with the screen off; stops after the chosen count

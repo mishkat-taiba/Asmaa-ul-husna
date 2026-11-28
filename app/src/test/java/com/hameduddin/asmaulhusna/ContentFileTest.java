@@ -57,6 +57,13 @@ public class ContentFileTest {
         for (Object o : (List<Object>) root.get("groups")) {
             Map<String, Object> g = (Map<String, Object>) o;
             assertTrue("group without title", g.get("title") instanceof String);
+            Object dua = g.get("dua");
+            if (dua != null) {
+                Map<String, Object> d = (Map<String, Object>) dua;
+                assertTrue("du'a in group \"" + g.get("title") + "\" needs Arabic and a reference",
+                        d.get("arabic") instanceof String && d.get("reference") instanceof String
+                                && !((String) d.get("reference")).trim().isEmpty());
+            }
             for (Object n : (List<Object>) g.get("names")) {
                 int num = ((Double) n).intValue();
                 assertTrue("group \"" + g.get("title") + "\" has invalid name number " + num, num >= 0 && num < 100);
