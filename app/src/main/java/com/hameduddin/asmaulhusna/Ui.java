@@ -150,6 +150,23 @@ public final class Ui {
         return lp;
     }
 
+    /** Lays views out in rows of perRow, equal widths, so nothing needs sideways scrolling. */
+    public LinearLayout grid(java.util.List<? extends View> items, int perRow) {
+        LinearLayout col = column();
+        for (int i = 0; i < items.size(); i += perRow) {
+            LinearLayout r = row();
+            r.setGravity(Gravity.CENTER);
+            for (int k = 0; k < perRow; k++) {
+                View v = i + k < items.size() ? items.get(i + k) : new View(ctx);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                r.addView(v, lp);
+            }
+            col.addView(r);
+        }
+        return col;
+    }
+
     public LinearLayout row() {
         LinearLayout r = new LinearLayout(ctx);
         r.setOrientation(LinearLayout.HORIZONTAL);

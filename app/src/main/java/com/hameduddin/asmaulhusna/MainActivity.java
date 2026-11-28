@@ -47,7 +47,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private Ui ui;
     private FrameLayout content;
     private TextView subtitle;
-    private final TextView[] tabs = new TextView[5];
+    private TextView pageTitle;
+    private LinearLayout drawer;
+    private View scrim;
+    private boolean drawerOpen;
+    /** Set size from a widget tap, used until the user leaves the Sets page; 0 = use Settings. */
+    private int widgetSetSize;
     private int tab = TAB_SETS;
     private int morePage = PAGE_MENU;
     private int groupIndex = 0;
@@ -66,37 +71,46 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ui = new Ui(this);
         ui.applyWindow(this);
 
+        // Layout: a top bar with the menu button, the page, and a slide-in menu on top.
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(ui.bg);
+        frame.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        Ui.applyInsets(frame);
+
         LinearLayout root = ui.column();
-        root.setBackgroundColor(ui.bg);
-        Ui.applyInsets(root);
-
-        // Header
-        LinearLayout header = ui.column();
-        header.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(4));
-        header.addView(ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 30 / ui.scale, ui.primary));
-        subtitle = ui.centered("", 13, ui.sub, false);
-        header.addView(subtitle);
-        root.addView(header);
-
-        // Tabs
-        LinearLayout tabBar = ui.row();
-        tabBar.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(8));
-        String[] labels = {"Sets", "Cards", "Quiz", "All", "More"};
-        for (int i = 0; i < labels.length; i++) {
-            final int t = i;
-            TextView tv = ui.centered(labels[i], 13, ui.text, true);
-            tv.setPadding(0, ui.dp(10), 0, ui.dp(10));
-            tv.setOnClickListener(v -> showTab(t));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-            lp.setMargins(ui.dp(2), 0, ui.dp(2), 0);
-            tabBar.addView(tv, lp);
-            tabs[i] = tv;
-        }
-        root.addView(tabBar);
+        LinearLayout bar = ui.row();
+        bar.setPadding(ui.dp(8), ui.dp(6), ui.dp(12), ui.dp(2));
+        TextView menuButton = ui.centered("\u2630", 24, ui.primary, false);
+        menuButton.setContentDescription("Menu");
+        menuButton.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+        menuButton.setOnClickListener(v -> openDrawer(true));
+        bar.addView(menuButton);
+        pageTitle = ui.text("", 18, ui.text, true);
+        pageTitle.setPadding(ui.dp(6), 0, 0, 0);
+        bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView mark = ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 18 / ui.scale, ui.primary);
+        bar.addView(mark);
+        root.addView(bar);
+        subtitle = ui.text("", 12, ui.sub, false);
+        subtitle.setPadding(ui.dp(20), 0, ui.dp(20), ui.dp(6));
+        root.addView(subtitle);
 
         content = new FrameLayout(this);
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        setContentView(root);
+        frame.addView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        scrim = new View(this);
+        scrim.setBackgroundColor(0x66000000);
+        scrim.setVisibility(View.GONE);
+        scrim.setOnClickListener(v -> openDrawer(false));
+        frame.addView(scrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        drawer = buildDrawer();
+        FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(ui.dp(290), ViewGroup.LayoutParams.MATCH_PARENT);
+        dlp.gravity = Gravity.START;
+        drawer.setVisibility(View.GONE);
+        frame.addView(drawer, dlp);
+        setContentView(frame);
 
         quiz = new QuizPage(this, () -> showTab(TAB_QUIZ));
         int keepTab = savedInstanceState != null ? savedInstanceState.getInt("tab", -1)
@@ -118,20 +132,103 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
     }
 
+    private static final String[] MENU_LABELS = {"Sets", "Flashcards", "Quiz", "All names",
+            "Introduction", "Names by need", "My progress", "Settings"};
+
+    private LinearLayout buildDrawer() {
+        LinearLayout d = ui.column();
+        d.setBackgroundColor(ui.card);
+        d.setElevation(ui.dp(12));
+        d.setPadding(ui.dp(8), ui.dp(16), ui.dp(8), ui.dp(16));
+        d.setClickable(true); // taps on empty space don't fall through to the page
+        TextView head = ui.arabic("أَسْمَاءُ اللّٰهِ الْحُسْنَى", 26 / ui.scale, ui.primary);
+        head.setPadding(0, ui.dp(8), 0, ui.dp(16));
+        d.addView(head);
+        for (int i = 0; i < MENU_LABELS.length; i++) {
+            final int item = i;
+            if (i == 4) {
+                View line = new View(this);
+                line.setBackgroundColor(ui.divider);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(1));
+                lp.setMargins(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+                d.addView(line, lp);
+            }
+            TextView t = ui.text(MENU_LABELS[i], 17, ui.text, false);
+            t.setPadding(ui.dp(16), ui.dp(13), ui.dp(16), ui.dp(13));
+            t.setTag(i);
+            t.setOnClickListener(v -> { openDrawer(false); goToMenuItem(item); });
+            d.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return d;
+    }
+
+    private void goToMenuItem(int item) {
+        switch (item) {
+            case 0: showTab(TAB_SETS); break;
+            case 1: showTab(TAB_CARDS); break;
+            case 2: showTab(TAB_QUIZ); break;
+            case 3: showTab(TAB_LIST); break;
+            case 4: showMore(PAGE_INTRO); break;
+            case 5: showMore(PAGE_GROUPS); break;
+            case 6: showMore(PAGE_PROGRESS); break;
+            default: showMore(PAGE_SETTINGS); break;
+        }
+    }
+
+    private int currentMenuItem() {
+        if (tab == TAB_MORE) {
+            switch (morePage) {
+                case PAGE_INTRO: return 4;
+                case PAGE_GROUPS: case PAGE_GROUP: return 5;
+                case PAGE_PROGRESS: return 6;
+                default: return 7;
+            }
+        }
+        return tab; // TAB_SETS..TAB_LIST are 0..3
+    }
+
+    private void openDrawer(boolean open) {
+        if (open == drawerOpen) return;
+        drawerOpen = open;
+        int w = ui.dp(290);
+        if (open) {
+            for (int i = 0; i < drawer.getChildCount(); i++) {
+                View c = drawer.getChildAt(i);
+                if (c.getTag() instanceof Integer) {
+                    boolean sel = (Integer) c.getTag() == currentMenuItem();
+                    ((TextView) c).setTextColor(sel ? ui.primary : ui.text);
+                    ((TextView) c).setTypeface(sel ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT);
+                    c.setBackground(sel ? ui.pill((ui.primary & 0x00FFFFFF) | 0x1A000000, 0, 12) : null);
+                }
+            }
+            drawer.setVisibility(View.VISIBLE);
+            scrim.setVisibility(View.VISIBLE);
+            drawer.setTranslationX(-w);
+            scrim.setAlpha(0f);
+            drawer.animate().translationX(0).setDuration(180).start();
+            scrim.animate().alpha(1f).setDuration(180).start();
+        } else {
+            drawer.animate().translationX(-w).setDuration(160).withEndAction(() -> drawer.setVisibility(View.GONE)).start();
+            scrim.animate().alpha(0f).setDuration(160).withEndAction(() -> scrim.setVisibility(View.GONE)).start();
+        }
+        updateBackHandling();
+    }
+
     private void showMore(int page) {
         morePage = page;
         showTab(TAB_MORE);
     }
 
-    /** Back inside the More tab goes up one page; elsewhere it leaves the app as usual. */
+    /** Back closes the menu, goes up from a group to the list of groups, else returns to Sets. On Sets it leaves the app. */
     private boolean goBackInMore() {
-        if (tab != TAB_MORE || morePage == PAGE_MENU) return false;
-        showMore(morePage == PAGE_GROUP ? PAGE_GROUPS : PAGE_MENU);
-        return true;
+        if (drawerOpen) { openDrawer(false); return true; }
+        if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
+        if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
+        return false;
     }
 
     private void updateBackHandling() {
-        boolean wantBack = tab == TAB_MORE && morePage != PAGE_MENU;
+        boolean wantBack = drawerOpen || tab != TAB_SETS;
         if (Build.VERSION.SDK_INT >= 33) {
             android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
             if (wantBack && backCallback == null) {
@@ -191,7 +288,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     /** Opens the same set the widget was showing. */
     private boolean handleIntent(Intent intent) {
         if (intent == null || !intent.hasExtra(EXTRA_SET_SIZE)) return false;
-        prefs.setGridSize(intent.getIntExtra(EXTRA_SET_SIZE, 9));
+        int size = intent.getIntExtra(EXTRA_SET_SIZE, 9);
+        widgetSetSize = (size == 3 || size == 5 || size == 9) ? size : 0; // just for this visit
         prefs.setGridStart(intent.getIntExtra(EXTRA_SET_START, 0));
         intent.removeExtra(EXTRA_SET_SIZE);
         showTab(TAB_SETS);
@@ -205,11 +303,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             keepScroll = content.getChildAt(0).getScrollY();
         }
         tab = t;
-        for (int i = 0; i < tabs.length; i++) {
-            boolean sel = i == t;
-            tabs[i].setTextColor(sel ? Color.WHITE : ui.text);
-            tabs[i].setBackground(ui.pill(sel ? ui.primary : ui.card, sel ? 0 : ui.divider, 22));
-        }
+        if (t != TAB_SETS) widgetSetSize = 0;
+        pageTitle.setText(t == TAB_MORE && morePage == PAGE_GROUP ? "Names by need" : MENU_LABELS[currentMenuItem()]);
         content.removeAllViews();
         View page;
         if (t == TAB_SETS) page = buildSets();
@@ -300,14 +395,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
         }
         col.addView(ui.bigButton("Begin with the Names", v -> showTab(TAB_SETS)));
-        col.addView(backLink(), 0);
         return scroll;
     }
 
     // ================================ Sets (same grid as widgets) ================================
 
     private View buildSets() {
-        int n = prefs.gridSize();
+        int n = widgetSetSize > 0 ? widgetSetSize : prefs.gridSize();
         int len = prefs.rangeLen();
         int start = NamesWidgetProvider.wrap(prefs.gridStart(), len);
         boolean hidden = prefs.gridHidden();
@@ -316,7 +410,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 14);
 
-        col.addView(sizeChooser(n, s -> { prefs.setGridSize(s); showTab(TAB_SETS); }));
 
         int[] names = new int[n];
         for (int i = 0; i < n; i++) names[i] = prefs.nameAt(start + i);
@@ -366,7 +459,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         hint.setPadding(0, ui.dp(8), 0, ui.dp(8));
         col.addView(hint);
 
-        col.addView(audioBar(names, "Play this set"));
+        View listen = audioBar(names, "Listen to this set");
+        if (listen != null) col.addView(listen);
         return scroll;
     }
 
@@ -411,42 +505,20 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return row;
     }
 
-    /** Recitation controls: play the given names, once, N times, or on a loop. */
+    /** Small "listen" button for a group of names; null when none of them has a recording yet. */
     private View audioBar(int[] names, String playLabel) {
+        boolean any = false;
+        for (int idx : names) if (AudioPlayer.hasAudio(this, idx)) { any = true; break; }
+        if (!any) return null;
         AudioPlayer player = AudioPlayer.get(this);
-        LinearLayout c = ui.column();
-        c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
-        c.setBackground(ui.pill(ui.card, ui.divider, 16));
-        c.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
-
-        LinearLayout top = ui.row();
-        top.addView(ui.text("Recitation", 15, ui.accent, true),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        String label = player.isPlaying() ? "■︎ Stop" : "▶︎ " + playLabel;
-        top.addView(ui.smallButton(label, v -> {
+        String label = player.isPlaying() ? "\u25A0\uFE0E Stop" : "\u25B6\uFE0E " + playLabel;
+        TextView b = ui.smallButton(label, v -> {
             if (player.isPlaying()) player.stop();
-            else if (!player.play(names, prefs.repeat()))
-                Toast.makeText(this, "No recordings added for these names yet.", Toast.LENGTH_SHORT).show();
+            else player.play(names, 1);
             showTab(tab);
-        }));
-        c.addView(top);
-
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips = ui.row();
-        chips.setPadding(0, ui.dp(8), 0, 0);
-        for (int r : AudioPlayer.REPEATS) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, ui.dp(6), 0);
-            chips.addView(ui.chip(AudioPlayer.repeatLabel(r), r == prefs.repeat(), ui.accent, v -> {
-                prefs.setRepeat(r);
-                showTab(tab);
-            }), lp);
-        }
-        hs.addView(chips);
-        c.addView(hs);
-        return c;
+        });
+        b.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
+        return b;
     }
 
     // ================================ Flashcards ================================
@@ -511,12 +583,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
 
-        col.addView(sizeChooser(n, size -> {
-            int off = currentOffset();
-            prefs.setCardSetSize(size);
-            jumpCardsTo(prefs.rangeFrom() + off);
-            showTab(TAB_CARDS);
-        }));
 
         // Set navigation
         int firstName = prefs.nameAt(prefs.cardSetStart());
@@ -531,24 +597,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(setRow);
 
         // Card chips: jump within the set
-        HorizontalScrollView chipScroll = new HorizontalScrollView(this);
-        chipScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips = ui.row();
+        java.util.List<View> chips = new java.util.ArrayList<>();
         for (int pos = 0; pos < cardsInCurrentSet(); pos++) {
             final int p = pos;
             int inSet = order != null ? order[pos] : pos;
             int idx = prefs.nameAt(prefs.cardSetStart() + inSet);
             TextView chip = ui.chip(idx == 0 ? "\u0627\u0644\u0644\u0647" : Names.num(idx), pos == prefs.cardInSet(), ui.primary,
                     v -> { prefs.setCardInSet(p); revealed = false; showTab(TAB_CARDS); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(36));
-            lp.setMargins(ui.dp(3), 0, ui.dp(3), 0);
-            chips.addView(chip, lp);
+            chip.setPadding(0, ui.dp(8), 0, ui.dp(8));
+            chips.add(chip);
         }
-        chipScroll.addView(chips);
-        LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        chipLp.gravity = Gravity.CENTER_HORIZONTAL;
-        col.addView(chipScroll, chipLp);
+        col.addView(ui.grid(chips, chips.size() <= 5 ? chips.size() : 5));
 
         // The card
         int idx = prefs.nameAt(currentOffset());
@@ -687,41 +746,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_GROUP: return buildGroup();
             case PAGE_PROGRESS: return buildProgress();
             case PAGE_SETTINGS: return buildSettings();
-            default: return buildMenu();
+            default: return buildSettings();
         }
     }
 
     private View backLink() {
-        TextView b = ui.smallButton(morePage == PAGE_GROUP ? "‹ Names by need" : "‹ More", v -> goBackInMore());
+        TextView b = ui.smallButton("‹ Names by need", v -> goBackInMore());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(0, 0, 0, ui.dp(8));
         b.setLayoutParams(lp);
         return b;
-    }
-
-    private View buildMenu() {
-        LinearLayout col = ui.column();
-        ScrollView scroll = scrollColumn(col, 18);
-        String[][] items = {
-                {"Introduction", "The Most Beautiful Names, and how to use this app"},
-                {"Names by need", "Names to call upon Him by, grouped by what you are asking for"},
-                {"My progress", "Names learned, milestones and quiz results"},
-                {"Settings", "Class range, themes, widgets, fonts, notifications"}};
-        int[] pages = {PAGE_INTRO, PAGE_GROUPS, PAGE_PROGRESS, PAGE_SETTINGS};
-        for (int i = 0; i < items.length; i++) {
-            final int page = pages[i];
-            LinearLayout c = ui.column();
-            c.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
-            c.setBackground(ui.pill(ui.card, ui.divider, 16));
-            c.addView(ui.text(items[i][0], 17, ui.primary, true));
-            TextView d = ui.text(items[i][1], 14, ui.sub, false);
-            d.setPadding(0, ui.dp(4), 0, 0);
-            c.addView(d);
-            c.setOnClickListener(v -> showMore(page));
-            col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
-        }
-        return scroll;
     }
 
     // ---- Names by need ----
@@ -741,7 +776,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildGroups() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(backLink());
         col.addView(ui.text("Names by need", 20, ui.primary, true));
         TextView intro = ui.text("\"To Allah belong the most beautiful names, so call upon Him by them.\" (7:180) "
                 + "Tap a group to see its names.", 14, ui.sub, false);
@@ -796,7 +830,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int playing = AudioPlayer.get(this).currentIndex();
         for (int idx : names) col.addView(listTile(idx, false, idx == playing),
                 ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
-        if (names.length > 0) col.addView(audioBar(names, "Play these names"));
+        View listen = names.length > 0 ? audioBar(names, "Listen to these names") : null;
+        if (listen != null) col.addView(listen);
         return scroll;
     }
 
@@ -805,7 +840,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildProgress() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(backLink());
         Mastery m = prefs.mastery();
         int knownAll = m.knownCount(0, Names.count() - 1);
         int knownRange = m.knownCount(prefs.rangeFrom(), prefs.rangeTo());
@@ -904,7 +938,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
-        col.addView(backLink());
+
+        // ---- Names per set ----
+        col.addView(sectionTitle("Names per set"));
+        col.addView(body("Used on the Sets page and in Flashcards. Each widget keeps its own size, and tapping a widget opens the same size."));
+        col.addView(sizeChooser(prefs.gridSize(), size -> {
+            prefs.setGridSize(size);
+            prefs.setCardSetStart(0);
+            prefs.setCardInSet(0);
+            order = null;
+            showMore(PAGE_SETTINGS);
+        }));
 
         // ---- Name of the day ----
         col.addView(sectionTitle("Name of the day"));
@@ -949,23 +993,20 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         col.addView(sectionTitle("Arabic font"));
         col.addView(body("Used in the app. Widgets always use the phone's own Arabic font, because Android does not let widgets use other fonts."));
-        HorizontalScrollView fonts = new HorizontalScrollView(this);
-        fonts.setHorizontalScrollBarEnabled(false);
-        LinearLayout fontRow = ui.row();
+        java.util.List<View> fontItems = new java.util.ArrayList<>();
         for (int i = 0; i < Theme.FONT_NAMES.length; i++) {
             final int k = i;
             boolean sel = i == prefs.arabicFont();
             LinearLayout sw = ui.column();
             sw.setGravity(Gravity.CENTER);
-            sw.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(8));
+            sw.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(8));
             sw.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
             sw.addView(ui.arabicIn(i, "الرَّحْمَٰنُ", 26, ui.primary));
             sw.addView(ui.centered(Theme.FONT_NAMES[i], 12, sel ? ui.accent : ui.sub, true));
             sw.setOnClickListener(v -> { prefs.setArabicFont(k); recreateKeepingTab(); });
-            fontRow.addView(sw, swatchLp());
+            fontItems.add(sw);
         }
-        fonts.addView(fontRow);
-        col.addView(fonts);
+        col.addView(ui.grid(fontItems, 3));
 
         col.addView(sectionTitle("Widget text colour"));
         col.addView(body("Useful when the widget background is see-through. Theme uses the widget theme's colours."));
@@ -1089,19 +1130,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     /** Row of theme swatches. withSame adds a "Same as app" option (value -1). */
     private View themeChooser(int current, boolean withSame, java.util.function.IntConsumer onPick) {
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = ui.row();
-        if (withSame) {
-            row.addView(ui.chip("Same as app", current < 0, ui.accent, v -> onPick.accept(-1)), swatchLp());
-        }
+        java.util.List<View> items = new java.util.ArrayList<>();
+        if (withSame) items.add(ui.chip("Same as app", current < 0, ui.accent, v -> onPick.accept(-1)));
         for (int i = 0; i < Theme.ALL.length; i++) {
             final int k = i;
             Theme t = Theme.ALL[i];
             boolean sel = i == current;
             LinearLayout sw = ui.column();
             sw.setGravity(Gravity.CENTER);
-            sw.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+            sw.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             g.setColor(t.bg);
             g.setCornerRadius(ui.dp(14));
@@ -1111,10 +1148,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             sw.addView(ar);
             sw.addView(ui.centered(t.name, 12, t.accent, true));
             sw.setOnClickListener(v -> onPick.accept(k));
-            row.addView(sw, swatchLp());
+            items.add(sw);
         }
-        hs.addView(row);
-        return hs;
+        return ui.grid(items, 3);
     }
 
     private View colorChooser(String label, int current, java.util.function.IntConsumer onPick) {
@@ -1122,9 +1158,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView l = ui.text(label, 14, ui.text, true);
         l.setPadding(0, ui.dp(6), 0, ui.dp(2));
         wrap.addView(l);
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = ui.row();
+        java.util.List<View> items = new java.util.ArrayList<>();
         for (int i = 0; i < Theme.COLORS.length; i++) {
             final int k = i;
             boolean sel = i == current;
@@ -1141,22 +1175,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
             g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
             dot.setBackground(g);
-            sw.addView(dot, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34));
+            dlp.gravity = Gravity.CENTER_HORIZONTAL;
+            sw.addView(dot, dlp);
             sw.addView(ui.centered(Theme.COLOR_NAMES[i], 11, sel ? ui.accent : ui.sub, sel));
             sw.setOnClickListener(v -> onPick.accept(k));
-            row.addView(sw, swatchLp());
+            items.add(sw);
         }
-        hs.addView(row);
-        wrap.addView(hs);
+        wrap.addView(ui.grid(items, 5));
         return wrap;
     }
 
-    private LinearLayout.LayoutParams swatchLp() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(0, ui.dp(4), ui.dp(8), ui.dp(4));
-        return lp;
-    }
 
     private View opacitySlider(String label, int value, java.util.function.IntConsumer onSave) {
         LinearLayout row = ui.row();

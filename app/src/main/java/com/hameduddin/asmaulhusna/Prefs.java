@@ -54,11 +54,8 @@ public final class Prefs {
     }
 
     // ---- Flashcards in the app ----
-    public int cardSetSize() {
-        int s = sp.getInt("card_set_size", 3);
-        return (s == 3 || s == 5 || s == 9) ? s : 3;
-    }
-    public void setCardSetSize(int s) { sp.edit().putInt("card_set_size", s).apply(); }
+    /** Flashcards use the same "Names per set" as the Sets page (chosen in Settings). */
+    public int cardSetSize() { return gridSize(); }
 
     /** Position (within the class range) of the first card of the current set. */
     public int cardSetStart() { return sp.getInt("card_set_start", 0); }
@@ -81,10 +78,6 @@ public final class Prefs {
     public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
     public void setGridHidden(boolean b) { sp.edit().putBoolean("grid_hidden", b).apply(); }
 
-    // ---- Audio ----
-    /** Times to play the selection; 0 = loop. */
-    public int repeat() { return sp.getInt("repeat", 1); }
-    public void setRepeat(int r) { sp.edit().putInt("repeat", r).apply(); }
 
     // ---- Personal notes, kept only on this phone ----
     public String note(int idx) { return sp.getString("note_" + idx, ""); }

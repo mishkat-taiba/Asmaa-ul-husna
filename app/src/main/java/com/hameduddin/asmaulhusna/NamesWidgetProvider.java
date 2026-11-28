@@ -130,11 +130,12 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         float[] sz = baseSizes(n);
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), layout);
 
-        // When the widget is resized smaller, drop the meaning first, then the transliteration.
+        // When the widget is resized smaller, drop the transliteration first and keep Arabic and
+        // meaning; only when it gets smaller still does the meaning go too.
         Bundle o = mgr.getAppWidgetOptions(id);
         int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        int[] dropMeaningBelow = {0, 0, 0, 120, 0, 230, 0, 0, 0, 260};
-        int[] dropTranslitBelow = {0, 0, 0, 90, 0, 170, 0, 0, 0, 190};
+        int[] dropTranslitBelow = {0, 0, 0, 120, 0, 230, 0, 0, 0, 260};
+        int[] dropMeaningBelow = {0, 0, 0, 90, 0, 170, 0, 0, 0, 190};
         float fit = Math.max(1f, scale * ctx.getResources().getConfiguration().fontScale);
         boolean noMeaning = h > 0 && h < dropMeaningBelow[n] * fit;
         boolean noTranslit = h > 0 && h < dropTranslitBelow[n] * fit;
@@ -170,6 +171,8 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
             rv.setTextViewTextSize(EN[i], TypedValue.COMPLEX_UNIT_SP, sz[3] * scale);
             rv.setViewVisibility(TR[i], noTranslit ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
             rv.setViewVisibility(EN[i], noMeaning ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            // With the transliteration gone, the meaning can use two lines.
+            rv.setInt(EN[i], "setMaxLines", noTranslit || n == 3 ? 2 : 1);
 
             // Tapping a name opens the app on the same set, with that name's details on top.
             Intent[] stack = {openSet(ctx, n, start), DetailActivity.intent(ctx, idx)};

@@ -37,8 +37,17 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Name of the day: turn on, allow notifications, set a time 2 to 3 minutes ahead; it arrives (may be up to 10 minutes late); tap opens the name; still arrives after restarting the phone
 - [ ] Back button on every More page goes up one level; on the main tabs it leaves the app
 
+## 3c. Version 1.1 changes
+- [ ] ☰ menu opens and closes (tap outside or Back); every item opens the right page; Back on any page returns to Sets
+- [ ] Phone set to Arabic: the app and widgets still lay out left to right
+- [ ] Names per set (Settings) changes Sets and Flashcards; tapping a 3-name widget still opens 3 names
+- [ ] Quiz: four types visible without scrolling; Reset quiz → new session, and → reset all progress (asks first)
+- [ ] No sideways scrolling anywhere (themes, colours, fonts, card numbers)
+- [ ] Video: add a YouTube link for one name in content.json; it plays on the page, full screen works, Back exits full screen; Open in YouTube works
+- [ ] Shrink the 9-name widget: transliteration disappears first, Arabic and meaning stay
+
 ## 4. Audio (once recordings are added)
-- [ ] Play one name, a set, Once / 3× / Loop; Stop works
+- [ ] ▶ by a name plays once; ■ stops; Listen to this set plays the set once
 - [ ] Keeps playing with the screen off; stops after the chosen count
 
 ## 5. Play Console

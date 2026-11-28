@@ -11,16 +11,9 @@ import java.util.List;
 
 /**
  * Plays the recitation files in app/src/main/assets/audio/ (000.mp3 = Allah, 001.mp3 ... 099.mp3).
- * A queue of names is played in order, then repeated a set number of times or looped.
+ * A queue of names is played once, in order.
  */
 public final class AudioPlayer {
-
-    /** Repeat choices shown in the app. 0 means loop until stopped. */
-    public static final int[] REPEATS = {1, 3, 5, 7, 11, 33, 0};
-
-    public static String repeatLabel(int r) {
-        return r == 0 ? "Loop" : r == 1 ? "Once" : r + "×";
-    }
 
     public interface Listener {
         void onPlaybackChanged(boolean playing, int nameIndex);

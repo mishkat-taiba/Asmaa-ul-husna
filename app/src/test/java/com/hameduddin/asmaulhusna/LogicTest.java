@@ -231,6 +231,34 @@ public class LogicTest {
         assertEquals(Search.fold("الاكرام"), Search.fold("الْإِكْرَامِ"));
     }
 
+    // ---------------- Video links ----------------
+
+    @Test public void youtubeLinksAreRecognised() {
+        String id = "dQw4w9WgXcQ";
+        String[] links = {
+                "https://www.youtube.com/watch?v=" + id,
+                "https://youtube.com/watch?feature=share&v=" + id,
+                "https://m.youtube.com/watch?v=" + id + "&t=30s",
+                "https://youtu.be/" + id,
+                "https://youtu.be/" + id + "?si=abc",
+                "https://www.youtube.com/shorts/" + id,
+                "https://www.youtube.com/embed/" + id,
+                "https://www.youtube.com/live/" + id,
+                "  https://youtu.be/" + id + "  "};
+        for (String l : links) assertEquals(l, id, VideoLink.youtubeId(l));
+        assertNull(VideoLink.youtubeId("https://vimeo.com/123"));
+        assertNull(VideoLink.youtubeId(""));
+        assertNull(VideoLink.youtubeId(null));
+    }
+
+    @Test public void videoFilesAreRecognised() {
+        assertTrue(VideoLink.isVideoFile("https://example.com/v/name1.mp4"));
+        assertTrue(VideoLink.isVideoFile("https://example.com/v/name1.MP4?token=1"));
+        assertFalse(VideoLink.isVideoFile("http://example.com/v/name1.mp4")); // not secure
+        assertFalse(VideoLink.isVideoFile("https://example.com/page"));
+        assertFalse(VideoLink.isWebLink("youtube.com/watch?v=x"));
+    }
+
     // ---------------- Milestones ----------------
 
     @Test public void milestones() {

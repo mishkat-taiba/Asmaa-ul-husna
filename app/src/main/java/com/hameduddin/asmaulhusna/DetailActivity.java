@@ -10,9 +10,9 @@ import android.text.TextWatcher;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -37,6 +37,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     private LinearLayout body;
     private TextView counter;
     private TextView playButton;
+    private VideoEmbed videoEmbed;
+    private Object backCallback;
     private GestureDetector swipe;
 
     @Override
@@ -51,6 +53,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
         LinearLayout root = ui.column();
         root.setBackgroundColor(ui.bg);
+        root.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_LTR);
         Ui.applyInsets(root);
 
         // Top bar
@@ -112,13 +115,39 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         super.onResume();
         AudioPlayer.get(this).setListener(this);
         updatePlayButton();
+        if (videoEmbed != null) videoEmbed.resume();
         Content.refreshFromWeb(this, this::render);
+        // While a video is full screen, Back leaves full screen instead of closing the page.
+        if (android.os.Build.VERSION.SDK_INT >= 33 && backCallback == null) {
+            android.window.OnBackInvokedCallback cb = () -> {
+                if (videoEmbed != null && videoEmbed.isFullscreen()) videoEmbed.exitFullscreen();
+                else finish();
+            };
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb);
+            backCallback = cb;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        if (videoEmbed != null && videoEmbed.isFullscreen()) videoEmbed.exitFullscreen();
+        else super.onBackPressed();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         AudioPlayer.get(this).setListener(null);
+        if (videoEmbed != null) videoEmbed.pause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (videoEmbed != null) videoEmbed.release();
+        AudioPlayer.get(this).stop();
+        super.onDestroy();
     }
 
     @Override
@@ -148,19 +177,35 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private void render() {
+        if (videoEmbed == null) videoEmbed = new VideoEmbed(this, ui);
+        videoEmbed.release();
+        AudioPlayer.get(this).stop();
         body.removeAllViews();
+        playButton = null;
         counter.setText(Names.position(idx));
 
         TextView ar = ui.arabic(Names.arabic(idx), 60, ui.primary);
         ar.setPadding(0, ui.dp(16), 0, ui.dp(10));
         ar.setLineSpacing(0, 1.15f);
         body.addView(ar);
-        body.addView(ui.name(Names.translit(idx), 26, ui.text, true));
+        // Transliteration, with a small play button when a recording exists
+        LinearLayout nameRow = ui.row();
+        nameRow.setGravity(android.view.Gravity.CENTER);
+        nameRow.addView(ui.name(Names.translit(idx), 26, ui.text, true));
+        if (AudioPlayer.hasAudio(this, idx)) {
+            playButton = ui.centered("", 16, ui.primary, true);
+            playButton.setContentDescription("Play recitation");
+            playButton.setBackground(ui.pill(ui.card, ui.accent, 24));
+            playButton.setOnClickListener(v -> togglePlay());
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
+            plp.setMargins(ui.dp(12), 0, 0, 0);
+            nameRow.addView(playButton, plp);
+            updatePlayButton();
+        }
+        body.addView(nameRow);
         TextView meaning = ui.name(Names.meaning(idx), 19, ui.sub, false);
         meaning.setPadding(0, ui.dp(4), 0, ui.dp(12));
         body.addView(meaning);
-
-        body.addView(audioCard());
 
         // Quiz level and share
         LinearLayout info = ui.row();
@@ -170,6 +215,12 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         info.addView(ui.text(lvl, 13, ui.sub, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         info.addView(ui.smallButton("Share", v -> ShareImage.share(this, idx, ui)));
         body.addView(info, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+
+        View player = videoEmbed.create(Content.get(this, idx, Content.VIDEO));
+        if (player != null) {
+            LinearLayout vc = card("Video explanation");
+            vc.addView(player);
+        }
 
         section("Explanation", Content.get(this, idx, Content.EXPLANATION));
         section("Where it is from", Content.get(this, idx, Content.SOURCE));
@@ -290,50 +341,11 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         c.addView(et);
     }
 
-    private LinearLayout audioCard() {
-        LinearLayout c = ui.column();
-        c.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-        c.setBackground(ui.pill(ui.card, ui.divider, 16));
-        c.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
-
-        LinearLayout top = ui.row();
-        top.addView(ui.text("Recitation", 15, ui.accent, true),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        playButton = ui.smallButton("", v -> togglePlay());
-        top.addView(playButton);
-        c.addView(top);
-
-        if (!AudioPlayer.hasAudio(this, idx)) {
-            TextView none = ui.text("No recording added for this name yet.", 14, ui.sub, false);
-            none.setPadding(0, ui.dp(6), 0, 0);
-            c.addView(none);
-        }
-
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips = ui.row();
-        chips.setPadding(0, ui.dp(8), 0, 0);
-        for (int r : AudioPlayer.REPEATS) {
-            TextView chip = ui.chip(AudioPlayer.repeatLabel(r), r == prefs.repeat(), ui.accent, v -> {
-                prefs.setRepeat(r);
-                render();
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, ui.dp(6), 0);
-            chips.addView(chip, lp);
-        }
-        hs.addView(chips);
-        c.addView(hs);
-        updatePlayButton();
-        return c;
-    }
-
     private void togglePlay() {
         AudioPlayer p = AudioPlayer.get(this);
         if (p.isPlaying()) {
             p.stop();
-        } else if (!p.play(new int[]{idx}, prefs.repeat())) {
+        } else if (!p.play(new int[]{idx}, 1)) {
             Toast.makeText(this, "No recording added for this name yet.", Toast.LENGTH_SHORT).show();
         }
         updatePlayButton();
@@ -341,6 +353,6 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
     private void updatePlayButton() {
         if (playButton == null) return;
-        playButton.setText(AudioPlayer.get(this).isPlaying() ? "\u25A0\uFE0E Stop" : "\u25B6\uFE0E Play");
+        playButton.setText(AudioPlayer.get(this).isPlaying() ? "\u25A0\uFE0E" : "\u25B6\uFE0E");
     }
 }

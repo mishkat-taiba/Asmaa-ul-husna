@@ -42,10 +42,13 @@ public class ContentFileTest {
             int num = ((Double) n.get("n")).intValue();
             assertTrue("name number out of range: " + num, num >= 0 && num < 100);
             assertTrue("name number used twice: " + num, seen.add(num));
-            for (String k : new String[]{"explanation", "source", "dua", "class_notes"}) {
+            for (String k : new String[]{"explanation", "source", "dua", "class_notes", "video"}) {
                 assertTrue("\"" + k + "\" missing or not text for n=" + num, n.get(k) instanceof String);
             }
             assertEquals("entry n=" + num + " is labelled for a different name", Names.translit(num), n.get("name"));
+            String video = ((String) n.get("video")).trim();
+            assertTrue("video for n=" + num + " must be a full https:// link (YouTube or .mp4): " + video,
+                    video.isEmpty() || VideoLink.isWebLink(video));
         }
 
         Map<String, Object> intro = (Map<String, Object>) root.get("introduction");

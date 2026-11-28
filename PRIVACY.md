@@ -10,6 +10,8 @@ Asma ul Husna is a learning app for the 99 Names of Allah.
 
 **Internet use:** the app may download an updated file of class notes from GitHub. It sends no personal information. As with any web request, GitHub's servers see your device's IP address.
 
+**Videos:** video explanations are hosted on YouTube. When you play one, YouTube (Google) receives the request and handles it under Google's privacy policy (policies.google.com/privacy). The app uses YouTube's privacy-enhanced mode (youtube-nocookie.com). Videos load only when you open a name that has one.
+
 **Notifications:** the optional "Name of the day" notification is created on your phone. Nothing is sent to us.
 
 **Children:** the app collects no data from anyone, including children.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_how_to_edit": "Fill in the fields for each name. n 0 is Allah, n 1 to 99 are the Names. Leave a field empty to show 'To be added.' Increase 'version' by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line inside a field.",
+  "_how_to_edit": "Fill in the fields for each name. n 0 is Allah, n 1 to 99 are the Names. Leave a field empty to show 'To be added.' Increase 'version' by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line inside a field. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name numbers (0 = Allah). Draft groupings for the teacher to review.",
   "introduction": {
     "title": "Al-Asma ul-Husna",
@@ -198,7 +198,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 1,
@@ -206,7 +207,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 2,
@@ -214,7 +216,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 3,
@@ -222,7 +225,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 4,
@@ -230,7 +234,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 5,
@@ -238,7 +243,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 6,
@@ -246,7 +252,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 7,
@@ -254,7 +261,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 8,
@@ -262,7 +270,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 9,
@@ -270,7 +279,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 10,
@@ -278,7 +288,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 11,
@@ -286,7 +297,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 12,
@@ -294,7 +306,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 13,
@@ -302,7 +315,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 14,
@@ -310,7 +324,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 15,
@@ -318,7 +333,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 16,
@@ -326,7 +342,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 17,
@@ -334,7 +351,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 18,
@@ -342,7 +360,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 19,
@@ -350,7 +369,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 20,
@@ -358,7 +378,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 21,
@@ -366,7 +387,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 22,
@@ -374,7 +396,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 23,
@@ -382,7 +405,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 24,
@@ -390,7 +414,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 25,
@@ -398,7 +423,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 26,
@@ -406,7 +432,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 27,
@@ -414,7 +441,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 28,
@@ -422,7 +450,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 29,
@@ -430,7 +459,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 30,
@@ -438,7 +468,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 31,
@@ -446,7 +477,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 32,
@@ -454,7 +486,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 33,
@@ -462,7 +495,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 34,
@@ -470,7 +504,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 35,
@@ -478,7 +513,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 36,
@@ -486,7 +522,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 37,
@@ -494,7 +531,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 38,
@@ -502,7 +540,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 39,
@@ -510,7 +549,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 40,
@@ -518,7 +558,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 41,
@@ -526,7 +567,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 42,
@@ -534,7 +576,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 43,
@@ -542,7 +585,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 44,
@@ -550,7 +594,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 45,
@@ -558,7 +603,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 46,
@@ -566,7 +612,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 47,
@@ -574,7 +621,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 48,
@@ -582,7 +630,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 49,
@@ -590,7 +639,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 50,
@@ -598,7 +648,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 51,
@@ -606,7 +657,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 52,
@@ -614,7 +666,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 53,
@@ -622,7 +675,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 54,
@@ -630,7 +684,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 55,
@@ -638,7 +693,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 56,
@@ -646,7 +702,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 57,
@@ -654,7 +711,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 58,
@@ -662,7 +720,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 59,
@@ -670,7 +729,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 60,
@@ -678,7 +738,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 61,
@@ -686,7 +747,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 62,
@@ -694,7 +756,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 63,
@@ -702,7 +765,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 64,
@@ -710,7 +774,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 65,
@@ -718,7 +783,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 66,
@@ -726,7 +792,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 67,
@@ -734,7 +801,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 68,
@@ -742,7 +810,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 69,
@@ -750,7 +819,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 70,
@@ -758,7 +828,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 71,
@@ -766,7 +837,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 72,
@@ -774,7 +846,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 73,
@@ -782,7 +855,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 74,
@@ -790,7 +864,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 75,
@@ -798,7 +873,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 76,
@@ -806,7 +882,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 77,
@@ -814,7 +891,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 78,
@@ -822,7 +900,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 79,
@@ -830,7 +909,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 80,
@@ -838,7 +918,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 81,
@@ -846,7 +927,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 82,
@@ -854,7 +936,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 83,
@@ -862,7 +945,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 84,
@@ -870,7 +954,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 85,
@@ -878,7 +963,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 86,
@@ -886,7 +972,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 87,
@@ -894,7 +981,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 88,
@@ -902,7 +990,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 89,
@@ -910,7 +999,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 90,
@@ -918,7 +1008,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 91,
@@ -926,7 +1017,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 92,
@@ -934,7 +1026,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 93,
@@ -942,7 +1035,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 94,
@@ -950,7 +1044,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 95,
@@ -958,7 +1053,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 96,
@@ -966,7 +1062,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 97,
@@ -974,7 +1071,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 98,
@@ -982,7 +1080,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     },
     {
       "n": 99,
@@ -990,7 +1089,8 @@
       "explanation": "",
       "source": "",
       "dua": "",
-      "class_notes": ""
+      "class_notes": "",
+      "video": ""
     }
   ]
 }

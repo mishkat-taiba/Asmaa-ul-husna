@@ -116,9 +116,12 @@ They all come from one file: `app/src/main/assets/content.json`.
 ### The introduction page
 The **Intro** tab opens the first time the app is used. Its text is in the same file, under `"introduction"`: a title, then sections, each with a heading, Arabic, text and a reference. Edit it the same way.
 
+### Video explanations
+In `content.json`, paste a YouTube link into the name's `"video"` field, for example `"video": "https://youtu.be/abc123xyz00"`. Normal, short and shared links all work. The video plays on the name's page; there is also an **Open in YouTube** button. In YouTube Studio, make sure **Allow embedding** is on for each video (it is on by default). Unlisted videos work; private ones do not.
+
 ### Recitation audio
 1. Put one file per name in `app/src/main/assets/audio/`, named by number: `000.mp3` for Allah, `001.mp3` for Ar-Rahman, up to `099.mp3` for As-Sabur. In GitHub: open that folder, then **Add file → Upload files**.
-2. The Sets screen plays the whole set. The details screen plays one name. Choose **Once, 3×, 5×, 7×, 11×, 33×** or **Loop**.
+2. A small ▶ appears next to a name once its file exists; the Sets page gets a **Listen to this set** button. Each plays once.
 3. Recordings are built into the app, so adding them needs a new release on Play (raise `versionCode`).
 4. Use only recordings you made or have written permission to publish. A commercial reciter's track can get the app removed from Play.
 
@@ -130,7 +133,8 @@ The **Intro** tab opens the first time the app is used. Its text is in the same 
 - **Quiz**: Arabic → meaning, meaning → Arabic, transliteration → Arabic, and listening (once recordings exist). Names a student keeps missing come up more often.
 - **All**: the full list, with search by name, meaning, Arabic (with or without vowel marks) or number.
 - **More**: Introduction; Names by need (groups such as forgiveness, provision, protection); My progress (learned names, milestones); Settings.
-- **Details for each name**: explanation, where it is from, du'a, class notes, my notes, recitation, a dhikr counter (targets 33, 99, 100 or none, with a vibration at the target), and **Share** as an image.
+- **Menu**: tap ☰ at the top left for every page.
+- **Details for each name**: video explanation, explanation, where it is from, du'a, class notes, my notes, a small ▶ button by the name for its recitation, a dhikr counter (targets 33, 99, 100 or none, with a vibration at the target), and **Share** as an image.
 - **Name of the day**: optional daily notification (Settings), with a name from the class range.
 
 The "Names by need" groups are in `content.json` under `"groups"`, as lists of name numbers. They are a draft for your teacher to review.

@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -96,6 +95,39 @@ public final class QuizPage {
         }
     }
 
+    private void resetDialog(Prefs p) {
+        String[] choices = {"Start a new session (clears this session's score)",
+                "Reset all quiz progress (learned names and milestones)"};
+        new android.app.AlertDialog.Builder(a)
+                .setTitle("Reset quiz")
+                .setItems(choices, (d, which) -> {
+                    if (which == 0) {
+                        sessionRight = 0;
+                        sessionTotal = 0;
+                        next(p);
+                        refresh.run();
+                    } else {
+                        new android.app.AlertDialog.Builder(a)
+                                .setTitle("Reset all progress?")
+                                .setMessage("This clears every learned name and milestone on this phone. It cannot be undone.")
+                                .setNegativeButton("Cancel", null)
+                                .setPositiveButton("Reset", (d2, w) -> {
+                                    Mastery m = p.mastery();
+                                    m.reset();
+                                    p.setMastery(m);
+                                    p.setAnswered(0);
+                                    sessionRight = 0;
+                                    sessionTotal = 0;
+                                    next(p);
+                                    refresh.run();
+                                })
+                                .show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     public View build(Ui ui) {
         Prefs p = new Prefs(a);
         if (q == null || q.answer < p.rangeFrom() || q.answer > p.rangeTo() || q.mode != p.quizMode()) next(p);
@@ -106,32 +138,32 @@ public final class QuizPage {
         col.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(24));
         scroll.addView(col);
 
-        // Mode chooser
-        HorizontalScrollView hs = new HorizontalScrollView(a);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout modes = ui.row();
+        // Quiz type: all four visible, two per row
+        java.util.List<View> modes = new java.util.ArrayList<>();
         for (int m = 0; m < QuizEngine.MODE_NAMES.length; m++) {
             final int mode = m;
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, ui.dp(6), 0);
-            modes.addView(ui.chip(QuizEngine.MODE_NAMES[m], m == p.quizMode(), ui.accent, v -> {
+            TextView chip = ui.chip(QuizEngine.MODE_NAMES[m], m == p.quizMode(), ui.accent, v -> {
                 p.setQuizMode(mode);
                 AudioPlayer.get(a).stop();
                 q = null;
                 refresh.run();
-            }), lp);
+            });
+            chip.setPadding(ui.dp(6), ui.dp(10), ui.dp(6), ui.dp(10));
+            modes.add(chip);
         }
-        hs.addView(modes);
-        col.addView(hs);
+        col.addView(ui.grid(modes, 2));
 
         // Score
         Mastery mastery = p.mastery();
         TextView score = ui.centered("This session: " + sessionRight + " of " + sessionTotal
                 + "   ·   Learned: " + mastery.knownCount(p.rangeFrom(), p.rangeTo()) + " of " + p.rangeLen(),
                 13, ui.sub, false);
-        score.setPadding(0, ui.dp(10), 0, ui.dp(6));
+        score.setPadding(0, ui.dp(10), 0, ui.dp(2));
         col.addView(score);
+        TextView reset = ui.centered("Reset quiz", 13, ui.accent, true);
+        reset.setPadding(0, ui.dp(2), 0, ui.dp(8));
+        reset.setOnClickListener(v -> resetDialog(p));
+        col.addView(reset);
 
         // Prompt
         LinearLayout card = ui.column();

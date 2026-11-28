@@ -28,6 +28,8 @@ public final class Content {
     public static final String SOURCE = "source";
     public static final String DUA = "dua";
     public static final String CLASS_NOTES = "class_notes";
+    /** Link to a video explanation: a YouTube link, or a direct .mp4 file. */
+    public static final String VIDEO = "video";
 
     private static final String CACHE = "content.json";
     private static JSONObject[] byIndex;
