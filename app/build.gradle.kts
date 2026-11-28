@@ -21,6 +21,14 @@ android {
     // The key and passwords come from GitHub secrets, never from files in the project.
     val keystorePath = System.getenv("UPLOAD_KEYSTORE_PATH")
     signingConfigs {
+        // Fixed key for TEST builds only, so each new test version installs over the last one.
+        // (Play Store builds use your private upload key below.)
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (keystorePath != null) {
             create("upload") {
                 storeFile = file(keystorePath)
