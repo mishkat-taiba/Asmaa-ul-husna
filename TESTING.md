@@ -91,3 +91,8 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Passages and Descriptions show below the pairs in both views
 - [ ] A name page shows "In the Qur'an": Ar-Rahman 57, Ar-Rahim 114, Al-Ghafur 91; a long verse list opens fully on tap
 - [ ] A name not in the Qur'an in its form (for example Al-Qabid) says so
+
+## 3g. Verbs and font (v1.7)
+- [ ] Al-Qabid page: "As a verb about Allah: 2 times, for example يَقْبِضُ (2:245)" and no "not found" wording
+- [ ] Al-Jalil page: "Source: Its source is the hadith."
+- [ ] Appearance: Naskh is Noto Naskh Arabic; the logo's Arabic is Noto Naskh Bold and lines up with "Asma ul Husna"

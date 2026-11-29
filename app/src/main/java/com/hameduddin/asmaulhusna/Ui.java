@@ -65,9 +65,9 @@ public final class Ui {
         ar.setText("أسماء الله الحسنى");
         ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.1f);
         ar.setTextColor(accent);
-        try { ar.setTypeface(ctx.getResources().getFont(R.font.scheherazade_bold)); } catch (Exception ignored) { }
+        try { ar.setTypeface(ctx.getResources().getFont(R.font.naskh_bold)); } catch (Exception ignored) { }
         ar.setIncludeFontPadding(false);
-        ar.setPadding(0, dp(englishSp * 0.35f), 0, 0);
+        ar.setPadding(0, dp(englishSp * 0.3f), 0, dp(englishSp * 0.06f));
         words.addView(en);
         words.addView(ar);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(starPx, starPx);

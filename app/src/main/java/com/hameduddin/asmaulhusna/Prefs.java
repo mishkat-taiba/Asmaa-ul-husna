@@ -203,7 +203,7 @@ public final class Prefs {
     }
 
     /** Arabic font in the app (Theme.FONT_NAMES). */
-    /** Default 1 = Scheherazade, a classical Naskh with vowel marks close to the letters. */
+    /** Default 1 = Naskh (Noto Naskh Arabic), with vowel marks close to the letters. */
     public int arabicFont() {
         int i = sp.getInt("arabic_font_v2", 1);
         return (i >= 0 && i < Theme.FONT_NAMES.length) ? i : 1;

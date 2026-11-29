@@ -64,6 +64,37 @@ final class QuranData {
         return e == null ? new String[0] : strings(e.optJSONArray("refs"));
     }
 
+    private static JSONObject verbs(Context c, String key) {
+        JSONObject n = root(c).optJSONObject("names");
+        JSONObject e = n == null ? null : n.optJSONObject(key);
+        return e == null ? null : e.optJSONObject("verbs");
+    }
+
+    /** Times a verb from the name's root has Allah as its doer. */
+    static int verbCount(Context c, String key) {
+        JSONObject v = verbs(c, key);
+        return v == null ? 0 : v.optInt("count", 0);
+    }
+
+    static String[] verbRefs(Context c, String key) {
+        JSONObject v = verbs(c, key);
+        return v == null ? new String[0] : strings(v.optJSONArray("refs"));
+    }
+
+    /** "يَقْبِضُ (2:245), قَبَضْنَٰهُ (25:46)" */
+    static String verbExamples(Context c, String key) {
+        JSONObject v = verbs(c, key);
+        JSONArray a = v == null ? null : v.optJSONArray("examples");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o == null) continue;
+            if (sb.length() > 0) sb.append(",  ");
+            sb.append(o.optString("word")).append(" (").append(o.optString("ref")).append(")");
+        }
+        return sb.toString();
+    }
+
     static String note(Context c, String key) {
         JSONObject n = root(c).optJSONObject("names");
         JSONObject e = n == null ? null : n.optJSONObject(key);

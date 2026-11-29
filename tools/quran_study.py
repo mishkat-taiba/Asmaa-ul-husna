@@ -93,12 +93,31 @@ for k, refs in ADD.items():
 def sortkey(r):
     s, a = r.split(':'); return int(s), int(a)
 
+import verbs as _verbs
+VERBS, VERBS_IGNORED = _verbs.verb_hits(with_ignored=True)
 names = {}
 for k in list(N.keys()) + list(EXTRA.keys()):
     if k == 'allah': continue
     refs = sorted((r for r, _ in accepted.get(k, [])), key=sortkey)
     names[k] = {'count': len(refs), 'refs': refs}
     if k in NOTES: names[k]['note'] = NOTES[k]
+    vh = VERBS.get(k, [])
+    if vh:
+        words = []
+        for r, w in vh:
+            if w not in [x[1] for x in words]: words.append((r, w))
+        names[k]['verbs'] = {'count': len(vh), 'refs': sorted({r for r, _ in vh}, key=sortkey),
+                             'examples': [{'ref': r, 'word': w} for r, w in words[:3]]}
+
+# Record of what was counted and what was left out, for the sources document
+record = {'nouns': {}, 'verbs': {}}
+for k in names:
+    used = sorted((r for r, _ in accepted.get(k, [])), key=sortkey)
+    acc_set = set(accepted.get(k, []))
+    left = sorted((r for r, i in occ.get(k, []) if (r, i) not in acc_set), key=sortkey)
+    record['nouns'][k] = {'used': used, 'ignored': left}
+    record['verbs'][k] = {'used': [list(x) for x in VERBS.get(k, [])], 'ignored': [list(x) for x in VERBS_IGNORED.get(k, [])]}
+json.dump(record, open('/tmp/quran_record.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # Pairs: two accepted occurrences side by side in the same state (both with al- or both without)
 ok = {(k, r, i) for k, lst in accepted.items() for r, i in lst}

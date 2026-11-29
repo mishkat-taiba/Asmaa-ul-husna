@@ -1538,7 +1538,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(body("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). "
                 + "Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));
         col.addView(sectionTitle("Fonts"));
-        col.addView(body("Naskh: Scheherazade New by SIL. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
+        col.addView(body("Naskh: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
         return scroll;
     }
 

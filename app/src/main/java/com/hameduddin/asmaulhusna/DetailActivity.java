@@ -252,44 +252,32 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         return c;
     }
 
-    /** How often the name appears in the Qur'an, its verses, and the names it comes with. */
+    /** How often the name appears in the Qur'an, as a name and as a verb, and the names it comes with. */
     private void quranCard(int idx) {
         String key = Names.key(idx);
         int n = QuranData.count(this, key);
+        int nv = QuranData.verbCount(this, key);
         LinearLayout c = card("In the Qur'an");
-        String head;
-        if (n > 0) head = "Appears " + n + (n == 1 ? " time" : " times") + " referring to Allah, with and without al-.";
-        else if (n == 0) head = "Not found in the Qur'an in this exact form.";
-        else head = "To be added.";
-        TextView h = ui.text(head, 16 * ui.scale, ui.text, false);
-        h.setLineSpacing(0, 1.3f);
-        c.addView(h);
-        String note = QuranData.note(this, key);
-        if (!note.isEmpty()) {
-            TextView t = ui.text(note, 14 * ui.scale, ui.sub, false);
-            t.setPadding(0, ui.dp(4), 0, 0);
-            c.addView(t);
+        if (n < 0) {
+            c.addView(ui.text("To be added.", 16 * ui.scale, ui.sub, false));
+            return;
         }
-        String[] refs = QuranData.refs(this, key);
-        if (refs.length > 0) {
-            boolean shortList = refs.length > 24;
-            TextView r = ui.text(QuranData.refLine(refs, shortList ? 24 : 0), 14 * ui.scale, ui.accent, false);
-            r.setLineSpacing(0, 1.35f);
-            r.setPadding(0, ui.dp(8), 0, 0);
-            c.addView(r);
-            if (shortList) {
-                TextView more = ui.text("Tap to show all verses", 12, ui.sub, false);
-                more.setPadding(0, ui.dp(4), 0, 0);
-                c.addView(more);
-                View.OnClickListener all = v -> {
-                    r.setText(QuranData.refLine(refs, 0));
-                    more.setVisibility(View.GONE);
-                    r.setOnClickListener(null);
-                };
-                r.setOnClickListener(all);
-                more.setOnClickListener(all);
+        if (n > 0) {
+            c.addView(quranLine("As a name", n + (n == 1 ? " time" : " times") + ", referring to Allah, with and without al-."));
+            String note = QuranData.note(this, key);
+            if (!note.isEmpty()) {
+                TextView t = ui.text(note, 14 * ui.scale, ui.sub, false);
+                t.setPadding(0, ui.dp(4), 0, 0);
+                c.addView(t);
             }
+            refsView(c, QuranData.refs(this, key));
         }
+        if (nv > 0) {
+            c.addView(quranLine("As a verb about Allah", nv + (nv == 1 ? " time" : " times") + ", for example "
+                    + QuranData.verbExamples(this, key) + "."));
+            refsView(c, QuranData.verbRefs(this, key));
+        }
+        if (n == 0 && nv == 0) c.addView(quranLine("Source", "Its source is the hadith."));
         StringBuilder with = new StringBuilder();
         for (QuranData.Pair p : QuranData.pairs(this)) {
             if (!p.a.equals(key) && !p.b.equals(key)) continue;
@@ -304,6 +292,37 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
             w.setLineSpacing(0, 1.3f);
             c.addView(w);
         }
+    }
+
+    private TextView quranLine(String label, String text) {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(label + ": " + text);
+        sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, label.length() + 1, 0);
+        TextView t = ui.text("", 16 * ui.scale, ui.text, false);
+        t.setText(sb);
+        t.setLineSpacing(0, 1.3f);
+        t.setPadding(0, ui.dp(6), 0, 0);
+        return t;
+    }
+
+    /** Verse references; a long list shows the first 24 and opens fully on tap. */
+    private void refsView(LinearLayout c, String[] refs) {
+        if (refs.length == 0) return;
+        boolean shortList = refs.length > 24;
+        TextView r = ui.text(QuranData.refLine(refs, shortList ? 24 : 0), 14 * ui.scale, ui.accent, false);
+        r.setLineSpacing(0, 1.35f);
+        r.setPadding(0, ui.dp(4), 0, 0);
+        c.addView(r);
+        if (!shortList) return;
+        TextView more = ui.text("Tap to show all verses", 12, ui.sub, false);
+        more.setPadding(0, ui.dp(2), 0, 0);
+        c.addView(more);
+        View.OnClickListener all = v -> {
+            r.setText(QuranData.refLine(refs, 0));
+            more.setVisibility(View.GONE);
+            r.setOnClickListener(null);
+        };
+        r.setOnClickListener(all);
+        more.setOnClickListener(all);
     }
 
     /** A text section; left out entirely until it has content, so pages never look unfinished. */
