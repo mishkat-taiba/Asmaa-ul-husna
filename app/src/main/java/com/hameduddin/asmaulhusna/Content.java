@@ -34,14 +34,16 @@ public final class Content {
     private static final String CACHE = "content.json";
     private static JSONObject[] byIndex;
     private static JSONObject intro;
+    private static JSONObject listsInfo;
     private static JSONArray groups;
     private static boolean fetching;
 
     private Content() {}
 
-    public static synchronized String get(Context c, int idx, String key) {
+    /** A field for the name at a position in the active list. */
+    public static synchronized String get(Context c, int pos, String key) {
         load(c);
-        JSONObject o = byIndex[idx];
+        JSONObject o = byIndex[Names.cat(pos)];
         return o == null ? "" : o.optString(key, "").trim();
     }
 
@@ -51,26 +53,39 @@ public final class Content {
         JSONObject cached = parse(readCache(c));
         JSONObject use = bundled;
         if (cached != null && (use == null || cached.optInt("version") > use.optInt("version"))) use = cached;
-        byIndex = new JSONObject[Names.count()];
+        byIndex = new JSONObject[NamesData.KEY.length];
         intro = null;
         groups = null;
         if (use == null) return;
         intro = use.optJSONObject("introduction");
+        listsInfo = use.optJSONObject("lists_info");
         groups = use.optJSONArray("groups");
         JSONArray arr = use.optJSONArray("names");
         if (arr == null) return;
         for (int i = 0; i < arr.length(); i++) {
             JSONObject o = arr.optJSONObject(i);
             if (o == null) continue;
-            int n = o.optInt("n", -1);
-            if (n >= 0 && n < Names.count()) byIndex[n] = o; // 0 = Allah, 1..99 = the Names
+            int cat = Names.catOfKey(o.optString("key", ""));
+            if (cat < 0) {
+                // Older files numbered the names 0..99 in the order of version 1.4 (the start of the combined list).
+                int n = o.optInt("n", -1);
+                int[] old = NamesData.LIST[NamesData.LIST.length - 1];
+                if (n >= 0 && n < 100) cat = old[n];
+            }
+            if (cat >= 0) byIndex[cat] = o;
         }
     }
 
-    /** Names by need: array of {title, note, names: [numbers]}. May be null. */
+    /** Names by need: array of {title, note, names: [name keys]}. May be null. */
     public static synchronized JSONArray groups(Context c) {
         load(c);
         return groups;
+    }
+
+    /** "About the lists": a title, a note and sections (heading, text, reference). May be null. */
+    public static synchronized JSONObject listsInfo(Context c) {
+        load(c);
+        return listsInfo;
     }
 
     /** The introduction page: a title and a list of sections (heading, arabic, text, reference). */

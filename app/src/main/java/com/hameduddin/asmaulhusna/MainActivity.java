@@ -41,7 +41,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     /** Pages inside the More tab. */
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
-            PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10;
+            PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -227,6 +227,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 case PAGE_S_WIDGETS: return "Widgets";
                 case PAGE_S_DAILY: return "Name of the day";
                 case PAGE_S_ABOUT: return "About";
+                case PAGE_S_LISTS: return "About the lists";
                 default: break;
             }
         }
@@ -270,6 +271,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (drawerOpen) { openDrawer(false); return true; }
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
+        if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
         if (tab == TAB_MORE && morePage >= PAGE_S_CLASS) { showMore(PAGE_SETTINGS); return true; }
         if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
         return false;
@@ -743,7 +745,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             final int p = pos;
             int inSet = order != null ? order[pos] : pos;
             int idx = prefs.nameAt(prefs.cardSetStart() + inSet);
-            TextView chip = ui.chip(idx == 0 ? "\u0627\u0644\u0644\u0647" : Names.num(idx), pos == prefs.cardInSet(), ui.primary,
+            TextView chip = ui.chip(Names.num(idx).isEmpty() ? "\u0627\u0644\u0644\u0647" : Names.num(idx), pos == prefs.cardInSet(), ui.primary,
                     v -> { prefs.setCardInSet(p); revealed = false; showTab(TAB_CARDS); });
             chip.setPadding(0, ui.dp(8), 0, ui.dp(8));
             chips.add(chip);
@@ -821,7 +823,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return a;
     }
 
-    // ================================ All 99 ================================
+    // ================================ All names ================================
 
     private View buildList() {
         LinearLayout col = ui.column();
@@ -849,7 +851,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
         });
 
-        TextView src = ui.centered("Based on the narration of Imam al-Tirmidhi. Faded names are outside your study range. ✓ = learned in the quiz.",
+        TextView src = ui.centered(Names.listTitle(Names.activeList()) + " (" + Names.listSource(Names.activeList())
+                + "). Change it in Settings, Study. Faded names are outside your study range. ✓ = learned in the quiz.",
                 12, ui.sub, false);
         src.setPadding(0, ui.dp(12), 0, 0);
         col.addView(src);
@@ -860,8 +863,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         results.removeAllViews();
         Mastery m = prefs.mastery();
         int shown = 0;
-        // The Name Allah heads the list, on its own and unnumbered
-        if (query.trim().isEmpty() || Search.matches(0, query)) {
+        // An unnumbered Name Allah heads the list on its own. In the narrations Allah is counted as name 1.
+        if (!Names.allahNumbered() && (query.trim().isEmpty() || Search.matches(0, query))) {
             LinearLayout head = ui.column();
             head.setGravity(Gravity.CENTER);
             head.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
@@ -872,13 +875,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             results.addView(head, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
             shown++;
         }
-        for (int i = 1; i < Names.count(); i++) {
+        for (int i = Names.first(); i < Names.count(); i++) {
             if (!Search.matches(i, query)) continue;
             View row = listTile(i, false, false);
             row.setAlpha(prefs.inRange(i) ? 1f : 0.5f);
             if (m.known(i) && row instanceof LinearLayout) {
                 TextView num = (TextView) ((LinearLayout) row).getChildAt(0);
-                num.setText(Names.num(i) + (i == 0 ? "✓" : " ✓"));
+                num.setText(Names.num(i) + " ✓");
             }
             results.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
             shown++;
@@ -903,6 +906,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_S_WIDGETS: return buildWidgetSettings();
             case PAGE_S_DAILY: return buildDailySettings();
             case PAGE_S_ABOUT: return buildAbout();
+            case PAGE_S_LISTS: return buildListsInfo();
             default: return buildSettings();
         }
     }
@@ -914,8 +918,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         org.json.JSONArray arr = g.optJSONArray("names");
         java.util.List<Integer> ok = new java.util.ArrayList<>();
         for (int k = 0; arr != null && k < arr.length(); k++) {
-            int n = arr.optInt(k, -1);
-            if (n >= 0 && n < Names.count()) ok.add(n);
+            int n = Names.posOfKey(arr.optString(k, ""));
+            if (n >= 0) ok.add(n);
         }
         int[] out = new int[ok.size()];
         for (int k = 0; k < out.length; k++) out[k] = ok.get(k);
@@ -1010,12 +1014,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
         Mastery m = prefs.mastery();
-        int knownAll = m.knownCount(1, Names.count() - 1);
+        int knownAll = m.knownCount(Names.first(), Names.count() - 1);
         int knownRange = m.knownCount(prefs.rangeFrom(), prefs.rangeTo());
 
         col.addView(ui.text("My progress", 20, ui.primary, true));
         col.addView(progressBar("Study range", knownRange, prefs.rangeLen()));
-        col.addView(progressBar("All 99 names", knownAll, Names.count() - 1));
+        col.addView(progressBar("All " + Names.total() + " names", knownAll, Names.total()));
         TextView answered = ui.text(prefs.answered() + " quiz questions answered", 14, ui.sub, false);
         answered.setPadding(0, ui.dp(4), 0, ui.dp(8));
         col.addView(answered);
@@ -1025,11 +1029,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         key.setPadding(0, ui.dp(8), 0, ui.dp(4));
         col.addView(key);
         int perRow = 9; // 99 names = 11 rows of 9
-        for (int r = 0; r * perRow < Names.count() - 1; r++) {
+        for (int r = 0; r * perRow < Names.total(); r++) {
             LinearLayout row = ui.row();
             for (int c = 0; c < perRow; c++) {
-                int idx = 1 + r * perRow + c;
-                TextView sq = ui.centered(idx < Names.count() ? String.valueOf(idx) : "", 11, ui.text, false);
+                int idx = Names.first() + r * perRow + c;
+                TextView sq = ui.centered(idx < Names.count() ? Names.num(idx) : "", 11, ui.text, false);
                 if (idx < Names.count()) {
                     int lvl = m.level(idx);
                     int fill = lvl >= Mastery.KNOWN ? ui.primary : lvl > 0 ? (ui.accent & 0x00FFFFFF) | 0x55000000 : ui.card;
@@ -1045,8 +1049,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
 
         col.addView(ui.text("Milestones", 17, ui.primary, true), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 14));
-        int kr = Milestones.reached(Milestones.KNOWN_STEPS, knownAll);
-        for (int i = 0; i < Milestones.KNOWN_LABELS.length; i++) col.addView(milestone(Milestones.KNOWN_LABELS[i], i < kr));
+        String[] knownLabels = Milestones.knownLabels(Names.total());
+        int kr = Milestones.reached(Milestones.knownSteps(Names.total()), knownAll);
+        for (int i = 0; i < knownLabels.length; i++) col.addView(milestone(knownLabels[i], i < kr));
         int ar = Milestones.reached(Milestones.ANSWER_STEPS, prefs.answered());
         for (int i = 0; i < Milestones.ANSWER_LABELS.length; i++) col.addView(milestone(Milestones.ANSWER_LABELS[i], i < ar));
 
@@ -1109,7 +1114,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 18);
         String[][] items = {
-                {"Study", "Names you are studying, and names per set"},
+                {"Study", "Which list, names you are studying, names per set"},
                 {"Appearance", "Colour theme, Arabic font, text size"},
                 {"Widgets", "Add widgets, and their look and behaviour"},
                 {"Name of the day", "Daily notification and its time"},
@@ -1134,18 +1139,46 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildClassSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
+        col.addView(sectionTitle("Which list"));
+        col.addView(body("Scholars have listed the names in different ways. Choose the list you want to learn. Your progress and notes stay with each name."));
+        for (int l = 0; l < Names.lists(); l++) {
+            final int list = l;
+            boolean sel = l == Names.activeList();
+            LinearLayout row = ui.row();
+            row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
+            row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            LinearLayout txt = ui.column();
+            txt.addView(ui.text(Names.listTitle(l), 16, sel ? ui.accent : ui.primary, true));
+            txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
+            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            if (sel) row.addView(ui.text("✓", 18, ui.accent, true));
+            row.setOnClickListener(v -> {
+                if (list == Names.activeList()) return;
+                prefs.setNamesList(NamesData.LIST_ID[list]);
+                order = null;
+                query = "";
+                NamesWidgetProvider.refreshAll(this);
+                DailyNotifier.schedule(this);
+                showMore(PAGE_S_CLASS);
+                Toast.makeText(this, Names.listTitle(list) + ". Widgets updated.", Toast.LENGTH_SHORT).show();
+            });
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        }
+        col.addView(ui.smallButton("Why the lists differ", v -> showMore(PAGE_S_LISTS)));
+
         col.addView(sectionTitle("Study range"));
         col.addView(body("Choose the names you are studying now, for example a few at a time. Sets, flashcards, quiz and widgets use only these."));
-        String[] labels = new String[Names.count() - 1]; // names 1..99
-        for (int i = 0; i < labels.length; i++) labels[i] = (i + 1) + "  " + Names.translit(i + 1);
-        NumberPicker from = picker(labels, prefs.rangeFrom());
-        NumberPicker to = picker(labels, prefs.rangeTo());
+        int firstPos = Names.first();
+        String[] labels = new String[Names.count() - firstPos];
+        for (int i = 0; i < labels.length; i++) labels[i] = Names.num(i + firstPos) + "  " + Names.translit(i + firstPos);
+        NumberPicker from = picker(labels, prefs.rangeFrom() - firstPos + 1);
+        NumberPicker to = picker(labels, prefs.rangeTo() - firstPos + 1);
         LinearLayout pickers = ui.row();
         pickers.addView(labelled("From", from), ui.weight());
         pickers.addView(labelled("To", to), ui.weight());
         col.addView(pickers);
         col.addView(ui.bigButton("Save range", v -> {
-            prefs.setRange(from.getValue(), to.getValue());
+            prefs.setRange(from.getValue() - 1 + firstPos, to.getValue() - 1 + firstPos);
             prefs.setCardSetStart(0);
             prefs.setCardInSet(0);
             prefs.setGridStart(0);
@@ -1262,6 +1295,42 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return scroll;
     }
 
+    /** "99 names · Allah counted first · Jami' at-Tirmidhi 3507" */
+    private String listSummary(int l) {
+        boolean numbered = NamesData.LIST_ALLAH_NUMBERED[l];
+        return Names.listTotal(l) + " names · " + (numbered ? "Allah counted first" : "Allah set apart, then 1 to " + Names.listTotal(l))
+                + "\n" + Names.listSource(l);
+    }
+
+    private View buildListsInfo() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 20);
+        org.json.JSONObject info = Content.listsInfo(this);
+        org.json.JSONArray secs = info == null ? null : info.optJSONArray("sections");
+        if (secs == null || secs.length() == 0) {
+            col.addView(body("To be added."));
+            return scroll;
+        }
+        String note = info.optString("note", "");
+        if (!note.isEmpty()) col.addView(body(note));
+        for (int i = 0; i < secs.length(); i++) {
+            org.json.JSONObject s = secs.optJSONObject(i);
+            if (s == null) continue;
+            col.addView(sectionTitle(s.optString("heading", "")));
+            TextView t = ui.text(s.optString("text", ""), 15 * ui.scale, ui.text, false);
+            t.setLineSpacing(0, 1.3f);
+            t.setTextIsSelectable(true);
+            col.addView(t);
+            String ref = s.optString("reference", "");
+            if (!ref.isEmpty()) {
+                TextView r = ui.text(ref, 13, ui.accent, false);
+                r.setPadding(0, ui.dp(4), 0, ui.dp(4));
+                col.addView(r);
+            }
+        }
+        return scroll;
+    }
+
     private View buildAbout() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
@@ -1270,9 +1339,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(sectionTitle("Asma ul Husna"));
         col.addView(body("Version " + version));
         col.addView(sectionTitle("Sources"));
-        col.addView(body("The list and its order are based on the narration of Imam al-Tirmidhi (Jami' at-Tirmidhi 3507), "
-                + "with Al-Ahad as included in many common lists. "
-                + "The hadith that Allah has ninety-nine Names is in Sahih al-Bukhari and Sahih Muslim."));
+        col.addView(body("You are learning: " + Names.listTitle(Names.activeList()) + " (" + Names.listSource(Names.activeList()) + "). "
+                + "The hadith that Allah has ninety-nine names is in Sahih al-Bukhari (2736, 6410) and Sahih Muslim (2677). "
+                + "Each name's page shows where it is from in the Qur'an or hadith."));
+        col.addView(ui.smallButton("About the lists", v -> showMore(PAGE_S_LISTS)));
         col.addView(sectionTitle("Privacy"));
         col.addView(body("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). "
                 + "Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));

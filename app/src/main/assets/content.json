@@ -1,7 +1,7 @@
 {
-  "version": 5,
-  "_how_to_edit": "Fill in the fields for each name. n 0 is Allah, n 1 to 99 are the Names. Leave a field empty to show 'To be added.' Increase 'version' by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line inside a field. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
-  "groups_note": "Names by need: each group lists name numbers (0 = Allah) and one du'a with its source. Draft for review by a teacher.",
+  "version": 9,
+  "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
+  "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
     "title": "Al-Asma ul-Husna",
     "subtitle": "The Most Beautiful Names of Allah",
@@ -16,7 +16,7 @@
         "heading": "The promise",
         "arabic": "إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ",
         "text": "The Prophet ﷺ said: \"Allah has ninety-nine names, one hundred less one. Whoever enumerates them will enter Paradise.\"",
-        "reference": "Sahih al-Bukhari and Sahih Muslim"
+        "reference": "Sahih al-Bukhari 2736; Sahih Muslim 2677"
       },
       {
         "heading": "What \"enumerating\" them means",
@@ -25,10 +25,10 @@
         "reference": ""
       },
       {
-        "heading": "About this list",
+        "heading": "About the lists",
         "arabic": "",
-        "text": "This list is based on the narration of Imam al-Tirmidhi, with Al-Ahad as in many common lists. The hadith that Allah has ninety-nine Names is in Bukhari and Muslim; scholars differed on whether the list itself is from the Prophet ﷺ, and Ibn Hajar described Tirmidhi's chain as the closest to authentic.",
-        "reference": "Jami' at-Tirmidhi 3507"
+        "text": "The hadith gives the number but does not list the names. The lists come from other narrations, mainly those of al-Tirmidhi and Ibn Majah, and they differ. This app starts with al-Tirmidhi's narration. You can choose another list in Settings, Study, where the differences and the scholars' views are explained.",
+        "reference": "Jami' at-Tirmidhi 3507; Sunan Ibn Majah 3861"
       },
       {
         "heading": "How to use this app",
@@ -43,13 +43,13 @@
       "title": "Mercy and love",
       "note": "When you need His mercy, kindness and care.",
       "names": [
-        1,
-        2,
-        47,
-        83,
-        30,
-        42,
-        79
+        "rahman",
+        "rahim",
+        "wadud",
+        "muntaqim",
+        "latif",
+        "karim",
+        "barr"
       ],
       "dua": {
         "arabic": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
@@ -61,11 +61,11 @@
       "title": "Forgiveness",
       "note": "When seeking forgiveness and turning back to Him.",
       "names": [
-        14,
-        34,
-        80,
-        82,
-        32
+        "ghaffar",
+        "ghafur",
+        "tawwab",
+        "rauf",
+        "halim"
       ],
       "dua": {
         "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
@@ -77,13 +77,13 @@
       "title": "Provision and ease",
       "note": "When asking for provision, openings and relief.",
       "names": [
-        17,
-        16,
-        18,
-        21,
-        88,
-        89,
-        39
+        "razzaq",
+        "wahhab",
+        "fattah",
+        "basit",
+        "ghani",
+        "mughni",
+        "muqit"
       ],
       "dua": {
         "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
@@ -95,13 +95,13 @@
       "title": "Protection and safety",
       "note": "When afraid or asking to be kept safe.",
       "names": [
-        38,
-        7,
-        6,
-        5,
-        52,
-        90,
-        55
+        "hafiz",
+        "muhaymin",
+        "mumin",
+        "salam",
+        "wakil",
+        "mani",
+        "waliyy"
       ],
       "dua": {
         "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
@@ -113,10 +113,10 @@
       "title": "Guidance",
       "note": "When asking for guidance and clarity.",
       "names": [
-        94,
-        98,
-        93,
-        18
+        "hadi",
+        "rashid",
+        "nur",
+        "fattah"
       ],
       "dua": {
         "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
@@ -128,11 +128,11 @@
       "title": "He hears and answers",
       "note": "When making du'a.",
       "names": [
-        44,
-        26,
-        27,
-        43,
-        50
+        "mujib",
+        "sami",
+        "basir",
+        "raqib",
+        "shahid"
       ],
       "dua": {
         "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
@@ -144,13 +144,13 @@
       "title": "Strength in hardship",
       "note": "When facing difficulty.",
       "names": [
-        53,
-        54,
-        8,
-        9,
-        69,
-        70,
-        99
+        "qawi",
+        "matin",
+        "aziz",
+        "jabbar",
+        "qadir",
+        "muqtadir",
+        "sabur"
       ],
       "dua": {
         "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
@@ -162,10 +162,10 @@
       "title": "Knowledge and wisdom",
       "note": "When you need understanding or a decision.",
       "names": [
-        19,
-        31,
-        46,
-        57
+        "alim",
+        "khabir",
+        "hakim",
+        "muhsi"
       ],
       "dua": {
         "arabic": "رَبِّ زِدْنِي عِلْمًا",
@@ -177,11 +177,11 @@
       "title": "Justice",
       "note": "When wronged, or seeking fairness.",
       "names": [
-        28,
-        29,
-        86,
-        40,
-        87
+        "hakam",
+        "adl",
+        "muqsit",
+        "hasib",
+        "jami"
       ],
       "dua": {
         "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنْتَ خَيْرُ الْفَاتِحِينَ",
@@ -193,15 +193,15 @@
       "title": "Creation and life",
       "note": "Reflecting on creation, life and resurrection.",
       "names": [
-        11,
-        12,
-        13,
-        95,
-        58,
-        59,
-        60,
-        61,
-        49
+        "khaliq",
+        "bari",
+        "musawwir",
+        "badi",
+        "mubdi",
+        "muid",
+        "muhyi",
+        "mumit",
+        "baith"
       ],
       "dua": {
         "arabic": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
@@ -213,16 +213,16 @@
       "title": "Majesty and greatness",
       "note": "Glorifying Him.",
       "names": [
-        3,
-        84,
-        85,
-        37,
-        33,
-        41,
-        10,
-        78,
-        36,
-        48
+        "malik",
+        "malikmulk",
+        "dhuljalal",
+        "kabir",
+        "azim",
+        "jalil",
+        "mutakabbir",
+        "mutaali",
+        "ali",
+        "majid"
       ],
       "dua": {
         "arabic": "تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",
@@ -234,15 +234,15 @@
       "title": "Oneness and eternity",
       "note": "Affirming His oneness and that He remains.",
       "names": [
-        66,
-        67,
-        68,
-        62,
-        63,
-        73,
-        74,
-        96,
-        97
+        "wahid",
+        "ahad",
+        "samad",
+        "hayy",
+        "qayyum",
+        "awwal",
+        "akhir",
+        "baqi",
+        "warith"
       ],
       "dua": {
         "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ",
@@ -253,904 +253,1170 @@
   ],
   "names": [
     {
-      "n": 0,
+      "key": "allah",
       "name": "Allah",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:22 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 1,
+      "key": "rahman",
       "name": "Ar-Rahman",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 1:3 (Al-Fatihah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 2,
+      "key": "rahim",
       "name": "Ar-Raheem",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 1:3 (Al-Fatihah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 3,
+      "key": "malik",
       "name": "Al-Malik",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 4,
+      "key": "quddus",
       "name": "Al-Quddus",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 5,
+      "key": "salam",
       "name": "As-Salam",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 6,
+      "key": "mumin",
       "name": "Al-Mu'min",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 7,
+      "key": "muhaymin",
       "name": "Al-Muhaymin",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 8,
+      "key": "aziz",
       "name": "Al-'Aziz",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 9,
+      "key": "jabbar",
       "name": "Al-Jabbar",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 10,
+      "key": "mutakabbir",
       "name": "Al-Mutakabbir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 11,
+      "key": "khaliq",
       "name": "Al-Khaliq",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:24 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 12,
+      "key": "bari",
       "name": "Al-Bari",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:24 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 13,
+      "key": "musawwir",
       "name": "Al-Musawwir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 59:24 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 14,
+      "key": "ghaffar",
       "name": "Al-Ghaffar",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 38:66 (Sad)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 15,
+      "key": "qahhar",
       "name": "Al-Qahhar",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 13:16 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 16,
+      "key": "wahhab",
       "name": "Al-Wahhab",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:8 (Ali 'Imran)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 17,
+      "key": "razzaq",
       "name": "Ar-Razzaq",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 51:58 (Adh-Dhariyat)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 18,
+      "key": "fattah",
       "name": "Al-Fattah",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 34:26 (Saba)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 19,
+      "key": "alim",
       "name": "Al-'Alim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:32 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 20,
+      "key": "qabid",
       "name": "Al-Qabid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:245 (Al-Baqarah)\nIn the Qur'an as an action.\nSunan Abi Dawud 3451: \"Allah is the One who sets prices, the Withholder (al-Qabid), the Extender (al-Basit), the Provider.\"",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 21,
+      "key": "basit",
       "name": "Al-Basit",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:245 (Al-Baqarah)\nIn the Qur'an as an action.\nSunan Abi Dawud 3451 (with al-Qabid).",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 22,
+      "key": "khafid",
       "name": "Al-Khafid",
       "explanation": "",
-      "source": "",
+      "source": "Not found in the Qur'an as a name.\nSahih Muslim 179: \"He lowers the scale and lifts it.\" Also listed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 23,
+      "key": "rafi",
       "name": "Ar-Rafi'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:83 (Al-An'am)\nIn the Qur'an as an action: \"We raise in degrees whom We will.\"\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 24,
+      "key": "muizz",
       "name": "Al-Mu'izz",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:26 (Ali 'Imran)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 25,
+      "key": "mudhill",
       "name": "Al-Mudhill",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:26 (Ali 'Imran)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 26,
+      "key": "sami",
       "name": "As-Sami'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 17:1 (Al-Isra)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 27,
+      "key": "basir",
       "name": "Al-Basir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 17:1 (Al-Isra)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 28,
+      "key": "hakam",
       "name": "Al-Hakam",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:114 (Al-An'am)\nSunan Abi Dawud 4955: \"Allah is al-Hakam, and to Him belongs judgement.\"",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 29,
+      "key": "adl",
       "name": "Al-'Adl",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:115 (Al-An'am)\nThe Qur'an describes His word as complete \"in truth and justice\".\nListed in Jami' at-Tirmidhi 3507.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 30,
+      "key": "latif",
       "name": "Al-Latif",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:103 (Al-An'am)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 31,
+      "key": "khabir",
       "name": "Al-Khabir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:103 (Al-An'am)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 32,
+      "key": "halim",
       "name": "Al-Halim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:225 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 33,
+      "key": "azim",
       "name": "Al-'Azim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:255 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 34,
+      "key": "ghafur",
       "name": "Al-Ghafur",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 10:107 (Yunus)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 35,
+      "key": "shakur",
       "name": "Ash-Shakur",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 35:30 (Fatir)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 36,
+      "key": "ali",
       "name": "Al-'Ali",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:255 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 37,
+      "key": "kabir",
       "name": "Al-Kabir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 22:62 (Al-Hajj)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 38,
+      "key": "hafiz",
       "name": "Al-Hafiz",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 11:57 (Hud)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 39,
+      "key": "muqit",
       "name": "Al-Muqit",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 4:85 (An-Nisa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 40,
+      "key": "hasib",
       "name": "Al-Hasib",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 4:6 (An-Nisa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 41,
+      "key": "jalil",
       "name": "Al-Jalil",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 55:27 (Ar-Rahman)\nThe Qur'an speaks of \"the Owner of Majesty (al-Jalal)\".\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 42,
+      "key": "karim",
       "name": "Al-Karim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 82:6 (Al-Infitar)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 43,
+      "key": "raqib",
       "name": "Ar-Raqib",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 4:1 (An-Nisa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 44,
+      "key": "mujib",
       "name": "Al-Mujib",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 11:61 (Hud)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 45,
+      "key": "wasi",
       "name": "Al-Wasi'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:115 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 46,
+      "key": "hakim",
       "name": "Al-Hakim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:32 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 47,
+      "key": "wadud",
       "name": "Al-Wadud",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 85:14 (Al-Buruj)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 48,
+      "key": "majid",
       "name": "Al-Majid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 11:73 (Hud)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 49,
+      "key": "baith",
       "name": "Al-Ba'ith",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 22:7 (Al-Hajj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 50,
+      "key": "shahid",
       "name": "Ash-Shahid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 4:79 (An-Nisa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 51,
+      "key": "haqq",
       "name": "Al-Haqq",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 22:6 (Al-Hajj)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 52,
+      "key": "wakil",
       "name": "Al-Wakil",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:173 (Ali 'Imran)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 53,
+      "key": "qawi",
       "name": "Al-Qawi",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 22:40 (Al-Hajj)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 54,
+      "key": "matin",
       "name": "Al-Matin",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 51:58 (Adh-Dhariyat)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 55,
+      "key": "waliyy",
       "name": "Al-Wali",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 42:28 (Ash-Shuraa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 56,
+      "key": "hamid",
       "name": "Al-Hamid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 35:15 (Fatir)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 57,
+      "key": "muhsi",
       "name": "Al-Muhsi",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 72:28 (Al-Jinn)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 58,
+      "key": "mubdi",
       "name": "Al-Mubdi'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 85:13 (Al-Buruj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 59,
+      "key": "muid",
       "name": "Al-Mu'id",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 85:13 (Al-Buruj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 60,
+      "key": "muhyi",
       "name": "Al-Muhyi",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 30:50 (Ar-Rum)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 61,
+      "key": "mumit",
       "name": "Al-Mumit",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 15:23 (Al-Hijr)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 62,
+      "key": "hayy",
       "name": "Al-Hayy",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:255 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 63,
+      "key": "qayyum",
       "name": "Al-Qayyum",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:255 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 64,
+      "key": "wajid",
       "name": "Al-Wajid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 24:39 (An-Nur)\nIn the Qur'an as an action.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 65,
+      "key": "maajid",
       "name": "Al-Maajid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 85:15 (Al-Buruj)\nThe Qur'an uses the related form al-Majid.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 66,
+      "key": "wahid",
       "name": "Al-Wahid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 13:16 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 67,
+      "key": "ahad",
       "name": "Al-Ahad",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 112:1 (Al-Ikhlas)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 68,
+      "key": "samad",
       "name": "As-Samad",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 112:2 (Al-Ikhlas)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 69,
+      "key": "qadir",
       "name": "Al-Qadir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 6:65 (Al-An'am)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 70,
+      "key": "muqtadir",
       "name": "Al-Muqtadir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 54:42 (Al-Qamar)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 71,
+      "key": "muqaddim",
       "name": "Al-Muqaddim",
       "explanation": "",
-      "source": "",
+      "source": "Sahih al-Bukhari 1120: \"You are al-Muqaddim and You are al-Mu'akhkhir.\"",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 72,
+      "key": "muakhkhir",
       "name": "Al-Mu'akhkhir",
       "explanation": "",
-      "source": "",
+      "source": "Sahih al-Bukhari 1120 (with al-Muqaddim).",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 73,
+      "key": "awwal",
       "name": "Al-Awwal",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 57:3 (Al-Hadid)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 74,
+      "key": "akhir",
       "name": "Al-Akhir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 57:3 (Al-Hadid)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 75,
+      "key": "zahir",
       "name": "Az-Zahir",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 57:3 (Al-Hadid)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 76,
+      "key": "batin",
       "name": "Al-Batin",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 57:3 (Al-Hadid)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 77,
+      "key": "waali",
       "name": "Al-Waali",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 13:11 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 78,
+      "key": "mutaali",
       "name": "Al-Muta'ali",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 13:9 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 79,
+      "key": "barr",
       "name": "Al-Barr",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 52:28 (At-Tur)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 80,
+      "key": "tawwab",
       "name": "At-Tawwab",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:37 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 81,
+      "key": "muntaqim",
       "name": "Al-Muntaqim",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 32:22 (As-Sajdah); Qur'an 3:4 (Ali 'Imran)\nThe Qur'an says \"We will take retribution\" and \"Allah is Exalted in Might, Owner of Retribution\".",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 82,
+      "key": "afuww",
       "name": "Al-'Afuww",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 4:43 (An-Nisa)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 83,
+      "key": "rauf",
       "name": "Ar-Ra'uf",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:143 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 84,
+      "key": "malikmulk",
       "name": "Malik al-Mulk",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:26 (Ali 'Imran)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 85,
+      "key": "dhuljalal",
       "name": "Dhu al-Jalal wa-l-Ikram",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 55:27 (Ar-Rahman)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 86,
+      "key": "muqsit",
       "name": "Al-Muqsit",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:18 (Ali 'Imran)\nThe Qur'an describes Him as \"maintaining justice (qist)\".\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 87,
+      "key": "jami",
       "name": "Al-Jami'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 3:9 (Ali 'Imran)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 88,
+      "key": "ghani",
       "name": "Al-Ghani",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 35:15 (Fatir)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 89,
+      "key": "mughni",
       "name": "Al-Mughni",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 9:28 (At-Tawbah)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 90,
+      "key": "mani",
       "name": "Al-Mani'",
       "explanation": "",
-      "source": "",
+      "source": "Sahih al-Bukhari 844: \"O Allah, none can withhold what You give, and none can give what You withhold.\"",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 91,
+      "key": "darr",
       "name": "Ad-Darr",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 48:11 (Al-Fath)\nThe Qur'an: \"who could do anything against Allah if He intended harm or benefit for you?\"\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 92,
+      "key": "nafi",
       "name": "An-Nafi'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 48:11 (Al-Fath)\nSee 48:11, with Ad-Darr.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 93,
+      "key": "nur",
       "name": "An-Nur",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 24:35 (An-Nur)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 94,
+      "key": "hadi",
       "name": "Al-Hadi",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 25:31 (Al-Furqan)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 95,
+      "key": "badi",
       "name": "Al-Badi'",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 2:117 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 96,
+      "key": "baqi",
       "name": "Al-Baqi",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 55:27 (Ar-Rahman)\nThe Qur'an: \"and there will remain the Face of your Lord\".",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 97,
+      "key": "warith",
       "name": "Al-Warith",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 15:23 (Al-Hijr)",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 98,
+      "key": "rashid",
       "name": "Ar-Rashid",
       "explanation": "",
-      "source": "",
+      "source": "Qur'an 72:10 (Al-Jinn)\nNot in the Qur'an as a name. The verse speaks of the right guidance (rashad) that the Lord intends.\nListed in Jami' at-Tirmidhi 3507.",
       "dua": "",
       "class_notes": "",
       "video": ""
     },
     {
-      "n": 99,
+      "key": "sabur",
       "name": "As-Sabur",
       "explanation": "",
-      "source": "",
+      "source": "Sahih al-Bukhari 6099: \"No one is more patient with hurtful words he hears than Allah.\"",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "jamil",
+      "name": "Al-Jamil",
+      "explanation": "",
+      "source": "Sahih Muslim 91: \"Allah is beautiful and loves beauty.\"",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "qahir",
+      "name": "Al-Qahir",
+      "explanation": "",
+      "source": "Qur'an 6:18 (Al-An'am)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "qarib",
+      "name": "Al-Qarib",
+      "explanation": "",
+      "source": "Qur'an 11:61 (Hud)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "rashid2",
+      "name": "Ar-Raashid",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "baarr",
+      "name": "Al-Baarr",
+      "explanation": "",
+      "source": "Qur'an 52:28 (At-Tur)\nThe Qur'an uses the related form al-Barr.\nAlso listed in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "rabb",
+      "name": "Ar-Rabb",
+      "explanation": "",
+      "source": "Qur'an 1:2 (Al-Fatihah)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "mubin",
+      "name": "Al-Mubin",
+      "explanation": "",
+      "source": "Qur'an 24:25 (An-Nur)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "burhan",
+      "name": "Al-Burhan",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "shadid",
+      "name": "Ash-Shadid",
+      "explanation": "",
+      "source": "Qur'an 2:165 (Al-Baqarah)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "waqi",
+      "name": "Al-Waqi",
+      "explanation": "",
+      "source": "Qur'an 40:21 (Ghafir)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "dhulquwwa",
+      "name": "Dhu al-Quwwah",
+      "explanation": "",
+      "source": "Qur'an 51:58 (Adh-Dhariyat)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "qaim",
+      "name": "Al-Qa'im",
+      "explanation": "",
+      "source": "Qur'an 13:33 (Ar-Ra'd)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "daim",
+      "name": "Ad-Da'im",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "hafiz2",
+      "name": "Al-Haafiz",
+      "explanation": "",
+      "source": "Qur'an 12:64 (Yusuf)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "fatir",
+      "name": "Al-Fatir",
+      "explanation": "",
+      "source": "Qur'an 6:14 (Al-An'am)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "sami2",
+      "name": "As-Saami'",
+      "explanation": "",
+      "source": "The Qur'an uses the related form as-Sami'.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "muti",
+      "name": "Al-Mu'ti",
+      "explanation": "",
+      "source": "Sahih al-Bukhari 844 (with al-Mani').",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "kafi",
+      "name": "Al-Kafi",
+      "explanation": "",
+      "source": "Qur'an 39:36 (Az-Zumar)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "abad",
+      "name": "Al-Abad",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "aalim",
+      "name": "Al-'Aalim",
+      "explanation": "",
+      "source": "Qur'an 6:73 (Al-An'am)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "sadiq",
+      "name": "As-Sadiq",
+      "explanation": "",
+      "source": "Qur'an 6:146 (Al-An'am)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "munir",
+      "name": "Al-Munir",
+      "explanation": "",
+      "source": "Related in meaning to an-Nur (24:35).\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "tamm",
+      "name": "At-Tamm",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "qadim",
+      "name": "Al-Qadim",
+      "explanation": "",
+      "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "witr",
+      "name": "Al-Witr",
+      "explanation": "",
+      "source": "Sahih al-Bukhari 6410: \"He is single (witr) and loves what is single.\"",
       "dua": "",
       "class_notes": "",
       "video": ""
     }
-  ]
+  ],
+  "lists_info": {
+    "title": "About the lists",
+    "note": "Draft for review by a teacher.",
+    "sections": [
+      {
+        "heading": "The hadith of the ninety-nine names",
+        "text": "The Prophet (peace be upon him) said: \"Allah has ninety-nine names, one hundred less one. Whoever enumerates them will enter Paradise.\" This hadith is in both Sahih collections. It gives the number. It does not list the names.",
+        "reference": "Sahih al-Bukhari 2736 and 6410; Sahih Muslim 2677"
+      },
+      {
+        "heading": "Why the lists differ",
+        "text": "The names are listed only in a few narrations with other chains. The best known are those of al-Tirmidhi and Ibn Majah. Their lists are not the same, and both are graded weak. Many hadith scholars held that the listing came from a narrator, who gathered the names from the Qur'an and Sunnah, and was not the Prophet's own words. So scholars and printed lists have chosen the names in slightly different ways.",
+        "reference": "Jami' at-Tirmidhi 3507; Sunan Ibn Majah 3861"
+      },
+      {
+        "heading": "Imam al-Tirmidhi's narration",
+        "text": "Narrated by al-Walid ibn Muslim from Shu'ayb ibn Abi Hamza, from Abu al-Zinad, from al-A'raj, from Abu Hurayrah. It counts Allah as the first of the 99. It does not include al-Ahad. Al-Tirmidhi called the hadith gharib, and said the listing of the names is known only through this chain.",
+        "reference": "Jami' at-Tirmidhi 3507"
+      },
+      {
+        "heading": "Imam Ibn Majah's narration",
+        "text": "Narrated through Zuhayr ibn Muhammad, with a different list and order. It includes al-Ahad and many names that al-Tirmidhi's narration does not have. It names 102 entries, but ar-Rahim and as-Samad each appear twice, so it has 100 different names, counting Allah. This is likely the source of the number 102 that people mention.",
+        "reference": "Sunan Ibn Majah 3861"
+      },
+      {
+        "heading": "What scholars said",
+        "text": "Al-Hakim said al-Bukhari and Muslim both narrated the hadith without the list, and the reason was that al-Walid ibn Muslim alone narrated the list.\n\nIbn Hajar al-'Asqalani studied the narrations that list the names. He leaned towards the view that the list was added by a narrator (mudraj), and he held al-Walid's narration, the one in al-Tirmidhi, to be the soundest of them.\n\nAl-Nawawi said the scholars agree that the hadith does not limit Allah's names to ninety-nine. It means that whoever enumerates these ninety-nine enters Paradise. The Prophet taught the du'a: \"I ask You by every name that is Yours, with which You named Yourself, or revealed in Your Book, or taught to any of Your creation, or kept with Yourself in the knowledge of the unseen.\"",
+        "reference": "Al-Mustadrak of al-Hakim; Fath al-Bari of Ibn Hajar, Kitab al-Da'awat; Sharh Sahih Muslim of al-Nawawi, on hadith 2677; Musnad Ahmad 3704"
+      },
+      {
+        "heading": "Al-Ahad",
+        "text": "Al-Ahad, the One, is in the Qur'an: \"Say: He is Allah, the One (Ahad).\" It is in Ibn Majah's narration but not in al-Tirmidhi's. Many common lists keep al-Tirmidhi's names, set the Name Allah apart, and add al-Ahad so that there are still 99. The Mishkat Taiba custom list does the same.",
+        "reference": "Qur'an 112:1; Sunan Ibn Majah 3861"
+      },
+      {
+        "heading": "The lists in this app",
+        "text": "Imam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order. This is the default.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nMishkat Taiba custom list: Allah on His own and unnumbered, then 99 names numbered 1 to 99. Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba.\n\nAll names from both narrations: Allah, then 124 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration.\n\nYour quiz progress and notes stay with each name when you change the list.",
+        "reference": ""
+      }
+    ]
+  }
 }

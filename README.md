@@ -107,7 +107,8 @@ Tap any name (in the app or on the widget) to open its details screen. Swipe lef
 ### Filling in the first four sections
 They all come from one file: `app/src/main/assets/content.json`.
 1. In your GitHub repository, open that file and tap the **pencil** (edit) icon.
-2. Find the name by its number (`"n": 12`; `"n": 0` is Allah) and type between the quotes, for example `"source": "Al-Hashr 59:24"`. For a new line inside a field, type `\n`.
+2. Find the name by its key (for example `"key": "rahman"`) and type between the quotes. For a new line inside a field, type `\n`. Keys never change between lists, so one entry serves every list.
+   The `"source"` field (shown as "Where it is from") is filled for every name from `tools/catalogue.py`, where each Qur'an reference was checked against the Qur'an text. Edit it there if you can, or edit it here.
 3. Increase `"version"` at the top by 1 (1 becomes 2).
 4. Tap **Commit changes**.
 
@@ -120,7 +121,7 @@ The **Intro** tab opens the first time the app is used. Its text is in the same 
 In `content.json`, paste a YouTube link into the name's `"video"` field, for example `"video": "https://youtu.be/abc123xyz00"`. Normal, short and shared links all work. The video plays on the name's page; there is also an **Open in YouTube** button. In YouTube Studio, make sure **Allow embedding** is on for each video (it is on by default). Unlisted videos work; private ones do not.
 
 ### Recitation audio
-1. Put one file per name in `app/src/main/assets/audio/`, named by number: `000.mp3` for Allah, `001.mp3` for Ar-Rahman, up to `099.mp3` for As-Sabur. In GitHub: open that folder, then **Add file → Upload files**.
+1. Put one file per name in `app/src/main/assets/audio/`, named by its key: `allah.mp3`, `rahman.mp3`, `rahim.mp3` and so on (the keys are in `content.json`). The same file then plays in every list. In GitHub: open that folder, then **Add file → Upload files**.
 2. A small ▶ appears next to a name once its file exists; the Sets page gets a **Listen to this set** button. Each plays once.
 3. Recordings are built into the app, so adding them needs a new release on Play (raise `versionCode`).
 4. Use only recordings you made or have written permission to publish. A commercial reciter's track can get the app removed from Play.
@@ -132,13 +133,14 @@ In `content.json`, paste a YouTube link into the name's `"video"` field, for exa
 - **Cards**: flashcards, one name at a time.
 - **Quiz**: Arabic → Meaning and Meaning → Arabic. Names a student keeps missing come up more often.
 - **All**: the full list, with search by name, meaning, Arabic (with or without vowel marks) or number.
+- **Which list** (Settings, Study): Imam al-Tirmidhi's narration (default, 99), Imam Ibn Majah's narration (100), the Mishkat Taiba custom list (Allah, then 1 to 99), or all names from both narrations (Allah, then 124). The page **About the lists** explains the differences and the scholars' views. Its text is in `content.json` under `"lists_info"`, for a teacher to review.
 - **More**: Introduction; Names by need (groups such as forgiveness, provision, protection); My progress (learned names, milestones); Settings.
 - **Menu**: tap ☰ at the top left. Discover: Introduction, All names, Names by need. Learn: Study in sets, Flashcards, Quiz, My progress. Then Settings.
 - **Widget settings**: each widget has its own theme, transparency, text colours, rotation and test mode. They open when you add a widget, and from the widget's long-press menu (Settings or pencil), or from Settings → Widgets in the app.
 - **Details for each name**: video explanation, explanation, where it is from, du'a, class notes, my notes, a small ▶ button by the name for its recitation, and **Share** as an image.
 - **Name of the day**: optional daily notification (Settings), with a name from the class range.
 
-The "Names by need" groups are in `content.json` under `"groups"`: a title, a one-line note, the name numbers, and one du'a with its source. They are a draft for your teacher to review.
+The "Names by need" groups are in `content.json` under `"groups"`: a title, a one-line note, the name keys, and one du'a with its source. A group shows only the names that are in the list chosen in Settings. They are a draft for your teacher to review.
 
 ---
 

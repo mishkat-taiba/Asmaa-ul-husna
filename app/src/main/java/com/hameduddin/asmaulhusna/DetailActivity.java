@@ -155,7 +155,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         updatePlayButton();
     }
 
-    /** Next/previous name. Stays inside the study range when the name is in it, else all 99. */
+    /** Next/previous name. Stays inside the study range when the name is in it, else the whole list. */
     private void go(int dir) {
         int next;
         if (prefs.inRange(idx)) {
@@ -227,7 +227,10 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         vc.addView(videoEmbed.create(Content.get(this, idx, Content.VIDEO)));
 
         section("Explanation", Content.get(this, idx, Content.EXPLANATION));
-        section("Where it is from", Content.get(this, idx, Content.SOURCE));
+        String src = Content.get(this, idx, Content.SOURCE);
+        String listed = Names.listedIn(idx);
+        if (!listed.isEmpty()) src = (src.isEmpty() ? "" : src + "\n\n") + "Listed by: " + listed;
+        section("Where it is from", src);
         section("Du'a with this name", Content.get(this, idx, Content.DUA));
         section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
@@ -250,9 +253,9 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
     /** A text section; left out entirely until it has content, so pages never look unfinished. */
     private void section(String title, String text) {
-        if (text.isEmpty()) return;
         LinearLayout c = card(title);
-        TextView tv = ui.text(text, 16 * ui.scale, ui.text, false);
+        boolean empty = text.isEmpty();
+        TextView tv = ui.text(empty ? "To be added." : text, 16 * ui.scale, empty ? ui.sub : ui.text, false);
         tv.setLineSpacing(0, 1.3f);
         tv.setTextIsSelectable(true);
         c.addView(tv);

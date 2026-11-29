@@ -203,7 +203,7 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.title, PendingIntent.getActivity(ctx, id * 100 + 10,
                 openSet(ctx, n, start), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
 
-        rv.setTextViewText(R.id.title, (first == 0 ? "" : "Names ") + Names.span(first, last));
+        rv.setTextViewText(R.id.title, "Names " + Names.span(first, last));
         rv.setTextViewText(R.id.btn_toggle, ctx.getString(hidden ? R.string.show : R.string.hide));
         rv.setOnClickPendingIntent(R.id.btn_next, action(ctx, cls, ACTION_NEXT, id, 1));
         rv.setOnClickPendingIntent(R.id.btn_prev, action(ctx, cls, ACTION_PREV, id, 2));

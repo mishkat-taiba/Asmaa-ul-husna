@@ -34,7 +34,7 @@ public final class Search {
         if (query == null) return true;
         String q = query.trim();
         if (q.isEmpty()) return true;
-        if (q.matches("\\d{1,3}")) return Integer.parseInt(q) == idx && idx > 0;
+        if (q.matches("\\d{1,3}")) return String.valueOf(Integer.parseInt(q)).equals(Names.num(idx));
         String f = fold(q);
         if (f.isEmpty()) return true;
         return fold(Names.translit(idx)).contains(f)

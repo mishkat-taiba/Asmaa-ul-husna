@@ -4,10 +4,23 @@ package com.hameduddin.asmaulhusna;
 public final class Milestones {
     private Milestones() {}
 
-    public static final int[] KNOWN_STEPS = {1, 10, 25, 50, 75, 99};
-    public static final String[] KNOWN_LABELS = {
-            "First name learned", "10 names learned", "25 names learned",
-            "50 names learned", "75 names learned", "All 99 names learned"};
+    /** Steps for names learned. The last step is the whole list (99, 100 or 124). */
+    public static int[] knownSteps(int total) {
+        java.util.List<Integer> s = new java.util.ArrayList<>();
+        for (int v : new int[]{1, 10, 25, 50, 75}) if (v < total) s.add(v);
+        s.add(total);
+        int[] out = new int[s.size()];
+        for (int i = 0; i < out.length; i++) out[i] = s.get(i);
+        return out;
+    }
+
+    public static String[] knownLabels(int total) {
+        int[] st = knownSteps(total);
+        String[] l = new String[st.length];
+        for (int i = 0; i < st.length; i++)
+            l[i] = i == st.length - 1 ? "All " + total + " names learned" : st[i] == 1 ? "First name learned" : st[i] + " names learned";
+        return l;
+    }
 
     public static final int[] ANSWER_STEPS = {10, 100, 500, 1000};
     public static final String[] ANSWER_LABELS = {

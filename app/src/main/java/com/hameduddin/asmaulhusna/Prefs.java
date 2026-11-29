@@ -3,7 +3,7 @@ package com.hameduddin.asmaulhusna;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** All saved settings and positions, in one place. Name indexes are 0-based (0 = Ar-Rahman). */
+/** All saved settings and positions, in one place. Name indexes are positions in the active list (see Names). */
 public final class Prefs {
     public static final int ROTATE_OFF = 0;
     public static final int ROTATE_DAILY = 1;
@@ -13,11 +13,50 @@ public final class Prefs {
 
     public Prefs(Context c) {
         sp = c.getApplicationContext().getSharedPreferences("asma_prefs", Context.MODE_PRIVATE);
+        migrate();
+        Names.use(sp.getString("names_list", Names.DEFAULT_LIST));
+    }
+
+    // ---- Which list of names ----
+    public String namesList() { return sp.getString("names_list", Names.DEFAULT_LIST); }
+
+    /** Switches the list. Positions are reset; progress and notes stay with each name. */
+    public void setNamesList(String id) {
+        Names.use(id);
+        SharedPreferences.Editor e = sp.edit().putString("names_list", Names.listId())
+                .remove("range_from").remove("range_to").putInt("card_set_start", 0).putInt("card_in_set", 0)
+                .putInt("grid_start", 0);
+        for (String k : sp.getAll().keySet()) if (k.startsWith("w_start_")) e.remove(k);
+        e.apply();
+    }
+
+    /**
+     * Version 1.4 and earlier kept one list (Allah, then al-Tirmidhi's order with al-Ahad) and stored
+     * progress and notes by its position. Those positions are the first 100 names of the combined list.
+     */
+    private void migrate() {
+        if (sp.getBoolean("keys_v2", false)) return;
+        int[] old = NamesData.LIST[NamesData.LIST.length - 1]; // combined list starts with the old order
+        SharedPreferences.Editor e = sp.edit();
+        String m = sp.getString("mastery", "");
+        if (!m.isEmpty()) {
+            char[] full = new char[NamesData.KEY.length];
+            java.util.Arrays.fill(full, '0');
+            for (int i = 0; i < m.length() && i < 100; i++) full[old[i]] = m.charAt(i);
+            e.putString("mastery_v2", new String(full)).remove("mastery");
+        }
+        for (int i = 0; i < 100; i++) {
+            String n = sp.getString("note_" + i, null);
+            if (n != null) e.putString("note_" + NamesData.KEY[old[i]], n).remove("note_" + i);
+        }
+        e.remove("range_from").remove("range_to").putInt("card_set_start", 0).putInt("grid_start", 0);
+        for (String k : sp.getAll().keySet()) if (k.startsWith("w_start_") || k.startsWith("dhikr_")) e.remove(k);
+        e.putBoolean("keys_v2", true).apply();
     }
 
     // ---- Study range: the names covered so far. Widgets and flashcards cycle within it. ----
-    /** The Name Allah (index 0) is shown on its own, so study ranges cover the 99 Names (1..99). */
-    public int rangeFrom() { return clamp(sp.getInt("range_from", 1)); }
+    /** Positions in the active list. An unnumbered Allah (position 0) is shown on its own, outside the range. */
+    public int rangeFrom() { return clamp(sp.getInt("range_from", Names.first())); }
     public int rangeTo() { return Math.max(rangeFrom(), clamp(sp.getInt("range_to", Names.count() - 1))); }
     public int rangeLen() { return rangeTo() - rangeFrom() + 1; }
 
@@ -129,8 +168,8 @@ public final class Prefs {
 
 
     // ---- Personal notes, kept only on this phone ----
-    public String note(int idx) { return sp.getString("note_" + idx, ""); }
-    public void setNote(int idx, String s) { sp.edit().putString("note_" + idx, s).apply(); }
+    public String note(int pos) { return sp.getString("note_" + Names.key(pos), ""); }
+    public void setNote(int pos, String s) { sp.edit().putString("note_" + Names.key(pos), s).apply(); }
 
     // ---- Appearance ----
     public int themeIndex() { return sp.getInt("theme", 0); }
@@ -175,19 +214,22 @@ public final class Prefs {
     public void setWidgetTextColor(int i) { sp.edit().putInt("w_text_color", i).apply(); }
 
     // ---- Quiz progress ----
-    public Mastery mastery() { return Mastery.decode(sp.getString("mastery", ""), Names.count()); }
-    public void setMastery(Mastery m) { sp.edit().putString("mastery", m.encode()).apply(); }
+    /** Progress for the active list, by position. Stored by name, so it is shared between lists. */
+    public Mastery mastery() {
+        Mastery full = Mastery.decode(sp.getString("mastery_v2", ""), NamesData.KEY.length);
+        Mastery m = new Mastery(Names.count());
+        for (int p = 0; p < Names.count(); p++) m.set(p, full.level(Names.cat(p)));
+        return m;
+    }
+    public void setMastery(Mastery m) {
+        Mastery full = Mastery.decode(sp.getString("mastery_v2", ""), NamesData.KEY.length);
+        for (int p = 0; p < Names.count() && p < m.size(); p++) full.set(Names.cat(p), m.level(p));
+        sp.edit().putString("mastery_v2", full.encode()).apply();
+    }
     public int answered() { return sp.getInt("answered", 0); }
     public void setAnswered(int n) { sp.edit().putInt("answered", n).apply(); }
     public int quizMode() { return sp.getInt("quiz_mode", QuizEngine.ARABIC_TO_MEANING); }
     public void setQuizMode(int m) { sp.edit().putInt("quiz_mode", m).apply(); }
-
-    // ---- Dhikr counter totals ----
-    public int dhikrTotal(int idx) { return sp.getInt("dhikr_" + idx, 0); }
-    public void setDhikrTotal(int idx, int v) { sp.edit().putInt("dhikr_" + idx, v).apply(); }
-    /** Target for the counter: 0 = no target. */
-    public int dhikrTarget() { return sp.getInt("dhikr_target", 33); }
-    public void setDhikrTarget(int v) { sp.edit().putInt("dhikr_target", v).apply(); }
 
     // ---- Name of the day notification ----
     public boolean dailyOn() { return sp.getBoolean("daily_on", false); }
@@ -205,5 +247,5 @@ public final class Prefs {
 
     public boolean inRange(int idx) { return idx >= rangeFrom() && idx <= rangeTo(); }
 
-    private static int clamp(int i) { return Math.max(1, Math.min(Names.count() - 1, i)); }
+    private static int clamp(int i) { return Math.max(Names.first(), Math.min(Names.count() - 1, i)); }
 }

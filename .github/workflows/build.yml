@@ -26,7 +26,11 @@ jobs:
       # 0b. Android's own code checker (lint). The report is kept with the build; it never stops it.
       - name: Lint report
         continue-on-error: true
-        run: ./gradlew lintDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew lintDebug --no-daemon
+          echo "----- lint findings -----"
+          cat app/build/reports/lint-results.txt || true
 
       - uses: actions/upload-artifact@v4
         if: always()

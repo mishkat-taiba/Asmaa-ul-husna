@@ -17,57 +17,91 @@ public class LogicTest {
 
     // ---------------- Names ----------------
 
-    @Test public void listHasAllahPlus99() {
-        assertEquals(100, Names.count());
+    @Test public void listsHaveTheVerifiedCounts() {
+        Names.use("tirmidhi");
+        assertEquals(99, Names.count());
+        assertEquals(99, Names.total());
         assertEquals("Allah", Names.translit(0));
-        assertEquals("Ar-Rahman", Names.translit(1));
-        assertEquals("As-Sabur", Names.translit(99));
+        assertEquals("As-Sabur", Names.translit(98));
+        Names.use("ibnmajah");
+        assertEquals(100, Names.count());
+        assertEquals("Al-Wahid", Names.translit(1));
+        Names.use("mishkat");
+        assertEquals(100, Names.count());
+        assertEquals(99, Names.total());
+        Names.use("combined");
+        assertEquals(125, Names.count());
+        assertEquals(124, Names.total());
+        Names.use("nonsense");
+        assertEquals("tirmidhi", Names.listId());
     }
 
-    @Test public void tirmidhiSequenceAroundMuntaqim() {
+    @Test public void tirmidhiHasNoAhadAndCountsAllahFirst() {
+        Names.use("tirmidhi");
+        assertEquals(-1, Names.posOfKey("ahad"));
+        assertTrue(Names.allahNumbered());
+        assertEquals(0, Names.first());
+        assertEquals("1", Names.num(0));
+        assertEquals("Name 1 of 99", Names.position(0));
+        assertEquals("Name 99 of 99", Names.position(98));
+        assertEquals("1–9", Names.span(0, 8));
         // Jami' at-Tirmidhi 3507: At-Tawwab, Al-Muntaqim, Al-'Afuww, Ar-Ra'uf, Malik al-Mulk ...
         String[] expected = {"At-Tawwab", "Al-Muntaqim", "Al-'Afuww", "Ar-Ra'uf", "Malik al-Mulk",
                 "Dhu al-Jalal wa-l-Ikram", "Al-Muqsit"};
-        for (int i = 0; i < expected.length; i++) assertEquals(expected[i], Names.translit(80 + i));
+        int t = Names.posOfKey("tawwab");
+        for (int i = 0; i < expected.length; i++) assertEquals(expected[i], Names.translit(t + i));
     }
 
-    @Test public void everyEntryComplete() {
-        Set<String> arabic = new HashSet<>();
-        for (int i = 0; i < Names.count(); i++) {
-            assertEquals(3, Names.LIST[i].length);
-            for (String f : Names.LIST[i]) {
-                assertFalse("empty field at " + i, f.trim().isEmpty());
-                assertEquals("stray spaces at " + i, f.trim(), f);
+    @Test public void mishkatListMatchesTheHandout() {
+        Names.use("mishkat");
+        assertFalse(Names.allahNumbered());
+        assertEquals(1, Names.first());
+        assertEquals("", Names.num(0));
+        assertEquals("The Greatest Name", Names.position(0));
+        assertEquals("Allah, 1–8", Names.span(0, 8));
+        assertTrue(Names.posOfKey("ahad") > 0);
+        assertEquals("Al-Muntaqim", Names.translit(Names.posOfKey("rauf") + 1));
+        assertEquals("As-Sabur", Names.translit(99));
+        assertEquals("Name 99 of 99", Names.position(99));
+    }
+
+    @Test public void ibnMajahNamesEachOnce() {
+        Names.use("ibnmajah");
+        Set<Integer> seen = new HashSet<>();
+        for (int i = 0; i < Names.count(); i++) assertTrue(seen.add(Names.cat(i)));
+        assertTrue(Names.posOfKey("ahad") > 0);
+    }
+
+    @Test public void combinedHoldsEveryListedName() {
+        Names.use("combined");
+        for (int l = 0; l < NamesData.LIST.length; l++)
+            for (int c : NamesData.LIST[l]) assertTrue("missing " + NamesData.KEY[c], Names.posOfCat(c) >= 0);
+        assertEquals(NamesData.KEY.length, Names.count());
+    }
+
+    @Test public void everyCatalogueEntryComplete() {
+        Set<String> arabic = new HashSet<>(), tr = new HashSet<>(), keys = new HashSet<>();
+        for (int c = 0; c < NamesData.KEY.length; c++) {
+            for (String f : new String[]{NamesData.KEY[c], NamesData.AR[c], NamesData.TR[c], NamesData.EN[c], NamesData.LISTED_IN[c]}) {
+                assertFalse("empty field at " + c, f.trim().isEmpty());
+                assertEquals("stray spaces at " + c, f.trim(), f);
             }
-            assertTrue("Arabic must be unique: " + i, arabic.add(Names.arabic(i)));
+            assertTrue("Arabic must be unique: " + c, arabic.add(NamesData.AR[c]));
+            assertTrue("repeated: " + NamesData.TR[c], tr.add(NamesData.TR[c]));
+            assertTrue("repeated key: " + NamesData.KEY[c], keys.add(NamesData.KEY[c]));
         }
     }
 
     @Test public void majidAndMaajidDiffer() {
+        Names.use("combined");
         assertEquals("Al-Majid", Names.translit(48));
         assertEquals("Al-Maajid", Names.translit(65));
     }
 
     @Test public void waliAndWaaliDiffer() {
+        Names.use("combined");
         assertEquals("Al-Wali", Names.translit(55));
         assertEquals("Al-Waali", Names.translit(77));
-    }
-
-    @Test public void noTwoNamesShareATransliteration() {
-        Set<String> seen = new HashSet<>();
-        for (int i = 0; i < Names.count(); i++) assertTrue("repeated: " + Names.translit(i), seen.add(Names.translit(i)));
-    }
-
-    @Test public void labels() {
-        assertEquals("", Names.num(0));
-        assertEquals("7", Names.num(7));
-        assertEquals("Allah", Names.label(0));
-        assertEquals("Allah, 1–8", Names.span(0, 8));
-        assertEquals("Allah, 1", Names.span(0, 1));
-        assertEquals("10–18", Names.span(10, 18));
-        assertEquals("5", Names.span(5, 5));
-        assertEquals("The Greatest Name", Names.position(0));
-        assertEquals("Name 99 of 99", Names.position(99));
     }
 
     // ---------------- Set arithmetic ----------------
@@ -209,6 +243,7 @@ public class LogicTest {
     // ---------------- Quiz ----------------
 
     @Test public void quizOptionsAreDistinctAndContainAnswer() {
+        Names.use("combined");
         Random r = new Random(7);
         int[] all = new int[100];
         for (int i = 0; i < 100; i++) all[i] = i;
@@ -225,6 +260,7 @@ public class LogicTest {
 
     @Test public void sharedMeaningNeverAppearsAsWrongOption() {
         // Al-Majid (48) and Al-Maajid (65) share "The All-Glorious".
+        Names.use("combined");
         Random r = new Random(3);
         for (int i = 0; i < 2000; i++) {
             QuizEngine.Question q = QuizEngine.make(r, QuizEngine.ARABIC_TO_MEANING, 48, new int[]{48, 65, 49, 50}, 4);
@@ -241,6 +277,7 @@ public class LogicTest {
     // ---------------- Search ----------------
 
     @Test public void searchIsForgiving() {
+        Names.use("combined");
         assertTrue(Search.matches(2, "raheem"));
         assertTrue(Search.matches(2, "Rahim"));
         assertTrue(Search.matches(2, "ar-raheem"));
@@ -252,6 +289,9 @@ public class LogicTest {
         assertTrue(Search.matches(99, "99"));
         assertFalse(Search.matches(98, "99"));
         assertFalse(Search.matches(0, "0"));
+        Names.use("tirmidhi");
+        assertTrue(Search.matches(0, "1"));
+        assertTrue(Search.matches(98, "99"));
         assertTrue(Search.matches(5, "  "));
         assertFalse(Search.matches(1, "zzz"));
     }
@@ -292,14 +332,18 @@ public class LogicTest {
     // ---------------- Milestones ----------------
 
     @Test public void milestones() {
-        assertEquals(0, Milestones.reached(Milestones.KNOWN_STEPS, 0));
-        assertEquals(1, Milestones.reached(Milestones.KNOWN_STEPS, 1));
-        assertEquals(6, Milestones.reached(Milestones.KNOWN_STEPS, 99));
-        assertEquals(5, Milestones.reached(Milestones.KNOWN_STEPS, 98));
-        assertEquals("10 names learned", Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 9, 10));
-        assertNull(Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 10, 11));
-        assertNull(Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS, 11, 10));
-        assertEquals(Milestones.KNOWN_STEPS.length, Milestones.KNOWN_LABELS.length);
-        assertEquals(Milestones.ANSWER_STEPS.length, Milestones.ANSWER_LABELS.length);
+        int[] st = Milestones.knownSteps(99);
+        String[] lb = Milestones.knownLabels(99);
+        assertEquals(st.length, lb.length);
+        assertEquals(0, Milestones.reached(st, 0));
+        assertEquals(1, Milestones.reached(st, 1));
+        assertEquals(6, Milestones.reached(st, 99));
+        assertEquals(5, Milestones.reached(st, 98));
+        assertEquals("All 99 names learned", lb[lb.length - 1]);
+        assertEquals("All 124 names learned", Milestones.knownLabels(124)[5]);
+        assertEquals(100, Milestones.knownSteps(100)[5]);
+        assertEquals("10 names learned", Milestones.newlyReached(st, lb, 9, 10));
+        assertNull(Milestones.newlyReached(st, lb, 10, 11));
+        assertNull(Milestones.newlyReached(st, lb, 11, 10));
     }
 }

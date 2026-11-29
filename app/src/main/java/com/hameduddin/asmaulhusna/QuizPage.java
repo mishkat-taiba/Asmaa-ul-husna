@@ -72,7 +72,7 @@ public final class QuizPage {
         chosen = pos;
         boolean right = pos == q.correctPos;
         Mastery m = p.mastery();
-        int knownBefore = m.knownCount(1, Names.count() - 1);
+        int knownBefore = m.knownCount(Names.first(), Names.count() - 1);
         m.record(q.answer, right);
         p.setMastery(m);
         int answeredBefore = p.answered();
@@ -80,8 +80,8 @@ public final class QuizPage {
         sessionTotal++;
         if (right) sessionRight++;
 
-        String milestone = Milestones.newlyReached(Milestones.KNOWN_STEPS, Milestones.KNOWN_LABELS,
-                knownBefore, m.knownCount(1, Names.count() - 1));
+        String milestone = Milestones.newlyReached(Milestones.knownSteps(Names.total()), Milestones.knownLabels(Names.total()),
+                knownBefore, m.knownCount(Names.first(), Names.count() - 1));
         if (milestone == null) {
             milestone = Milestones.newlyReached(Milestones.ANSWER_STEPS, Milestones.ANSWER_LABELS,
                     answeredBefore, answeredBefore + 1);

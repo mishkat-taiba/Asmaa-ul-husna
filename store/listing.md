@@ -48,7 +48,7 @@ Make it yours
 Study range
 - Choose the names you are studying now. Sets, flashcards, quiz and widgets use only those.
 
-The list is based on the narration of Imam al-Tirmidhi.
+Choose the list: Imam al-Tirmidhi's narration (default), Imam Ibn Majah's narration, a custom list, or all names from both. Each name shows where it is from in the Qur'an or hadith.
 
 No ads. No account. No data collected. Works fully offline.
 

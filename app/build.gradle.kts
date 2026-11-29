@@ -13,8 +13,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     // The release (Play Store) build is signed with your upload key.
@@ -53,6 +53,8 @@ android {
 
     lint {
         abortOnError = false
+        textReport = true
+        textOutput = file("build/reports/lint-results.txt")
     }
 }
 

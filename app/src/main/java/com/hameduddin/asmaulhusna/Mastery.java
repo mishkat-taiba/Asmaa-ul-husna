@@ -39,6 +39,7 @@ public final class Mastery {
     public int size() { return level.length; }
     public int level(int i) { return level[i]; }
     public boolean known(int i) { return level[i] >= KNOWN; }
+    public void set(int i, int v) { level[i] = Math.max(0, Math.min(MAX, v)); }
 
     public void record(int i, boolean correct) {
         level[i] = correct ? Math.min(MAX, level[i] + 1) : Math.max(0, level[i] - 2);

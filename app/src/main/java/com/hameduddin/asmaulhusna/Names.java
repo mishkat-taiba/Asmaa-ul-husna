@@ -1,134 +1,89 @@
 package com.hameduddin.asmaulhusna;
 
 /**
- * The Names in the order of the narration of Imam al-Tirmidhi (Jami' at-Tirmidhi 3507).
- * Index 0 is Allah (shown unnumbered); index 1..99 are the 99 Names, numbered 1..99.
- * Each entry: Arabic (with tashkeel), transliteration, English meaning.
+ * The names in the list the user has chosen (Settings, Study, Which list).
+ * A "position" is the place of a name in the active list. Position 0 is always Allah.
+ * Each name also has a catalogue index (NamesData), which never changes between lists,
+ * so progress, notes and content stay with the name when the list is switched.
+ * The data and the lists are generated from tools/catalogue.py.
  */
 public final class Names {
     private Names() {}
 
-    public static final String[][] LIST = {
-        {"اللّٰهُ", "Allah", "The One True God"},
-        {"الرَّحْمَٰنُ", "Ar-Rahman", "The Most Gracious"},
-        {"الرَّحِيمُ", "Ar-Raheem", "The Especially Merciful"},
-        {"الْمَلِكُ", "Al-Malik", "The King"},
-        {"الْقُدُّوسُ", "Al-Quddus", "The Most Holy"},
-        {"السَّلَامُ", "As-Salam", "The Source of Peace"},
-        {"الْمُؤْمِنُ", "Al-Mu'min", "The Giver of Security"},
-        {"الْمُهَيْمِنُ", "Al-Muhaymin", "The Guardian"},
-        {"الْعَزِيزُ", "Al-'Aziz", "The Exalted in Might"},
-        {"الْجَبَّارُ", "Al-Jabbar", "The Compeller"},
-        {"الْمُتَكَبِّرُ", "Al-Mutakabbir", "The Supreme in Greatness"},
-        {"الْخَالِقُ", "Al-Khaliq", "The Creator"},
-        {"الْبَارِئُ", "Al-Bari", "The Maker"},
-        {"الْمُصَوِّرُ", "Al-Musawwir", "The Bestower of Forms"},
-        {"الْغَفَّارُ", "Al-Ghaffar", "The Repeatedly Forgiving"},
-        {"الْقَهَّارُ", "Al-Qahhar", "The Subduer"},
-        {"الْوَهَّابُ", "Al-Wahhab", "The Bestower"},
-        {"الرَّزَّاقُ", "Ar-Razzaq", "The Provider"},
-        {"الْفَتَّاحُ", "Al-Fattah", "The Opener"},
-        {"الْعَلِيمُ", "Al-'Alim", "The All-Knowing"},
-        {"الْقَابِضُ", "Al-Qabid", "The Withholder"},
-        {"الْبَاسِطُ", "Al-Basit", "The Extender"},
-        {"الْخَافِضُ", "Al-Khafid", "The One Who Lowers"},
-        {"الرَّافِعُ", "Ar-Rafi'", "The One Who Raises"},
-        {"الْمُعِزُّ", "Al-Mu'izz", "The Giver of Honour"},
-        {"الْمُذِلُّ", "Al-Mudhill", "The Giver of Dishonour"},
-        {"السَّمِيعُ", "As-Sami'", "The All-Hearing"},
-        {"الْبَصِيرُ", "Al-Basir", "The All-Seeing"},
-        {"الْحَكَمُ", "Al-Hakam", "The Judge"},
-        {"الْعَدْلُ", "Al-'Adl", "The Utterly Just"},
-        {"اللَّطِيفُ", "Al-Latif", "The Subtle and Kind"},
-        {"الْخَبِيرُ", "Al-Khabir", "The All-Aware"},
-        {"الْحَلِيمُ", "Al-Halim", "The Most Forbearing"},
-        {"الْعَظِيمُ", "Al-'Azim", "The Magnificent"},
-        {"الْغَفُورُ", "Al-Ghafur", "The All-Forgiving"},
-        {"الشَّكُورُ", "Ash-Shakur", "The Most Appreciative"},
-        {"الْعَلِيُّ", "Al-'Ali", "The Most High"},
-        {"الْكَبِيرُ", "Al-Kabir", "The Most Great"},
-        {"الْحَفِيظُ", "Al-Hafiz", "The Preserver"},
-        {"الْمُقِيتُ", "Al-Muqit", "The Nourisher"},
-        {"الْحَسِيبُ", "Al-Hasib", "The Reckoner"},
-        {"الْجَلِيلُ", "Al-Jalil", "The Majestic"},
-        {"الْكَرِيمُ", "Al-Karim", "The Most Generous"},
-        {"الرَّقِيبُ", "Ar-Raqib", "The Watchful"},
-        {"الْمُجِيبُ", "Al-Mujib", "The Answerer of Prayer"},
-        {"الْوَاسِعُ", "Al-Wasi'", "The All-Encompassing"},
-        {"الْحَكِيمُ", "Al-Hakim", "The All-Wise"},
-        {"الْوَدُودُ", "Al-Wadud", "The Most Loving"},
-        {"الْمَجِيدُ", "Al-Majid", "The All-Glorious"},
-        {"الْبَاعِثُ", "Al-Ba'ith", "The Resurrector"},
-        {"الشَّهِيدُ", "Ash-Shahid", "The Witness"},
-        {"الْحَقُّ", "Al-Haqq", "The Truth"},
-        {"الْوَكِيلُ", "Al-Wakil", "The Trustee"},
-        {"الْقَوِيُّ", "Al-Qawi", "The All-Strong"},
-        {"الْمَتِينُ", "Al-Matin", "The Firm"},
-        {"الْوَلِيُّ", "Al-Wali", "The Protecting Friend"},
-        {"الْحَمِيدُ", "Al-Hamid", "The Praiseworthy"},
-        {"الْمُحْصِي", "Al-Muhsi", "The One Who Counts All Things"},
-        {"الْمُبْدِئُ", "Al-Mubdi'", "The Originator of Creation"},
-        {"الْمُعِيدُ", "Al-Mu'id", "The Restorer"},
-        {"الْمُحْيِي", "Al-Muhyi", "The Giver of Life"},
-        {"الْمُمِيتُ", "Al-Mumit", "The Bringer of Death"},
-        {"الْحَيُّ", "Al-Hayy", "The Everliving"},
-        {"الْقَيُّومُ", "Al-Qayyum", "The Sustainer of All Existence"},
-        {"الْوَاجِدُ", "Al-Wajid", "The Finder"},
-        {"الْمَاجِدُ", "Al-Maajid", "The All-Glorious"},
-        {"الْوَاحِدُ", "Al-Wahid", "The One"},
-        {"الْأَحَدُ", "Al-Ahad", "The Indivisible One"},
-        {"الصَّمَدُ", "As-Samad", "The Eternal Refuge"},
-        {"الْقَادِرُ", "Al-Qadir", "The All-Capable"},
-        {"الْمُقْتَدِرُ", "Al-Muqtadir", "The Omnipotent"},
-        {"الْمُقَدِّمُ", "Al-Muqaddim", "The One Who Brings Forward"},
-        {"الْمُؤَخِّرُ", "Al-Mu'akhkhir", "The One Who Delays"},
-        {"الْأَوَّلُ", "Al-Awwal", "The First"},
-        {"الْآخِرُ", "Al-Akhir", "The Last"},
-        {"الظَّاهِرُ", "Az-Zahir", "The Manifest"},
-        {"الْبَاطِنُ", "Al-Batin", "The Hidden"},
-        {"الْوَالِي", "Al-Waali", "The Patron"},
-        {"الْمُتَعَالِي", "Al-Muta'ali", "The Most Exalted"},
-        {"الْبَرُّ", "Al-Barr", "The Source of Goodness"},
-        {"التَّوَّابُ", "At-Tawwab", "The Ever-Accepting of Repentance"},
-        {"الْمُنْتَقِمُ", "Al-Muntaqim", "The Avenger"},
-        {"الْعَفُوُّ", "Al-'Afuww", "The Pardoner"},
-        {"الرَّؤُوفُ", "Ar-Ra'uf", "The Most Kind"},
-        {"مَالِكُ الْمُلْكِ", "Malik al-Mulk", "The Owner of All Sovereignty"},
-        {"ذُو الْجَلَالِ وَالْإِكْرَامِ", "Dhu al-Jalal wa-l-Ikram", "The Owner of Majesty and Honour"},
-        {"الْمُقْسِطُ", "Al-Muqsit", "The Equitable"},
-        {"الْجَامِعُ", "Al-Jami'", "The Gatherer"},
-        {"الْغَنِيُّ", "Al-Ghani", "The Self-Sufficient"},
-        {"الْمُغْنِي", "Al-Mughni", "The Enricher"},
-        {"الْمَانِعُ", "Al-Mani'", "The Preventer"},
-        {"الضَّارُّ", "Ad-Darr", "The Bringer of Adversity"},
-        {"النَّافِعُ", "An-Nafi'", "The Bringer of Benefit"},
-        {"النُّورُ", "An-Nur", "The Light"},
-        {"الْهَادِي", "Al-Hadi", "The Guide"},
-        {"الْبَدِيعُ", "Al-Badi'", "The Incomparable Originator"},
-        {"الْبَاقِي", "Al-Baqi", "The Everlasting"},
-        {"الْوَارِثُ", "Al-Warith", "The Inheritor"},
-        {"الرَّشِيدُ", "Ar-Rashid", "The Guide to the Right Path"},
-        {"الصَّبُورُ", "As-Sabur", "The Most Patient"},
-    };
+    public static final String DEFAULT_LIST = "tirmidhi";
+    private static int active = 0;
 
-    public static int count() { return LIST.length; }
-    public static String arabic(int i) { return LIST[i][0]; }
-    public static String translit(int i) { return LIST[i][1]; }
-    public static String meaning(int i) { return LIST[i][2]; }
+    /** Switches the active list. Unknown ids fall back to the default list. */
+    public static void use(String id) {
+        active = 0;
+        for (int i = 0; i < NamesData.LIST_ID.length; i++) if (NamesData.LIST_ID[i].equals(id)) active = i;
+    }
 
-    /** Number shown on cards: blank for Allah, 1..99 for the Names. */
-    public static String num(int i) { return i == 0 ? "" : String.valueOf(i); }
+    public static int lists() { return NamesData.LIST_ID.length; }
+    public static int activeList() { return active; }
+    public static String listId() { return NamesData.LIST_ID[active]; }
+    public static String listTitle(int l) { return NamesData.LIST_TITLE[l]; }
+    public static String listShort(int l) { return NamesData.LIST_SHORT[l]; }
+    public static String listSource(int l) { return NamesData.LIST_SOURCE[l]; }
+    /** Names counted in a list: Allah is counted in the narrations, not in the custom and combined lists. */
+    public static int listTotal(int l) { return NamesData.LIST[l].length - (NamesData.LIST_ALLAH_NUMBERED[l] ? 0 : 1); }
 
-    /** Short label for ranges and pickers: "Allah" or the number. */
-    public static String label(int i) { return i == 0 ? "Allah" : String.valueOf(i); }
+    // ---- The active list ----
+    public static int count() { return NamesData.LIST[active].length; }
+    /** Number of counted names (99, 100 or 124). */
+    public static int total() { return listTotal(active); }
+    /** Whether Allah carries number 1 in this list. */
+    public static boolean allahNumbered() { return NamesData.LIST_ALLAH_NUMBERED[active]; }
+    /** First position that can be studied in sets: 0 when Allah is numbered, else 1. */
+    public static int first() { return allahNumbered() ? 0 : 1; }
+
+    public static int cat(int pos) { return NamesData.LIST[active][pos]; }
+    public static String key(int pos) { return NamesData.KEY[cat(pos)]; }
+    public static String arabic(int pos) { return NamesData.AR[cat(pos)]; }
+    public static String translit(int pos) { return NamesData.TR[cat(pos)]; }
+    public static String meaning(int pos) { return NamesData.EN[cat(pos)]; }
+    /** "Tirmidhi, Ibn Majah": the narrations that list this name. */
+    public static String listedIn(int pos) { return NamesData.LISTED_IN[cat(pos)]; }
+
+    /** Position of a catalogue name in the active list, or -1 when the list does not have it. */
+    public static int posOfCat(int c) {
+        int[] l = NamesData.LIST[active];
+        for (int i = 0; i < l.length; i++) if (l[i] == c) return i;
+        return -1;
+    }
+
+    public static int posOfKey(String key) {
+        for (int c = 0; c < NamesData.KEY.length; c++) if (NamesData.KEY[c].equals(key)) return posOfCat(c);
+        return -1;
+    }
+
+    public static int catOfKey(String key) {
+        for (int c = 0; c < NamesData.KEY.length; c++) if (NamesData.KEY[c].equals(key)) return c;
+        return -1;
+    }
+
+    /** Number shown on cards: blank for an unnumbered Allah. */
+    public static String num(int pos) {
+        if (allahNumbered()) return String.valueOf(pos + 1);
+        return pos == 0 ? "" : String.valueOf(pos);
+    }
+
+    /** Short label for ranges and pickers. */
+    public static String label(int pos) {
+        if (allahNumbered()) return String.valueOf(pos + 1);
+        return pos == 0 ? "Allah" : String.valueOf(pos);
+    }
 
     /** Header line on a card or details page. */
-    public static String position(int i) { return i == 0 ? "The Greatest Name" : "Name " + i + " of 99"; }
+    public static String position(int pos) {
+        if (!allahNumbered() && pos == 0) return "The Greatest Name";
+        return "Name " + num(pos) + " of " + total();
+    }
 
-    /** "Allah, 1–8", "10–18" etc. for a run of names. */
-    public static String span(int first, int last) {
-        if (first == last) return label(first);
-        if (first == 0) return "Allah, " + (last == 1 ? "1" : "1–" + last);
-        return label(first) + "–" + label(last);
+    /** "Names 1–9", or "Allah, 1–8" when an unnumbered Allah starts the run. */
+    public static String span(int firstPos, int lastPos) {
+        if (firstPos == lastPos) return num(firstPos).isEmpty() ? "Allah" : num(firstPos);
+        if (!allahNumbered() && firstPos == 0) return "Allah, " + (lastPos == 1 ? "1" : "1–" + lastPos);
+        return num(firstPos) + "–" + num(lastPos);
     }
 }

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Plays the recitation files in app/src/main/assets/audio/ (000.mp3 = Allah, 001.mp3 ... 099.mp3).
+ * Plays the recitation files in app/src/main/assets/audio/, one per name, named by its key (allah.mp3, rahman.mp3 ...).
  * A queue of names is played once, in order.
  */
 public final class AudioPlayer {
@@ -39,7 +39,7 @@ public final class AudioPlayer {
     }
 
     public static String path(int idx) {
-        return String.format(java.util.Locale.US, "audio/%03d.mp3", idx);
+        return "audio/" + Names.key(idx) + ".mp3";
     }
 
     public static boolean hasAudio(Context c, int idx) {

@@ -1,6 +1,7 @@
 package com.hameduddin.asmaulhusna;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -35,21 +36,26 @@ public class ContentFileTest {
         assertTrue("\"version\" must be a number", root.get("version") instanceof Double);
 
         List<Object> names = (List<Object>) root.get("names");
-        assertEquals("content.json must have 100 entries (Allah + 99)", 100, names.size());
-        Set<Integer> seen = new HashSet<>();
+        assertEquals("content.json must have one entry per name in the catalogue", NamesData.KEY.length, names.size());
+        Set<String> seen = new HashSet<>();
         for (Object o : names) {
             Map<String, Object> n = (Map<String, Object>) o;
-            int num = ((Double) n.get("n")).intValue();
-            assertTrue("name number out of range: " + num, num >= 0 && num < 100);
-            assertTrue("name number used twice: " + num, seen.add(num));
+            String key = (String) n.get("key");
+            int cat = Names.catOfKey(key);
+            assertTrue("unknown name key: " + key, cat >= 0);
+            assertTrue("name key used twice: " + key, seen.add(key));
             for (String k : new String[]{"explanation", "source", "dua", "class_notes", "video"}) {
-                assertTrue("\"" + k + "\" missing or not text for n=" + num, n.get(k) instanceof String);
+                assertTrue("\"" + k + "\" missing or not text for " + key, n.get(k) instanceof String);
             }
-            assertEquals("entry n=" + num + " is labelled for a different name", Names.translit(num), n.get("name"));
+            assertFalse("every name needs a source (a verse or a hadith): " + key, ((String) n.get("source")).trim().isEmpty());
+            assertEquals("entry " + key + " is labelled for a different name", NamesData.TR[cat], n.get("name"));
             String video = ((String) n.get("video")).trim();
-            assertTrue("video for n=" + num + " must be a full https:// link (YouTube or .mp4): " + video,
+            assertTrue("video for " + key + " must be a full https:// link (YouTube or .mp4): " + video,
                     video.isEmpty() || VideoLink.isWebLink(video));
         }
+
+        Map<String, Object> lists = (Map<String, Object>) root.get("lists_info");
+        assertTrue("lists_info needs sections", ((List<Object>) lists.get("sections")).size() > 0);
 
         Map<String, Object> intro = (Map<String, Object>) root.get("introduction");
         assertTrue("introduction needs sections", ((List<Object>) intro.get("sections")).size() > 0);
@@ -65,8 +71,7 @@ public class ContentFileTest {
                                 && !((String) d.get("reference")).trim().isEmpty());
             }
             for (Object n : (List<Object>) g.get("names")) {
-                int num = ((Double) n).intValue();
-                assertTrue("group \"" + g.get("title") + "\" has invalid name number " + num, num >= 0 && num < 100);
+                assertTrue("group \"" + g.get("title") + "\" has an unknown name key " + n, Names.catOfKey((String) n) >= 0);
             }
         }
     }

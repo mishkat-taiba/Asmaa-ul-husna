@@ -4,8 +4,14 @@ Use the test version on your own phone first, then the closed test with your cla
 
 ## 1. Basic (your phone, first build)
 - [ ] App opens on the Intro page the first time, then on Sets afterwards
-- [ ] Allah shows first, unnumbered; Ar-Rahman is 1; As-Sabur is 99
-- [ ] Sequence follows Tirmidhi (check 80 to 84: At-Tawwab, Al-Muntaqim, Al-'Afuww, Ar-Ra'uf, Malik al-Mulk)
+- [ ] Default list (al-Tirmidhi): Allah is 1, Ar-Rahman is 2, As-Sabur is 99; no Al-Ahad
+- [ ] Sequence follows Tirmidhi (At-Tawwab, Al-Muntaqim, Al-'Afuww, Ar-Ra'uf, Malik al-Mulk)
+- [ ] Settings, Study, Which list: switch to each of the four lists. All names, Sets, Cards, Quiz, Progress, widgets and the study range follow the list
+- [ ] Mishkat Taiba custom list: Allah on His own, unnumbered, then 1 to 99 as in the handout
+- [ ] Ibn Majah: 100 names; combined: Allah then 124 names
+- [ ] Quiz progress and My notes for a name are still there after switching lists and back
+- [ ] About the lists page opens from Settings, Study and from About
+- [ ] Every name page: "Where it is from" shows a verse or hadith; empty sections show "To be added."
 - [ ] Arabic vowel marks look right in every font (Settings → Arabic font)
 - [ ] Sets: 3, 5 and 9 grids; ‹ › move sets; Hide/Show works
 - [ ] Details: all sections show; swipe left/right moves name; My notes are kept after closing the app
