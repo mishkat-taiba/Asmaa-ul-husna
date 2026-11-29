@@ -51,6 +51,18 @@ public class QuranFileTest {
             assertTrue("pair theme " + p.get("theme"), themes.contains(p.get("theme")));
             assertEquals(((Double) p.get("count")).intValue(), ((List<Object>) p.get("refs")).size());
         }
+        // every verse number shown can be opened
+        Path vp = Paths.get("src/main/assets/verses.json");
+        if (!Files.exists(vp)) vp = Paths.get("app/src/main/assets/verses.json");
+        Map<String, Object> verses = (Map<String, Object>) ((Map<String, Object>) new ContentFileTest.Json(
+                new String(Files.readAllBytes(vp), StandardCharsets.UTF_8)).parse()).get("verses");
+        for (Map.Entry<String, Object> e : names.entrySet()) {
+            for (Object r : (List<Object>) ((Map<String, Object>) e.getValue()).get("refs"))
+                assertTrue("verse text missing for " + r, verses.containsKey(r));
+            Map<String, Object> verbs = (Map<String, Object>) ((Map<String, Object>) e.getValue()).get("verbs");
+            if (verbs != null)
+                for (Object r : (List<Object>) verbs.get("refs")) assertTrue("verse text missing for " + r, verses.containsKey(r));
+        }
         for (Object o : (List<Object>) root.get("passages"))
             for (Object k : (List<Object>) ((Map<String, Object>) o).get("keys")) assertTrue("passage key " + k, known(root, (String) k));
     }

@@ -38,11 +38,12 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.7 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.8 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
 children.push(bullet(['quran-json, version 3.1.2, by Risan Bagja Pradana (npm package "quran-json"), licence CC BY 4.0. Uthmani script, Hafs. Used to find the names in each verse and to check every Qur\'an reference given in the app.']));
+children.push(bullet(['English translation shown when a verse is opened: Marmaduke Pickthall, The Meaning of the Glorious Koran (1930), public domain; text from github.com/fawazahmed0/quran-api (edition eng-mohammedmarmadu, source tanzil.net).']));
 children.push(h2('1.2 Word analysis of the Qur\'an'));
 children.push(bullet(['Quranic Arabic Corpus morphology, from corpus.quran.com (Kais Dukes, University of Leeds), as published in the file quran-morphology.txt at github.com/mustafa0x/quran-morphology, licence GNU GPL. Gives the root, verb form, person and voice of every word. Used for the verb counts.']));
 children.push(h2('1.3 Hadith'));
@@ -69,7 +70,7 @@ children.push(p('Summarised in the app on the page "About the lists". These were
   ['Musnad Ahmad 3704 (numbering differs between editions)', 'the du\'a "I ask You by every name that is Yours ... or kept with Yourself in the knowledge of the unseen"'],
 ].forEach(([a, b]) => children.push(bullet([{ text: a, bold: true }, ': ' + b])));
 children.push(h2('1.5 Fonts'));
-children.push(bullet('Noto Naskh Arabic (regular and bold; app text and logo), Noto Nastaliq Urdu: The Noto Project Authors, github.com/notofonts. Reem Kufi: github.com/aliftype/reem-kufi. All under the SIL Open Font License 1.1.'));
+children.push(bullet('Scheherazade New (shown in the app as "Naskh"): SIL Global. Noto Naskh Arabic Bold (the logo) and Noto Nastaliq Urdu: The Noto Project Authors, github.com/notofonts. Reem Kufi: github.com/aliftype/reem-kufi. All under the SIL Open Font License 1.1.'));
 children.push(h2('1.6 Tools that produced the data'));
 children.push(p('All in the tools folder of the GitHub repository (github.com/mishkat-taiba/Asmaa-ul-husna): catalogue.py (names, lists, sources of each name), combos.py (finding names in the text), verbs.py (verb counts), quran_study.py (counts, pairs, descriptions; writes app/src/main/assets/quran.json), gen_data.py (writes the app\'s name data and content.json).'));
 

@@ -308,21 +308,19 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     private void refsView(LinearLayout c, String[] refs) {
         if (refs.length == 0) return;
         boolean shortList = refs.length > 24;
-        TextView r = ui.text(QuranData.refLine(refs, shortList ? 24 : 0), 14 * ui.scale, ui.accent, false);
-        r.setLineSpacing(0, 1.35f);
+        TextView r = ui.text("", 14 * ui.scale, ui.accent, false);
+        VerseText.linkify(this, ui, r, QuranData.refLine(refs, shortList ? 24 : 0));
+        r.setLineSpacing(0, 1.45f);
         r.setPadding(0, ui.dp(4), 0, 0);
         c.addView(r);
         if (!shortList) return;
-        TextView more = ui.text("Tap to show all verses", 12, ui.sub, false);
-        more.setPadding(0, ui.dp(2), 0, 0);
+        TextView more = ui.text("Show all " + refs.length + " verses", 13, ui.primary, true);
+        more.setPadding(0, ui.dp(6), 0, ui.dp(2));
         c.addView(more);
-        View.OnClickListener all = v -> {
-            r.setText(QuranData.refLine(refs, 0));
+        more.setOnClickListener(v -> {
+            VerseText.linkify(this, ui, r, QuranData.refLine(refs, 0));
             more.setVisibility(View.GONE);
-            r.setOnClickListener(null);
-        };
-        r.setOnClickListener(all);
-        more.setOnClickListener(all);
+        });
     }
 
     /** A text section; left out entirely until it has content, so pages never look unfinished. */
@@ -332,6 +330,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         TextView tv = ui.text(empty ? "To be added." : text, 16 * ui.scale, empty ? ui.sub : ui.text, false);
         tv.setLineSpacing(0, 1.3f);
         tv.setTextIsSelectable(true);
+        if (!empty) VerseText.linkify(this, ui, tv, text); // verse references open the verse
         c.addView(tv);
     }
 

@@ -42,7 +42,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
-            PAGE_COMBOS = 12, PAGE_COMBO = 13;
+            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -63,7 +63,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private int tab = TAB_SETS;
     private int morePage = PAGE_MENU;
     private int groupIndex = 0;
-    private int comboIndex = 0;
+    private int comboIndex = 0, themeIndex = 0, comboFrom = 12;
     private String query = "";
     private QuizPage quiz;
     private Object backCallback; // OnBackInvokedCallback on Android 13+
@@ -221,7 +221,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 switch (morePage) {
                     case PAGE_INTRO: return 0;
                     case PAGE_GROUPS: case PAGE_GROUP: return 2;
-                    case PAGE_COMBOS: case PAGE_COMBO: return 3;
+                    case PAGE_COMBOS: case PAGE_COMBO: case PAGE_THEME: case PAGE_PASSAGES: case PAGE_DESCS: return 3;
                     case PAGE_PROGRESS: return 7;
                     default: return MENU_SETTINGS;
                 }
@@ -229,7 +229,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private boolean isSubPage() {
-        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage == PAGE_COMBO
+        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage == PAGE_COMBO || morePage == PAGE_THEME
+                || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS
                 || (morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS));
     }
 
@@ -286,7 +287,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
-        if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(PAGE_COMBOS); return true; }
+        if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(comboFrom == PAGE_THEME ? PAGE_THEME : PAGE_COMBOS); return true; }
+        if (tab == TAB_MORE && (morePage == PAGE_THEME || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS)) { showMore(PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) { showMore(PAGE_SETTINGS); return true; }
         if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
         return false;
@@ -364,7 +366,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private void showTab(int t) {
         // Keep the scroll position only when the very same page redraws itself (e.g. after changing
         // a setting). Going to any other page, or opening a page again from the menu, starts at the top.
-        String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex + ":" + comboIndex : "");
+        String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex + ":" + comboIndex + ":" + themeIndex : "");
         int keepScroll = 0;
         if (key.equals(shownKey) && !navigating && content.getChildCount() > 0 && content.getChildAt(0) instanceof ScrollView) {
             keepScroll = content.getChildAt(0).getScrollY();
@@ -377,7 +379,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // On a page reached from another page, the menu button becomes a back arrow.
         menuButton.setImageResource(isSubPage() ? R.drawable.ic_back : R.drawable.ic_menu);
         menuButton.setContentDescription(isSubPage() ? "Back" : "Menu");
-        if (t != TAB_MORE || (morePage != PAGE_GROUP && morePage != PAGE_COMBO)) prefs.setLast(t, morePage);
+        if (t != TAB_MORE || !isSubPage()) prefs.setLast(t, morePage);
         content.removeAllViews();
         View page;
         if (t == TAB_SETS) page = buildSets();
@@ -931,6 +933,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_GROUPS: return buildGroups();
             case PAGE_COMBOS: return buildCombos();
             case PAGE_COMBO: return buildCombo();
+            case PAGE_THEME: return buildTheme();
+            case PAGE_PASSAGES: return buildPassages();
+            case PAGE_DESCS: return buildDescriptions();
             case PAGE_GROUP: return buildGroup();
             case PAGE_PROGRESS: return buildProgress();
             case PAGE_S_CLASS: return buildClassSettings();
@@ -1045,7 +1050,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildCombos() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(body("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah."));
+        col.addView(body("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah. Tap a verse number to read the verse."));
         boolean byTheme = prefs.combosByTheme();
         col.addView(Pickers.choice(ui, new String[]{"By frequency", "By theme"}, byTheme ? 1 : 0, k -> {
             prefs.setCombosByTheme(k == 1);
@@ -1057,26 +1062,80 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             return scroll;
         }
         if (byTheme) {
-            for (String theme : QuranData.themes(this)) {
-                boolean first = true;
-                for (int i = 0; i < pairs.size(); i++) {
-                    if (!theme.equals(pairs.get(i).theme)) continue;
-                    if (first) { col.addView(sectionTitle(theme)); first = false; }
-                    col.addView(pairRow(i), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+            col.addView(sectionTitle("Themes"));
+            String[] themes = QuranData.themes(this);
+            for (int t = 0; t < themes.length; t++) {
+                int n = 0, times = 0;
+                StringBuilder ex = new StringBuilder();
+                for (QuranData.Pair p : pairs) {
+                    if (!themes[t].equals(p.theme)) continue;
+                    n++;
+                    times += p.refs.length;
+                    if (n <= 3) ex.append(n > 1 ? ", " : "").append(QuranData.pairName(this, p));
                 }
+                if (n == 0) continue;
+                final int ti = t;
+                col.addView(navCard(themes[t], n + (n == 1 ? " pair" : " pairs") + " · " + times + " times\n" + ex,
+                        v -> { themeIndex = ti; comboFrom = PAGE_THEME; showMore(PAGE_THEME); }));
             }
         } else {
             col.addView(sectionTitle("Pairs, most frequent first"));
             for (int i = 0; i < pairs.size(); i++)
                 col.addView(pairRow(i), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
+        col.addView(sectionTitle("More"));
+        col.addView(navCard("Passages with many names", "59:22–24, 57:3, 62:1, Ayat al-Kursi, al-Ikhlas",
+                v -> showMore(PAGE_PASSAGES)));
+        col.addView(navCard("Descriptions", "Phrases such as Rabb al-'Alamin and Shadid al-'Iqab",
+                v -> showMore(PAGE_DESCS)));
+        TextView foot = ui.text("Found by a search of the Qur'an text, with each verse checked. "
+                + "Printed indexes may count one or two differently.", 12, ui.sub, false);
+        foot.setPadding(ui.dp(4), ui.dp(12), ui.dp(4), 0);
+        col.addView(foot);
+        return scroll;
+    }
 
-        col.addView(sectionTitle("Passages with many names"));
+    private View navCard(String title, String sub, View.OnClickListener l) {
+        LinearLayout row = ui.row();
+        row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
+        row.setBackground(ui.pill(ui.card, ui.divider, 14));
+        LinearLayout txt = ui.column();
+        txt.addView(ui.text(title, 16, ui.primary, true));
+        txt.addView(ui.text(sub, 13, ui.sub, false));
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(ui.text("›", 22, ui.sub, false));
+        row.setOnClickListener(l);
+        row.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+        return row;
+    }
+
+    private View buildTheme() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        String[] themes = QuranData.themes(this);
+        if (themeIndex < 0 || themeIndex >= themes.length) { col.addView(body("To be added.")); return scroll; }
+        col.addView(ui.text(themes[themeIndex], 20, ui.primary, true));
+        java.util.List<QuranData.Pair> pairs = QuranData.pairs(this);
+        TextView gap = ui.text("", 4, ui.sub, false);
+        col.addView(gap);
+        for (int i = 0; i < pairs.size(); i++) {
+            if (!themes[themeIndex].equals(pairs.get(i).theme)) continue;
+            col.addView(pairRow(i), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+        }
+        return scroll;
+    }
+
+    private View buildPassages() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(ui.text("Passages with many names", 20, ui.primary, true));
         for (QuranData.Phrase p : QuranData.phrases(this, "passages")) {
             LinearLayout c = ui.column();
             c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
             c.setBackground(ui.pill(ui.card, ui.divider, 14));
-            c.addView(ui.text(p.title + "  ·  " + p.ref, 14, ui.accent, true));
+            TextView head = ui.text("", 14, ui.accent, true);
+            VerseText.linkify(this, ui, head, p.title + "  ·  " + p.ref);
+            c.addView(head);
             StringBuilder ar = new StringBuilder(), tr = new StringBuilder();
             for (String k : p.keys) {
                 if (ar.length() > 0) { ar.append(" "); tr.append(", "); }
@@ -1089,11 +1148,16 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             TextView t = ui.text(tr.toString(), 14 * ui.scale, ui.text, false);
             t.setLineSpacing(0, 1.3f);
             c.addView(t);
-            col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+            col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
         }
+        return scroll;
+    }
 
-        col.addView(sectionTitle("Descriptions"));
-        col.addView(body("Phrases that describe Allah by joining a name to another word."));
+    private View buildDescriptions() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(ui.text("Descriptions", 20, ui.primary, true));
+        col.addView(body("Phrases that describe Allah by joining a name to another word. Tap a verse number to read the verse."));
         for (QuranData.Phrase p : QuranData.phrases(this, "descriptions")) {
             if (p.refs.length == 0) continue;
             LinearLayout c = ui.column();
@@ -1109,16 +1173,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             top.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             top.addView(countBadge(p.refs.length));
             c.addView(top);
-            TextView r = ui.text(QuranData.refLine(p.refs, 0), 13, ui.accent, false);
-            r.setLineSpacing(0, 1.3f);
+            TextView r = ui.text("", 14, ui.accent, false);
+            VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
+            r.setLineSpacing(0, 1.4f);
             r.setPadding(0, ui.dp(4), 0, 0);
             c.addView(r);
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
-        TextView foot = ui.text("Found by a search of the Qur'an text, with each verse checked by reading it. "
-                + "Printed indexes may count one or two differently.", 12, ui.sub, false);
-        foot.setPadding(ui.dp(4), ui.dp(12), ui.dp(4), 0);
-        col.addView(foot);
         return scroll;
     }
 
@@ -1148,7 +1209,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         row.addView(countBadge(p.refs.length));
         row.addView(ui.text("›", 22, ui.sub, false));
-        row.setOnClickListener(v -> { comboIndex = i; showMore(PAGE_COMBO); });
+        row.setOnClickListener(v -> { comboIndex = i; comboFrom = morePage; showMore(PAGE_COMBO); });
         return row;
     }
 
@@ -1189,9 +1250,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
         col.addView(sectionTitle("Verses"));
-        TextView r = ui.text(QuranData.refLine(p.refs, 0), 15 * ui.scale, ui.accent, false);
-        r.setLineSpacing(0, 1.4f);
-        r.setTextIsSelectable(true);
+        TextView r = ui.text("", 15 * ui.scale, ui.accent, false);
+        VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
+        r.setLineSpacing(0, 1.5f);
         col.addView(r);
         return scroll;
     }
@@ -1538,7 +1599,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(body("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). "
                 + "Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));
         col.addView(sectionTitle("Fonts"));
-        col.addView(body("Naskh: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
+        col.addView(body("Naskh: Scheherazade New by SIL. Logo: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
         return scroll;
     }
 

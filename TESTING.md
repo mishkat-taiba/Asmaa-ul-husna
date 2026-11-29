@@ -95,4 +95,9 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 ## 3g. Verbs and font (v1.7)
 - [ ] Al-Qabid page: "As a verb about Allah: 2 times, for example يَقْبِضُ (2:245)" and no "not found" wording
 - [ ] Al-Jalil page: "Source: Its source is the hadith."
-- [ ] Appearance: Naskh is Noto Naskh Arabic; the logo's Arabic is Noto Naskh Bold and lines up with "Asma ul Husna"
+- [ ] Appearance: Naskh is Scheherazade New again and looks clearly different from Phone default; the logo stays Noto Naskh Bold
+
+## 3h. Verses and themes (v1.8)
+- [ ] Any verse number (name pages, pairs, descriptions, passages, Where it is from) opens the verse in Arabic with Pickthall's English; Close returns
+- [ ] Names together, By theme: six theme cards; each opens its own list; back returns to the themes
+- [ ] Passages and Descriptions open as their own pages from both views
