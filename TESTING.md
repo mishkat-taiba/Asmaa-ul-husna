@@ -83,3 +83,11 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Appearance: the four font boxes are the same size; Nastaliq sits as close to its label as the others
 - [ ] Introduction: Next and Begin are the same width; Begin and Skip open All names
 - [ ] Names by need: the du'a's Arabic lines are not spaced too far apart, in each font
+
+## 3f. Names together and Qur'an counts (v1.6)
+- [ ] Menu, Discover: Names together opens; the heading stays fixed
+- [ ] By frequency starts with Al-Ghafur ar-Rahim (71); By theme groups the pairs under six headings
+- [ ] Tapping a pair shows its verses; tapping a name opens its page (or says the form is not in this list)
+- [ ] Passages and Descriptions show below the pairs in both views
+- [ ] A name page shows "In the Qur'an": Ar-Rahman 57, Ar-Rahim 114, Al-Ghafur 91; a long verse list opens fully on tap
+- [ ] A name not in the Qur'an in its form (for example Al-Qabid) says so

@@ -231,6 +231,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         String listed = Names.listedIn(idx);
         if (!listed.isEmpty()) src = (src.isEmpty() ? "" : src + "\n\n") + "Listed by: " + listed;
         section("Where it is from", src);
+        quranCard(idx);
         section("Du'a with this name", Content.get(this, idx, Content.DUA));
         section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
@@ -249,6 +250,60 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         c.addView(t);
         body.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
         return c;
+    }
+
+    /** How often the name appears in the Qur'an, its verses, and the names it comes with. */
+    private void quranCard(int idx) {
+        String key = Names.key(idx);
+        int n = QuranData.count(this, key);
+        LinearLayout c = card("In the Qur'an");
+        String head;
+        if (n > 0) head = "Appears " + n + (n == 1 ? " time" : " times") + " referring to Allah, with and without al-.";
+        else if (n == 0) head = "Not found in the Qur'an in this exact form.";
+        else head = "To be added.";
+        TextView h = ui.text(head, 16 * ui.scale, ui.text, false);
+        h.setLineSpacing(0, 1.3f);
+        c.addView(h);
+        String note = QuranData.note(this, key);
+        if (!note.isEmpty()) {
+            TextView t = ui.text(note, 14 * ui.scale, ui.sub, false);
+            t.setPadding(0, ui.dp(4), 0, 0);
+            c.addView(t);
+        }
+        String[] refs = QuranData.refs(this, key);
+        if (refs.length > 0) {
+            boolean shortList = refs.length > 24;
+            TextView r = ui.text(QuranData.refLine(refs, shortList ? 24 : 0), 14 * ui.scale, ui.accent, false);
+            r.setLineSpacing(0, 1.35f);
+            r.setPadding(0, ui.dp(8), 0, 0);
+            c.addView(r);
+            if (shortList) {
+                TextView more = ui.text("Tap to show all verses", 12, ui.sub, false);
+                more.setPadding(0, ui.dp(4), 0, 0);
+                c.addView(more);
+                View.OnClickListener all = v -> {
+                    r.setText(QuranData.refLine(refs, 0));
+                    more.setVisibility(View.GONE);
+                    r.setOnClickListener(null);
+                };
+                r.setOnClickListener(all);
+                more.setOnClickListener(all);
+            }
+        }
+        StringBuilder with = new StringBuilder();
+        for (QuranData.Pair p : QuranData.pairs(this)) {
+            if (!p.a.equals(key) && !p.b.equals(key)) continue;
+            if (with.length() > 0) with.append("\n");
+            with.append(QuranData.pairName(this, p)).append("  ·  ").append(p.refs.length);
+        }
+        if (with.length() > 0) {
+            TextView t = ui.text("Comes together with", 14, ui.accent, true);
+            t.setPadding(0, ui.dp(12), 0, ui.dp(2));
+            c.addView(t);
+            TextView w = ui.text(with.toString(), 15 * ui.scale, ui.text, false);
+            w.setLineSpacing(0, 1.3f);
+            c.addView(w);
+        }
     }
 
     /** A text section; left out entirely until it has content, so pages never look unfinished. */

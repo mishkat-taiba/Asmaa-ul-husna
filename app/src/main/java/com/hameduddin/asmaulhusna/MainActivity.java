@@ -41,7 +41,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     /** Pages inside the More tab. */
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
-            PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11;
+            PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
+            PAGE_COMBOS = 12, PAGE_COMBO = 13;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -62,6 +63,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private int tab = TAB_SETS;
     private int morePage = PAGE_MENU;
     private int groupIndex = 0;
+    private int comboIndex = 0;
     private String query = "";
     private QuizPage quiz;
     private Object backCallback; // OnBackInvokedCallback on Android 13+
@@ -158,8 +160,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
     }
 
-    private static final String[] MENU_LABELS = {"Introduction", "All names", "Names by need",
+    private static final String[] MENU_LABELS = {"Introduction", "All names", "Names by need", "Names together",
             "Study in sets", "Flashcards", "Quiz", "My progress", "Settings"};
+    private static final int MENU_LEARN = 4, MENU_SETTINGS = 8;
 
     private LinearLayout buildDrawer() {
         LinearLayout d = ui.column();
@@ -172,13 +175,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         d.addView(head);
         for (int i = 0; i < MENU_LABELS.length; i++) {
             final int item = i;
-            if (i == 0 || i == 3) {
+            if (i == 0 || i == MENU_LEARN) {
                 TextView h = ui.text(i == 0 ? "DISCOVER" : "LEARN", 12, ui.accent, true);
                 h.setLetterSpacing(0.1f);
                 h.setPadding(ui.dp(16), ui.dp(i == 0 ? 8 : 18), ui.dp(16), ui.dp(4));
                 d.addView(h);
             }
-            if (i == 7) {
+            if (i == MENU_SETTINGS) {
                 View line = new View(this);
                 line.setBackgroundColor(ui.divider);
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(1));
@@ -199,32 +202,35 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case 0: introPage = 0; showMore(PAGE_INTRO); break;
             case 1: showTab(TAB_LIST); break;
             case 2: showMore(PAGE_GROUPS); break;
-            case 3: showTab(TAB_SETS); break;
-            case 4: showTab(TAB_CARDS); break;
-            case 5: showTab(TAB_QUIZ); break;
-            case 6: showMore(PAGE_PROGRESS); break;
+            case 3: showMore(PAGE_COMBOS); break;
+            case 4: showTab(TAB_SETS); break;
+            case 5: showTab(TAB_CARDS); break;
+            case 6: showTab(TAB_QUIZ); break;
+            case 7: showMore(PAGE_PROGRESS); break;
             default: showMore(PAGE_SETTINGS); break;
         }
     }
 
     private int currentMenuItem() {
         switch (tab) {
-            case TAB_SETS: return 3;
-            case TAB_CARDS: return 4;
-            case TAB_QUIZ: return 5;
+            case TAB_SETS: return 4;
+            case TAB_CARDS: return 5;
+            case TAB_QUIZ: return 6;
             case TAB_LIST: return 1;
             default:
                 switch (morePage) {
                     case PAGE_INTRO: return 0;
                     case PAGE_GROUPS: case PAGE_GROUP: return 2;
-                    case PAGE_PROGRESS: return 6;
-                    default: return 7;
+                    case PAGE_COMBOS: case PAGE_COMBO: return 3;
+                    case PAGE_PROGRESS: return 7;
+                    default: return MENU_SETTINGS;
                 }
         }
     }
 
     private boolean isSubPage() {
-        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage >= PAGE_S_CLASS);
+        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage == PAGE_COMBO
+                || (morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS));
     }
 
     private String pageTitleText() {
@@ -280,7 +286,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
-        if (tab == TAB_MORE && morePage >= PAGE_S_CLASS) { showMore(PAGE_SETTINGS); return true; }
+        if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(PAGE_COMBOS); return true; }
+        if (tab == TAB_MORE && morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) { showMore(PAGE_SETTINGS); return true; }
         if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
         return false;
     }
@@ -357,7 +364,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private void showTab(int t) {
         // Keep the scroll position only when the very same page redraws itself (e.g. after changing
         // a setting). Going to any other page, or opening a page again from the menu, starts at the top.
-        String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex : "");
+        String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex + ":" + comboIndex : "");
         int keepScroll = 0;
         if (key.equals(shownKey) && !navigating && content.getChildCount() > 0 && content.getChildAt(0) instanceof ScrollView) {
             keepScroll = content.getChildAt(0).getScrollY();
@@ -370,7 +377,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // On a page reached from another page, the menu button becomes a back arrow.
         menuButton.setImageResource(isSubPage() ? R.drawable.ic_back : R.drawable.ic_menu);
         menuButton.setContentDescription(isSubPage() ? "Back" : "Menu");
-        if (t != TAB_MORE || morePage != PAGE_GROUP) prefs.setLast(t, morePage);
+        if (t != TAB_MORE || (morePage != PAGE_GROUP && morePage != PAGE_COMBO)) prefs.setLast(t, morePage);
         content.removeAllViews();
         View page;
         if (t == TAB_SETS) page = buildSets();
@@ -922,6 +929,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         switch (morePage) {
             case PAGE_INTRO: return buildIntro();
             case PAGE_GROUPS: return buildGroups();
+            case PAGE_COMBOS: return buildCombos();
+            case PAGE_COMBO: return buildCombo();
             case PAGE_GROUP: return buildGroup();
             case PAGE_PROGRESS: return buildProgress();
             case PAGE_S_CLASS: return buildClassSettings();
@@ -1028,6 +1037,162 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         View listen = names.length > 0 ? audioBar(names, "Listen to these names") : null;
         if (listen != null) col.addView(listen);
+        return scroll;
+    }
+
+    // ---- Names together (the Qur'an study) ----
+
+    private View buildCombos() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(body("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah."));
+        boolean byTheme = prefs.combosByTheme();
+        col.addView(Pickers.choice(ui, new String[]{"By frequency", "By theme"}, byTheme ? 1 : 0, k -> {
+            prefs.setCombosByTheme(k == 1);
+            showMore(PAGE_COMBOS);
+        }));
+        java.util.List<QuranData.Pair> pairs = QuranData.pairs(this);
+        if (pairs.isEmpty()) {
+            col.addView(body("To be added."));
+            return scroll;
+        }
+        if (byTheme) {
+            for (String theme : QuranData.themes(this)) {
+                boolean first = true;
+                for (int i = 0; i < pairs.size(); i++) {
+                    if (!theme.equals(pairs.get(i).theme)) continue;
+                    if (first) { col.addView(sectionTitle(theme)); first = false; }
+                    col.addView(pairRow(i), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+                }
+            }
+        } else {
+            col.addView(sectionTitle("Pairs, most frequent first"));
+            for (int i = 0; i < pairs.size(); i++)
+                col.addView(pairRow(i), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+        }
+
+        col.addView(sectionTitle("Passages with many names"));
+        for (QuranData.Phrase p : QuranData.phrases(this, "passages")) {
+            LinearLayout c = ui.column();
+            c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+            c.setBackground(ui.pill(ui.card, ui.divider, 14));
+            c.addView(ui.text(p.title + "  ·  " + p.ref, 14, ui.accent, true));
+            StringBuilder ar = new StringBuilder(), tr = new StringBuilder();
+            for (String k : p.keys) {
+                if (ar.length() > 0) { ar.append(" "); tr.append(", "); }
+                ar.append(QuranData.arabic(this, k));
+                tr.append(QuranData.translit(this, k));
+            }
+            TextView a = ui.arabic(ar.toString(), Ui.AR_BODY, ui.primary);
+            ui.arabicLines(a);
+            c.addView(a);
+            TextView t = ui.text(tr.toString(), 14 * ui.scale, ui.text, false);
+            t.setLineSpacing(0, 1.3f);
+            c.addView(t);
+            col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+        }
+
+        col.addView(sectionTitle("Descriptions"));
+        col.addView(body("Phrases that describe Allah by joining a name to another word."));
+        for (QuranData.Phrase p : QuranData.phrases(this, "descriptions")) {
+            if (p.refs.length == 0) continue;
+            LinearLayout c = ui.column();
+            c.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+            c.setBackground(ui.pill(ui.card, ui.divider, 14));
+            LinearLayout top = ui.row();
+            LinearLayout txt = ui.column();
+            TextView a = ui.arabic(p.arabic, Ui.AR_LIST, ui.primary);
+            a.setGravity(Gravity.START);
+            txt.addView(a);
+            txt.addView(ui.text(p.translit, 15, ui.text, true));
+            txt.addView(ui.text(p.meaning, 13, ui.sub, false));
+            top.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            top.addView(countBadge(p.refs.length));
+            c.addView(top);
+            TextView r = ui.text(QuranData.refLine(p.refs, 0), 13, ui.accent, false);
+            r.setLineSpacing(0, 1.3f);
+            r.setPadding(0, ui.dp(4), 0, 0);
+            c.addView(r);
+            col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+        }
+        TextView foot = ui.text("Found by a search of the Qur'an text, with each verse checked by reading it. "
+                + "Printed indexes may count one or two differently.", 12, ui.sub, false);
+        foot.setPadding(ui.dp(4), ui.dp(12), ui.dp(4), 0);
+        col.addView(foot);
+        return scroll;
+    }
+
+    private TextView countBadge(int n) {
+        TextView t = ui.centered(String.valueOf(n), 15, ui.accent, true);
+        t.setMinWidth(ui.dp(44));
+        t.setPadding(ui.dp(6), 0, 0, 0);
+        return t;
+    }
+
+    private View pairRow(int i) {
+        QuranData.Pair p = QuranData.pairs(this).get(i);
+        LinearLayout row = ui.row();
+        row.setPadding(ui.dp(14), ui.dp(10), ui.dp(8), ui.dp(10));
+        row.setBackground(ui.pill(ui.card, ui.divider, 14));
+        LinearLayout txt = ui.column();
+        TextView a = ui.arabic(QuranData.arabic(this, p.a) + "  " + QuranData.arabic(this, p.b), Ui.AR_LIST, ui.primary);
+        a.setGravity(Gravity.START);
+        a.setSingleLine(true);
+        txt.addView(a);
+        txt.addView(ui.text(QuranData.pairName(this, p), 15, ui.text, true));
+        txt.addView(ui.text(QuranData.meaning(this, p.a) + " · " + QuranData.meaning(this, p.b), 13, ui.sub, false));
+        if (Names.posOfKey(p.a) < 0 || Names.posOfKey(p.b) < 0) {
+            TextView n = ui.text("Includes a form found in the Qur'an, not in this list", 12, ui.accent, false);
+            txt.addView(n);
+        }
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(countBadge(p.refs.length));
+        row.addView(ui.text("›", 22, ui.sub, false));
+        row.setOnClickListener(v -> { comboIndex = i; showMore(PAGE_COMBO); });
+        return row;
+    }
+
+    private View buildCombo() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        java.util.List<QuranData.Pair> pairs = QuranData.pairs(this);
+        if (comboIndex < 0 || comboIndex >= pairs.size()) {
+            col.addView(body("This pair is no longer available."));
+            return scroll;
+        }
+        QuranData.Pair p = pairs.get(comboIndex);
+        TextView ar = ui.arabic(QuranData.arabic(this, p.a) + "  " + QuranData.arabic(this, p.b), Ui.AR_CARD, ui.primary);
+        ar.setSingleLine(true);
+        ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
+        col.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, Ui.AR_CARD * ui.fit() * 2.1f,
+                        getResources().getDisplayMetrics()))));
+        col.addView(ui.name(QuranData.pairName(this, p), 22, ui.text, true));
+        TextView cnt = ui.centered(p.refs.length + (p.refs.length == 1 ? " time" : " times") + " in the Qur'an  ·  " + p.theme,
+                13, ui.sub, false);
+        cnt.setPadding(0, ui.dp(4), 0, ui.dp(10));
+        col.addView(cnt);
+        for (String k : new String[]{p.a, p.b}) {
+            int pos = Names.posOfKey(k);
+            LinearLayout row = ui.row();
+            row.setPadding(ui.dp(14), ui.dp(10), ui.dp(10), ui.dp(10));
+            row.setBackground(ui.pill(ui.card, ui.divider, 14));
+            LinearLayout txt = ui.column();
+            txt.addView(ui.text(QuranData.translit(this, k), 16, ui.primary, true));
+            txt.addView(ui.text(QuranData.meaning(this, k), 13, ui.sub, false));
+            if (pos < 0) txt.addView(ui.text("Form found in the Qur'an, not in this list", 12, ui.accent, false));
+            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            if (pos >= 0) {
+                row.addView(ui.text("›", 22, ui.sub, false));
+                row.setOnClickListener(v -> openDetail(pos));
+            }
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
+        }
+        col.addView(sectionTitle("Verses"));
+        TextView r = ui.text(QuranData.refLine(p.refs, 0), 15 * ui.scale, ui.accent, false);
+        r.setLineSpacing(0, 1.4f);
+        r.setTextIsSelectable(true);
+        col.addView(r);
         return scroll;
     }
 

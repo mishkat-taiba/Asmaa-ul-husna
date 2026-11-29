@@ -133,6 +133,7 @@ In `content.json`, paste a YouTube link into the name's `"video"` field, for exa
 - **Cards**: flashcards, one name at a time.
 - **Quiz**: Arabic → Meaning and Meaning → Arabic. Names a student keeps missing come up more often.
 - **All**: the full list, with search by name, meaning, Arabic (with or without vowel marks) or number.
+- **Names together**: names of Allah that come side by side in the Qur'an (for example al-Ghafur ar-Rahim, 71 times), by frequency or by theme, with every verse, plus passages with many names and descriptive phrases such as Shadid al-'Iqab. Each name's page also shows how many times it appears in the Qur'an referring to Allah. The data is in `app/src/main/assets/quran.json`, made by `tools/quran_study.py`, where every decision about a verse is listed for review.
 - **Which list** (Settings, Study): Imam al-Tirmidhi's narration (default, 99), Imam Ibn Majah's narration (100), the Mishkat Taiba custom list (Allah, then 1 to 99), or all names from both narrations (Allah, then 124). The page **About the lists** explains the differences and the scholars' views. Its text is in `content.json` under `"lists_info"`, for a teacher to review.
 - **More**: Introduction; Names by need (groups such as forgiveness, provision, protection); My progress (learned names, milestones); Settings.
 - **Menu**: tap ☰ at the top left. Discover: Introduction, All names, Names by need. Learn: Study in sets, Flashcards, Quiz, My progress. Then Settings.

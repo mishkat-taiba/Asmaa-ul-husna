@@ -164,6 +164,9 @@ public final class Prefs {
     public void setGridStart(int v) { sp.edit().putInt("grid_start", v).apply(); }
 
     public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
+    /** Names together: false = by frequency, true = by theme. */
+    public boolean combosByTheme() { return sp.getBoolean("combos_theme", false); }
+    public void setCombosByTheme(boolean v) { sp.edit().putBoolean("combos_theme", v).apply(); }
     public void setGridHidden(boolean b) { sp.edit().putBoolean("grid_hidden", b).apply(); }
 
 
