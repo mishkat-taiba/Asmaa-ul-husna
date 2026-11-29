@@ -72,3 +72,14 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 ## 5. Play Console
 - [ ] Read the **pre-launch report** Google generates after you upload to the closed test (automatic tests on real devices)
 - [ ] Fix anything marked as a crash or accessibility issue before applying for production
+
+
+## 3e. Nothing moves (v1.5.1)
+- [ ] Top bar stays exactly in place moving between any pages, including Settings to Appearance and Names by need to a group
+- [ ] Back arrow and page title line up on every sub-page
+- [ ] Study in sets: Show/Hide meanings does not move the "Names 1–9" heading or the arrows
+- [ ] Flashcards: tapping to reveal does not move the Arabic
+- [ ] Quiz: the four answers are the same height
+- [ ] Appearance: the four font boxes are the same size; Nastaliq sits as close to its label as the others
+- [ ] Introduction: Next and Begin are the same width; Begin and Skip open All names
+- [ ] Names by need: the du'a's Arabic lines are not spaced too far apart, in each font

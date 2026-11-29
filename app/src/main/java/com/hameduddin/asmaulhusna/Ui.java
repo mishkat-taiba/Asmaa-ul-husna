@@ -35,6 +35,7 @@ public final class Ui {
         text = t.text; sub = t.sub; divider = t.divider; dark = t.dark;
         scale = p.textScale();
         int f = p.arabicFont();
+        arabicFont = f;
         if (f > 0 && f < Theme.FONT_RES.length) {
             try { arabicFace = c.getResources().getFont(Theme.FONT_RES[f]); } catch (Exception ignored) { }
         }
@@ -87,6 +88,37 @@ public final class Ui {
         tv.setIncludeFontPadding(false);
         tv.setPadding(0, dp(4), 0, dp(2));
         return tv;
+    }
+
+    /** Font chosen for Arabic in the app (index into Theme.FONT_NAMES). */
+    private int arabicFont = 0;
+
+    /**
+     * Line spacing for Arabic over several lines. Fonts differ a lot in built-in line height
+     * (Nastaliq 2.5 em, Kufi 1.5 em), so each is scaled to about the same gap between lines.
+     */
+    public void arabicLines(TextView tv) { arabicLines(tv, arabicFont); }
+
+    public void arabicLines(TextView tv, int font) {
+        float em = Theme.FONT_LINE_EM[Math.max(0, Math.min(Theme.FONT_LINE_EM.length - 1, font))];
+        tv.setLineSpacing(0, Math.max(0.72f, Math.min(1.15f, 1.75f / em)));
+    }
+
+    /**
+     * Puts one line of Arabic in a box of fixed height, centred, so that boxes holding different
+     * fonts are the same size. Tall marks may draw just outside the box; nothing is cut off.
+     */
+    public View arabicBox(TextView tv, float sp) {
+        android.widget.FrameLayout box = new android.widget.FrameLayout(ctx);
+        box.setClipChildren(false);
+        box.setClipToPadding(false);
+        int h = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp * 1.9f, ctx.getResources().getDisplayMetrics()));
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        box.addView(tv, lp);
+        box.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+        box.setMinimumHeight(h);
+        return box;
     }
 
     /** Same, with an explicit font (for previews in Settings). */
@@ -164,6 +196,13 @@ public final class Ui {
         return c;
     }
 
+    /** Gives a button the width of its longest label, so it does not resize when its label changes. */
+    public void widthFor(TextView tv, String... labels) {
+        float w = 0;
+        for (String l : labels) w = Math.max(w, tv.getPaint().measureText(l));
+        tv.setWidth((int) Math.ceil(w) + tv.getPaddingLeft() + tv.getPaddingRight() + dp(2));
+    }
+
     /** Text size multiplier from both the app's Text size and the phone's own font size. */
     public float fit() {
         return Math.max(1f, scale * ctx.getResources().getConfiguration().fontScale);
@@ -209,7 +248,8 @@ public final class Ui {
             for (int k = 0; k < perRow; k++) {
                 // An empty cell must be a Space: a plain View stretches to all the height it is offered.
                 View v = i + k < items.size() ? items.get(i + k) : new android.widget.Space(ctx);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+                // MATCH_PARENT makes every cell in a row as tall as the tallest one.
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
                 lp.setMargins(dp(3), dp(3), dp(3), dp(3));
                 r.addView(v, lp);
             }

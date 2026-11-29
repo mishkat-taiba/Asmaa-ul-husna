@@ -220,6 +220,8 @@ public final class QuizPage {
             TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 17, color, true);
             b.setPadding(ui.dp(12), ui.dp(arabicOptions ? 6 : 14), ui.dp(12), ui.dp(arabicOptions ? 6 : 14));
             b.setBackground(ui.pill(fill, stroke, 16));
+            b.setMinHeight(ui.dp(60)); // all four options the same height
+            b.setGravity(Gravity.CENTER);
             b.setOnClickListener(v -> { answer(p, pos); refresh.run(); });
             col.addView(b, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }

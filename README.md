@@ -148,7 +148,7 @@ The "Names by need" groups are in `content.json` under `"groups"`: a title, a on
 - **Colour theme** for the app: Emerald, Classic, Desert, Ocean, Rose, Ink, Emerald Night, Midnight, Black.
 - **Widget theme**: same as the app, or a different one (for example a dark theme on the lock screen).
 - **Widget transparency**: background and name cards, each from 0% (wallpaper shows through) to 100%.
-- **Arabic font** (in the app): Scheherazade (default), phone default, Nastaliq, Kufi. Widgets always use the phone's own Arabic font; Android does not allow other fonts in widgets.
+- **Arabic font** (in the app): Naskh (default, the Scheherazade New font), phone default, Nastaliq, Kufi. Widgets always use the phone's own Arabic font; Android does not allow other fonts in widgets.
 - **Widget text colour**: separate colours for the Arabic and the other text, useful with a see-through background.
 - **Text size**: S to XXL, for the app and the widgets.
 - **Resizing widgets**: long-press a widget and drag its edges. When it gets small, it hides the meanings first, then the transliterations.

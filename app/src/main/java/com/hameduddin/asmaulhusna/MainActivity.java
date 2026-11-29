@@ -53,7 +53,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private FrameLayout content;
     private TextView subtitle;
     private TextView pageTitle;
-    private TextView menuButton;
+    private android.widget.ImageView menuButton;
     private LinearLayout drawer;
     private View scrim;
     private boolean drawerOpen;
@@ -85,18 +85,24 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
-        bar.setPadding(ui.dp(8), ui.dp(6), ui.dp(12), ui.dp(2));
-        menuButton = ui.centered("\u2630", 24, ui.primary, false);
+        // Fixed height, fixed-size icons and a one-line title, so the bar never moves between pages.
+        bar.setPadding(ui.dp(6), 0, ui.dp(10), 0);
+        menuButton = new android.widget.ImageView(this);
+        menuButton.setImageResource(R.drawable.ic_menu);
+        menuButton.setColorFilter(ui.primary);
         menuButton.setContentDescription("Menu");
-        menuButton.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
-        menuButton.setMinWidth(ui.dp(44));
+        menuButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         menuButton.setOnClickListener(v -> {
             if (isSubPage()) goBackInMore(); else openDrawer(true);
         });
-        bar.addView(menuButton);
+        bar.addView(menuButton, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
         pageTitle = ui.text("", 18, ui.text, true);
-        pageTitle.setPadding(ui.dp(6), 0, 0, 0);
-        bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        pageTitle.setPadding(ui.dp(8), 0, 0, 0);
+        pageTitle.setSingleLine(true);
+        pageTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        pageTitle.setIncludeFontPadding(false);
+        pageTitle.setGravity(Gravity.CENTER_VERTICAL);
+        bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ui.dp(44), 1));
         android.widget.ImageView gear = new android.widget.ImageView(this);
         gear.setImageResource(R.drawable.ic_settings);
         gear.setColorFilter(ui.primary);
@@ -104,8 +110,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         gear.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9));
         gear.setOnClickListener(v -> { openDrawer(false); navigating = true; showMore(PAGE_SETTINGS); });
         bar.addView(gear, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
-        root.addView(bar);
+        root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         subtitle = ui.text("", 12, ui.sub, false);
+        subtitle.setSingleLine(true);
+        subtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         subtitle.setPadding(ui.dp(20), 0, ui.dp(20), ui.dp(6));
         root.addView(subtitle);
 
@@ -360,8 +368,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (t != TAB_SETS) widgetSetSize = 0;
         pageTitle.setText(pageTitleText());
         // On a page reached from another page, the menu button becomes a back arrow.
-        menuButton.setText(isSubPage() ? "\u2039" : "\u2630");
-        menuButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, isSubPage() ? 34 : 24);
+        menuButton.setImageResource(isSubPage() ? R.drawable.ic_back : R.drawable.ic_menu);
         menuButton.setContentDescription(isSubPage() ? "Back" : "Menu");
         if (t != TAB_MORE || morePage != PAGE_GROUP) prefs.setLast(t, morePage);
         content.removeAllViews();
@@ -410,7 +417,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView skip = ui.text("Skip", 15, ui.accent, true);
         skip.setPadding(ui.dp(12), ui.dp(8), ui.dp(4), ui.dp(8));
-        skip.setOnClickListener(v -> { navigating = true; showTab(TAB_SETS); });
+        skip.setOnClickListener(v -> { navigating = true; showTab(TAB_LIST); });
         top.addView(skip);
         root.addView(top);
 
@@ -441,7 +448,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
             if (!arabic.isEmpty()) {
                 TextView ar = ui.arabic(arabic, Ui.AR_BODY, ui.primary);
-                ar.setLineSpacing(0, 1.1f);
+                ui.arabicLines(ar);
                 ar.setPadding(0, 0, 0, ui.dp(14));
                 page.addView(ar);
             }
@@ -502,8 +509,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView next = last ? ui.centered("Begin", 15, Color.WHITE, true) : ui.centered("Next ›", 15, Color.WHITE, true);
         next.setPadding(ui.dp(22), ui.dp(12), ui.dp(22), ui.dp(12));
         next.setBackground(ui.pill(ui.primary, 0, 22));
+        next.setMinHeight(ui.dp(44));
+        ui.widthFor(next, "Begin", "Next ›");
         next.setOnClickListener(v -> {
-            if (last) showTab(TAB_SETS);
+            if (last) showTab(TAB_LIST);
             else { introPage++; showMore(PAGE_INTRO); }
         });
         buttons.addView(next);
@@ -537,10 +546,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         mid.addView(ui.centered("Names " + Names.span(names[0], names[count - 1]), 15, ui.text, true));
         mid.addView(ui.centered("Set " + setNo + " of " + sets, 12, ui.sub, false));
         nav.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        nav.addView(ui.chip(hidden ? "Show meanings" : "Hide meanings", hidden, ui.accent, v -> {
+        TextView meanings = ui.chip(hidden ? "Show meanings" : "Hide meanings", hidden, ui.accent, v -> {
             prefs.setGridHidden(!hidden);
             showTab(TAB_SETS);
-        }));
+        });
+        ui.widthFor(meanings, "Show meanings", "Hide meanings");
+        nav.addView(meanings);
         LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nextLp.setMargins(ui.dp(6), 0, 0, 0);
@@ -763,16 +774,28 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         card.addView(ui.centered(Names.position(idx), 13, ui.accent, true));
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         ar.setPadding(0, ui.dp(18), 0, ui.dp(18));
-        ar.setLineSpacing(0, 1.0f);
+        ar.setSingleLine(true);
+        ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
+        ar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, Ui.AR_CARD * ui.fit() * 2.1f,
+                        getResources().getDisplayMetrics())) + ui.dp(36)));
         card.addView(ar);
-        if (revealed || prefs.cardsAlwaysShow()) {
-            card.addView(ui.name(Names.translit(idx), 26, ui.text, true));
-            TextView en = ui.name(Names.meaning(idx), 19, ui.sub, false);
-            en.setPadding(0, ui.dp(6), 0, 0);
-            card.addView(en);
-        } else {
-            card.addView(ui.centered("Tap to reveal  ·  swipe for next", 14, ui.sub, false));
-        }
+        // Every line is always there with a fixed number of lines; hidden lines are only made
+        // invisible, so the Arabic never moves when the card is revealed.
+        boolean show = revealed || prefs.cardsAlwaysShow();
+        TextView tr = ui.name(Names.translit(idx), 26, ui.text, true);
+        tr.setSingleLine(true);
+        tr.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        card.addView(tr);
+        TextView en = ui.name(Names.meaning(idx), 19, ui.sub, false);
+        en.setPadding(0, ui.dp(6), 0, 0);
+        en.setLines(2);
+        en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        card.addView(en);
+        TextView hint = ui.centered("Tap to reveal  ·  swipe for next", 14, ui.sub, false);
+        hint.setPadding(0, ui.dp(8), 0, 0);
+        hint.setVisibility(show ? View.INVISIBLE : View.VISIBLE);
+        card.addView(hint);
 
         GestureDetector gd = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { return true; }
@@ -978,7 +1001,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             c.setBackground(ui.pill(ui.card, ui.accent, 16));
             c.addView(ui.text("Du'a", 14, ui.accent, true));
             TextView ar = ui.arabic(dua.optString("arabic", ""), Ui.AR_BODY, ui.primary);
-            ar.setLineSpacing(0, 1.1f);
+            ui.arabicLines(ar);
             ar.setPadding(0, ui.dp(8), 0, ui.dp(8));
             c.addView(ar);
             String tr = dua.optString("translation", "");
@@ -1217,9 +1240,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             boolean sel = i == prefs.arabicFont();
             LinearLayout sw = ui.column();
             sw.setGravity(Gravity.CENTER);
-            sw.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(8));
+            sw.setClipChildren(false);
+            sw.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
             sw.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
-            sw.addView(ui.arabicIn(i, "الرَّحْمَٰنُ", Ui.AR_SAMPLE, ui.primary));
+            TextView sample = ui.arabicIn(i, "الرَّحْمَٰنُ", Ui.AR_SAMPLE, ui.primary);
+            sample.setIncludeFontPadding(false);
+            sw.addView(ui.arabicBox(sample, Ui.AR_SAMPLE * ui.fit()));
             sw.addView(ui.centered(Theme.FONT_NAMES[i], 12, sel ? ui.accent : ui.sub, true));
             sw.setOnClickListener(v -> { prefs.setArabicFont(k); recreateKeepingTab(); });
             fontItems.add(sw);
@@ -1347,7 +1373,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(body("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). "
                 + "Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));
         col.addView(sectionTitle("Fonts"));
-        col.addView(body("Scheherazade New, Noto Nastaliq Urdu and Reem Kufi, under the SIL Open Font License."));
+        col.addView(body("Naskh: Scheherazade New by SIL. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
         return scroll;
     }
 

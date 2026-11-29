@@ -32,7 +32,9 @@ public final class Theme {
     }
 
     /** Arabic fonts for the app. Index 0 is the phone's own Arabic font. */
-    public static final String[] FONT_NAMES = {"Phone default", "Scheherazade", "Nastaliq", "Kufi"};
+    public static final String[] FONT_NAMES = {"Phone default", "Naskh", "Nastaliq", "Kufi"};
+    /** Line height of each font in em (from the font files), used to even out spacing between fonts. */
+    public static final float[] FONT_LINE_EM = {1.7f, 2.04f, 2.5f, 1.5f};
     public static final int[] FONT_RES = {0, R.font.scheherazade, R.font.nastaliq, R.font.kufi};
 
     /** Text colour choices for widgets. 0 = use the widget theme's colours. */
