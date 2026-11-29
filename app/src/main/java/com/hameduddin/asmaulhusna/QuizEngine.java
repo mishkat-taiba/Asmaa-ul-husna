@@ -38,7 +38,7 @@ public final class QuizEngine {
     }
 
     /**
-     * One question about {@code answer}. Wrong options come from {@code pool} first (the class range),
+     * One question about {@code answer}. Wrong options come from {@code pool} first (the study range),
      * then from all names, and never repeat the answer's text (some meanings are shared).
      */
     public static Question make(Random r, int mode, int answer, int[] pool, int optionCount) {

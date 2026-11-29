@@ -23,6 +23,18 @@ jobs:
           chmod +x gradlew
           ./gradlew testDebugUnitTest --no-daemon
 
+      # 0b. Android's own code checker (lint). The report is kept with the build; it never stops it.
+      - name: Lint report
+        continue-on-error: true
+        run: ./gradlew lintDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
       # 1. Test build you can install directly on your phone
       - name: Build test APK
         run: |

@@ -24,8 +24,9 @@ public class LogicTest {
         assertEquals("As-Sabur", Names.translit(99));
     }
 
-    @Test public void handoutSequenceAroundMuntaqim() {
-        String[] expected = {"At-Tawwab", "Al-'Afuww", "Ar-Ra'uf", "Al-Muntaqim", "Malik al-Mulk",
+    @Test public void tirmidhiSequenceAroundMuntaqim() {
+        // Jami' at-Tirmidhi 3507: At-Tawwab, Al-Muntaqim, Al-'Afuww, Ar-Ra'uf, Malik al-Mulk ...
+        String[] expected = {"At-Tawwab", "Al-Muntaqim", "Al-'Afuww", "Ar-Ra'uf", "Malik al-Mulk",
                 "Dhu al-Jalal wa-l-Ikram", "Al-Muqsit"};
         for (int i = 0; i < expected.length; i++) assertEquals(expected[i], Names.translit(80 + i));
     }
@@ -245,8 +246,8 @@ public class LogicTest {
         assertTrue(Search.matches(2, "ar-raheem"));
         assertTrue(Search.matches(2, "الرحيم"));
         assertTrue(Search.matches(2, "رحيم"));
-        assertTrue(Search.matches(82, "rauf"));
-        assertTrue(Search.matches(82, "ra'uf"));
+        assertTrue(Search.matches(83, "rauf"));
+        assertTrue(Search.matches(83, "ra'uf"));
         assertTrue(Search.matches(14, "forgiving"));
         assertTrue(Search.matches(99, "99"));
         assertFalse(Search.matches(98, "99"));

@@ -32,12 +32,11 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     private Prefs prefs;
     private Ui ui;
     private int idx;
-    private int dhikrCount; // this visit only; the all-time total is saved
     private static final int PLAY_RED = 0xFFC0392B;
     private ScrollView scroll;
     private LinearLayout body;
     private TextView counter;
-    private TextView playButton;
+    private android.widget.ImageView playButton;
     private VideoEmbed videoEmbed;
     private Object backCallback;
     private GestureDetector swipe;
@@ -156,7 +155,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         updatePlayButton();
     }
 
-    /** Next/previous name. Stays inside the class range when the name is in it, else all 99. */
+    /** Next/previous name. Stays inside the study range when the name is in it, else all 99. */
     private void go(int dir) {
         int next;
         if (prefs.inRange(idx)) {
@@ -169,7 +168,6 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         int w = Math.max(scroll.getWidth(), ui.dp(300));
         scroll.animate().translationX(-dir * w * 0.3f).alpha(0f).setDuration(110).withEndAction(() -> {
             idx = next;
-            dhikrCount = 0;
             render();
             scroll.scrollTo(0, 0);
             scroll.setTranslationX(dir * w * 0.3f);
@@ -203,13 +201,14 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         names.addView(meaning);
         head.addView(names, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        playButton = ui.centered("", 18, PLAY_RED, false);
+        // Drawn as an icon (not a ▶ character) so phones can't turn it into a coloured emoji
+        playButton = new android.widget.ImageView(this);
+        playButton.setColorFilter(PLAY_RED);
         playButton.setContentDescription("Play recitation");
-        playButton.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
+        playButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         playButton.setOnClickListener(v -> togglePlay());
         android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                android.view.Gravity.END | android.view.Gravity.TOP);
+                ui.dp(44), ui.dp(44), android.view.Gravity.END | android.view.Gravity.TOP);
         plp.topMargin = ui.dp(22);
         head.addView(playButton, plp);
         updatePlayButton();
@@ -230,8 +229,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         section("Explanation", Content.get(this, idx, Content.EXPLANATION));
         section("Where it is from", Content.get(this, idx, Content.SOURCE));
         section("Du'a with this name", Content.get(this, idx, Content.DUA));
-        section("Class notes", Content.get(this, idx, Content.CLASS_NOTES));
-        dhikrCard();
+        section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
 
         TextView hint = ui.centered("Swipe left or right for the next name", 12, ui.sub, false);
@@ -250,79 +248,14 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         return c;
     }
 
+    /** A text section; left out entirely until it has content, so pages never look unfinished. */
     private void section(String title, String text) {
+        if (text.isEmpty()) return;
         LinearLayout c = card(title);
-        boolean empty = text.isEmpty();
-        TextView tv = ui.text(empty ? "To be added." : text, 16 * ui.scale, empty ? ui.sub : ui.text, false);
+        TextView tv = ui.text(text, 16 * ui.scale, ui.text, false);
         tv.setLineSpacing(0, 1.3f);
-        tv.setTextIsSelectable(!empty);
+        tv.setTextIsSelectable(true);
         c.addView(tv);
-    }
-
-    private static final int[] TARGETS = {33, 99, 100, 0};
-
-    /** Tap counter for remembrance of this name, with an optional target that vibrates when reached. */
-    private void dhikrCard() {
-        LinearLayout c = card("Dhikr counter");
-        int target = prefs.dhikrTarget();
-        TextView count = ui.centered(String.valueOf(dhikrCount), 44, ui.primary, true);
-        TextView sub = ui.centered(targetText(target), 13, ui.sub, false);
-        LinearLayout tap = ui.column();
-        tap.setGravity(Gravity.CENTER);
-        tap.setPadding(0, ui.dp(18), 0, ui.dp(18));
-        tap.setBackground(ui.pill(ui.bg, ui.accent, 20));
-        tap.addView(count);
-        tap.addView(sub);
-        tap.setOnClickListener(v -> {
-            dhikrCount++;
-            prefs.setDhikrTotal(idx, prefs.dhikrTotal(idx) + 1);
-            count.setText(String.valueOf(dhikrCount));
-            int t = prefs.dhikrTarget();
-            if (t > 0 && dhikrCount % t == 0) {
-                vibrate();
-                sub.setText("Target of " + t + " reached");
-            } else {
-                v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
-                sub.setText(targetText(t));
-            }
-        });
-        c.addView(tap);
-
-        LinearLayout row = ui.row();
-        row.setPadding(0, ui.dp(8), 0, 0);
-        for (int t : TARGETS) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(0, 0, ui.dp(6), 0);
-            row.addView(ui.chip(t == 0 ? "No target" : String.valueOf(t), t == target, ui.accent, v -> {
-                prefs.setDhikrTarget(t);
-                render();
-            }), lp);
-        }
-        c.addView(row);
-
-        LinearLayout bottom = ui.row();
-        bottom.setPadding(0, ui.dp(8), 0, 0);
-        bottom.addView(ui.text("All time: " + prefs.dhikrTotal(idx), 13, ui.sub, false),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        bottom.addView(ui.smallButton("Reset", v -> { dhikrCount = 0; render(); }));
-        c.addView(bottom);
-    }
-
-    private String targetText(int t) {
-        return t > 0 ? "Tap to count · target " + t : "Tap to count";
-    }
-
-    @SuppressWarnings("deprecation")
-    private void vibrate() {
-        try {
-            android.os.Vibrator vib = getSystemService(android.os.Vibrator.class);
-            if (vib != null && vib.hasVibrator()) {
-                vib.vibrate(android.os.VibrationEffect.createWaveform(new long[]{0, 120, 80, 120}, -1));
-            }
-        } catch (Exception ignored) {
-            // Some phones restrict vibration; counting still works.
-        }
     }
 
     private void notesCard() {
@@ -358,6 +291,6 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
     private void updatePlayButton() {
         if (playButton == null) return;
-        playButton.setText(AudioPlayer.get(this).isPlaying() ? "\u25A0\uFE0E" : "\u25B6\uFE0E");
+        playButton.setImageResource(AudioPlayer.get(this).isPlaying() ? R.drawable.ic_stop : R.drawable.ic_play);
     }
 }

@@ -17,7 +17,7 @@ public final class Theme {
 
     public static final Theme[] ALL = {
         new Theme("Emerald", false, 0xFFFAF6EE, 0xFFFFFFFF, 0xFF1F4D3A, 0xFFA8803F, 0xFF1D2521, 0xFF5E6A63, 0xFFE4DCCB),
-        new Theme("Handout", false, 0xFFFBF7EE, 0xFFFFFDF8, 0xFF111111, 0xFFA00D1C, 0xFFA00D1C, 0xFF8A6420, 0xFFE2D6BC),
+        new Theme("Classic", false, 0xFFFBF7EE, 0xFFFFFDF8, 0xFF111111, 0xFFA00D1C, 0xFFA00D1C, 0xFF8A6420, 0xFFE2D6BC),
         new Theme("Desert", false, 0xFFF4EBDD, 0xFFFFFAF2, 0xFF7A4A21, 0xFFB5832F, 0xFF2E2219, 0xFF7A6A5A, 0xFFE3D3BC),
         new Theme("Ocean", false, 0xFFEEF5F7, 0xFFFFFFFF, 0xFF0E5A6B, 0xFF2B8A8A, 0xFF14262B, 0xFF587078, 0xFFD3E3E8),
         new Theme("Rose", false, 0xFFF9F1F2, 0xFFFFFFFF, 0xFF7B2D43, 0xFFB0656F, 0xFF2B1C20, 0xFF7A6066, 0xFFEBD8DC),
@@ -32,8 +32,8 @@ public final class Theme {
     }
 
     /** Arabic fonts for the app. Index 0 is the phone's own Arabic font. */
-    public static final String[] FONT_NAMES = {"Phone default", "Amiri", "Scheherazade", "Nastaliq", "Kufi"};
-    public static final int[] FONT_RES = {0, R.font.amiri, R.font.scheherazade, R.font.nastaliq, R.font.kufi};
+    public static final String[] FONT_NAMES = {"Phone default", "Scheherazade", "Nastaliq", "Kufi"};
+    public static final int[] FONT_RES = {0, R.font.scheherazade, R.font.nastaliq, R.font.kufi};
 
     /** Text colour choices for widgets. 0 = use the widget theme's colours. */
     public static final String[] COLOR_NAMES = {"Theme", "White", "Cream", "Gold", "Mint", "Black", "Green", "Red", "Navy"};

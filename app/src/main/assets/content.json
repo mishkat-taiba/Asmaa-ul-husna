@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 5,
   "_how_to_edit": "Fill in the fields for each name. n 0 is Allah, n 1 to 99 are the Names. Leave a field empty to show 'To be added.' Increase 'version' by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line inside a field. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
-  "groups_note": "Names by need: each group lists name numbers (0 = Allah) and one du'a with its source. Draft for the teacher to review.",
+  "groups_note": "Names by need: each group lists name numbers (0 = Allah) and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
     "title": "Al-Asma ul-Husna",
     "subtitle": "The Most Beautiful Names of Allah",
@@ -27,8 +27,8 @@
       {
         "heading": "About this list",
         "arabic": "",
-        "text": "The order follows our class handout: the Name Allah, then the 99 Names as narrated by Imam al-Tirmidhi.",
-        "reference": ""
+        "text": "This list is based on the narration of Imam al-Tirmidhi, with Al-Ahad as in many common lists. The hadith that Allah has ninety-nine Names is in Bukhari and Muslim; scholars differed on whether the list itself is from the Prophet ﷺ, and Ibn Hajar described Tirmidhi's chain as the closest to authentic.",
+        "reference": "Jami' at-Tirmidhi 3507"
       },
       {
         "heading": "How to use this app",
@@ -46,7 +46,7 @@
         1,
         2,
         47,
-        82,
+        83,
         30,
         42,
         79
@@ -64,7 +64,7 @@
         14,
         34,
         80,
-        81,
+        82,
         32
       ],
       "dua": {
@@ -983,7 +983,7 @@
     },
     {
       "n": 81,
-      "name": "Al-'Afuww",
+      "name": "Al-Muntaqim",
       "explanation": "",
       "source": "",
       "dua": "",
@@ -992,7 +992,7 @@
     },
     {
       "n": 82,
-      "name": "Ar-Ra'uf",
+      "name": "Al-'Afuww",
       "explanation": "",
       "source": "",
       "dua": "",
@@ -1001,7 +1001,7 @@
     },
     {
       "n": 83,
-      "name": "Al-Muntaqim",
+      "name": "Ar-Ra'uf",
       "explanation": "",
       "source": "",
       "dua": "",

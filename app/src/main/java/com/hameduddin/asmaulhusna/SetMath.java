@@ -61,7 +61,7 @@ public final class SetMath {
         return weekly ? Math.floorDiv(epochDay - 3, 7) : epochDay;
     }
 
-    /** The name of the day: walks through the class range one name per day. */
+    /** The name of the day: walks through the study range one name per day. */
     public static int dailyName(long epochDay, int from, int len) {
         return from + (int) Math.floorMod(epochDay, (long) Math.max(1, len));
     }

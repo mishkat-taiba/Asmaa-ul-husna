@@ -32,6 +32,7 @@ public final class AudioPlayer {
     private int pos;
     private int passesLeft; // -1 = loop
     private Listener listener;
+    private android.media.AudioFocusRequest focus;
 
     private AudioPlayer(Context app) {
         this.app = app;
@@ -70,6 +71,20 @@ public final class AudioPlayer {
         List<Integer> ok = new ArrayList<>();
         for (int idx : names) if (hasAudio(app, idx)) ok.add(idx);
         if (ok.isEmpty()) return false;
+        // Ask other apps (music, videos) to pause; stop if a call or another app takes over.
+        android.media.AudioManager am = app.getSystemService(android.media.AudioManager.class);
+        if (am != null) {
+            focus = new android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                    .setOnAudioFocusChangeListener(change -> {
+                        if (change == android.media.AudioManager.AUDIOFOCUS_LOSS
+                                || change == android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop();
+                    })
+                    .build();
+            am.requestAudioFocus(focus);
+        }
         queue = new int[ok.size()];
         for (int i = 0; i < queue.length; i++) queue[i] = ok.get(i);
         pos = 0;
@@ -82,6 +97,11 @@ public final class AudioPlayer {
             try { mp.stop(); } catch (Exception ignored) { }
             mp.release();
             mp = null;
+        }
+        if (focus != null) {
+            android.media.AudioManager am = app.getSystemService(android.media.AudioManager.class);
+            if (am != null) am.abandonAudioFocusRequest(focus);
+            focus = null;
         }
         notifyListener();
     }

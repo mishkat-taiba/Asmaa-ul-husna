@@ -13,7 +13,7 @@ import android.widget.Toast;
 import java.util.Random;
 
 /**
- * Multiple-choice quiz over the class range. Weak names come up more often; every answer
+ * Multiple-choice quiz over the study range. Weak names come up more often; every answer
  * updates that name's level (see Mastery).
  */
 public final class QuizPage {
@@ -130,6 +130,8 @@ public final class QuizPage {
 
     public View build(Ui ui) {
         Prefs p = new Prefs(a);
+        // Only two quiz types: they test knowing the Names, not Arabic reading or listening.
+        if (p.quizMode() > QuizEngine.MEANING_TO_ARABIC) p.setQuizMode(QuizEngine.ARABIC_TO_MEANING);
         if (q == null || q.answer < p.rangeFrom() || q.answer > p.rangeTo() || q.mode != p.quizMode()) next(p);
 
         ScrollView scroll = new ScrollView(a);
@@ -140,7 +142,7 @@ public final class QuizPage {
 
         // Quiz type: all four visible, two per row
         java.util.List<View> modes = new java.util.ArrayList<>();
-        for (int m = 0; m < QuizEngine.MODE_NAMES.length; m++) {
+        for (int m = 0; m <= QuizEngine.MEANING_TO_ARABIC; m++) {
             final int mode = m;
             TextView chip = ui.chip(QuizEngine.MODE_NAMES[m], m == p.quizMode(), ui.accent, v -> {
                 p.setQuizMode(mode);
@@ -178,11 +180,15 @@ public final class QuizPage {
         int idx = q.answer;
         switch (q.mode) {
             case QuizEngine.ARABIC_TO_MEANING:
-                card.addView(ui.centered("What does this name mean?", 13, ui.accent, true));
+                TextView qa = ui.centered("What does this name mean?", 13, ui.accent, true);
+                qa.setPadding(0, 0, 0, ui.dp(14));
+                card.addView(qa);
                 card.addView(ui.arabic(Names.arabic(idx), Ui.AR_QUIZ, ui.primary));
                 break;
             case QuizEngine.MEANING_TO_ARABIC:
-                card.addView(ui.centered("Which name means:", 13, ui.accent, true));
+                TextView qm = ui.centered("Which name means:", 13, ui.accent, true);
+                qm.setPadding(0, 0, 0, ui.dp(12));
+                card.addView(qm);
                 card.addView(ui.name(Names.meaning(idx), 24, ui.text, true));
                 break;
             case QuizEngine.TRANSLIT_TO_ARABIC:

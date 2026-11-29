@@ -9,7 +9,7 @@ Learn the 99 Names of Allah with flashcards and home and lock screen widgets.
 **Full description**
 Learn and revise the 99 Names of Allah (Asma ul Husna) a few names at a time.
 
-Built for students in a class, it lets you study in sets of 3, 5 or 9 names and keeps them in front of you through widgets on your home screen and, on supported phones, your lock screen.
+Study in sets of 3, 5 or 9 names and keeps them in front of you through widgets on your home screen and, on supported phones, your lock screen.
 
 Flashcards
 - Study in sets of 3, 5 or 9 names
@@ -30,12 +30,11 @@ Details for every name
 - Swipe from one name to the next
 
 Quiz and progress
-- Four quiz types, including listening
+- Two quiz types: Arabic to meaning, and meaning to Arabic
 - Names you miss come up more often
 - See your progress and milestones
 
 Remember and share
-- Dhikr counter with targets
 - Name of the day notification
 - Share any name as a picture
 - Names grouped by need, to call upon Him by them
@@ -46,10 +45,10 @@ Make it yours
 - Adjustable widget transparency and text size
 - Resizable widgets
 
-Class range
-- Set the names your class has covered so far. Sets, flashcards and widgets cycle only through those names.
+Study range
+- Choose the names you are studying now. Sets, flashcards, quiz and widgets use only those.
 
-Begins with the Name Allah, followed by the 99 Names in the order of the narration of Imam al-Tirmidhi.
+The list is based on the narration of Imam al-Tirmidhi.
 
 No ads. No account. No data collected. Works fully offline.
 

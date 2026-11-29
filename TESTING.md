@@ -5,7 +5,7 @@ Use the test version on your own phone first, then the closed test with your cla
 ## 1. Basic (your phone, first build)
 - [ ] App opens on the Intro page the first time, then on Sets afterwards
 - [ ] Allah shows first, unnumbered; Ar-Rahman is 1; As-Sabur is 99
-- [ ] Sequence matches the handout (check 80 to 86: At-Tawwab, Al-'Afuww, Ar-Ra'uf, Al-Muntaqim, Malik al-Mulk, Dhu al-Jalal wa-l-Ikram, Al-Muqsit)
+- [ ] Sequence follows Tirmidhi (check 80 to 84: At-Tawwab, Al-Muntaqim, Al-'Afuww, Ar-Ra'uf, Malik al-Mulk)
 - [ ] Arabic vowel marks look right in every font (Settings → Arabic font)
 - [ ] Sets: 3, 5 and 9 grids; ‹ › move sets; Hide/Show works
 - [ ] Details: all sections show; swipe left/right moves name; My notes are kept after closing the app

@@ -64,7 +64,7 @@ public final class Ui {
         ar.setText("أسماء الله الحسنى");
         ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.1f);
         ar.setTextColor(accent);
-        try { ar.setTypeface(ctx.getResources().getFont(R.font.amiri_bold)); } catch (Exception ignored) { }
+        try { ar.setTypeface(ctx.getResources().getFont(R.font.scheherazade_bold)); } catch (Exception ignored) { }
         ar.setIncludeFontPadding(false);
         ar.setPadding(0, dp(englishSp * 0.35f), 0, 0);
         words.addView(en);
@@ -83,7 +83,7 @@ public final class Ui {
     public TextView arabic(String s, float sp, int color) {
         TextView tv = name(s, sp, color, false);
         if (arabicFace != null) tv.setTypeface(arabicFace);
-        // Amiri has very tall built-in line spacing; trim it so gaps around Arabic match the rest.
+        // Arabic fonts carry tall built-in line spacing; trim it so gaps around Arabic match the rest.
         tv.setIncludeFontPadding(false);
         tv.setPadding(0, dp(4), 0, dp(2));
         return tv;
@@ -158,13 +158,20 @@ public final class Ui {
     public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
         TextView c = centered(label, 14, selected ? Color.WHITE : text, true);
         c.setPadding(dp(12), dp(8), dp(12), dp(8));
+        c.setMinHeight(dp(44)); // comfortable touch target
         c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : divider, 22));
         c.setOnClickListener(l);
         return c;
     }
 
+    /** Text size multiplier from both the app's Text size and the phone's own font size. */
+    public float fit() {
+        return Math.max(1f, scale * ctx.getResources().getConfiguration().fontScale);
+    }
+
     public TextView smallButton(String label, View.OnClickListener l) {
         TextView b = centered(label, 14, primary, true);
+        b.setMinHeight(dp(44));
         b.setPadding(dp(14), dp(10), dp(14), dp(10));
         b.setBackground(pill(card, divider, 22));
         b.setOnClickListener(l);

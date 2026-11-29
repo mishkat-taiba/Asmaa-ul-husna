@@ -1,7 +1,7 @@
 package com.hameduddin.asmaulhusna;
 
 /**
- * The Name Allah followed by the 99 Names, in the sequence of the class handout.
+ * The Names in the order of the narration of Imam al-Tirmidhi (Jami' at-Tirmidhi 3507).
  * Index 0 is Allah (shown unnumbered); index 1..99 are the 99 Names, numbered 1..99.
  * Each entry: Arabic (with tashkeel), transliteration, English meaning.
  */
@@ -90,9 +90,9 @@ public final class Names {
         {"الْمُتَعَالِي", "Al-Muta'ali", "The Most Exalted"},
         {"الْبَرُّ", "Al-Barr", "The Source of Goodness"},
         {"التَّوَّابُ", "At-Tawwab", "The Ever-Accepting of Repentance"},
+        {"الْمُنْتَقِمُ", "Al-Muntaqim", "The Avenger"},
         {"الْعَفُوُّ", "Al-'Afuww", "The Pardoner"},
         {"الرَّؤُوفُ", "Ar-Ra'uf", "The Most Kind"},
-        {"الْمُنْتَقِمُ", "Al-Muntaqim", "The Avenger"},
         {"مَالِكُ الْمُلْكِ", "Malik al-Mulk", "The Owner of All Sovereignty"},
         {"ذُو الْجَلَالِ وَالْإِكْرَامِ", "Dhu al-Jalal wa-l-Ikram", "The Owner of Majesty and Honour"},
         {"الْمُقْسِطُ", "Al-Muqsit", "The Equitable"},

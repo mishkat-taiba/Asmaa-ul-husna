@@ -130,12 +130,12 @@ In `content.json`, paste a YouTube link into the name's `"video"` field, for exa
 ## Part 4: What the app includes
 - **Sets**: 3, 5 or 9 names, the same grid as the widget.
 - **Cards**: flashcards, one name at a time.
-- **Quiz**: Arabic → meaning, meaning → Arabic, transliteration → Arabic, and listening (once recordings exist). Names a student keeps missing come up more often.
+- **Quiz**: Arabic → Meaning and Meaning → Arabic. Names a student keeps missing come up more often.
 - **All**: the full list, with search by name, meaning, Arabic (with or without vowel marks) or number.
 - **More**: Introduction; Names by need (groups such as forgiveness, provision, protection); My progress (learned names, milestones); Settings.
 - **Menu**: tap ☰ at the top left. Discover: Introduction, All names, Names by need. Learn: Study in sets, Flashcards, Quiz, My progress. Then Settings.
 - **Widget settings**: each widget has its own theme, transparency, text colours, rotation and test mode. They open when you add a widget, and from the widget's long-press menu (Settings or pencil), or from Settings → Widgets in the app.
-- **Details for each name**: video explanation, explanation, where it is from, du'a, class notes, my notes, a small ▶ button by the name for its recitation, a dhikr counter (targets 33, 99, 100 or none, with a vibration at the target), and **Share** as an image.
+- **Details for each name**: video explanation, explanation, where it is from, du'a, class notes, my notes, a small ▶ button by the name for its recitation, and **Share** as an image.
 - **Name of the day**: optional daily notification (Settings), with a name from the class range.
 
 The "Names by need" groups are in `content.json` under `"groups"`: a title, a one-line note, the name numbers, and one du'a with its source. They are a draft for your teacher to review.
@@ -143,10 +143,10 @@ The "Names by need" groups are in `content.json` under `"groups"`: a title, a on
 ---
 
 ## Part 5: Appearance (in the app's Settings)
-- **Colour theme** for the app: Emerald, Handout (matches the printed sheet), Desert, Ocean, Rose, Ink, Emerald Night, Midnight, Black.
+- **Colour theme** for the app: Emerald, Classic, Desert, Ocean, Rose, Ink, Emerald Night, Midnight, Black.
 - **Widget theme**: same as the app, or a different one (for example a dark theme on the lock screen).
 - **Widget transparency**: background and name cards, each from 0% (wallpaper shows through) to 100%.
-- **Arabic font** (in the app): phone default, Amiri, Scheherazade, Nastaliq, Kufi. Widgets always use the phone's own Arabic font; Android does not allow other fonts in widgets.
+- **Arabic font** (in the app): Scheherazade (default), phone default, Nastaliq, Kufi. Widgets always use the phone's own Arabic font; Android does not allow other fonts in widgets.
 - **Widget text colour**: separate colours for the Arabic and the other text, useful with a see-through background.
 - **Text size**: S to XXL, for the app and the widgets.
 - **Resizing widgets**: long-press a widget and drag its edges. When it gets small, it hides the meanings first, then the transliterations.

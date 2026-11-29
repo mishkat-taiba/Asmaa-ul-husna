@@ -15,7 +15,7 @@ public final class Prefs {
         sp = c.getApplicationContext().getSharedPreferences("asma_prefs", Context.MODE_PRIVATE);
     }
 
-    // ---- Class range: the names covered so far. Widgets and flashcards cycle within it. ----
+    // ---- Study range: the names covered so far. Widgets and flashcards cycle within it. ----
     /** The Name Allah (index 0) is shown on its own, so study ranges cover the 99 Names (1..99). */
     public int rangeFrom() { return clamp(sp.getInt("range_from", 1)); }
     public int rangeTo() { return Math.max(rangeFrom(), clamp(sp.getInt("range_to", Names.count() - 1))); }
@@ -28,7 +28,7 @@ public final class Prefs {
         sp.edit().putInt("range_from", from).putInt("range_to", to).apply();
     }
 
-    /** Maps a position within the class range (wrapping around) to a name index. */
+    /** Maps a position within the study range (wrapping around) to a name index. */
     public int nameAt(int offset) {
         return SetMath.nameAt(rangeFrom(), rangeLen(), offset);
     }
@@ -105,7 +105,7 @@ public final class Prefs {
     /** Flashcards use the same "Names per set" as the Sets page (chosen in Settings). */
     public int cardSetSize() { return gridSize(); }
 
-    /** Position (within the class range) of the first card of the current set. */
+    /** Position (within the study range) of the first card of the current set. */
     public int cardSetStart() { return SetMath.setStart(sp.getInt("card_set_start", 0), cardSetSize(), rangeLen()); }
     public void setCardSetStart(int v) { sp.edit().putInt("card_set_start", v).apply(); }
 
@@ -119,7 +119,7 @@ public final class Prefs {
     }
     public void setGridSize(int s) { sp.edit().putInt("grid_size", s).apply(); }
 
-    /** Position (within the class range) of the first name shown on the Sets screen. */
+    /** Position (within the study range) of the first name shown on the Sets screen. */
     public int gridStart() { return sp.getInt("grid_start", 0); }
     public int gridSetStart(int n) { return SetMath.setStart(gridStart(), n, rangeLen()); }
     public void setGridStart(int v) { sp.edit().putInt("grid_start", v).apply(); }
@@ -161,9 +161,12 @@ public final class Prefs {
     }
 
     /** Arabic font in the app (Theme.FONT_NAMES). */
-    /** Default 1 = Amiri, a classical Naskh close to printed Qur'ans. */
-    public int arabicFont() { return sp.getInt("arabic_font", 1); }
-    public void setArabicFont(int i) { sp.edit().putInt("arabic_font", i).apply(); }
+    /** Default 1 = Scheherazade, a classical Naskh with vowel marks close to the letters. */
+    public int arabicFont() {
+        int i = sp.getInt("arabic_font_v2", 1);
+        return (i >= 0 && i < Theme.FONT_NAMES.length) ? i : 1;
+    }
+    public void setArabicFont(int i) { sp.edit().putInt("arabic_font_v2", i).apply(); }
 
     /** Widget text colours (Theme.COLORS index, 0 = theme colours). */
     public int widgetArabicColor() { return sp.getInt("w_ar_color", 0); }
@@ -192,6 +195,10 @@ public final class Prefs {
     /** Minutes after midnight. */
     public int dailyTime() { return sp.getInt("daily_time", 7 * 60); }
     public void setDailyTime(int m) { sp.edit().putInt("daily_time", m).apply(); }
+
+    /** Flashcards: show transliteration and meaning without tapping. */
+    public boolean cardsAlwaysShow() { return sp.getBoolean("cards_always_show", false); }
+    public void setCardsAlwaysShow(boolean b) { sp.edit().putBoolean("cards_always_show", b).apply(); }
 
     public boolean introSeen() { return sp.getBoolean("intro_seen", false); }
     public void setIntroSeen() { sp.edit().putBoolean("intro_seen", true).apply(); }
