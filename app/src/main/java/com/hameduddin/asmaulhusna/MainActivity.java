@@ -331,6 +331,55 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         handleIntent(intent);
     }
 
+    // ---- Swiping between sets (right to left: swipe towards the right for the next set) ----
+    private float downX, downY;
+    private boolean swiping;
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (tab != TAB_SETS || drawerOpen) return super.dispatchTouchEvent(ev);
+        switch (ev.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = ev.getX(); downY = ev.getY(); swiping = false;
+                break;
+            case MotionEvent.ACTION_MOVE: {
+                float dx = ev.getX() - downX, dy = ev.getY() - downY;
+                if (!swiping && Math.abs(dx) > ui.dp(24) && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+                    swiping = true;
+                    // Cancel the touch for the boxes underneath, so a swipe never opens a name.
+                    MotionEvent cancel = MotionEvent.obtain(ev);
+                    cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);
+                    cancel.recycle();
+                }
+                if (swiping) return true;
+                break;
+            }
+            case MotionEvent.ACTION_UP:
+                if (swiping) {
+                    swiping = false;
+                    float dx = ev.getX() - downX;
+                    if (Math.abs(dx) > ui.dp(60)) swipeSet(dx > 0);
+                    return true;
+                }
+                break;
+            case MotionEvent.ACTION_CANCEL:
+                swiping = false;
+                break;
+            default: break;
+        }
+        return super.dispatchTouchEvent(ev);
+    }
+
+    private void swipeSet(boolean forward) {
+        int n = widgetSetSize > 0 ? widgetSetSize : prefs.gridSize();
+        int start = prefs.gridSetStart(n), len = prefs.rangeLen();
+        int to = forward ? SetMath.nextSet(start, n, len) : SetMath.prevSet(start, n, len);
+        if (to < 0) return;
+        prefs.setGridStart(to);
+        showTab(TAB_SETS);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -553,7 +602,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int setNo = start / n + 1, sets = SetMath.lastSetStart(n, len) / n + 1;
         LinearLayout nav = ui.row();
         nav.setPadding(0, ui.dp(8), 0, ui.dp(6));
-        nav.addView(arrow("‹", prev >= 0, v -> { prefs.setGridStart(prev); showTab(TAB_SETS); }));
+        // Right to left: the left arrow goes forward, the right arrow goes back.
+        nav.addView(arrow("‹", next >= 0, v -> { prefs.setGridStart(next); showTab(TAB_SETS); }));
         LinearLayout mid = ui.column();
         mid.addView(ui.centered("Names " + Names.span(names[0], names[count - 1]), 15, ui.text, true));
         mid.addView(ui.centered("Set " + setNo + " of " + sets, 12, ui.sub, false));
@@ -567,7 +617,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nextLp.setMargins(ui.dp(6), 0, 0, 0);
-        nav.addView(arrow("›", next >= 0, v -> { prefs.setGridStart(next); showTab(TAB_SETS); }), nextLp);
+        nav.addView(arrow("›", prev >= 0, v -> { prefs.setGridStart(prev); showTab(TAB_SETS); }), nextLp);
         col.addView(nav);
 
         // The grid: every box the same size
@@ -592,7 +642,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
         }
 
-        TextView hint = ui.centered("Tap a name for its details", 13, ui.sub, false);
+        TextView hint = ui.centered("Tap a name for its details  ·  swipe right for the next set", 13, ui.sub, false);
         hint.setPadding(0, ui.dp(8), 0, ui.dp(8));
         col.addView(hint);
 
@@ -748,13 +798,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout setRow = ui.row();
         setRow.setPadding(0, ui.dp(12), 0, ui.dp(8));
         int nn = prefs.cardSetSize();
-        setRow.addView(arrow("‹ Set", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
-                v -> { moveSet(-1); showTab(TAB_CARDS); }));
+        setRow.addView(arrow("‹ Set", SetMath.nextSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(1); showTab(TAB_CARDS); }));
         setRow.addView(ui.centered("Set " + (prefs.cardSetStart() / n + 1) + " of " + setCount()
                         + "\n" + Names.span(firstName, lastName), 14, ui.text, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        setRow.addView(arrow("Set ›", SetMath.nextSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
-                v -> { moveSet(1); showTab(TAB_CARDS); }));
+        setRow.addView(arrow("Set ›", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(-1); showTab(TAB_CARDS); }));
         col.addView(setRow);
         boolean always = prefs.cardsAlwaysShow();
         col.addView(Pickers.choice(ui, new String[]{"Tap to reveal", "Always show meaning"}, always ? 1 : 0, i -> {
@@ -804,7 +854,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         en.setLines(2);
         en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
         card.addView(en);
-        TextView hint = ui.centered("Tap to reveal  ·  swipe for next", 14, ui.sub, false);
+        TextView hint = ui.centered("Tap to reveal  ·  swipe right for next", 14, ui.sub, false);
         hint.setPadding(0, ui.dp(8), 0, 0);
         hint.setVisibility(show ? View.INVISIBLE : View.VISIBLE);
         card.addView(hint);
@@ -820,7 +870,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 if (e1 == null) return false;
                 float dx = e2.getX() - e1.getX();
                 if (Math.abs(dx) < ui.dp(60) || Math.abs(dx) < Math.abs(e2.getY() - e1.getY())) return false;
-                moveCard(dx < 0 ? 1 : -1);
+                moveCard(dx > 0 ? 1 : -1); // right to left: swipe towards the right for the next card
                 showTab(TAB_CARDS);
                 return true;
             }
@@ -833,14 +883,14 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 12));
 
         LinearLayout ctl = ui.row();
-        ctl.addView(ui.bigButton("‹ Prev", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
+        ctl.addView(ui.bigButton("‹ Next", v -> { moveCard(1); showTab(TAB_CARDS); }), ui.weight());
         ctl.addView(ui.bigButton(order == null ? "Shuffle" : "In order", v -> {
             order = order == null ? shuffled(cardsInCurrentSet()) : null;
             prefs.setCardInSet(0);
             revealed = false;
             showTab(TAB_CARDS);
         }), ui.weight());
-        ctl.addView(ui.bigButton("Next ›", v -> { moveCard(1); showTab(TAB_CARDS); }), ui.weight());
+        ctl.addView(ui.bigButton("Back ›", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
         col.addView(ctl);
         col.addView(ui.smallButton("Open details for this name", v -> openDetail(idx)),
                 ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 8));

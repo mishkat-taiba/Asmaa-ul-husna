@@ -106,3 +106,9 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Study in sets (3 and 9): the first name of each row is on the right; a short last row fills from the right
 - [ ] Widgets of 3 and 9 read the same way; the 5-name widget and list stay top to bottom
 - [ ] Name of the day notification: no badge on the app icon; opening the app clears the notification (v1.8.2)
+
+## 3j. Right-to-left navigation (v1.9)
+- [ ] Study in sets: left arrow ‹ goes to the next set, right arrow › back; swiping right gives the next set, left goes back; a swipe never opens a name
+- [ ] Flashcards: ‹ Next and Back ›; ‹ Set goes forward; swiping right gives the next card
+- [ ] Name details: ‹ next name, › previous; swipe right for the next name
+- [ ] Widgets: ‹ next set, › previous
