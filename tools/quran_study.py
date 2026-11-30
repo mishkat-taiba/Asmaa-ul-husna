@@ -115,8 +115,9 @@ _allah = sum(1 for ws in _verbs.verses.values() for w in ws for g in w
              if g[2].get('ROOT') == 'أله' and _verbs.blem(g) == 'الله')
 _allahumma = sum(1 for ws in _verbs.verses.values() for w in ws for g in w
                  if g[2].get('ROOT') == 'أله' and _verbs.blem(g) == 'اللهم')
-names['allah'] = {'count': _allah, 'refs': ['1:1', '2:255', '20:14', '59:22', '112:1'], 'sample': True,
-                  'note': f'Counted with the Quranic Arabic Corpus. Allahumma (O Allah) appears a further {_allahumma} times. A few of the verses are shown.'}
+names['allah'] = {'count': _allah + _allahumma, 'refs': ['1:1', '2:255', '3:26', '20:14', '59:22', '112:1'], 'sample': True,
+                  'note': f'{_allah:,} as Allah and {_allahumma} as Allahumma, the Name used in calling on Him (3:26). '
+                          'Counted with the Quranic Arabic Corpus. A few of the verses are shown.'}
 
 # Record of what was counted and what was left out, for the sources document
 record = {'nouns': {}, 'verbs': {}}

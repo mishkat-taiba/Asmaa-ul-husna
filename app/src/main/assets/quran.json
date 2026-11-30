@@ -4221,16 +4221,17 @@
    }
   },
   "allah": {
-   "count": 2699,
+   "count": 2704,
    "refs": [
     "1:1",
     "2:255",
+    "3:26",
     "20:14",
     "59:22",
     "112:1"
    ],
    "sample": true,
-   "note": "Counted with the Quranic Arabic Corpus. Allahumma (O Allah) appears a further 5 times. A few of the verses are shown."
+   "note": "2,699 as Allah and 5 as Allahumma, the Name used in calling on Him (3:26). Counted with the Quranic Arabic Corpus. A few of the verses are shown."
   }
  },
  "extra": {

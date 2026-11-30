@@ -40,7 +40,7 @@ public class QuranFileTest {
                 assertTrue("bad verse reference " + r, ((String) r).matches("\\d{1,3}:\\d{1,3}"));
         }
         // Well known totals, as a guard against a broken search
-        assertEquals(2699, ((Double) ((Map<String, Object>) names.get("allah")).get("count")).intValue());
+        assertEquals(2704, ((Double) ((Map<String, Object>) names.get("allah")).get("count")).intValue());
         assertEquals(57, ((Double) ((Map<String, Object>) names.get("rahman")).get("count")).intValue());
         assertEquals(91, ((Double) ((Map<String, Object>) names.get("ghafur")).get("count")).intValue());
         assertEquals(114, ((Double) ((Map<String, Object>) names.get("rahim")).get("count")).intValue());
