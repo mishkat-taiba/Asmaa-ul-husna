@@ -1,0 +1,752 @@
+[
+{
+"key": "allah",
+"name": "Allah",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1493 (sahih)"
+},
+{
+"key": "rahman",
+"name": "Ar-Rahman",
+"exp": "al-Ghazali",
+"dua": "Qur'an 21:112"
+},
+{
+"key": "rahim",
+"name": "Ar-Raheem",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 834"
+},
+{
+"key": "malik",
+"name": "Al-Malik",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 771"
+},
+{
+"key": "quddus",
+"name": "Al-Quddus",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 487"
+},
+{
+"key": "salam",
+"name": "As-Salam",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 591"
+},
+{
+"key": "mumin",
+"name": "Al-Mu'min",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 5074 (sahih)"
+},
+{
+"key": "muhaymin",
+"name": "Al-Muhaymin",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "aziz",
+"name": "Al-'Aziz",
+"exp": "al-Ghazali",
+"dua": "Qur'an 60:5"
+},
+{
+"key": "jabbar",
+"name": "Al-Jabbar",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 873 (sahih)"
+},
+{
+"key": "mutakabbir",
+"name": "Al-Mutakabbir",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 873 (sahih)"
+},
+{
+"key": "khaliq",
+"name": "Al-Khaliq",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 771"
+},
+{
+"key": "bari",
+"name": "Al-Bari",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "musawwir",
+"name": "Al-Musawwir",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 771"
+},
+{
+"key": "ghaffar",
+"name": "Al-Ghaffar",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 834"
+},
+{
+"key": "qahhar",
+"name": "Al-Qahhar",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "wahhab",
+"name": "Al-Wahhab",
+"exp": "al-Ghazali",
+"dua": "Qur'an 3:8"
+},
+{
+"key": "razzaq",
+"name": "Ar-Razzaq",
+"exp": "al-Ghazali",
+"dua": "Qur'an 5:114"
+},
+{
+"key": "fattah",
+"name": "Al-Fattah",
+"exp": "al-Ghazali",
+"dua": "Qur'an 7:89"
+},
+{
+"key": "alim",
+"name": "Al-'Alim",
+"exp": "al-Ghazali",
+"dua": "Qur'an 2:127"
+},
+{
+"key": "qabid",
+"name": "Al-Qabid",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "basit",
+"name": "Al-Basit",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "khafid",
+"name": "Al-Khafid",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "rafi",
+"name": "Ar-Rafi'",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "muizz",
+"name": "Al-Mu'izz",
+"exp": "al-Ghazali",
+"dua": "Qur'an 3:26"
+},
+{
+"key": "mudhill",
+"name": "Al-Mudhill",
+"exp": "al-Ghazali",
+"dua": "Qur'an 3:26"
+},
+{
+"key": "sami",
+"name": "As-Sami'",
+"exp": "al-Ghazali",
+"dua": "Qur'an 2:127"
+},
+{
+"key": "basir",
+"name": "Al-Basir",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 5090 (hasan isnaad)"
+},
+{
+"key": "hakam",
+"name": "Al-Hakam",
+"exp": "al-Ghazali",
+"dua": "Qur'an 39:46"
+},
+{
+"key": "adl",
+"name": "Al-'Adl",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "latif",
+"name": "Al-Latif",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "khabir",
+"name": "Al-Khabir",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "halim",
+"name": "Al-Halim",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 6346"
+},
+{
+"key": "azim",
+"name": "Al-'Azim",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 6346"
+},
+{
+"key": "ghafur",
+"name": "Al-Ghafur",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 834"
+},
+{
+"key": "shakur",
+"name": "Ash-Shakur",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "ali",
+"name": "Al-'Ali",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 772"
+},
+{
+"key": "kabir",
+"name": "Al-Kabir",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 601"
+},
+{
+"key": "hafiz",
+"name": "Al-Hafiz",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 5074 (sahih)"
+},
+{
+"key": "muqit",
+"name": "Al-Muqit",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "hasib",
+"name": "Al-Hasib",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 4563"
+},
+{
+"key": "jalil",
+"name": "Al-Jalil",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 591"
+},
+{
+"key": "karim",
+"name": "Al-Karim",
+"exp": "al-Ghazali",
+"dua": "Jami' at-Tirmidhi 3513 (sahih)"
+},
+{
+"key": "raqib",
+"name": "Ar-Raqib",
+"exp": "al-Ghazali",
+"dua": "Qur'an 5:117"
+},
+{
+"key": "mujib",
+"name": "Al-Mujib",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "wasi",
+"name": "Al-Wasi'",
+"exp": "al-Ghazali",
+"dua": "Qur'an 40:7"
+},
+{
+"key": "hakim",
+"name": "Al-Hakim",
+"exp": "al-Ghazali",
+"dua": "Qur'an 60:5"
+},
+{
+"key": "wadud",
+"name": "Al-Wadud",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "majid",
+"name": "Al-Majid",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 3370"
+},
+{
+"key": "baith",
+"name": "Al-Ba'ith",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "shahid",
+"name": "Ash-Shahid",
+"exp": "al-Ghazali",
+"dua": "Qur'an 5:117"
+},
+{
+"key": "haqq",
+"name": "Al-Haqq",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 1120"
+},
+{
+"key": "wakil",
+"name": "Al-Wakil",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 4563"
+},
+{
+"key": "qawi",
+"name": "Al-Qawi",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "matin",
+"name": "Al-Matin",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "waliyy",
+"name": "Al-Wali",
+"exp": "al-Ghazali",
+"dua": "Qur'an 7:155"
+},
+{
+"key": "hamid",
+"name": "Al-Hamid",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 3370"
+},
+{
+"key": "muhsi",
+"name": "Al-Muhsi",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "mubdi",
+"name": "Al-Mubdi'",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "muid",
+"name": "Al-Mu'id",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "muhyi",
+"name": "Al-Muhyi",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 6312"
+},
+{
+"key": "mumit",
+"name": "Al-Mumit",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 6312"
+},
+{
+"key": "hayy",
+"name": "Al-Hayy",
+"exp": "al-Ghazali",
+"dua": "Jami' at-Tirmidhi 3524 (hasan)"
+},
+{
+"key": "qayyum",
+"name": "Al-Qayyum",
+"exp": "al-Ghazali",
+"dua": "Jami' at-Tirmidhi 3524 (hasan)"
+},
+{
+"key": "wajid",
+"name": "Al-Wajid",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "maajid",
+"name": "Al-Maajid",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 3370"
+},
+{
+"key": "wahid",
+"name": "Al-Wahid",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 844"
+},
+{
+"key": "ahad",
+"name": "Al-Ahad",
+"exp": "To be added",
+"dua": "Sunan Abi Dawud 1493 (sahih)"
+},
+{
+"key": "samad",
+"name": "As-Samad",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1493 (sahih)"
+},
+{
+"key": "qadir",
+"name": "Al-Qadir",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 844"
+},
+{
+"key": "muqtadir",
+"name": "Al-Muqtadir",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 844"
+},
+{
+"key": "muqaddim",
+"name": "Al-Muqaddim",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 1120"
+},
+{
+"key": "muakhkhir",
+"name": "Al-Mu'akhkhir",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 1120"
+},
+{
+"key": "awwal",
+"name": "Al-Awwal",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 2713"
+},
+{
+"key": "akhir",
+"name": "Al-Akhir",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 2713"
+},
+{
+"key": "zahir",
+"name": "Az-Zahir",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 2713"
+},
+{
+"key": "batin",
+"name": "Al-Batin",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 2713"
+},
+{
+"key": "waali",
+"name": "Al-Waali",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1425 (sahih)"
+},
+{
+"key": "mutaali",
+"name": "Al-Muta'ali",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1425 (sahih)"
+},
+{
+"key": "barr",
+"name": "Al-Barr",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "tawwab",
+"name": "At-Tawwab",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1516 (sahih)"
+},
+{
+"key": "muntaqim",
+"name": "Al-Muntaqim",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "afuww",
+"name": "Al-'Afuww",
+"exp": "al-Ghazali",
+"dua": "Jami' at-Tirmidhi 3513 (sahih)"
+},
+{
+"key": "rauf",
+"name": "Ar-Ra'uf",
+"exp": "al-Ghazali",
+"dua": "Qur'an 59:10"
+},
+{
+"key": "malikmulk",
+"name": "Malik al-Mulk",
+"exp": "al-Ghazali",
+"dua": "Qur'an 3:26"
+},
+{
+"key": "dhuljalal",
+"name": "Dhu al-Jalal wa-l-Ikram",
+"exp": "al-Ghazali",
+"dua": "Sahih Muslim 591"
+},
+{
+"key": "muqsit",
+"name": "Al-Muqsit",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "jami",
+"name": "Al-Jami'",
+"exp": "al-Ghazali",
+"dua": "Qur'an 3:9"
+},
+{
+"key": "ghani",
+"name": "Al-Ghani",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1173 (hasan)"
+},
+{
+"key": "mughni",
+"name": "Al-Mughni",
+"exp": "al-Ghazali",
+"dua": "Jami' at-Tirmidhi 3563 (hasan)"
+},
+{
+"key": "mani",
+"name": "Al-Mani'",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 844"
+},
+{
+"key": "darr",
+"name": "Ad-Darr",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "nafi",
+"name": "An-Nafi'",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "nur",
+"name": "An-Nur",
+"exp": "al-Ghazali",
+"dua": "Sahih al-Bukhari 1120"
+},
+{
+"key": "hadi",
+"name": "Al-Hadi",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1425 (sahih)"
+},
+{
+"key": "badi",
+"name": "Al-Badi'",
+"exp": "al-Ghazali",
+"dua": "Sunan Abi Dawud 1495 (sahih)"
+},
+{
+"key": "baqi",
+"name": "Al-Baqi",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "warith",
+"name": "Al-Warith",
+"exp": "al-Ghazali",
+"dua": "Qur'an 21:89"
+},
+{
+"key": "rashid",
+"name": "Ar-Rashid",
+"exp": "al-Ghazali",
+"dua": "Qur'an 18:10"
+},
+{
+"key": "sabur",
+"name": "As-Sabur",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "jamil",
+"name": "Al-Jamil",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "qahir",
+"name": "Al-Qahir",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "qarib",
+"name": "Al-Qarib",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "rashid2",
+"name": "Ar-Raashid",
+"exp": "To be added",
+"dua": "Qur'an 18:10"
+},
+{
+"key": "baarr",
+"name": "Al-Baarr",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "rabb",
+"name": "Ar-Rabb",
+"exp": "To be added",
+"dua": "Qur'an 2:201"
+},
+{
+"key": "mubin",
+"name": "Al-Mubin",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "burhan",
+"name": "Al-Burhan",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "shadid",
+"name": "Ash-Shadid",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "waqi",
+"name": "Al-Waqi",
+"exp": "To be added",
+"dua": "Qur'an 2:201"
+},
+{
+"key": "dhulquwwa",
+"name": "Dhu al-Quwwah",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "qaim",
+"name": "Al-Qa'im",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "daim",
+"name": "Ad-Da'im",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "hafiz2",
+"name": "Al-Haafiz",
+"exp": "To be added",
+"dua": "Sunan Abi Dawud 5074 (sahih)"
+},
+{
+"key": "fatir",
+"name": "Al-Fatir",
+"exp": "To be added",
+"dua": "Qur'an 12:101"
+},
+{
+"key": "sami2",
+"name": "As-Saami'",
+"exp": "To be added",
+"dua": "Qur'an 2:127"
+},
+{
+"key": "muti",
+"name": "Al-Mu'ti",
+"exp": "To be added",
+"dua": "Sahih al-Bukhari 844"
+},
+{
+"key": "kafi",
+"name": "Al-Kafi",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "abad",
+"name": "Al-Abad",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "aalim",
+"name": "Al-'Aalim",
+"exp": "To be added",
+"dua": "Qur'an 39:46"
+},
+{
+"key": "sadiq",
+"name": "As-Sadiq",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "munir",
+"name": "Al-Munir",
+"exp": "To be added",
+"dua": "To be added"
+},
+{
+"key": "tamm",
+"name": "At-Tamm",
+"exp": "To be added",
+"dua": "Qur'an 66:8"
+},
+{
+"key": "qadim",
+"name": "Al-Qadim",
+"exp": "al-Ghazali",
+"dua": "To be added"
+},
+{
+"key": "witr",
+"name": "Al-Witr",
+"exp": "To be added",
+"dua": "To be added"
+}
+]

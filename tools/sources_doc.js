@@ -5,6 +5,7 @@ const {
 } = require('docx');
 
 const D = JSON.parse(fs.readFileSync(__dirname + '/data.json', 'utf8'));
+const DU = JSON.parse(fs.readFileSync(__dirname + '/duas.json', 'utf8'));
 const FONT = 'Arial', AR = 'Arial';
 const W = 9360; // content width in DXA (US Letter, 1 inch margins)
 
@@ -38,7 +39,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.6 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.7 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
@@ -47,7 +48,7 @@ children.push(bullet(['English translation shown when a verse is opened: Marmadu
 children.push(h2('1.2 Word analysis of the Qur\'an'));
 children.push(bullet(['Quranic Arabic Corpus morphology, from corpus.quran.com (Kais Dukes, University of Leeds), as published in the file quran-morphology.txt at github.com/mustafa0x/quran-morphology, licence GNU GPL. Gives the root, verb form, person and voice of every word. Used for the verb counts.']));
 children.push(h2('1.3 Hadith'));
-children.push(p('References checked on sunnah.com (English and Arabic text, numbering as on that site):'));
+children.push(p('References checked on sunnah.com (English and Arabic text, numbering as on that site). The Arabic of every hadith du\'a in the app was cut directly from the hadith text in github.com/fawazahmed0/hadith-api (al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi; numbering as on sunnah.com; gradings for Abu Dawud and al-Tirmidhi as given there from al-Albani). The Arabic of every Qur\'an du\'a was cut directly from the quran-json text (1.1).'));
 [
   ['Jami\' at-Tirmidhi 3507', 'the list of names narrated by al-Walid ibn Muslim; graded weak; al-Tirmidhi called it gharib'],
   ['Sunan Ibn Majah 3861', 'the second list of names; 102 entries, ar-Rahim and as-Samad repeated, so 100 different names; graded weak'],
@@ -72,7 +73,8 @@ children.push(p('Summarised in the app on the page "About the lists". These were
 children.push(h2('1.5 Explanations of the names and du\'as'));
 children.push(bullet([{ text: 'al-Ghazali, al-Maqsad al-Asna fi Sharh Ma\'ani Asma\' Allah al-Husna', bold: true }, ', Arabic text edited by Bassam \'Abd al-Wahhab al-Jabi (al-Jaffan wa al-Jabi, Cyprus, 1987), from the OpenITI corpus (github.com/OpenITI/0525AH). The explanations in the app are short summaries in our own words. Al-Ghazali\'s section on the believer\'s share of each Name is summarised once, in the introduction (Part 1, chapter 4), not on each name.']));
 children.push(bullet([{ text: 'al-Qurtubi, al-Asna fi Sharh Asma\' Allah al-Husna', bold: true }, ', from the OpenITI corpus (github.com/OpenITI/0675AH). Used for the introduction page on calling on Allah by His Names (the occasion of revelation of 7:180 and the views of al-Ash\'ari, al-Baqillani and al-Khattabi).']));
-children.push(bullet('Du\'as: only from the Qur\'an or hadith, each checked on sunnah.com with its grading. No du\'a is composed. Where none was found the app says "To be added". So far: al-Muhaymin.'));
+children.push(bullet('The explanation of every name that al-Ghazali treats is based on him. The names he does not treat (al-Ahad and most names found only in the Ibn Majah list) are marked "To be added". Al-Qurtubi\'s text was not used for them, because the digital copy has many scanning errors. Two names outside al-Ghazali\'s list are explained from his own words elsewhere in the book: al-Qadim (from his section on al-Baqi) and al-Kafi (from al-Hasib). Al-Jamil is from his section on al-Jalil.'));
+children.push(bullet('Du\'as: only from the Qur\'an or hadith. No du\'a is composed. A du\'a is given for a name when it contains that Name, or a word from its root, said of Allah. Where none was found the app says "To be added". Annex E lists the source for each name.'));
 children.push(h2('1.6 Fonts'));
 children.push(bullet('Scheherazade New (shown in the app as "Naskh"): SIL Global. Noto Naskh Arabic Bold (the logo) and Noto Nastaliq Urdu: The Noto Project Authors, github.com/notofonts. Reem Kufi: github.com/aliftype/reem-kufi. All under the SIL Open Font License 1.1.'));
 children.push(h2('1.7 Tools that produced the data'));
@@ -138,6 +140,22 @@ children.push(table([3200, 900, 5260], ['Pair', 'Times', 'Verses'],
 children.push(h1('Annex D. Descriptions'));
 children.push(table([3200, 900, 5260], ['Description', 'Times', 'Verses'],
   D.desc.map(d => [d.translit, d.count, d.refs.join(', ')])));
+
+children.push(new Paragraph({ children: [new PageBreak()] }));
+children.push(h1('Annex E. Explanations and du\'as'));
+children.push(small('Explanation: al-Ghazali means the explanation is based on al-Maqsad al-Asna. Du\'a: the source of the du\'a shown on the name\'s page.'));
+children.push(table([3000, 1900, 4460], ['Name', 'Explanation', 'Du\'a'], DU.map(r => [r.name, r.exp, r.dua])));
+children.push(h2('Du\'as to be added'));
+children.push(p(DU.filter(r => r.dua === 'To be added').map(r => r.name).join(', ') + '.'));
+children.push(h2('Explanations to be added'));
+children.push(p(DU.filter(r => r.exp === 'To be added').map(r => r.name).join(', ') + '.'));
+children.push(h2('Considered and not used'));
+[
+  ['al-\'Adl', 'the du\'a "\'adlun fiyya qada\'uk" (Musnad Ahmad, from Ibn Mas\'ud). Not in the hadith files used, so its text could not be checked.'],
+  ['al-Bari\'', 'no du\'a found with this Name or its root said of Allah.'],
+  ['al-Qa\'im', 'Jami\' at-Tirmidhi 3524 uses al-Qayyum, a different Name from the same root, so it is shown under al-Qayyum only.'],
+  ['al-Qurtubi, al-Asna', 'not used for explanations because of scanning errors in the digital text.'],
+].forEach(([a, b]) => children.push(bullet([{ text: a, bold: true }, ': ' + b])));
 
 const doc = new Document({
   creator: 'Asma ul Husna app', title: 'Sources and method',

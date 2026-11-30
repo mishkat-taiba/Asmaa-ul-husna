@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -412,821 +412,1226 @@
     {
       "key": "mutakabbir",
       "name": "Al-Mutakabbir",
-      "explanation": "",
+      "explanation": "Al-Mutakabbir, the Supremely Great, is the One who sees all else as small beside His own Essence, and sees greatness and grandeur as belonging to Himself alone. Al-Ghazali explains that pride is true only when what it sees is true. For a creature it is false and blameworthy. In Allah alone it is the plain truth.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "سُبْحَانَ ذِي الْجَبَرُوتِ وَالْمَلَكُوتِ وَالْكِبْرِيَاءِ وَالْعَظَمَةِ",
+        "translation": "Glory be to the Owner of might, dominion, grandeur and majesty.",
+        "note": "Said by the Prophet (peace be upon him) in bowing and prostration.",
+        "reference": "Sunan Abi Dawud 873 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "khaliq",
       "name": "Al-Khaliq",
-      "explanation": "",
+      "explanation": "Al-Khaliq, the Creator, is the One who determines things. Al-Ghazali explains that anything brought from nothing into being needs three things: first a measure that determines it, then its bringing into being, then its shaping. Al-Khaliq is Allah as the One who sets the measure of all things before they exist.",
       "source": "Qur'an 59:24 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ تَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
+        "translation": "My face prostrates to the One who created it and shaped it, and brought forth its hearing and sight. Blessed is Allah, the best of creators.",
+        "note": "Said by the Prophet (peace be upon him) in prostration.",
+        "reference": "Sahih Muslim 771"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "bari",
       "name": "Al-Bari",
-      "explanation": "",
+      "explanation": "Al-Bari', the Maker, is the One who brings things into being from nothing, exactly as He determined them. In al-Ghazali's order of creation it is the second step: after the measure is set, al-Bari' brings it into existence.",
       "source": "Qur'an 59:24 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "musawwir",
       "name": "Al-Musawwir",
-      "explanation": "",
+      "explanation": "Al-Musawwir, the Fashioner, is the One who gives each created thing its form and arranges those forms in the best order. In al-Ghazali's order of creation it is the third step: after a thing is measured and brought into being, it is shaped.",
       "source": "Qur'an 59:24 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ تَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
+        "translation": "My face prostrates to the One who created it and shaped it, and brought forth its hearing and sight. Blessed is Allah, the best of creators.",
+        "note": "Said by the Prophet (peace be upon him) in prostration.",
+        "reference": "Sahih Muslim 771"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "ghaffar",
       "name": "Al-Ghaffar",
-      "explanation": "",
+      "explanation": "Al-Ghaffar, the Ever-Forgiving, is the One who shows what is beautiful and covers what is ugly. Al-Ghazali notes that ghafr means to cover. Allah covers sins in this world and passes over their punishment in the next. He does this again and again, which the form ghaffar conveys.",
       "source": "Qur'an 38:66 (Sad)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+        "translation": "O Allah, I have wronged myself greatly, and none forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful.",
+        "note": "Taught by the Prophet (peace be upon him) to Abu Bakr for his prayer.",
+        "reference": "Sahih al-Bukhari 834"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qahhar",
       "name": "Al-Qahhar",
-      "explanation": "",
+      "explanation": "Al-Qahhar, the Subduer, is the One who breaks the backs of the tyrants among His enemies, subduing them by death and humiliation. Al-Ghazali adds that, in truth, nothing exists that is not subject to His power and helpless in His grasp.",
       "source": "Qur'an 13:16 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wahhab",
       "name": "Al-Wahhab",
-      "explanation": "",
+      "explanation": "Al-Wahhab, the Bestower, is the One who gives freely, with no return and no purpose of His own. Al-Ghazali explains that a gift is true only when it seeks nothing back, not even praise or love. Anyone who gives for a gain, now or later, is trading. True giving of this kind belongs to Allah alone, who gives every needy one what he needs.",
       "source": "Qur'an 3:8 (Ali 'Imran)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ",
+        "translation": "Our Lord, do not let our hearts swerve after You have guided us, and grant us mercy from Yourself. You are the Bestower.",
+        "note": "",
+        "reference": "Qur'an 3:8"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "razzaq",
       "name": "Ar-Razzaq",
-      "explanation": "",
+      "explanation": "Ar-Razzaq, the Provider, is the One who created both provision and those who receive it, brings it to them, and creates the means to enjoy it. Al-Ghazali divides provision in two: outward provision of food for the body, and inward provision of knowledge for the heart. The second is the nobler, since its fruit is eternal life.",
       "source": "Qur'an 51:58 (Adh-Dhariyat)",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ رَبَّنَآ أَنزِلۡ عَلَيۡنَا مَآئِدَةٗ مِّنَ ٱلسَّمَآءِ تَكُونُ لَنَا عِيدٗا لِّأَوَّلِنَا وَءَاخِرِنَا وَءَايَةٗ مِّنكَۖ وَٱرۡزُقۡنَا وَأَنتَ خَيۡرُ ٱلرَّـٰزِقِينَ",
+        "translation": "O Allah, our Lord, send down to us a table spread from heaven, to be a festival for the first and last of us and a sign from You, and provide for us. You are the best of providers.",
+        "note": "The du'a of 'Isa (peace be upon him).",
+        "reference": "Qur'an 5:114"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "fattah",
       "name": "Al-Fattah",
-      "explanation": "",
+      "explanation": "Al-Fattah, the Opener, is the One by whose care every closed thing opens, and by whose guidance every difficulty becomes clear. Al-Ghazali notes that He sometimes opens kingdoms for His prophets, and sometimes lifts the veil from the hearts of His friends and opens to them the doors of the unseen.",
       "source": "Qur'an 34:26 (Saba)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا ٱفۡتَحۡ بَيۡنَنَا وَبَيۡنَ قَوۡمِنَا بِٱلۡحَقِّ وَأَنتَ خَيۡرُ ٱلۡفَٰتِحِينَ",
+        "translation": "Our Lord, judge between us and our people in truth. You are the best of judges.",
+        "note": "The du'a of Shu'ayb (peace be upon him).",
+        "reference": "Qur'an 7:89"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "alim",
       "name": "Al-'Alim",
-      "explanation": "",
+      "explanation": "Al-'Alim, the All-Knowing, is the One whose knowledge encompasses everything, outward and inward, small and great, first and last. Al-Ghazali explains that His knowledge is perfect in three ways: it has no limit, it is as clear as knowledge can be, and it is not taken from things. Rather, things come from it.",
       "source": "Qur'an 2:32 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ",
+        "translation": "Our Lord, accept from us. You are the All-Hearing, the All-Knowing.",
+        "note": "The du'a of Ibrahim and Isma'il as they raised the House.",
+        "reference": "Qur'an 2:127"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qabid",
       "name": "Al-Qabid",
-      "explanation": "",
+      "explanation": "Al-Qabid, the Withholder, is the One who takes souls from bodies at death and withholds provision as He wills. Al-Ghazali notes that He also contracts hearts, by showing them His majesty and transcendence. Al-Qabid and al-Basit are named together, since each completes the other.",
       "source": "Qur'an 2:245 (Al-Baqarah)\nIn the Qur'an as an action.\nSunan Abi Dawud 3451: \"Allah is the One who sets prices, the Withholder (al-Qabid), the Extender (al-Basit), the Provider.\"",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "basit",
       "name": "Al-Basit",
-      "explanation": "",
+      "explanation": "Al-Basit, the Extender, is the One who releases souls into bodies in life and spreads provision as He wills. Al-Ghazali notes that He also expands hearts, by drawing near to them with His kindness and beauty. Al-Basit and al-Qabid are named together, since each completes the other.",
       "source": "Qur'an 2:245 (Al-Baqarah)\nIn the Qur'an as an action.\nSunan Abi Dawud 3451 (with al-Qabid).",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "khafid",
       "name": "Al-Khafid",
-      "explanation": "",
+      "explanation": "Al-Khafid, the Abaser, is the One who lowers the disbelievers through misery and lowers His enemies by keeping them far from Him. Al-Ghazali explains that whoever confines his sight to the senses and his aims to the appetites he shares with animals has been brought down to the lowest of the low. Only Allah does this.",
       "source": "Not found in the Qur'an as a name.\nSahih Muslim 179: \"He lowers the scale and lifts it.\" Also listed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "rafi",
       "name": "Ar-Rafi'",
-      "explanation": "",
+      "explanation": "Ar-Rafi', the Exalter, is the One who raises the believers through happiness and raises His friends by bringing them near. Al-Ghazali explains that whoever lifts his sight above the senses and his will above base desires has been raised to the horizon of the angels. Only Allah does this.",
       "source": "Qur'an 6:83 (Al-An'am)\nIn the Qur'an as an action: \"We raise in degrees whom We will.\"\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muizz",
       "name": "Al-Mu'izz",
-      "explanation": "",
+      "explanation": "Al-Mu'izz, the Giver of Honour, is the One who gives kingship to whom He wills. Al-Ghazali explains that true kingship is freedom from the humiliation of need, the grip of desire and the stain of ignorance. Whoever Allah frees from these, granting him contentment and mastery over himself, He has honoured in this world, and He will honour him in the next by bringing him near.",
       "source": "Qur'an 3:26 (Ali 'Imran)\nIn the Qur'an as an action.",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ مَٰلِكَ ٱلۡمُلۡكِ تُؤۡتِي ٱلۡمُلۡكَ مَن تَشَآءُ وَتَنزِعُ ٱلۡمُلۡكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلۡخَيۡرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ",
+        "translation": "O Allah, Owner of all sovereignty. You give sovereignty to whom You will and take it from whom You will. You honour whom You will and humble whom You will. In Your hand is all good. You have power over all things.",
+        "note": "",
+        "reference": "Qur'an 3:26"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mudhill",
       "name": "Al-Mudhill",
-      "explanation": "",
+      "explanation": "Al-Mudhill, the Humiliator, is the One who takes kingship from whom He wills. Al-Ghazali explains that whoever Allah leaves in need of creation, ruled by his desires and veiled by ignorance, He has humbled, even if he holds great worldly power.",
       "source": "Qur'an 3:26 (Ali 'Imran)\nIn the Qur'an as an action.",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ مَٰلِكَ ٱلۡمُلۡكِ تُؤۡتِي ٱلۡمُلۡكَ مَن تَشَآءُ وَتَنزِعُ ٱلۡمُلۡكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلۡخَيۡرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ",
+        "translation": "O Allah, Owner of all sovereignty. You give sovereignty to whom You will and take it from whom You will. You honour whom You will and humble whom You will. In Your hand is all good. You have power over all things.",
+        "note": "",
+        "reference": "Qur'an 3:26"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "sami",
       "name": "As-Sami'",
-      "explanation": "",
+      "explanation": "As-Sami', the All-Hearing, is the One from whom no sound escapes, however hidden. He hears the secret and the whisper, and what is finer still: the step of a black ant on a hard rock in a dark night. Al-Ghazali stresses that He hears without ears or organs, and His hearing is free from any change. He hears the praise of those who praise Him and rewards them, and the du'a of those who call on Him and answers them.",
       "source": "Qur'an 17:1 (Al-Isra)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ",
+        "translation": "Our Lord, accept from us. You are the All-Hearing, the All-Knowing.",
+        "note": "The du'a of Ibrahim and Isma'il as they raised the House.",
+        "reference": "Qur'an 2:127"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "basir",
       "name": "Al-Basir",
-      "explanation": "",
+      "explanation": "Al-Basir, the All-Seeing, is the One who witnesses and sees everything, even what lies beneath the earth. Al-Ghazali explains that His sight is not through eyes and eyelids, nor by images forming within Him. It is the attribute through which everything seen is fully disclosed to Him, more clearly than anything we understand by sight.",
       "source": "Qur'an 17:1 (Al-Isra)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي",
+        "translation": "O Allah, grant me well-being in my body. O Allah, grant me well-being in my hearing. O Allah, grant me well-being in my sight.",
+        "note": "From the Prophet's morning and evening du'a.",
+        "reference": "Sunan Abi Dawud 5090 (hasan isnaad)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hakam",
       "name": "Al-Hakam",
-      "explanation": "",
+      "explanation": "Al-Hakam, the Judge, is the One whose judgement none can turn back and whose decree none can overturn. Al-Ghazali explains that among His judgements is that a person has only what he strives for, and that the righteous are in bliss and the wicked in Hellfire. He has made righteousness and wickedness causes that lead to happiness and misery, as medicines and poisons lead to health and harm.",
       "source": "Qur'an 6:114 (Al-An'am)\nSunan Abi Dawud 4955: \"Allah is al-Hakam, and to Him belongs judgement.\"",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ عَٰلِمَ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ أَنتَ تَحۡكُمُ بَيۡنَ عِبَادِكَ فِي مَا كَانُواْ فِيهِ يَخۡتَلِفُونَ",
+        "translation": "O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, You will judge between Your servants in what they used to differ over.",
+        "note": "",
+        "reference": "Qur'an 39:46"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "adl",
       "name": "Al-'Adl",
-      "explanation": "",
+      "explanation": "Al-'Adl, the Just, is the One from whom only justice comes, the opposite of tyranny and wrong. Al-Ghazali explains that one only knows the Just by knowing His acts. Whoever looks at creation, from the heavens to the depths of the earth, finds no flaw and no imbalance, and every thing set in its proper place.",
       "source": "Qur'an 6:115 (Al-An'am)\nThe Qur'an describes His word as complete \"in truth and justice\".\nListed in Jami' at-Tirmidhi 3507.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "latif",
       "name": "Al-Latif",
-      "explanation": "",
+      "explanation": "Al-Latif, the Subtle and Kind, is the One who knows the finest and most hidden details of what is good for His creation, and then brings it to them gently, not harshly. Al-Ghazali explains that the name is complete only when subtle knowledge and gentle action come together, and they come together perfectly only in Allah.",
       "source": "Qur'an 6:103 (Al-An'am)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "khabir",
       "name": "Al-Khabir",
-      "explanation": "",
+      "explanation": "Al-Khabir, the All-Aware, is the One from whom no inner matter is hidden. Nothing moves or rests in the seen and unseen worlds, and no soul is troubled or at peace, without His knowing it. Al-Ghazali explains that it means the All-Knowing, but knowledge of hidden, inward things is called khibra.",
       "source": "Qur'an 6:103 (Al-An'am)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "halim",
       "name": "Al-Halim",
-      "explanation": "",
+      "explanation": "Al-Halim, the Forbearing, is the One who sees the disobedience of the disobedient and the breaking of His command, yet anger does not move Him to hasten punishment, though He has complete power. Al-Ghazali cites the verse: 'If Allah were to take people to task for their wrongdoing, He would not leave a single creature on the earth' (16:61).",
       "source": "Qur'an 2:225 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+        "translation": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth, and Lord of the noble Throne.",
+        "note": "Said by the Prophet (peace be upon him) in times of distress.",
+        "reference": "Sahih al-Bukhari 6346"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "azim",
       "name": "Al-'Azim",
-      "explanation": "",
+      "explanation": "Al-'Azim, the Magnificent, is the One whose greatness the mind cannot encompass. Al-Ghazali explains that the word first meant size: some large things the eye can take in, and others, like the earth and sky, it cannot. In the same way, Allah is the One whose true nature no mind can grasp. He alone is magnificent in the absolute sense.",
       "source": "Qur'an 2:255 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+        "translation": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth, and Lord of the noble Throne.",
+        "note": "Said by the Prophet (peace be upon him) in times of distress.",
+        "reference": "Sahih al-Bukhari 6346"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "ghafur",
       "name": "Al-Ghafur",
-      "explanation": "",
+      "explanation": "Al-Ghafur, the Forgiving, has the meaning of al-Ghaffar, with a different emphasis. Al-Ghazali explains that al-Ghaffar stresses forgiveness repeated again and again, while al-Ghafur stresses forgiveness that is complete, perfect and all-embracing, reaching the highest degree.",
       "source": "Qur'an 10:107 (Yunus)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+        "translation": "O Allah, I have wronged myself greatly, and none forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful.",
+        "note": "Taught by the Prophet (peace be upon him) to Abu Bakr for his prayer.",
+        "reference": "Sahih al-Bukhari 834"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "shakur",
       "name": "Ash-Shakur",
-      "explanation": "",
+      "explanation": "Ash-Shakur, the Appreciative, is the One who rewards small acts of obedience with great ranks, and gives endless bliss in the Hereafter for deeds done over a few days. Al-Ghazali explains that whoever repays a good deed many times over is said to show it gratitude. Since Allah's increase in reward has no limit, He alone is ash-Shakur in the full sense.",
       "source": "Qur'an 35:30 (Fatir)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "ali",
       "name": "Al-'Ali",
-      "explanation": "",
+      "explanation": "Al-'Ali, the Most High, is the One above whose rank there is no rank, and all ranks are beneath Him. Al-Ghazali explains that height can be of place or of rank. The height meant here is of rank and perfection. Allah is above everything that exists, since all else takes its existence from Him.",
       "source": "Qur'an 2:255 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "سُبْحَانَ رَبِّيَ الأَعْلَى",
+        "translation": "Glory be to my Lord, the Most High.",
+        "note": "Said by the Prophet (peace be upon him) in prostration.",
+        "reference": "Sahih Muslim 772"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "kabir",
       "name": "Al-Kabir",
-      "explanation": "",
+      "explanation": "Al-Kabir, the Great, is the One with grandeur, which al-Ghazali explains as perfection of Essence, meaning perfection of existence. This has two parts: existence without beginning or end, and existence from which all other existence comes. Both are found fully in Allah alone.",
       "source": "Qur'an 22:62 (Al-Hajj)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً",
+        "translation": "Allah is the Greatest, greatly. Much praise be to Allah. Glory be to Allah, morning and evening.",
+        "note": "The Prophet (peace be upon him) said the gates of heaven were opened for these words.",
+        "reference": "Sahih Muslim 601"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hafiz",
       "name": "Al-Hafiz",
-      "explanation": "",
+      "explanation": "Al-Hafiz, the Preserver, is the One who preserves in two ways. Al-Ghazali explains that He keeps all things in existence, the heavens and earth and all they contain. He also protects things from what opposes them, holding apart the contraries of the world, such as heat and cold, so that one does not destroy the other.",
       "source": "Qur'an 11:57 (Hud)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+        "translation": "O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me. I seek refuge in Your greatness from being taken unawares from beneath me.",
+        "note": "From the Prophet's morning and evening du'a.",
+        "reference": "Sunan Abi Dawud 5074 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muqit",
       "name": "Al-Muqit",
-      "explanation": "",
+      "explanation": "Al-Muqit, the Nourisher, is the Creator of sustenance and the One who brings it to bodies as food and to hearts as knowledge. Al-Ghazali notes a second meaning: the One who has power over all things, by knowledge and power, as in the verse 'Allah has power over all things' (4:85).",
       "source": "Qur'an 4:85 (An-Nisa)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hasib",
       "name": "Al-Hasib",
-      "explanation": "",
+      "explanation": "Al-Hasib, the Sufficient, is the One who suffices for everyone who turns to Him. Al-Ghazali explains that a thing needs sufficiency for its existence, its continuance and its completion. Nothing besides Allah alone suffices for anything in this way. He alone suffices for all things.",
       "source": "Qur'an 4:6 (An-Nisa)",
-      "dua": "",
+      "dua": {
+        "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+        "translation": "Allah is sufficient for us, and He is the best Disposer of affairs.",
+        "note": "Said by Ibrahim when thrown into the fire, and by the Prophet (peace be upon him) when told the people had gathered against him.",
+        "reference": "Sahih al-Bukhari 4563"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "jalil",
       "name": "Al-Jalil",
-      "explanation": "",
+      "explanation": "Al-Jalil, the Majestic, is the One described by every attribute of majesty: might, kingship, holiness, knowledge, independence, power and the rest. Al-Ghazali explains that al-Kabir refers to perfection of Essence, al-Jalil to perfection of attributes, and al-'Azim to both together.",
       "source": "Qur'an 55:27 (Ar-Rahman)\nThe Qur'an speaks of \"the Owner of Majesty (al-Jalal)\".\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ",
+        "translation": "O Allah, You are Peace, and from You comes peace. Blessed are You, Owner of majesty and honour.",
+        "note": "Said by the Prophet (peace be upon him) after finishing each prayer.",
+        "reference": "Sahih Muslim 591"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "karim",
       "name": "Al-Karim",
-      "explanation": "",
+      "explanation": "Al-Karim, the Generous, is the One who pardons when He has power, keeps His promise, and gives beyond every hope without caring how much or to whom. Al-Ghazali adds that He is displeased when need is taken to another, does not abandon whoever seeks refuge in Him, and makes intermediaries unnecessary. Whoever has all of this without effort is the truly Generous, and that is Allah alone.",
       "source": "Qur'an 82:6 (Al-Infitar)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        "translation": "O Allah, You are Pardoning and Generous, You love to pardon, so pardon me.",
+        "note": "Taught by the Prophet (peace be upon him) to 'A'isha for Laylat al-Qadr.",
+        "reference": "Jami' at-Tirmidhi 3513 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "raqib",
       "name": "Ar-Raqib",
-      "explanation": "",
+      "explanation": "Ar-Raqib, the Watchful, is the One who knows and preserves. Al-Ghazali explains that one is called raqib when he watches over a thing so constantly that he never neglects it, so that anyone barred from it would not dare approach if he knew. Allah's watch over His creation is constant and never lapses.",
       "source": "Qur'an 4:1 (An-Nisa)",
-      "dua": "",
+      "dua": {
+        "arabic": "فَلَمَّا تَوَفَّيۡتَنِي كُنتَ أَنتَ ٱلرَّقِيبَ عَلَيۡهِمۡۚ وَأَنتَ عَلَىٰ كُلِّ شَيۡءٖ شَهِيدٌ",
+        "translation": "When You took me up, You were the Watcher over them, and You are Witness over all things.",
+        "note": "'Isa (peace be upon him) speaking to Allah.",
+        "reference": "Qur'an 5:117"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mujib",
       "name": "Al-Mujib",
-      "explanation": "",
+      "explanation": "Al-Mujib, the Responsive, is the One who meets the requests of those who ask, answers the du'as of those who call, and suffices those in need. Al-Ghazali adds that He gives before He is called and favours before He is asked, since He has always known every need and prepared its means.",
       "source": "Qur'an 11:61 (Hud)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wasi",
       "name": "Al-Wasi'",
-      "explanation": "",
+      "explanation": "Al-Wasi', the All-Encompassing, is the One whose vastness has no limit. Al-Ghazali explains that vastness can refer to knowledge or to generosity. If one looks to His knowledge, the ocean of what He knows has no shore. If one looks to His generosity, His bounty has no end.",
       "source": "Qur'an 2:115 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا وَسِعۡتَ كُلَّ شَيۡءٖ رَّحۡمَةٗ وَعِلۡمٗا فَٱغۡفِرۡ لِلَّذِينَ تَابُواْ وَٱتَّبَعُواْ سَبِيلَكَ وَقِهِمۡ عَذَابَ ٱلۡجَحِيمِ",
+        "translation": "Our Lord, You encompass all things in mercy and knowledge, so forgive those who repent and follow Your way, and protect them from the punishment of Hellfire.",
+        "note": "The du'a of the angels who bear the Throne.",
+        "reference": "Qur'an 40:7"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hakim",
       "name": "Al-Hakim",
-      "explanation": "",
+      "explanation": "Al-Hakim, the Wise, is the One with wisdom, which al-Ghazali explains as knowing the most excellent things with the most excellent knowledge. The most excellent thing is Allah Himself, and the most excellent knowledge is eternal, unchanging knowledge. Only Allah knows Himself fully. The name also refers to the precision and fitness of all He does.",
       "source": "Qur'an 2:32 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا لَا تَجۡعَلۡنَا فِتۡنَةٗ لِّلَّذِينَ كَفَرُواْ وَٱغۡفِرۡ لَنَا رَبَّنَآۖ إِنَّكَ أَنتَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+        "translation": "Our Lord, do not make us a trial for those who disbelieve, and forgive us, our Lord. You are the Mighty, the Wise.",
+        "note": "",
+        "reference": "Qur'an 60:5"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wadud",
       "name": "Al-Wadud",
-      "explanation": "",
+      "explanation": "Al-Wadud, the Loving, is the One who wills good for all creation, is good to them and praises them. Al-Ghazali notes that it is close to ar-Rahim. Mercy, though, implies someone in need, while love does not. Allah's love begins with favour, and like His mercy it is free from any creaturely emotion.",
       "source": "Qur'an 85:14 (Al-Buruj)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "majid",
       "name": "Al-Majid",
-      "explanation": "",
+      "explanation": "Al-Majid, the Glorious, is the One noble in Essence, beautiful in His acts and abundant in His giving. Al-Ghazali explains that glory is nobility of Essence joined to excellence of deeds. The name gathers the meanings of al-Jalil, al-Wahhab and al-Karim.",
       "source": "Qur'an 11:73 (Hud)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "translation": "O Allah, send blessings on Muhammad and the family of Muhammad, as You sent blessings on Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.",
+        "note": "The salawat taught by the Prophet (peace be upon him).",
+        "reference": "Sahih al-Bukhari 3370"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "baith",
       "name": "Al-Ba'ith",
-      "explanation": "",
+      "explanation": "Al-Ba'ith, the Resurrector, is the One who gives life to creation on the Day of Rising, raises those in the graves, and brings to light what is in the breasts. Al-Ghazali notes that understanding this name depends on understanding resurrection, which is among the deepest of matters.",
       "source": "Qur'an 22:7 (Al-Hajj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "shahid",
       "name": "Ash-Shahid",
-      "explanation": "",
+      "explanation": "Ash-Shahid, the Witness, is the All-Knowing in a particular respect. Al-Ghazali explains that knowledge taken absolutely is al-'Alim, knowledge of hidden things is al-Khabir, and knowledge of what is present and visible is ash-Shahid. The name also means that He will bear witness over creation on the Day of Judgement to what He knew and saw.",
       "source": "Qur'an 4:79 (An-Nisa)",
-      "dua": "",
+      "dua": {
+        "arabic": "فَلَمَّا تَوَفَّيۡتَنِي كُنتَ أَنتَ ٱلرَّقِيبَ عَلَيۡهِمۡۚ وَأَنتَ عَلَىٰ كُلِّ شَيۡءٖ شَهِيدٌ",
+        "translation": "When You took me up, You were the Watcher over them, and You are Witness over all things.",
+        "note": "'Isa (peace be upon him) speaking to Allah.",
+        "reference": "Qur'an 5:117"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "haqq",
       "name": "Al-Haqq",
-      "explanation": "",
+      "explanation": "Al-Haqq, the Truth, is the One whose existence is necessary by His own Essence. Al-Ghazali explains that whatever is impossible in itself is absolutely false, and whatever exists by itself is absolutely true. Everything else is false in itself and true only through Him. So Allah alone is the Truth in the full sense, and all else is real only because of Him.",
       "source": "Qur'an 22:6 (Al-Hajj)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+        "translation": "O Allah, to You belongs all praise. You are the Sustainer of the heavens and the earth and all in them. To You belongs the dominion of the heavens and the earth and all in them. You are the Light of the heavens and the earth. You are the Truth. Your promise is true, the meeting with You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad is true, and the Hour is true. O Allah, to You I submit, in You I believe, on You I rely, to You I turn, by You I argue, and to You I bring judgement. So forgive me what I have done before and after, in secret and in the open. You are the One who brings forward and the One who puts back. There is no god but You.",
+        "note": "Said by the Prophet (peace be upon him) when he rose at night for prayer.",
+        "reference": "Sahih al-Bukhari 1120"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wakil",
       "name": "Al-Wakil",
-      "explanation": "",
+      "explanation": "Al-Wakil, the Trustee, is the One to whom all matters are entrusted. Al-Ghazali explains that a trustee of some matters is incomplete, and a trustee only by appointment is also incomplete. Allah alone deserves by His own Essence to have all matters entrusted to Him and all hearts rely on Him. He is the One who fully carries out what is entrusted.",
       "source": "Qur'an 3:173 (Ali 'Imran)",
-      "dua": "",
+      "dua": {
+        "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+        "translation": "Allah is sufficient for us, and He is the best Disposer of affairs.",
+        "note": "Said by Ibrahim when thrown into the fire, and by the Prophet (peace be upon him) when told the people had gathered against him.",
+        "reference": "Sahih al-Bukhari 4563"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qawi",
       "name": "Al-Qawi",
-      "explanation": "",
+      "explanation": "Al-Qawi, the Strong, is the One with complete power. Al-Ghazali explains that strength points to perfect power, and al-Matin to the intensity of that strength. Both return to the meaning of His power.",
       "source": "Qur'an 22:40 (Al-Hajj)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "matin",
       "name": "Al-Matin",
-      "explanation": "",
+      "explanation": "Al-Matin, the Firm, is the One whose strength is intense and unshakeable. Al-Ghazali explains that al-Qawi points to perfect power, and al-Matin to the great intensity of that power. Both return to the meaning of His power.",
       "source": "Qur'an 51:58 (Adh-Dhariyat)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "waliyy",
       "name": "Al-Wali",
-      "explanation": "",
+      "explanation": "Al-Waliyy, the Protecting Friend, is the One who loves and supports. Al-Ghazali explains that His support is plain to see: He subdues the enemies of the religion and supports His friends, as in 'Allah is the Protector of those who believe' (2:257).",
       "source": "Qur'an 42:28 (Ash-Shuraa)",
-      "dua": "",
+      "dua": {
+        "arabic": "أَنتَ وَلِيُّنَا فَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَاۖ وَأَنتَ خَيۡرُ ٱلۡغَٰفِرِينَ",
+        "translation": "You are our Protector, so forgive us and have mercy on us. You are the best of those who forgive.",
+        "note": "The du'a of Musa (peace be upon him).",
+        "reference": "Qur'an 7:155"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hamid",
       "name": "Al-Hamid",
-      "explanation": "",
+      "explanation": "Al-Hamid, the Praiseworthy, is the One who is praised and extolled. Al-Ghazali explains that Allah is praised by His own praise of Himself from eternity, and by the praise of His servants without end. Praise is the mention of the attributes of perfection, and all perfection is His.",
       "source": "Qur'an 35:15 (Fatir)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "translation": "O Allah, send blessings on Muhammad and the family of Muhammad, as You sent blessings on Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.",
+        "note": "The salawat taught by the Prophet (peace be upon him).",
+        "reference": "Sahih al-Bukhari 3370"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muhsi",
       "name": "Al-Muhsi",
-      "explanation": "",
+      "explanation": "Al-Muhsi, the Reckoner, is the All-Knowing in the sense of counting and encompassing all things. Al-Ghazali explains that He knows the limit, number and measure of every known thing. A servant can count some things, but most are beyond him.",
       "source": "Qur'an 72:28 (Al-Jinn)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mubdi",
       "name": "Al-Mubdi'",
-      "explanation": "",
+      "explanation": "Al-Mubdi', the Originator, is the One who brings things into being for the first time, without a prior example. Al-Ghazali explains that bringing into being is called origination when nothing like it came before, and restoration when it repeats what came before. All things began from Him and return to Him.",
       "source": "Qur'an 85:13 (Al-Buruj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muid",
       "name": "Al-Mu'id",
-      "explanation": "",
+      "explanation": "Al-Mu'id, the Restorer, is the One who brings creation back into being after it has passed away, as He will gather mankind on the Day of Judgement. Al-Ghazali explains that bringing into being is called restoration when it repeats what came before. All things began from Him and return to Him.",
       "source": "Qur'an 85:13 (Al-Buruj)\nIn the Qur'an as an action.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muhyi",
       "name": "Al-Muhyi",
-      "explanation": "",
+      "explanation": "Al-Muhyi, the Giver of Life, is the One who creates life. Al-Ghazali explains that this is a kind of bringing into being: when what He brings into being is life, His act is called giving life. None creates life but Allah.",
       "source": "Qur'an 30:50 (Ar-Rum)",
-      "dua": "",
+      "dua": {
+        "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+        "translation": "Praise be to Allah, who gave us life after He had given us death, and to Him is the rising.",
+        "note": "Said by the Prophet (peace be upon him) on waking.",
+        "reference": "Sahih al-Bukhari 6312"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mumit",
       "name": "Al-Mumit",
-      "explanation": "",
+      "explanation": "Al-Mumit, the Bringer of Death, is the One who creates death. Al-Ghazali explains that this is a kind of bringing into being: when what He brings into being is death, His act is called causing death. None creates death but Allah.",
       "source": "Qur'an 15:23 (Al-Hijr)\nIn the Qur'an as an action.",
-      "dua": "",
+      "dua": {
+        "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+        "translation": "Praise be to Allah, who gave us life after He had given us death, and to Him is the rising.",
+        "note": "Said by the Prophet (peace be upon him) on waking.",
+        "reference": "Sahih al-Bukhari 6312"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hayy",
       "name": "Al-Hayy",
-      "explanation": "",
+      "explanation": "Al-Hayy, the Ever-Living, is the One who acts and perceives. Al-Ghazali explains that the lowest level of life is to be aware of oneself. The perfect Living One is He whose perception takes in everything perceivable, and whose action reaches everything that exists. Every other living thing has life in proportion to its perception and action.",
       "source": "Qur'an 2:255 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "يَا حَىُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+        "translation": "O Living, O Self-Sustaining, by Your mercy I seek help.",
+        "note": "Said by the Prophet (peace be upon him) when something distressed him.",
+        "reference": "Jami' at-Tirmidhi 3524 (hasan)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qayyum",
       "name": "Al-Qayyum",
-      "explanation": "",
+      "explanation": "Al-Qayyum, the Self-Sustaining, is the One who exists by Himself and by whom everything else exists. Al-Ghazali explains that some things need a place to exist in, and others exist by themselves but still depend on other things. Only Allah depends on nothing at all, and nothing exists without depending on Him.",
       "source": "Qur'an 2:255 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "يَا حَىُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+        "translation": "O Living, O Self-Sustaining, by Your mercy I seek help.",
+        "note": "Said by the Prophet (peace be upon him) when something distressed him.",
+        "reference": "Jami' at-Tirmidhi 3524 (hasan)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wajid",
       "name": "Al-Wajid",
-      "explanation": "",
+      "explanation": "Al-Wajid, the Finder, is the One who lacks nothing. Al-Ghazali explains that it is the opposite of one who is in want. Everything that the attributes of divinity and their perfection require is present for Allah. So He is the Finder in the absolute sense.",
       "source": "Qur'an 24:39 (An-Nur)\nIn the Qur'an as an action.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "maajid",
       "name": "Al-Maajid",
-      "explanation": "",
+      "explanation": "Al-Maajid, the Noble, has the meaning of al-Majid, the Glorious: nobility of Essence joined to beauty of acts and abundance of giving. Al-Ghazali notes that al-Majid carries more emphasis, in the way that al-'Alim is stronger than al-'Aalim.",
       "source": "Qur'an 85:15 (Al-Buruj)\nThe Qur'an uses the related form al-Majid.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "translation": "O Allah, send blessings on Muhammad and the family of Muhammad, as You sent blessings on Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.",
+        "note": "The salawat taught by the Prophet (peace be upon him).",
+        "reference": "Sahih al-Bukhari 3370"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "wahid",
       "name": "Al-Wahid",
-      "explanation": "",
+      "explanation": "Al-Wahid, the One, is He who cannot be divided and has no second. Al-Ghazali explains that He is one in that division cannot even be imagined in His Essence, and one in that He has no equal or likeness of any kind.",
       "source": "Qur'an 13:16 (Ar-Ra'd)",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "ahad",
       "name": "Al-Ahad",
       "explanation": "",
       "source": "Qur'an 112:1 (Al-Ikhlas)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "translation": "O Allah, I ask You, as I bear witness that You are Allah, there is no god but You, the One, the Self-Sufficient, who does not beget and was not begotten, and to whom no one is equal.",
+        "note": "The Prophet (peace be upon him) said this man had asked Allah by His Greatest Name.",
+        "reference": "Sunan Abi Dawud 1493 (sahih)"
+      },
       "class_notes": "",
       "video": ""
     },
     {
       "key": "samad",
       "name": "As-Samad",
-      "explanation": "",
+      "explanation": "As-Samad, the Eternal Refuge, is the One to whom all turn in their needs and towards whom all aim in their hopes, since all leadership ends with Him. Al-Ghazali notes that anyone through whom Allah meets the needs of others has a small share of this meaning, but the absolute Refuge for every need is Allah alone.",
       "source": "Qur'an 112:2 (Al-Ikhlas)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "translation": "O Allah, I ask You, as I bear witness that You are Allah, there is no god but You, the One, the Self-Sufficient, who does not beget and was not begotten, and to whom no one is equal.",
+        "note": "The Prophet (peace be upon him) said this man had asked Allah by His Greatest Name.",
+        "reference": "Sunan Abi Dawud 1493 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qadir",
       "name": "Al-Qadir",
-      "explanation": "",
+      "explanation": "Al-Qadir, the Able, is the One with power. Al-Ghazali explains that power is what brings a thing into being as will and knowledge determine. The able one is he who, if he wills, acts, and if he wills, does not. Allah is able to bring the Hour now, and does not because He has not willed it.",
       "source": "Qur'an 6:65 (Al-An'am)",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muqtadir",
       "name": "Al-Muqtadir",
-      "explanation": "",
+      "explanation": "Al-Muqtadir, the All-Powerful, has the meaning of al-Qadir with greater emphasis. Al-Ghazali explains that both mean the One with power, and al-Muqtadir stresses its completeness: He creates every power and holds complete power over all that exists.",
       "source": "Qur'an 54:42 (Al-Qamar)",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muqaddim",
       "name": "Al-Muqaddim",
-      "explanation": "",
+      "explanation": "Al-Muqaddim, the One who brings forward, is the One who brings near. Al-Ghazali explains that whoever He brings near, He has put forward. He has put His prophets and friends forward by bringing them near and guiding them.",
       "source": "Sahih al-Bukhari 1120: \"You are al-Muqaddim and You are al-Mu'akhkhir.\"",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+        "translation": "O Allah, to You belongs all praise. You are the Sustainer of the heavens and the earth and all in them. To You belongs the dominion of the heavens and the earth and all in them. You are the Light of the heavens and the earth. You are the Truth. Your promise is true, the meeting with You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad is true, and the Hour is true. O Allah, to You I submit, in You I believe, on You I rely, to You I turn, by You I argue, and to You I bring judgement. So forgive me what I have done before and after, in secret and in the open. You are the One who brings forward and the One who puts back. There is no god but You.",
+        "note": "Said by the Prophet (peace be upon him) when he rose at night for prayer.",
+        "reference": "Sahih al-Bukhari 1120"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muakhkhir",
       "name": "Al-Mu'akhkhir",
-      "explanation": "",
+      "explanation": "Al-Mu'akhkhir, the One who puts back, is the One who keeps away. Al-Ghazali explains that whoever He keeps away, He has put back. He has put back His enemies by keeping them far and setting a veil between Him and them.",
       "source": "Sahih al-Bukhari 1120 (with al-Muqaddim).",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+        "translation": "O Allah, to You belongs all praise. You are the Sustainer of the heavens and the earth and all in them. To You belongs the dominion of the heavens and the earth and all in them. You are the Light of the heavens and the earth. You are the Truth. Your promise is true, the meeting with You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad is true, and the Hour is true. O Allah, to You I submit, in You I believe, on You I rely, to You I turn, by You I argue, and to You I bring judgement. So forgive me what I have done before and after, in secret and in the open. You are the One who brings forward and the One who puts back. There is no god but You.",
+        "note": "Said by the Prophet (peace be upon him) when he rose at night for prayer.",
+        "reference": "Sahih al-Bukhari 1120"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "awwal",
       "name": "Al-Awwal",
-      "explanation": "",
+      "explanation": "Al-Awwal, the First, is the One before whom there is nothing. Al-Ghazali explains that when one looks at the order of existence, Allah is first, since all existing things took their existence from Him, while He exists by Himself.",
       "source": "Qur'an 57:3 (Al-Hadid)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ",
+        "translation": "O Allah, You are the First, there is nothing before You. You are the Last, there is nothing after You. You are the Manifest, there is nothing above You. You are the Hidden, there is nothing beyond You.",
+        "note": "Part of the du'a the Prophet (peace be upon him) taught for going to sleep.",
+        "reference": "Sahih Muslim 2713"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "akhir",
       "name": "Al-Akhir",
-      "explanation": "",
+      "explanation": "Al-Akhir, the Last, is the One after whom there is nothing. Al-Ghazali explains that when one looks at the journey of the travellers to Him, He is last, since He is the final goal of every knower and every rank of knowledge.",
       "source": "Qur'an 57:3 (Al-Hadid)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ",
+        "translation": "O Allah, You are the First, there is nothing before You. You are the Last, there is nothing after You. You are the Manifest, there is nothing above You. You are the Hidden, there is nothing beyond You.",
+        "note": "Part of the du'a the Prophet (peace be upon him) taught for going to sleep.",
+        "reference": "Sahih Muslim 2713"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "zahir",
       "name": "Az-Zahir",
-      "explanation": "",
+      "explanation": "Az-Zahir, the Manifest, is the One who is apparent. Al-Ghazali explains that He is manifest to the mind when sought through reasoning, since every existing thing points to Him.",
       "source": "Qur'an 57:3 (Al-Hadid)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ",
+        "translation": "O Allah, You are the First, there is nothing before You. You are the Last, there is nothing after You. You are the Manifest, there is nothing above You. You are the Hidden, there is nothing beyond You.",
+        "note": "Part of the du'a the Prophet (peace be upon him) taught for going to sleep.",
+        "reference": "Sahih Muslim 2713"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "batin",
       "name": "Al-Batin",
-      "explanation": "",
+      "explanation": "Al-Batin, the Hidden, is the One who is concealed. Al-Ghazali explains that He is hidden when sought by the senses and the imagination, which cannot reach Him. He is hidden from one side and manifest from another, never both from the same side.",
       "source": "Qur'an 57:3 (Al-Hadid)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ",
+        "translation": "O Allah, You are the First, there is nothing before You. You are the Last, there is nothing after You. You are the Manifest, there is nothing above You. You are the Hidden, there is nothing beyond You.",
+        "note": "Part of the du'a the Prophet (peace be upon him) taught for going to sleep.",
+        "reference": "Sahih Muslim 2713"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "waali",
       "name": "Al-Waali",
-      "explanation": "",
+      "explanation": "Al-Wali, the Governor, is the One who manages the affairs of creation and takes charge of them. Al-Ghazali explains that governing joins planning, power and action. Allah alone plans all affairs, carries out the plan, and maintains them in being.",
       "source": "Qur'an 13:11 (Ar-Ra'd)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        "translation": "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless me in what You have given, and protect me from the evil of what You have decreed. You decree, and none decrees over You. Whoever You befriend is never humbled. Blessed are You, our Lord, and Exalted.",
+        "note": "Taught by the Prophet (peace be upon him) to al-Hasan for the witr prayer.",
+        "reference": "Sunan Abi Dawud 1425 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mutaali",
       "name": "Al-Muta'ali",
-      "explanation": "",
+      "explanation": "Al-Muta'ali, the Most Exalted, has the meaning of al-'Ali, the Most High, with greater emphasis. He is above every rank, and all ranks are beneath Him.",
       "source": "Qur'an 13:9 (Ar-Ra'd)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        "translation": "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless me in what You have given, and protect me from the evil of what You have decreed. You decree, and none decrees over You. Whoever You befriend is never humbled. Blessed are You, our Lord, and Exalted.",
+        "note": "Taught by the Prophet (peace be upon him) to al-Hasan for the witr prayer.",
+        "reference": "Sunan Abi Dawud 1425 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "barr",
       "name": "Al-Barr",
-      "explanation": "",
+      "explanation": "Al-Barr, the Source of Goodness, is the One who does good. Al-Ghazali explains that the absolutely Good is He from whom all goodness and kindness come. A servant is good only to the extent that he practises goodness, above all to his parents and teachers.",
       "source": "Qur'an 52:28 (At-Tur)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "tawwab",
       "name": "At-Tawwab",
-      "explanation": "",
+      "explanation": "At-Tawwab, the Accepter of Repentance, is the One who makes the means of repentance easy for His servants again and again. Al-Ghazali explains that He shows them His signs, sends them reminders and warnings, until they see the harm of sin, feel fear and turn back in repentance. Then He turns to them with acceptance.",
       "source": "Qur'an 2:37 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَىَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+        "translation": "My Lord, forgive me and accept my repentance. You are the Accepter of repentance, the Merciful.",
+        "note": "Said by the Prophet (peace be upon him) a hundred times in one sitting.",
+        "reference": "Sunan Abi Dawud 1516 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muntaqim",
       "name": "Al-Muntaqim",
-      "explanation": "",
+      "explanation": "Al-Muntaqim, the Avenger, is the One who breaks the backs of the arrogant and punishes the wrongdoers and tyrants. Al-Ghazali stresses that this comes only after excuses have been removed and warnings given, and after respite. This is a severer requital than hasty punishment, since the one given respite goes far in sin.",
       "source": "Qur'an 32:22 (As-Sajdah); Qur'an 3:4 (Ali 'Imran)\nThe Qur'an says \"We will take retribution\" and \"Allah is Exalted in Might, Owner of Retribution\".",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "afuww",
       "name": "Al-'Afuww",
-      "explanation": "",
+      "explanation": "Al-'Afuww, the Pardoner, is the One who erases sins and passes over disobedience. Al-Ghazali explains that it is close to al-Ghafur, but stronger: forgiveness speaks of covering, while pardon speaks of erasing, and erasing goes further than covering.",
       "source": "Qur'an 4:43 (An-Nisa)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        "translation": "O Allah, You are Pardoning and Generous, You love to pardon, so pardon me.",
+        "note": "Taught by the Prophet (peace be upon him) to 'A'isha for Laylat al-Qadr.",
+        "reference": "Jami' at-Tirmidhi 3513 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "rauf",
       "name": "Ar-Ra'uf",
-      "explanation": "",
+      "explanation": "Ar-Ra'uf, the Kind, is the One with ra'fa, which is the most intense mercy. Al-Ghazali explains that it has the meaning of ar-Rahim with greater emphasis.",
       "source": "Qur'an 2:143 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا ٱغۡفِرۡ لَنَا وَلِإِخۡوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلۡإِيمَٰنِ وَلَا تَجۡعَلۡ فِي قُلُوبِنَا غِلّٗا لِّلَّذِينَ ءَامَنُواْ رَبَّنَآ إِنَّكَ رَءُوفٞ رَّحِيمٌ",
+        "translation": "Our Lord, forgive us and our brothers who went before us in faith, and put no rancour in our hearts towards those who believe. Our Lord, You are Kind and Merciful.",
+        "note": "",
+        "reference": "Qur'an 59:10"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "malikmulk",
       "name": "Malik al-Mulk",
-      "explanation": "",
+      "explanation": "Malik al-Mulk, Owner of All Sovereignty, is the One whose will is carried out in His kingdom as He wills: bringing into being, ending, preserving and passing away. Al-Ghazali explains that all existing things form one kingdom, bound to one another like the parts of one body, and Allah is its Owner.",
       "source": "Qur'an 3:26 (Ali 'Imran)",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ مَٰلِكَ ٱلۡمُلۡكِ تُؤۡتِي ٱلۡمُلۡكَ مَن تَشَآءُ وَتَنزِعُ ٱلۡمُلۡكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلۡخَيۡرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ",
+        "translation": "O Allah, Owner of all sovereignty. You give sovereignty to whom You will and take it from whom You will. You honour whom You will and humble whom You will. In Your hand is all good. You have power over all things.",
+        "note": "",
+        "reference": "Qur'an 3:26"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "dhuljalal",
       "name": "Dhu al-Jalal wa-l-Ikram",
-      "explanation": "",
+      "explanation": "Dhul-Jalali wal-Ikram, Owner of Majesty and Honour, is the One to whom belongs all majesty and perfection, and from whom all honour comes. Al-Ghazali explains that majesty is His in His Essence, while honour flows from Him onto His creation. His ways of honouring creation have no end, as in 'We have honoured the children of Adam' (17:70).",
       "source": "Qur'an 55:27 (Ar-Rahman)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ",
+        "translation": "O Allah, You are Peace, and from You comes peace. Blessed are You, Owner of majesty and honour.",
+        "note": "Said by the Prophet (peace be upon him) after finishing each prayer.",
+        "reference": "Sahih Muslim 591"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muqsit",
       "name": "Al-Muqsit",
-      "explanation": "",
+      "explanation": "Al-Muqsit, the Equitable, is the One who gives the wronged their due from the wrongdoer. Al-Ghazali explains that perfect equity is to satisfy the wronged and also the wrongdoer, and only Allah can do this. He cites the hadith of two men disputing before Allah on the Day of Judgement, whom Allah reconciles by His generosity.",
       "source": "Qur'an 3:18 (Ali 'Imran)\nThe Qur'an describes Him as \"maintaining justice (qist)\".\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "jami",
       "name": "Al-Jami'",
-      "explanation": "",
+      "explanation": "Al-Jami', the Gatherer, is the One who brings together things that are alike, unlike and opposed. Al-Ghazali explains that He gathers mankind on the earth and will gather them on the Day of Judgement. He gathers the heavens, stars, air, seas, animals, plants and minerals, all different in shape and colour. He even joins opposites, like heat and cold, in one body.",
       "source": "Qur'an 3:9 (Ali 'Imran)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ إِنَّكَ جَامِعُ ٱلنَّاسِ لِيَوۡمٖ لَّا رَيۡبَ فِيهِۚ إِنَّ ٱللَّهَ لَا يُخۡلِفُ ٱلۡمِيعَادَ",
+        "translation": "Our Lord, You will gather mankind for a Day about which there is no doubt. Allah does not fail His promise.",
+        "note": "",
+        "reference": "Qur'an 3:9"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "ghani",
       "name": "Al-Ghani",
-      "explanation": "",
+      "explanation": "Al-Ghani, the Self-Sufficient, is the One who depends on nothing beyond Himself, in His Essence or His attributes. Al-Ghazali explains that whoever needs something outside himself for his existence or perfection is poor. This independence belongs to Allah alone.",
       "source": "Qur'an 35:15 (Fatir)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الْغَنِيُّ وَنَحْنُ الْفُقَرَاءُ أَنْزِلْ عَلَيْنَا الْغَيْثَ وَاجْعَلْ مَا أَنْزَلْتَ لَنَا قُوَّةً وَبَلاَغًا إِلَى حِينٍ",
+        "translation": "O Allah, You are Allah, there is no god but You. You are the Rich and we are the poor. Send down rain upon us, and make what You send down a strength and provision for a while.",
+        "note": "From the Prophet's du'a for rain.",
+        "reference": "Sunan Abi Dawud 1173 (hasan)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mughni",
       "name": "Al-Mughni",
-      "explanation": "",
+      "explanation": "Al-Mughni, the Enricher, is the One who makes others free of need. Al-Ghazali notes that whoever He enriches can never become independent in the absolute sense, since at the least he still needs Allah. Allah makes His servants free of need of everything but Himself.",
       "source": "Qur'an 9:28 (At-Tawbah)\nIn the Qur'an as an action.",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+        "translation": "O Allah, suffice me with what You have made lawful against what You have made unlawful, and make me free of need, by Your bounty, of all but You.",
+        "note": "Taught by 'Ali for paying debts.",
+        "reference": "Jami' at-Tirmidhi 3563 (hasan)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mani",
       "name": "Al-Mani'",
-      "explanation": "",
+      "explanation": "Al-Mani', the Preventer, is the One who turns away the causes of ruin and loss, in religion and in body, by the means He creates for protection. Al-Ghazali explains that all preserving involves preventing. Prevention looks to the harmful cause, and preservation to what is protected.",
       "source": "Sahih al-Bukhari 844: \"O Allah, none can withhold what You give, and none can give what You withhold.\"",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "darr",
       "name": "Ad-Darr",
-      "explanation": "",
+      "explanation": "Ad-Darr, the Distresser, is the One from whom harm comes. Al-Ghazali explains that good and evil, benefit and harm, all go back to Allah, whether through angels, people and things, or directly. Poison does not kill by itself, and no creature has power over harm by itself. All are means under His command. Ad-Darr is named together with an-Nafi'.",
       "source": "Qur'an 48:11 (Al-Fath)\nThe Qur'an: \"who could do anything against Allah if He intended harm or benefit for you?\"\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "nafi",
       "name": "An-Nafi'",
-      "explanation": "",
+      "explanation": "An-Nafi', the Benefactor, is the One from whom benefit comes. Al-Ghazali explains that food does not satisfy by itself, and no creature has power over benefit by itself. All are means under His command. An-Nafi' is named together with ad-Darr.",
       "source": "Qur'an 48:11 (Al-Fath)\nSee 48:11, with Ad-Darr.\nListed in Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "nur",
       "name": "An-Nur",
-      "explanation": "",
+      "explanation": "An-Nur, the Light, is the One who is manifest and by whom all else is made manifest. Al-Ghazali explains that what is apparent in itself and makes other things apparent is called light. There is no darkness darker than non-existence, and Allah brings all things out of it into the light of existence. So He is the Light of the heavens and the earth.",
       "source": "Qur'an 24:35 (An-Nur)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+        "translation": "O Allah, to You belongs all praise. You are the Sustainer of the heavens and the earth and all in them. To You belongs the dominion of the heavens and the earth and all in them. You are the Light of the heavens and the earth. You are the Truth. Your promise is true, the meeting with You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad is true, and the Hour is true. O Allah, to You I submit, in You I believe, on You I rely, to You I turn, by You I argue, and to You I bring judgement. So forgive me what I have done before and after, in secret and in the open. You are the One who brings forward and the One who puts back. There is no god but You.",
+        "note": "Said by the Prophet (peace be upon him) when he rose at night for prayer.",
+        "reference": "Sahih al-Bukhari 1120"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "hadi",
       "name": "Al-Hadi",
-      "explanation": "",
+      "explanation": "Al-Hadi, the Guide, is the One who guides. Al-Ghazali explains that He guided His elect servants to know Him first, and through Him they understood all else. He guided ordinary people through His creation to know Him. And He guided every creature to what it needs: the newborn to its mother's breast, the chick to peck at grain, the bee to build its six-sided cell.",
       "source": "Qur'an 25:31 (Al-Furqan)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        "translation": "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless me in what You have given, and protect me from the evil of what You have decreed. You decree, and none decrees over You. Whoever You befriend is never humbled. Blessed are You, our Lord, and Exalted.",
+        "note": "Taught by the Prophet (peace be upon him) to al-Hasan for the witr prayer.",
+        "reference": "Sunan Abi Dawud 1425 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "badi",
       "name": "Al-Badi'",
-      "explanation": "",
+      "explanation": "Al-Badi', the Originator, is the One without likeness. Al-Ghazali explains that nothing like Him is known, in His Essence, His attributes, His acts, or anything that relates to Him. He has no before, so that something like Him came first, and all that exists after Him exists by Him.",
       "source": "Qur'an 2:117 (Al-Baqarah)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لاَ إِلَهَ إِلاَّ أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالأَرْضِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ يَا حَىُّ يَا قَيُّومُ",
+        "translation": "O Allah, I ask You, for Yours is the praise, there is no god but You, the Bestower of favour, Originator of the heavens and the earth, Owner of majesty and honour, O Living, O Self-Sustaining.",
+        "note": "The Prophet (peace be upon him) said this man had called on Allah by His Greatest Name.",
+        "reference": "Sunan Abi Dawud 1495 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "baqi",
       "name": "Al-Baqi",
-      "explanation": "",
+      "explanation": "Al-Baqi, the Everlasting, is the One whose existence is necessary by His own Essence. Al-Ghazali explains that when His existence is thought of looking to the future, He is called everlasting, and looking to the past, He is called eternal. His existence has no end ahead of it, as it had no beginning before it.",
       "source": "Qur'an 55:27 (Ar-Rahman)\nThe Qur'an: \"and there will remain the Face of your Lord\".",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "warith",
       "name": "Al-Warith",
-      "explanation": "",
+      "explanation": "Al-Warith, the Inheritor, is the One to whom all possessions return after their owners pass away. Al-Ghazali explains that He remains after the passing of creation, and to Him everything returns. Then He will say, 'To whom belongs the kingdom this day? To Allah, the One, the Subduer' (40:16).",
       "source": "Qur'an 15:23 (Al-Hijr)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبِّ لَا تَذَرۡنِي فَرۡدٗا وَأَنتَ خَيۡرُ ٱلۡوَٰرِثِينَ",
+        "translation": "My Lord, do not leave me alone, and You are the best of inheritors.",
+        "note": "The du'a of Zakariyya (peace be upon him).",
+        "reference": "Qur'an 21:89"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "rashid",
       "name": "Ar-Rashid",
-      "explanation": "",
+      "explanation": "Ar-Rashid, the Guide to the Right Path, is the One whose plans all reach their ends in the right way, with no one to advise, correct or guide Him. Al-Ghazali notes that a servant is rightly guided only to the extent he is guided to what is right in his aims, his religion and his worldly life.",
       "source": "Qur'an 72:10 (Al-Jinn)\nNot in the Qur'an as a name. The verse speaks of the right guidance (rashad) that the Lord intends.\nListed in Jami' at-Tirmidhi 3507.",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا",
+        "translation": "Our Lord, grant us mercy from Yourself and set right for us our affair.",
+        "note": "The du'a of the young men of the Cave.",
+        "reference": "Qur'an 18:10"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "sabur",
       "name": "As-Sabur",
-      "explanation": "",
+      "explanation": "As-Sabur, the Patient, is the One whom haste does not drive to act before the right time. Al-Ghazali explains that He sends down all things in a known measure and runs them in a set course. He does not delay them out of reluctance, nor rush them out of haste. He places each thing in its time as it should be. Unlike human patience, His involves no struggle.",
       "source": "Sahih al-Bukhari 6099: \"No one is more patient with hurtful words he hears than Allah.\"",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "jamil",
       "name": "Al-Jamil",
-      "explanation": "",
+      "explanation": "Al-Jamil, the Beautiful, is the One whose beauty is perfect. Al-Ghazali explains that 'beautiful' was first used for outward forms seen by the eye, then for inner qualities seen by insight, as one speaks of a beautiful character. An inner form that is complete and harmonious, with every fitting perfection, brings the one who perceives it more joy than any outward beauty. The truly Beautiful in the absolute sense is Allah.",
       "source": "Sahih Muslim 91: \"Allah is beautiful and loves beauty.\"",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "qahir",
@@ -1251,7 +1656,12 @@
       "name": "Ar-Raashid",
       "explanation": "",
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا",
+        "translation": "Our Lord, grant us mercy from Yourself and set right for us our affair.",
+        "note": "The du'a of the young men of the Cave.",
+        "reference": "Qur'an 18:10"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1269,7 +1679,12 @@
       "name": "Ar-Rabb",
       "explanation": "",
       "source": "Qur'an 1:2 (Al-Fatihah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
+        "translation": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        "note": "",
+        "reference": "Qur'an 2:201"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1305,7 +1720,12 @@
       "name": "Al-Waqi",
       "explanation": "",
       "source": "Qur'an 40:21 (Ghafir)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
+        "translation": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        "note": "",
+        "reference": "Qur'an 2:201"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1341,7 +1761,12 @@
       "name": "Al-Haafiz",
       "explanation": "",
       "source": "Qur'an 12:64 (Yusuf)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+        "translation": "O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me. I seek refuge in Your greatness from being taken unawares from beneath me.",
+        "note": "From the Prophet's morning and evening du'a.",
+        "reference": "Sunan Abi Dawud 5074 (sahih)"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1350,7 +1775,12 @@
       "name": "Al-Fatir",
       "explanation": "",
       "source": "Qur'an 6:14 (Al-An'am)",
-      "dua": "",
+      "dua": {
+        "arabic": "فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ أَنتَ وَلِيِّۦ فِي ٱلدُّنۡيَا وَٱلۡأٓخِرَةِۖ تَوَفَّنِي مُسۡلِمٗا وَأَلۡحِقۡنِي بِٱلصَّـٰلِحِينَ",
+        "translation": "Originator of the heavens and the earth, You are my Protector in this world and the Hereafter. Let me die a Muslim and join me with the righteous.",
+        "note": "The du'a of Yusuf (peace be upon him).",
+        "reference": "Qur'an 12:101"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1359,7 +1789,12 @@
       "name": "As-Saami'",
       "explanation": "",
       "source": "The Qur'an uses the related form as-Sami'.\nIts source is the list in Sunan Ibn Majah 3861.",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ",
+        "translation": "Our Lord, accept from us. You are the All-Hearing, the All-Knowing.",
+        "note": "The du'a of Ibrahim and Isma'il as they raised the House.",
+        "reference": "Qur'an 2:127"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1368,18 +1803,24 @@
       "name": "Al-Mu'ti",
       "explanation": "",
       "source": "Sahih al-Bukhari 844 (with al-Mani').",
-      "dua": "",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
       "class_notes": "",
       "video": ""
     },
     {
       "key": "kafi",
       "name": "Al-Kafi",
-      "explanation": "",
+      "explanation": "Al-Kafi, the Sufficient, is the One who suffices for all things. Al-Ghazali uses this very word to explain al-Hasib: a thing needs sufficiency for its existence, its continuance and its completion, and Allah alone suffices for all things in every one of these.",
       "source": "Qur'an 39:36 (Az-Zumar)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "abad",
@@ -1395,7 +1836,12 @@
       "name": "Al-'Aalim",
       "explanation": "",
       "source": "Qur'an 6:73 (Al-An'am)",
-      "dua": "",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ عَٰلِمَ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ أَنتَ تَحۡكُمُ بَيۡنَ عِبَادِكَ فِي مَا كَانُواْ فِيهِ يَخۡتَلِفُونَ",
+        "translation": "O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, You will judge between Your servants in what they used to differ over.",
+        "note": "",
+        "reference": "Qur'an 39:46"
+      },
       "class_notes": "",
       "video": ""
     },
@@ -1422,18 +1868,24 @@
       "name": "At-Tamm",
       "explanation": "",
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَآ أَتۡمِمۡ لَنَا نُورَنَا وَٱغۡفِرۡ لَنَآۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ",
+        "translation": "Our Lord, perfect our light for us and forgive us. You have power over all things.",
+        "note": "The du'a of the believers on the Day of Judgement.",
+        "reference": "Qur'an 66:8"
+      },
       "class_notes": "",
       "video": ""
     },
     {
       "key": "qadim",
       "name": "Al-Qadim",
-      "explanation": "",
+      "explanation": "Al-Qadim, the Eternal Without Beginning, is the One whose existence has no first. Al-Ghazali explains, under al-Baqi, that His existence is necessary by His own Essence. Thought of looking to the past, it is called eternal, since it reaches back to no beginning. Thought of looking to the future, it is called everlasting.",
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "witr",

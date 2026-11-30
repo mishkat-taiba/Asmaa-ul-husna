@@ -6,3 +6,4 @@ local.properties
 !app/debug.keystore
 .idea/
 *.iml
+__pycache__/
