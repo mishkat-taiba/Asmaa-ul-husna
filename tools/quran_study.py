@@ -54,10 +54,9 @@ INCLUDE = {
 ADD = {
     'haqq': ['6:62', '10:30'], 'hadi': ['22:54'], 'mutaali': ['13:9'], 'waali': ['13:11'],
     'malikmulk': ['3:26'], 'dhuljalal': ['55:27', '55:78'], 'muhyi': ['30:50', '41:39'],
-    'kafi': ['39:36'], 'qaim': ['13:33'], 'dhulquwwa': ['51:58'],
+    'kafi': ['39:36'], 'qaim': ['3:18', '13:33'], 'dhulquwwa': ['51:58'],
 }
 NOTES = {
-    'rabb': 'Counted without an attached pronoun. With one (rabbuka, rabbi, rabbuna) it appears far more often.',
     'shadid': 'In the phrases Shadid al-\'Iqab and Shadid al-Mihal.',
     'wahid': 'Mostly in "ilahun wahid", One God.',
     'nur': '"Allah is the Light of the heavens and the earth."',
@@ -109,6 +108,51 @@ for k in list(N.keys()) + list(EXTRA.keys()):
         names[k]['verbs'] = {'count': len(vh), 'refs': sorted({r for r, _ in vh}, key=sortkey),
                              'examples': [{'ref': r, 'word': w} for r, w in words[:3]]}
 
+# Forms the rule above leaves out, found by checking every name against the Quranic Arabic Corpus,
+# where the word still refers to Allah. Each verse was read.
+PLURAL = {   # the plural of majesty: Allah speaking as "We"
+    'qadir': ['23:18', '23:95', '70:40', '75:4', '77:23'], 'muqtadir': ['43:42'], 'khaliq': ['56:59'],
+    'hafiz2': ['15:9', '21:82'], 'aalim': ['21:51', '21:81'], 'warith': ['15:23', '28:58'],
+    'muntaqim': ['32:22', '43:41', '44:16'], 'mujib': ['37:75'], 'sadiq': ['6:146'],
+}
+PRONOUN = {  # the name with a pronoun joined, referring to Allah
+    'bari': ['2:54', '2:54'], 'rafi': ['3:55'],
+    'waliyy': ['3:122', '5:55', '6:127', '7:155', '7:196', '34:41'],
+}
+EXAMPLE_WORD = {'bari': "bari'ikum, your Maker, 2:54", 'rafi': "rafi'uka, I will raise you, 3:55", 'waliyy': 'waliyyuna, our Protector, 7:155'}
+for k in set(PLURAL) | set(PRONOUN):
+    pl, pr = PLURAL.get(k, []), PRONOUN.get(k, [])
+    n = names[k]
+    base = n['count']
+    n['refs'] = sorted(n['refs'] + pl + pr, key=sortkey)
+    n['count'] = len(n['refs'])
+    bits = []
+    if pl: bits.append(f"{len(pl)} in the plural of majesty, where Allah says \"We\" (for example {pl[0]})")
+    if pr: bits.append(f"{len(pr)} with a pronoun joined ({EXAMPLE_WORD[k]})")
+    extra = ('Includes ' if base else 'All of them ') + ' and '.join(bits) + '.'
+    if not base and len(bits) == 1: extra = 'All ' + bits[0].split(' ', 1)[1].replace(' (for example', ' (for example', 1) + '.'
+    n['note'] = (n.get('note', '') + ' ' + extra).strip()
+
+# Rabb: counted in all its forms with the Quranic Arabic Corpus, since it is nearly always joined to a
+# pronoun (rabbuka, rabbi, rabbuna). Left out: a human master or king (12:23, 12:41, 12:42 twice, 12:50
+# the first) and Pharaoh's claim (79:24). Plural arbab (false lords) is not counted.
+_rabb_human = [('12:23', 0), ('12:41', 0), ('12:42', 0), ('12:42', 1), ('12:50', 0), ('79:24', 0)]
+_seen = collections.Counter(); _rabb = 0; _rabb_plain = 0
+for (s_, a_), ws in _verbs.verses.items():
+    for w in ws:
+        for g in w:
+            if g[1] == 'N' and g[2].get('ROOT') == 'ربب' and _verbs.blem(g) == 'رب' and not (g[2]['_tags'] & {'MP', 'P', 'FP'}):
+                ref = f'{s_}:{a_}'
+                i = _seen[ref]; _seen[ref] += 1
+                if (ref, i) in _rabb_human: break
+                _rabb += 1
+                if not any('PRON' in x[2]['_tags'] for x in w): _rabb_plain += 1
+                break
+names['rabb'] = {'count': _rabb, 'refs': ['1:2', '2:21', '17:24', '55:13', '114:1'], 'sample': True,
+                 'note': f'In all its forms: {_rabb_plain} as Rabb on its own and {_rabb - _rabb_plain} joined to a pronoun '
+                         '(rabbuka, Your Lord; rabbi, my Lord). Counted with the Quranic Arabic Corpus. '
+                         'Not counted: a human master or king in Surah Yusuf and Pharaoh\'s claim (79:24). A few of the verses are shown.'}
+
 # The Name Allah: counted from the word analysis (lemma Allah), with a few verses as examples
 import collections as _c
 _allah = sum(1 for ws in _verbs.verses.values() for w in ws for g in w
@@ -122,8 +166,8 @@ names['allah'] = {'count': _allah + _allahumma, 'refs': ['1:1', '2:255', '3:26',
 # Record of what was counted and what was left out, for the sources document
 record = {'nouns': {}, 'verbs': {}}
 for k in names:
-    if k == 'allah': continue
-    used = sorted((r for r, _ in accepted.get(k, [])), key=sortkey)
+    if k in ('allah', 'rabb'): continue
+    used = names[k]['refs'] if not names[k].get('sample') else sorted((r for r, _ in accepted.get(k, [])), key=sortkey)
     acc_set = set(accepted.get(k, []))
     left = sorted((r for r, i in occ.get(k, []) if (r, i) not in acc_set), key=sortkey)
     record['nouns'][k] = {'used': used, 'ignored': left}

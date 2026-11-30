@@ -424,7 +424,7 @@
    ]
   },
   "khaliq": {
-   "count": 8,
+   "count": 9,
    "refs": [
     "6:102",
     "13:16",
@@ -433,9 +433,10 @@
     "38:71",
     "39:62",
     "40:62",
+    "56:59",
     "59:24"
    ],
-   "note": "The Qur'an also uses al-Khallaq, 2 times.",
+   "note": "The Qur'an also uses al-Khallaq, 2 times. Includes 1 in the plural of majesty, where Allah says \"We\" (for example 56:59).",
    "verbs": {
     "count": 107,
     "refs": [
@@ -558,8 +559,10 @@
    }
   },
   "bari": {
-   "count": 1,
+   "count": 3,
    "refs": [
+    "2:54",
+    "2:54",
     "59:24"
    ],
    "verbs": {
@@ -573,7 +576,8 @@
       "word": "نَّبْرَأَهَآ"
      }
     ]
-   }
+   },
+   "note": "Includes 2 with a pronoun joined (bari'ikum, your Maker, 2:54)."
   },
   "musawwir": {
    "count": 1,
@@ -1162,8 +1166,10 @@
    }
   },
   "rafi": {
-   "count": 0,
-   "refs": [],
+   "count": 1,
+   "refs": [
+    "3:55"
+   ],
    "verbs": {
     "count": 13,
     "refs": [
@@ -1195,7 +1201,8 @@
       "word": "رَّفَعَهُ"
      }
     ]
-   }
+   },
+   "note": "All with a pronoun joined (rafi'uka, I will raise you, 3:55)."
   },
   "muizz": {
    "count": 0,
@@ -1418,7 +1425,7 @@
    ]
   },
   "khabir": {
-   "count": 44,
+   "count": 45,
    "refs": [
     "2:234",
     "2:271",
@@ -1463,7 +1470,8 @@
     "63:11",
     "64:8",
     "66:3",
-    "67:14"
+    "67:14",
+    "100:11"
    ]
   },
   "halim": {
@@ -1830,9 +1838,10 @@
    ]
   },
   "mujib": {
-   "count": 1,
+   "count": 2,
    "refs": [
-    "11:61"
+    "11:61",
+    "37:75"
    ],
    "verbs": {
     "count": 11,
@@ -1863,7 +1872,8 @@
       "word": "يَسْتَجِيبُ"
      }
     ]
-   }
+   },
+   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 37:75)."
   },
   "wasi": {
    "count": 9,
@@ -2218,13 +2228,19 @@
    ]
   },
   "waliyy": {
-   "count": 8,
+   "count": 14,
    "refs": [
     "2:257",
     "3:68",
+    "3:122",
     "4:45",
+    "5:55",
     "6:14",
+    "6:127",
+    "7:155",
+    "7:196",
     "12:101",
+    "34:41",
     "42:9",
     "42:28",
     "45:19"
@@ -2252,7 +2268,8 @@
       "word": "وَتَوَلَّىٰ"
      }
     ]
-   }
+   },
+   "note": "Includes 6 with a pronoun joined (waliyyuna, our Protector, 7:155)."
   },
   "hamid": {
    "count": 17,
@@ -2576,17 +2593,22 @@
    ]
   },
   "qadir": {
-   "count": 7,
+   "count": 12,
    "refs": [
     "6:37",
     "6:65",
     "17:99",
+    "23:18",
+    "23:95",
     "36:81",
     "46:33",
+    "70:40",
+    "75:4",
     "75:40",
+    "77:23",
     "86:8"
    ],
-   "note": "The Qur'an more often uses the form Qadir (with ya), 45 times.",
+   "note": "The Qur'an more often uses the form Qadir (with ya), 45 times. Includes 5 in the plural of majesty, where Allah says \"We\" (for example 23:18).",
    "verbs": {
     "count": 7,
     "refs": [
@@ -2615,12 +2637,14 @@
    }
   },
   "muqtadir": {
-   "count": 3,
+   "count": 4,
    "refs": [
     "18:45",
+    "43:42",
     "54:42",
     "54:55"
-   ]
+   ],
+   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 43:42)."
   },
   "muqaddim": {
    "count": 0,
@@ -2856,8 +2880,12 @@
    }
   },
   "muntaqim": {
-   "count": 0,
-   "refs": [],
+   "count": 3,
+   "refs": [
+    "32:22",
+    "43:41",
+    "44:16"
+   ],
    "verbs": {
     "count": 6,
     "refs": [
@@ -2882,7 +2910,8 @@
       "word": "ٱنتَقَمْنَا"
      }
     ]
-   }
+   },
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 32:22)."
   },
   "afuww": {
    "count": 5,
@@ -3244,8 +3273,11 @@
    }
   },
   "warith": {
-   "count": 0,
-   "refs": [],
+   "count": 2,
+   "refs": [
+    "15:23",
+    "28:58"
+   ],
    "verbs": {
     "count": 4,
     "refs": [
@@ -3267,7 +3299,8 @@
       "word": "نَرِثُ"
      }
     ]
-   }
+   },
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 15:23)."
   },
   "rashid": {
    "count": 0,
@@ -3334,158 +3367,16 @@
    "refs": []
   },
   "rabb": {
-   "count": 148,
+   "count": 965,
    "refs": [
     "1:2",
-    "2:126",
-    "2:131",
-    "2:260",
-    "3:35",
-    "3:36",
-    "3:38",
-    "3:40",
-    "3:41",
-    "3:47",
-    "5:25",
-    "5:28",
-    "6:45",
-    "6:71",
-    "6:162",
-    "6:164",
-    "6:164",
-    "7:54",
-    "7:61",
-    "7:67",
-    "7:104",
-    "7:121",
-    "7:122",
-    "7:143",
-    "7:151",
-    "7:155",
-    "9:129",
-    "10:10",
-    "10:37",
-    "11:45",
-    "11:47",
-    "12:33",
-    "13:16",
-    "14:35",
-    "14:36",
-    "14:40",
-    "15:36",
-    "15:39",
+    "2:21",
     "17:24",
-    "17:80",
-    "17:102",
-    "18:14",
-    "19:4",
-    "19:4",
-    "19:6",
-    "19:8",
-    "19:10",
-    "19:65",
-    "20:25",
-    "20:70",
-    "20:84",
-    "20:114",
-    "20:125",
-    "21:22",
-    "21:56",
-    "21:89",
-    "21:112",
-    "23:26",
-    "23:29",
-    "23:39",
-    "23:86",
-    "23:86",
-    "23:93",
-    "23:94",
-    "23:97",
-    "23:98",
-    "23:99",
-    "23:116",
-    "23:118",
-    "26:12",
-    "26:16",
-    "26:23",
-    "26:24",
-    "26:26",
-    "26:28",
-    "26:47",
-    "26:48",
-    "26:77",
-    "26:83",
-    "26:98",
-    "26:109",
-    "26:117",
-    "26:127",
-    "26:145",
-    "26:164",
-    "26:169",
-    "26:180",
-    "26:192",
-    "27:8",
-    "27:19",
-    "27:26",
-    "27:44",
-    "27:44",
-    "27:91",
-    "28:16",
-    "28:17",
-    "28:21",
-    "28:24",
-    "28:30",
-    "28:33",
-    "29:30",
-    "32:2",
-    "34:15",
-    "36:58",
-    "37:5",
-    "37:5",
-    "37:87",
-    "37:100",
-    "37:126",
-    "37:180",
-    "37:182",
-    "38:35",
-    "38:66",
-    "38:79",
-    "39:75",
-    "40:64",
-    "40:65",
-    "40:66",
-    "41:9",
-    "43:46",
-    "43:82",
-    "43:82",
-    "44:7",
-    "44:8",
-    "45:36",
-    "45:36",
-    "45:36",
-    "46:15",
-    "53:49",
-    "55:17",
-    "55:17",
-    "56:80",
-    "59:16",
-    "63:10",
-    "66:11",
-    "69:43",
-    "70:40",
-    "71:5",
-    "71:21",
-    "71:26",
-    "71:28",
-    "73:9",
-    "78:37",
-    "81:29",
-    "83:6",
-    "106:3",
-    "113:1",
+    "55:13",
     "114:1"
    ],
-   "note": "Counted without an attached pronoun. With one (rabbuka, rabbi, rabbuna) it appears far more often."
+   "sample": true,
+   "note": "In all its forms: 85 as Rabb on its own and 880 joined to a pronoun (rabbuka, Your Lord; rabbi, my Lord). Counted with the Quranic Arabic Corpus. Not counted: a human master or king in Surah Yusuf and Pharaoh's claim (79:24). A few of the verses are shown."
   },
   "mubin": {
    "count": 1,
@@ -3621,8 +3512,9 @@
    ]
   },
   "qaim": {
-   "count": 1,
+   "count": 2,
    "refs": [
+    "3:18",
     "13:33"
    ],
    "verbs": {
@@ -3648,9 +3540,11 @@
    "refs": []
   },
   "hafiz2": {
-   "count": 1,
+   "count": 3,
    "refs": [
-    "12:64"
+    "12:64",
+    "15:9",
+    "21:82"
    ],
    "verbs": {
     "count": 2,
@@ -3668,7 +3562,8 @@
       "word": "وَحَفِظْنَٰهَا"
      }
     ]
-   }
+   },
+   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 15:9)."
   },
   "fatir": {
    "count": 6,
@@ -3801,12 +3696,14 @@
    "refs": []
   },
   "aalim": {
-   "count": 13,
+   "count": 15,
    "refs": [
     "6:73",
     "9:94",
     "9:105",
     "13:9",
+    "21:51",
+    "21:81",
     "23:92",
     "32:6",
     "34:3",
@@ -3921,11 +3818,14 @@
       "word": "لِنَعْلَمَ"
      }
     ]
-   }
+   },
+   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 21:51)."
   },
   "sadiq": {
-   "count": 0,
-   "refs": [],
+   "count": 1,
+   "refs": [
+    "6:146"
+   ],
    "verbs": {
     "count": 6,
     "refs": [
@@ -3950,7 +3850,8 @@
       "word": "صَدَقْنَٰهُمُ"
      }
     ]
-   }
+   },
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 6:146)."
   },
   "munir": {
    "count": 0,

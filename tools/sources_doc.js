@@ -38,7 +38,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.3 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.4 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
@@ -81,6 +81,8 @@ children.push(h2('2.1 Counting a name'));
   'With and without al- counted together; case endings and prefixes (wa-, fa-, bi-, li-, la-) ignored.',
   'The exact form of the name only. A pronoun joined to the word (for example rabbuka) is not counted.',
   'The Name Allah: 2,704 times, counted with the Quranic Arabic Corpus: 2,699 as Allah and 5 as Allahumma. Allahumma is included because it is the Name itself used in calling on Him; al-Khalil and Sibawayh explained its final mim as standing in for the ya of calling (Allahumma = Ya Allah). The commonly quoted figure of 2,699 counts Allah alone. The app shows six example verses: 1:1, 2:255, 3:26, 20:14, 59:22, 112:1.',
+  'Every name was then checked against the Quranic Arabic Corpus, as was done for the Name Allah, to find forms the rules above left out but that still refer to Allah. Added after reading each verse: (a) the plural of majesty, where Allah says "We": al-Qadir 23:18, 23:95, 70:40, 75:4, 77:23; al-Muqtadir 43:42; al-Khaliq 56:59; al-Hafiz 15:9, 21:82; al-\'Alim 21:51, 21:81; al-Warith 15:23, 28:58; al-Muntaqim 32:22, 43:41, 44:16; al-Mujib 37:75; as-Sadiq 6:146. (b) the name with a pronoun joined: al-Bari\' 2:54 (twice), ar-Rafi\' 3:55, al-Wali 3:122, 5:55, 6:127, 7:155, 7:196, 34:41. (c) Also found: al-Khabir 100:11 and al-Qa\'im 3:18.',
+  'Rabb: 965 times, counted in all its forms with the Quranic Arabic Corpus (85 on its own, 880 joined to a pronoun such as rabbuka or rabbi). Left out: a human master or king in Surah Yusuf (12:23, 12:41, 12:42 twice, the first in 12:50) and Pharaoh\'s claim (79:24). The plural arbab is not counted.',
   'For names used mostly of Allah (for example al-Ghafur, ar-Rahim, al-\'Alim), every use was counted except the verses listed as left out, which were read and found to describe someone or something else (for example 9:128, the Prophet, peace be upon him).',
   'For names used mostly of others (for example al-Malik, al-Mu\'min, ash-Shahid, al-Wali, al-Haqq), only the verses listed as used were counted, each chosen by reading the verse.',
   'Forms the search could not reach (two-word names, other spellings) were added by hand: al-Haqq 6:62 and 10:30, al-Hadi 22:54, al-Muta\'al 13:9, al-Wal 13:11, Malik al-Mulk 3:26, Dhu al-Jalal wa-l-Ikram 55:27 and 55:78, al-Muhyi 30:50 and 41:39, al-Kafi 39:36, al-Qa\'im 13:33, Dhu al-Quwwa 51:58.',

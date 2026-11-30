@@ -40,7 +40,7 @@ def match(tok):
         r = t[len(wa):]
         for art, d in (('ال', True), ('لل', True), ('', False)):
             if art and not r.startswith(art): continue
-            s = core(r[len(art):])
+            s = core(r[len(art):].lstrip(SH))   # a shadda can follow the prefix (la-khabirun)
             for cand in (s, s[:-1] if s.endswith('ا') else ''):
                 if len(cand) >= 3 and cand in base:
                     return base[cand], d, bool(wa)
