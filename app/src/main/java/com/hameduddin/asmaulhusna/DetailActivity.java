@@ -19,7 +19,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Full details for one name. Right to left: swipe right (or the left arrow) for the next name.
+ * Full details for one name. Swipe left or right (or use the arrows) for the next or previous name.
  */
 public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
@@ -62,9 +62,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         bar.addView(ui.smallButton("‹ Back", v -> finish()));
         counter = ui.centered("", 14, ui.sub, true);
         bar.addView(counter, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        // Right to left: the left arrow goes to the next name, the right arrow back.
-        bar.addView(ui.smallButton("‹", v -> go(1)));
-        TextView next = ui.smallButton("›", v -> go(-1));
+        bar.addView(ui.smallButton("‹", v -> go(-1)));
+        TextView next = ui.smallButton("›", v -> go(1));
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.setMargins(ui.dp(6), 0, 0, 0);
@@ -84,7 +83,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
                 float dx = e2.getX() - e1.getX();
                 float dy = e2.getY() - e1.getY();
                 if (Math.abs(dx) < ui.dp(80) || Math.abs(dx) < Math.abs(dy) * 1.5f) return false;
-                go(dx > 0 ? 1 : -1); // swipe towards the right for the next name
+                go(dx < 0 ? 1 : -1);
                 return true;
             }
         });
@@ -237,7 +236,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
 
-        TextView hint = ui.centered("Swipe right for the next name, left to go back", 12, ui.sub, false);
+        TextView hint = ui.centered("Swipe left or right for the next name", 12, ui.sub, false);
         hint.setPadding(0, ui.dp(16), 0, 0);
         body.addView(hint);
     }

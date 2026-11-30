@@ -798,13 +798,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout setRow = ui.row();
         setRow.setPadding(0, ui.dp(12), 0, ui.dp(8));
         int nn = prefs.cardSetSize();
-        setRow.addView(arrow("‹ Set", SetMath.nextSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
-                v -> { moveSet(1); showTab(TAB_CARDS); }));
+        setRow.addView(arrow("‹ Set", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(-1); showTab(TAB_CARDS); }));
         setRow.addView(ui.centered("Set " + (prefs.cardSetStart() / n + 1) + " of " + setCount()
                         + "\n" + Names.span(firstName, lastName), 14, ui.text, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        setRow.addView(arrow("Set ›", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
-                v -> { moveSet(-1); showTab(TAB_CARDS); }));
+        setRow.addView(arrow("Set ›", SetMath.nextSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
+                v -> { moveSet(1); showTab(TAB_CARDS); }));
         col.addView(setRow);
         boolean always = prefs.cardsAlwaysShow();
         col.addView(Pickers.choice(ui, new String[]{"Tap to reveal", "Always show meaning"}, always ? 1 : 0, i -> {
@@ -854,7 +854,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         en.setLines(2);
         en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
         card.addView(en);
-        TextView hint = ui.centered("Tap to reveal  ·  swipe right for next", 14, ui.sub, false);
+        TextView hint = ui.centered("Tap to reveal  ·  swipe for next", 14, ui.sub, false);
         hint.setPadding(0, ui.dp(8), 0, 0);
         hint.setVisibility(show ? View.INVISIBLE : View.VISIBLE);
         card.addView(hint);
@@ -870,7 +870,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 if (e1 == null) return false;
                 float dx = e2.getX() - e1.getX();
                 if (Math.abs(dx) < ui.dp(60) || Math.abs(dx) < Math.abs(e2.getY() - e1.getY())) return false;
-                moveCard(dx > 0 ? 1 : -1); // right to left: swipe towards the right for the next card
+                moveCard(dx < 0 ? 1 : -1);
                 showTab(TAB_CARDS);
                 return true;
             }
@@ -883,14 +883,14 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 12));
 
         LinearLayout ctl = ui.row();
-        ctl.addView(ui.bigButton("‹ Next", v -> { moveCard(1); showTab(TAB_CARDS); }), ui.weight());
+        ctl.addView(ui.bigButton("‹ Prev", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
         ctl.addView(ui.bigButton(order == null ? "Shuffle" : "In order", v -> {
             order = order == null ? shuffled(cardsInCurrentSet()) : null;
             prefs.setCardInSet(0);
             revealed = false;
             showTab(TAB_CARDS);
         }), ui.weight());
-        ctl.addView(ui.bigButton("Back ›", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
+        ctl.addView(ui.bigButton("Next ›", v -> { moveCard(1); showTab(TAB_CARDS); }), ui.weight());
         col.addView(ctl);
         col.addView(ui.smallButton("Open details for this name", v -> openDetail(idx)),
                 ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 8));
