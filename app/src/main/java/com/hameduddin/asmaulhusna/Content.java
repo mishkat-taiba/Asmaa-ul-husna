@@ -47,6 +47,13 @@ public final class Content {
         return o == null ? "" : o.optString(key, "").trim();
     }
 
+    /** A field that holds an object, such as a du'a {arabic, translation, note, reference}; null if none. */
+    public static synchronized JSONObject getObject(Context c, int pos, String key) {
+        load(c);
+        JSONObject o = byIndex[Names.cat(pos)];
+        return o == null ? null : o.optJSONObject(key);
+    }
+
     private static void load(Context c) {
         if (byIndex != null) return;
         JSONObject bundled = parse(readAsset(c));

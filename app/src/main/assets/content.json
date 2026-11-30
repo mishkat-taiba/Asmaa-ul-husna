@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -267,92 +267,147 @@
     {
       "key": "allah",
       "name": "Allah",
-      "explanation": "",
+      "explanation": "Allah is the proper Name of the One who truly exists and holds every attribute of divinity. Everything else exists only because He gives it existence. Al-Ghazali calls it the greatest of the ninety-nine Names, because it points to the Divine Essence with all His attributes together, while each other name points to one meaning. It is also the only Name never given to anyone else, in any sense.",
       "source": "Qur'an 1:1 (Al-Fatihah); Qur'an 20:14 (Taha); Qur'an 59:22 (Al-Hashr); Qur'an 112:1 (Al-Ikhlas)\nThe proper Name of Allah, the Name that gathers all the others.",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، الْأَحَدُ الصَّمَدُ، الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "translation": "O Allah, I ask You, as I bear witness that You are Allah, there is no god but You, the One, the Self-Sufficient, who does not beget and was not begotten, and to whom no one is equal.",
+        "note": "The Prophet (peace be upon him) said this man had asked Allah by His Greatest Name.",
+        "reference": "Sunan Abi Dawud 1493 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "rahman",
       "name": "Ar-Rahman",
-      "explanation": "",
+      "explanation": "Ar-Rahman and ar-Rahim both come from rahma, mercy. Al-Ghazali explains that perfect mercy is to will good for those in need and to bring it to them, and Allah's mercy is both complete and all-embracing. Ar-Rahman is the more particular of the two and is never used for anyone but Allah. He links it to the mercy beyond any creature's power: bringing us into being, guiding us to faith, granting happiness in the Hereafter, and the vision of His Noble Face.",
       "source": "Qur'an 1:3 (Al-Fatihah)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبِّ احْكُمْ بِالْحَقِّ، وَرَبُّنَا الرَّحْمَٰنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+        "translation": "My Lord, judge with truth. Our Lord is the Most Merciful, whose help is sought against what you describe.",
+        "note": "",
+        "reference": "Qur'an 21:112"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "rahim",
       "name": "Ar-Raheem",
-      "explanation": "",
+      "explanation": "Ar-Rahim is the One whose mercy is complete and reaches the deserving and the undeserving, in this world and the next. Al-Ghazali notes that Allah's mercy has none of the pained softness of human mercy; it looks only to the good of the one shown mercy. When Allah tests His servants, it is like a wise father who takes his child for a needed treatment: the small pain serves a greater good. As the hadith says, \"My mercy outstrips My anger.\"",
       "source": "Qur'an 1:3 (Al-Fatihah)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+        "translation": "O Allah, I have wronged myself greatly, and none forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful.",
+        "note": "The Prophet (peace be upon him) taught this to Abu Bakr to say in his prayer.",
+        "reference": "Sahih al-Bukhari 834"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "malik",
       "name": "Al-Malik",
-      "explanation": "",
+      "explanation": "Al-Malik, the King, is the One who needs nothing in His Essence or attributes, while everything needs Him for its existence and its continuance. Everything besides Him is His possession. Al-Ghazali explains that this is kingship in the full sense, and it belongs to Allah alone.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الْمَلِكُ لَا إِلَهَ إِلَّا أَنْتَ، أَنْتَ رَبِّي وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي وَاعْتَرَفْتُ بِذَنْبِي، فَاغْفِرْ لِي ذُنُوبِي جَمِيعًا، إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "translation": "O Allah, You are the King, there is no god but You. You are my Lord and I am Your servant. I have wronged myself and I admit my sin, so forgive all my sins; none forgives sins but You.",
+        "note": "Part of the Prophet's opening du'a in prayer.",
+        "reference": "Sahih Muslim 771"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "quddus",
       "name": "Al-Quddus",
-      "explanation": "",
+      "explanation": "Al-Quddus, the Most Holy, is the One far above every description that the senses grasp, the imagination pictures or the mind conceives. Al-Ghazali adds that He is above even what people count as perfection in themselves, since He is unlike His creation in every way.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "سُبُّوحٌ قُدُّوسٌ، رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",
+        "translation": "All-Glorious, All-Holy, Lord of the angels and the Spirit.",
+        "note": "The Prophet (peace be upon him) said this in bowing and prostration.",
+        "reference": "Sahih Muslim 487"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "salam",
       "name": "As-Salam",
-      "explanation": "",
+      "explanation": "As-Salam is the One whose Essence is free from every flaw, whose attributes are free from every deficiency, and whose actions are free from evil. Every safety in existence comes from Him.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+        "translation": "O Allah, You are Peace, and from You comes peace. Blessed are You, Owner of majesty and honour.",
+        "note": "Said by the Prophet (peace be upon him) after finishing each prayer.",
+        "reference": "Sahih Muslim 591"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mumin",
       "name": "Al-Mu'min",
-      "explanation": "",
+      "explanation": "Al-Mu'min is the Giver of safety. Every security in the world comes from Him: the eyes, limbs and senses that protect us, the food and medicine that meet our needs, and above all the word of tawhid that guards against the punishment of the Hereafter. Al-Ghazali notes that safety only has meaning where there is fear, and every cause of safety is His creation.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي",
+        "translation": "O Allah, cover my faults and calm my fears (make me safe from what I fear).",
+        "note": "From the Prophet's morning and evening du'a. The word āmin comes from the same root as al-Mu'min.",
+        "reference": "Sunan Abi Dawud 5074 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "muhaymin",
       "name": "Al-Muhaymin",
-      "explanation": "",
+      "explanation": "Al-Muhaymin is the Guardian who watches over His creation: their deeds, their provision and their life spans. Al-Ghazali explains that the name joins three things: full knowledge of every matter, full power over it, and the care that preserves it. These come together completely only in Allah.",
       "source": "Qur'an 59:23 (Al-Hashr)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "aziz",
       "name": "Al-'Aziz",
-      "explanation": "",
+      "explanation": "Al-'Aziz, the Mighty, is the One who is beyond compare, greatly needed, and hard to reach. Al-Ghazali explains that a thing is called 'aziz only when all three meet. In Allah they are perfect: none like Him can exist, everything needs Him for its very being, and none can grasp His true nature.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا، وَاغْفِرْ لَنَا رَبَّنَا، إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ",
+        "translation": "Our Lord, do not make us a trial for those who disbelieve, and forgive us, our Lord. You are the Mighty, the Wise.",
+        "note": "",
+        "reference": "Qur'an 60:5"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "jabbar",
       "name": "Al-Jabbar",
-      "explanation": "",
+      "explanation": "Al-Jabbar, the Compeller, is the One whose will is carried out in everyone, while no one's will is carried out over Him. No one leaves His grasp. Al-Ghazali explains that Allah compels all, and nothing compels Him.",
       "source": "Qur'an 59:23 (Al-Hashr)",
-      "dua": "",
+      "dua": {
+        "arabic": "سُبْحَانَ ذِي الْجَبَرُوتِ وَالْمَلَكُوتِ وَالْكِبْرِيَاءِ وَالْعَظَمَةِ",
+        "translation": "Glory be to the Owner of might, dominion, grandeur and majesty.",
+        "note": "Said by the Prophet (peace be upon him) in bowing and prostration. Jabarut comes from the same root as al-Jabbar.",
+        "reference": "Sunan Abi Dawud 873 (sahih)"
+      },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
     },
     {
       "key": "mutakabbir",

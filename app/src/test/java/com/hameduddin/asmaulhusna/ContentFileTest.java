@@ -44,7 +44,15 @@ public class ContentFileTest {
             int cat = Names.catOfKey(key);
             assertTrue("unknown name key: " + key, cat >= 0);
             assertTrue("name key used twice: " + key, seen.add(key));
-            for (String k : new String[]{"explanation", "source", "dua", "class_notes", "video"}) {
+            Object dua = n.get("dua");
+            assertTrue("\"dua\" must be text or {arabic, translation, reference} for " + key,
+                    dua instanceof String || dua instanceof Map);
+            if (dua instanceof Map) {
+                Map<String, Object> dm = (Map<String, Object>) dua;
+                assertFalse("du'a without Arabic for " + key, ((String) dm.get("arabic")).trim().isEmpty());
+                assertFalse("du'a without its source for " + key, ((String) dm.get("reference")).trim().isEmpty());
+            }
+            for (String k : new String[]{"explanation", "source", "class_notes", "video"}) {
                 assertTrue("\"" + k + "\" missing or not text for " + key, n.get(k) instanceof String);
             }
             assertFalse("every name needs a source (a verse or a hadith): " + key, ((String) n.get("source")).trim().isEmpty());

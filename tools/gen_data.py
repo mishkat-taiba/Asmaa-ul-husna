@@ -61,11 +61,10 @@ new = []
 for k in keys:
     e = N[k]
     old = old_by_name.get(e['translit'], {})
-    new.append({'key': k, 'name': e['translit'],
-                'explanation': old.get('explanation', ''),
-                'source': source_text(e),
-                'dua': old.get('dua', ''), 'class_notes': old.get('class_notes', ''),
-                'video': old.get('video', '')})
+    entry = {'key': k, 'name': e['translit'], 'explanation': '', 'source': '', 'dua': '', 'class_notes': '', 'video': ''}
+    entry.update({x: v for x, v in old.items() if x not in ('n',)})   # keep every field already written
+    entry['key'], entry['name'], entry['source'] = k, e['translit'], source_text(e)
+    new.append(entry)
 d['names'] = new
 # groups: name numbers -> keys (old numbers referred to the custom list positions)
 custom = [L for L in LISTS if L['id'] == 'mishkat'][0]['names']

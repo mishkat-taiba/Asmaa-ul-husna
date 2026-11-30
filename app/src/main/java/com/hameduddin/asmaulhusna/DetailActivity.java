@@ -226,13 +226,15 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout vc = card("Video explanation");
         vc.addView(videoEmbed.create(Content.get(this, idx, Content.VIDEO)));
 
-        section("Explanation", Content.get(this, idx, Content.EXPLANATION));
+        String expl = Content.get(this, idx, Content.EXPLANATION);
+        String explSrc = Content.get(this, idx, "explanation_source");
+        section("Explanation", expl.isEmpty() || explSrc.isEmpty() ? expl : expl + "\n\n" + explSrc);
         String src = Content.get(this, idx, Content.SOURCE);
         String listed = Names.listedIn(idx);
         if (!listed.isEmpty()) src = (src.isEmpty() ? "" : src + "\n\n") + "Listed by: " + listed;
         section("Where it is from", src);
         quranCard(idx);
-        section("Du'a with this name", Content.get(this, idx, Content.DUA));
+        duaCard(idx);
         section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
 
@@ -294,6 +296,42 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
             TextView w = ui.text(with.toString(), 15 * ui.scale, ui.text, false);
             w.setLineSpacing(0, 1.3f);
             c.addView(w);
+        }
+    }
+
+    /** The du'a with this Name: Arabic in large type, then the English, a note and the source. */
+    private void duaCard(int idx) {
+        org.json.JSONObject d = Content.getObject(this, idx, Content.DUA);
+        String plain = d == null ? Content.get(this, idx, Content.DUA) : "";
+        if (d == null || d.optString("arabic", "").trim().isEmpty()) {
+            section("Du'a with this name", plain);
+            return;
+        }
+        LinearLayout c = card("Du'a with this name");
+        TextView ar = ui.arabic(d.optString("arabic"), Ui.AR_BODY, ui.primary);
+        ui.arabicLines(ar);
+        ar.setTextIsSelectable(true);
+        ar.setPadding(0, ui.dp(6), 0, ui.dp(8));
+        c.addView(ar);
+        String tr = d.optString("translation", "");
+        if (!tr.isEmpty()) {
+            TextView t = ui.text(tr, 16 * ui.scale, ui.text, false);
+            t.setLineSpacing(0, 1.3f);
+            t.setTextIsSelectable(true);
+            c.addView(t);
+        }
+        String note = d.optString("note", "");
+        if (!note.isEmpty()) {
+            TextView n = ui.text(note, 14 * ui.scale, ui.sub, false);
+            n.setPadding(0, ui.dp(6), 0, 0);
+            c.addView(n);
+        }
+        String ref = d.optString("reference", "");
+        if (!ref.isEmpty()) {
+            TextView r = ui.text("", 13, ui.accent, false);
+            VerseText.linkify(this, ui, r, ref);
+            r.setPadding(0, ui.dp(6), 0, 0);
+            c.addView(r);
         }
     }
 
