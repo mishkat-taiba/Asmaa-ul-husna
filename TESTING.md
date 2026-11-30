@@ -101,3 +101,7 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 - [ ] Any verse number (name pages, pairs, descriptions, passages, Where it is from) opens the verse in Arabic with Pickthall's English; Close returns
 - [ ] Names together, By theme: six theme cards; each opens its own list; back returns to the themes
 - [ ] Passages and Descriptions open as their own pages from both views
+
+## 3i. Right to left (v1.8.1)
+- [ ] Study in sets (3 and 9): the first name of each row is on the right; a short last row fills from the right
+- [ ] Widgets of 3 and 9 read the same way; the 5-name widget and list stay top to bottom

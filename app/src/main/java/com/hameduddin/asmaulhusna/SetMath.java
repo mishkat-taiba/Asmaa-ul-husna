@@ -65,4 +65,9 @@ public final class SetMath {
     public static int dailyName(long epochDay, int from, int len) {
         return from + (int) Math.floorMod(epochDay, (long) Math.max(1, len));
     }
+
+    /** Box for the i-th name of a set of n. Grids of 3 across fill each row from the right, like Arabic; the 5-name list runs top to bottom. */
+    public static int slot(int i, int n) {
+        return n == 5 ? i : (i / 3) * 3 + (2 - i % 3);
+    }
 }

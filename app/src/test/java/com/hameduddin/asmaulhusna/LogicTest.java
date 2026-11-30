@@ -331,6 +331,16 @@ public class LogicTest {
 
     // ---------------- Milestones ----------------
 
+    @Test public void widgetRowsReadRightToLeft() {
+        // 9 names: the first row is 1 2 3 from the right, so the boxes left to right hold 3 2 1
+        assertEquals(2, SetMath.slot(0, 9));
+        assertEquals(0, SetMath.slot(2, 9));
+        assertEquals(5, SetMath.slot(3, 9));
+        assertEquals(6, SetMath.slot(8, 9));
+        assertEquals(2, SetMath.slot(0, 3));
+        assertEquals(3, SetMath.slot(3, 5)); // the 5-name list stays top to bottom
+    }
+
     @Test public void milestones() {
         int[] st = Milestones.knownSteps(99);
         String[] lb = Milestones.knownLabels(99);

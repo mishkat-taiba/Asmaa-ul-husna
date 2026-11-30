@@ -578,7 +578,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 LinearLayout row = ui.row();
                 row.setBaselineAligned(false);
                 for (int c = 0; c < perRow; c++) {
-                    int k = r * perRow + c;
+                    int k = r * perRow + (perRow - 1 - c); // each row reads right to left
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, tileH, 1);
                     lp.setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
                     View tile = k < count ? gridTile(names[k], n == 3, hidden, names[k] == playing)

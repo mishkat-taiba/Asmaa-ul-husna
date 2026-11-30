@@ -164,38 +164,39 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
 
         int first = -1, last = -1;
         for (int i = 0; i < n; i++) {
+            int v = SetMath.slot(i, n); // the box this name goes in: rows read right to left
             if (i >= count) { // empty place in a short last set
-                rv.setViewVisibility(CELL[i], View.INVISIBLE);
+                rv.setViewVisibility(CELL[v], View.INVISIBLE);
                 continue;
             }
-            rv.setViewVisibility(CELL[i], View.VISIBLE);
+            rv.setViewVisibility(CELL[v], View.VISIBLE);
             int idx = p.nameAt(start + i);
             if (i == 0) first = idx;
             last = idx;
-            rv.setInt(CBG[i], "setColorFilter", t.card);
-            rv.setInt(CBG[i], "setImageAlpha", cardAlpha);
+            rv.setInt(CBG[v], "setColorFilter", t.card);
+            rv.setInt(CBG[v], "setImageAlpha", cardAlpha);
 
-            rv.setTextViewText(NUM[i], Names.num(idx));
-            rv.setTextViewText(AR[i], Names.arabic(idx));
-            rv.setTextViewText(TR[i], Names.translit(idx));
-            rv.setTextViewText(EN[i], Names.meaning(idx));
-            rv.setTextColor(NUM[i], accentColor);
-            rv.setTextColor(AR[i], arColor);
-            rv.setTextColor(TR[i], textColor);
-            rv.setTextColor(EN[i], subColor);
-            rv.setTextViewTextSize(NUM[i], TypedValue.COMPLEX_UNIT_SP, sz[0] * Math.min(scale, 1.2f));
-            rv.setTextViewTextSize(AR[i], TypedValue.COMPLEX_UNIT_SP, sz[1] * scale);
-            rv.setTextViewTextSize(TR[i], TypedValue.COMPLEX_UNIT_SP, sz[2] * scale);
-            rv.setTextViewTextSize(EN[i], TypedValue.COMPLEX_UNIT_SP, sz[3] * scale);
-            rv.setViewVisibility(TR[i], noTranslit ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
-            rv.setViewVisibility(EN[i], noMeaning ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            rv.setTextViewText(NUM[v], Names.num(idx));
+            rv.setTextViewText(AR[v], Names.arabic(idx));
+            rv.setTextViewText(TR[v], Names.translit(idx));
+            rv.setTextViewText(EN[v], Names.meaning(idx));
+            rv.setTextColor(NUM[v], accentColor);
+            rv.setTextColor(AR[v], arColor);
+            rv.setTextColor(TR[v], textColor);
+            rv.setTextColor(EN[v], subColor);
+            rv.setTextViewTextSize(NUM[v], TypedValue.COMPLEX_UNIT_SP, sz[0] * Math.min(scale, 1.2f));
+            rv.setTextViewTextSize(AR[v], TypedValue.COMPLEX_UNIT_SP, sz[1] * scale);
+            rv.setTextViewTextSize(TR[v], TypedValue.COMPLEX_UNIT_SP, sz[2] * scale);
+            rv.setTextViewTextSize(EN[v], TypedValue.COMPLEX_UNIT_SP, sz[3] * scale);
+            rv.setViewVisibility(TR[v], noTranslit ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            rv.setViewVisibility(EN[v], noMeaning ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
             // With the transliteration gone, the meaning can use two lines.
-            rv.setInt(EN[i], "setMaxLines", noTranslit || n == 3 ? 2 : 1);
+            rv.setInt(EN[v], "setMaxLines", noTranslit || n == 3 ? 2 : 1);
 
             // Tapping a name opens the app on the same set, with that name's details on top.
             Intent[] stack = {openSet(ctx, n, start), DetailActivity.intent(ctx, idx)};
-            rv.setOnClickPendingIntent(CELL[i], PendingIntent.getActivities(ctx,
-                    id * 100 + 20 + i, stack,
+            rv.setOnClickPendingIntent(CELL[v], PendingIntent.getActivities(ctx,
+                    id * 100 + 20 + v, stack,
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         }
 
