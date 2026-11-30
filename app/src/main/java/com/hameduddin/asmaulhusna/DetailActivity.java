@@ -263,7 +263,10 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
             return;
         }
         if (n > 0) {
-            c.addView(quranLine("As a name", n + (n == 1 ? " time" : " times") + ", referring to Allah, with and without al-."));
+            if (QuranData.sample(this, key))
+                c.addView(quranLine("As a name", String.format(java.util.Locale.US, "%,d", n) + " times. For example:"));
+            else
+                c.addView(quranLine("As a name", n + (n == 1 ? " time" : " times") + ", referring to Allah, with and without al-."));
             String note = QuranData.note(this, key);
             if (!note.isEmpty()) {
                 TextView t = ui.text(note, 14 * ui.scale, ui.sub, false);

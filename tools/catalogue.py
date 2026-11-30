@@ -29,7 +29,8 @@ N = {}
 def n(key, ar, tr, en, quran=(), hadith='', note=''):
     N[key] = dict(key=key, arabic=ar, translit=tr, meaning=en, quran=list(quran), hadith=hadith, note=note)
 
-n('allah', 'اللّٰهُ', 'Allah', 'The One True God', [(59, 22, 'الله')])
+n('allah', 'اللّٰهُ', 'Allah', 'The One True God', [(1, 1, 'الله'), (20, 14, 'الله'), (59, 22, 'الله'), (112, 1, 'الله')],
+  '', 'The proper Name of Allah, the Name that gathers all the others.')
 n('rahman', 'الرَّحْمَٰنُ', 'Ar-Rahman', 'The Most Gracious', [(1, 3, 'الرحمن')])
 n('rahim', 'الرَّحِيمُ', 'Ar-Raheem', 'The Especially Merciful', [(1, 3, 'الرحيم')])
 n('malik', 'الْمَلِكُ', 'Al-Malik', 'The King', [(59, 23, 'الملك')])

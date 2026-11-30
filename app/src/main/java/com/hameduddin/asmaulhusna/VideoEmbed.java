@@ -41,6 +41,10 @@ final class VideoEmbed {
     View create(String url) {
         release();
         url = url == null ? "" : url.trim();
+        if (url.isEmpty() || !VideoLink.isWebLink(url)) {
+            // No video yet: say so plainly, like the other sections, rather than show a play button that does nothing.
+            return ui.text("To be added.", 16 * ui.scale, ui.sub, false);
+        }
         LinearLayout box = ui.column();
         int width = a.getResources().getDisplayMetrics().widthPixels - ui.dp(68);
         int height = Math.max(ui.dp(160), width * 9 / 16);
@@ -84,10 +88,10 @@ final class VideoEmbed {
         o.addView(play, new LinearLayout.LayoutParams(ui.dp(64), ui.dp(64)));
         if (caption != null) {
             TextView c = ui.centered(caption, 13, 0xFFE0E0E0, false);
-            c.setPadding(0, ui.dp(10), 0, 0);
-            o.addView(c);
+            c.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), 0);
+            o.addView(c, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = android.view.Gravity.CENTER;
         frame.addView(o, lp);
     }

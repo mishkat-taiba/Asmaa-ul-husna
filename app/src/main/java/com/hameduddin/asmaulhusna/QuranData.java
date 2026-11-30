@@ -58,6 +58,13 @@ final class QuranData {
         return e == null ? -1 : e.optInt("count", 0);
     }
 
+    /** True when only a few example verses are listed (the Name Allah, with thousands). */
+    static boolean sample(Context c, String key) {
+        JSONObject n = root(c).optJSONObject("names");
+        JSONObject e = n == null ? null : n.optJSONObject(key);
+        return e != null && e.optBoolean("sample", false);
+    }
+
     static String[] refs(Context c, String key) {
         JSONObject n = root(c).optJSONObject("names");
         JSONObject e = n == null ? null : n.optJSONObject(key);

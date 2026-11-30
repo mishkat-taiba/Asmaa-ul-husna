@@ -110,3 +110,4 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 ## 3j. Right-to-left sets (v1.9.1)
 - [ ] Study in sets: left arrow ‹ goes to the next set, right arrow › back; swiping right gives the next set, left goes back; a swipe never opens a name
 - [ ] Flashcards, name details and widgets keep left-to-right navigation
+- [ ] Allah page (v1.9.2): no empty video box (says To be added.); Where it is from lists 1:1, 20:14, 59:22, 112:1; In the Quran shows 2,699 times with example verses

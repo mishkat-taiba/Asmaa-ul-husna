@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -256,7 +256,7 @@
       "key": "allah",
       "name": "Allah",
       "explanation": "",
-      "source": "Qur'an 59:22 (Al-Hashr)",
+      "source": "Qur'an 1:1 (Al-Fatihah); Qur'an 20:14 (Taha); Qur'an 59:22 (Al-Hashr); Qur'an 112:1 (Al-Ikhlas)\nThe proper Name of Allah, the Name that gathers all the others.",
       "dua": "",
       "class_notes": "",
       "video": ""

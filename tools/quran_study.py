@@ -109,9 +109,19 @@ for k in list(N.keys()) + list(EXTRA.keys()):
         names[k]['verbs'] = {'count': len(vh), 'refs': sorted({r for r, _ in vh}, key=sortkey),
                              'examples': [{'ref': r, 'word': w} for r, w in words[:3]]}
 
+# The Name Allah: counted from the word analysis (lemma Allah), with a few verses as examples
+import collections as _c
+_allah = sum(1 for ws in _verbs.verses.values() for w in ws for g in w
+             if g[2].get('ROOT') == 'أله' and _verbs.blem(g) == 'الله')
+_allahumma = sum(1 for ws in _verbs.verses.values() for w in ws for g in w
+                 if g[2].get('ROOT') == 'أله' and _verbs.blem(g) == 'اللهم')
+names['allah'] = {'count': _allah, 'refs': ['1:1', '2:255', '20:14', '59:22', '112:1'], 'sample': True,
+                  'note': f'Counted with the Quranic Arabic Corpus. Allahumma (O Allah) appears a further {_allahumma} times. A few of the verses are shown.'}
+
 # Record of what was counted and what was left out, for the sources document
 record = {'nouns': {}, 'verbs': {}}
 for k in names:
+    if k == 'allah': continue
     used = sorted((r for r, _ in accepted.get(k, [])), key=sortkey)
     acc_set = set(accepted.get(k, []))
     left = sorted((r for r, i in occ.get(k, []) if (r, i) not in acc_set), key=sortkey)
