@@ -334,6 +334,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     @Override
     protected void onResume() {
         super.onResume();
+        // Opening the app counts as having seen the name of the day.
+        android.app.NotificationManager nm = getSystemService(android.app.NotificationManager.class);
+        if (nm != null) nm.cancel(DailyNotifier.NOTIFICATION_ID);
         NamesWidgetProvider.refreshAll(this);
         AudioPlayer.get(this).setListener(this);
         Content.refreshFromWeb(this, null);

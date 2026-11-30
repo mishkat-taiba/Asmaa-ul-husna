@@ -105,3 +105,4 @@ Aim for a mix: at least one Samsung, one Pixel or Android One, one Xiaomi/Oppo/o
 ## 3i. Right to left (v1.8.1)
 - [ ] Study in sets (3 and 9): the first name of each row is on the right; a short last row fills from the right
 - [ ] Widgets of 3 and 9 read the same way; the 5-name widget and list stay top to bottom
+- [ ] Name of the day notification: no badge on the app icon; opening the app clears the notification (v1.8.2)

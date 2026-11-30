@@ -21,8 +21,10 @@ import java.time.ZoneId;
  */
 public class DailyNotifier extends BroadcastReceiver {
     static final String ACTION_SHOW = "com.hameduddin.asmaulhusna.DAILY";
-    private static final String CHANNEL = "daily_name";
-    private static final int NOTIFICATION_ID = 99;
+    // Channel settings cannot change once created, so the no-badge version has a new id.
+    private static final String CHANNEL = "daily_name_v2";
+    private static final String OLD_CHANNEL = "daily_name";
+    static final int NOTIFICATION_ID = 99;
 
     /** Private receiver (not exported): shows today's notification, then sets tomorrow's. */
     @Override
@@ -69,8 +71,11 @@ public class DailyNotifier extends BroadcastReceiver {
         if (!p.dailyOn() || !canNotify(ctx)) return;
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Name of the day",
-                NotificationManager.IMPORTANCE_DEFAULT));
+        nm.deleteNotificationChannel(OLD_CHANNEL);
+        NotificationChannel ch = new NotificationChannel(CHANNEL, "Name of the day",
+                NotificationManager.IMPORTANCE_DEFAULT);
+        ch.setShowBadge(false); // no dot or number on the app icon
+        nm.createNotificationChannel(ch);
 
         int idx = SetMath.dailyName(LocalDate.now().toEpochDay(), p.rangeFrom(), p.rangeLen());
         String explanation = Content.get(ctx, idx, Content.EXPLANATION);
@@ -90,6 +95,8 @@ public class DailyNotifier extends BroadcastReceiver {
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                .setBadgeIconType(Notification.BADGE_ICON_NONE)
+                .setNumber(0)
                 .build();
         nm.notify(NOTIFICATION_ID, n);
     }
