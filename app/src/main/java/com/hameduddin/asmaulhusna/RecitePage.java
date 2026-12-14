@@ -116,6 +116,15 @@ public final class RecitePage implements RecognitionListener {
         });
         modes.setPadding(0, 0, 0, ui.dp(6));
         col.addView(modes);
+        TextView foot = ui.text(mode == HAND
+                ? "Say a name, then tap its box to check. Tap again if you had it wrong. Hold a box to open the name."
+                : mode == CALL
+                ? "The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name."
+                : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it. May use the internet.",
+                12, ui.sub, false);
+        foot.setLineSpacing(0, 1.2f);
+        foot.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
+        col.addView(foot);
 
         // Status line: listening or not, and the count
         LinearLayout top = ui.row();
@@ -161,7 +170,15 @@ public final class RecitePage implements RecognitionListener {
             row.addView(ui.bigButton("Start again", v -> { reset(); refresh.run(); }), ui.weight());
         }
         // The buttons stay at the bottom of the screen while the grid scrolls
-        LinearLayout bar = row;
+        LinearLayout bar = ui.column();
+        if (mode != HAND) { // what the phone heard last, always in view
+            TextView h = ui.text(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard), 13, ui.sub, false);
+            h.setSingleLine(true);
+            h.setEllipsize(android.text.TextUtils.TruncateAt.START); // keep the latest words
+            h.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), 0);
+            bar.addView(h);
+        }
+        bar.addView(row);
         bar.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(4));
         bar.setBackgroundColor(ui.bg);
         bar.setElevation(ui.dp(6));
@@ -179,28 +196,13 @@ public final class RecitePage implements RecognitionListener {
             col.addView(Pickers.choice(ui, new String[]{"Vibrate", "No vibration"},
                     buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
         }
-        if (mode != HAND && !heard.isEmpty()) {
-            TextView h = ui.text(L.t("Heard: ") + heard, 12, ui.sub, false);
-            h.setMaxLines(2);
-            h.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), 0);
-            col.addView(h);
-        }
-        TextView foot = ui.text(mode == HAND
-                ? "Say a name, then tap its box to check. Tap again if you had it wrong. Hold a box to open the name."
-                : mode == CALL
-                ? "The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name."
-                : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it. May use the internet.",
-                12, ui.sub, false);
-        foot.setLineSpacing(0, 1.2f);
-        foot.setPadding(ui.dp(4), ui.dp(10), ui.dp(4), 0);
-        col.addView(foot);
 
         // Keep the reciter's row in view; otherwise stay where the reader was.
         final int target = scrollTo, keep = oldY;
         scrollTo = -1;
         final ScrollView sv = scroll;
         sv.post(() -> {
-            int rowIndex = 2 + target / PER_ROW; // children 0 and 1 are the mode switch and the status line
+            int rowIndex = 3 + target / PER_ROW; // children 0 to 2: the mode switch, the instructions and the status line
             if (target >= 0 && col.getChildCount() > rowIndex) {
                 View rowView = col.getChildAt(rowIndex);
                 int y = rowView.getTop() - sv.getHeight() / 3;
