@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,16 +20,17 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * Recite: say the names of the study range in order. The phone's speech recognition listens in Arabic;
- * each name heard in its place moves you on, and a name missed or out of place makes the phone vibrate
- * and shows the name that was due. Nothing is recorded or kept, apart from which names were recited.
+ * Recite: the study range as a grid, five names to a row, read right to left. Each box starts as a number;
+ * as the phone hears a name its box fills in, wherever it is in the next few names, so saying several names
+ * in one breath works. A box passed over turns amber once three later names are heard (one short buzz).
+ * Nothing is recorded or kept, apart from which names were recited.
  */
 public final class RecitePage implements RecognitionListener {
-    private static final int WRONG = 0xFFC62828, RIGHT = 0xFF2E7D32;
+    private static final int PER_ROW = 5;
 
     private final Activity a;
     private final Runnable refresh;
@@ -36,119 +38,166 @@ public final class RecitePage implements RecognitionListener {
 
     private SpeechRecognizer recognizer;
     private boolean want;          // the user pressed Start and has not paused
-    private Recite.Session session; // the names in order and where the reciter has got to
+    private Recite.Grid grid;
     private int used;              // words of the current utterance already handled
     private int errors;            // recognition errors in a row (no network, no Arabic, ...)
-    private boolean showNames;
+    private boolean showNames, buzzOn = true;
+    private final Set<Integer> peeked = new HashSet<>();
     private String heard = "", message = "";
     private boolean messageWrong;
-    private final List<Integer> recent = new ArrayList<>();
     private int rangeKey = -1;
+    private ScrollView scroll;
+    private int scrollTo = -1;     // box to bring into view after the next redraw
 
     public RecitePage(Activity a, Runnable refresh) {
         this.a = a;
         this.refresh = refresh;
     }
 
+    private Recite.Grid grid(Prefs p) {
+        if (grid == null || grid.size() != p.rangeLen()) {
+            String[] ar = new String[p.rangeLen()];
+            for (int i = 0; i < ar.length; i++) ar[i] = Names.arabic(p.nameAt(i));
+            grid = new Recite.Grid(ar);
+        }
+        return grid;
+    }
+
     // ================================ Screen ================================
 
     public View build(Ui ui) {
         Prefs p = new Prefs(a);
-        int key = p.rangeFrom() * 1000 + p.rangeLen();
+        int key = p.rangeFrom() * 1000 + p.rangeLen() + Names.activeList() * 1000000;
         if (key != rangeKey) { rangeKey = key; reset(); }
-        int len = p.rangeLen();
-        Recite.Session ss = session(p);
-        int pos = ss.pos;
+        Recite.Grid g = grid(p);
+        int len = g.size(), done = g.count(Recite.Grid.DONE), missed = g.count(Recite.Grid.MISSED);
+        int next = g.next();
 
         LinearLayout col = ui.column();
-        ScrollView scroll = new ScrollView(a);
+        int oldY = scroll != null ? scroll.getScrollY() : 0;
+        scroll = new ScrollView(a);
         scroll.setFillViewport(true);
-        col.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(24));
+        col.setPadding(ui.dp(12), ui.dp(4), ui.dp(12), ui.dp(24));
         scroll.addView(col);
 
-        TextView intro = ui.text("Recite the names in order. The phone listens, and vibrates if a name is missed or out of place.",
-                14, ui.sub, false);
-        intro.setLineSpacing(0, 1.25f);
-        intro.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
-        col.addView(intro);
+        // Status line: listening or not, and the count
+        LinearLayout top = ui.row();
+        top.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
+        String status = want ? L.t("Listening…") : message.isEmpty() ? L.t("Tap Start, then recite the names in order.") : message;
+        TextView st = ui.text(status, 13, messageWrong ? AMBER_TEXT : want ? ui.accent : ui.sub, want);
+        top.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        top.addView(ui.text(done + " / " + len + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : ""), 13, ui.text, true));
+        col.addView(top);
 
-        // The card: where you are, the name due (hidden unless asked for), and the last names said.
-        LinearLayout card = ui.column();
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setPadding(ui.dp(16), ui.dp(18), ui.dp(16), ui.dp(18));
-        card.setBackground(ui.pill(ui.card, want ? ui.accent : ui.divider, 22));
-        boolean finished = pos >= len;
-        card.addView(ui.centered(finished ? "Completed. Alhamdulillah." :
-                Names.position(p.nameAt(pos)), 14, finished ? RIGHT : ui.accent, true));
-
-        TextView due = ui.arabic(finished ? "" : Names.arabic(p.nameAt(pos)), Ui.AR_CARD, ui.primary);
-        due.setSingleLine(true);
-        due.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1,
-                android.util.TypedValue.COMPLEX_UNIT_SP);
-        due.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(84)));
-        boolean reveal = !finished && showNames; // a mistake names the missed name below, without giving away the next
-        due.setVisibility(reveal ? View.VISIBLE : View.INVISIBLE);
-        card.addView(due);
-        TextView hiddenNote = ui.centered(finished || reveal ? "" : "Hidden until you say it", 13, ui.sub, false);
-        card.addView(hiddenNote);
-
-        if (!message.isEmpty()) {
-            TextView m = ui.centered(message, 15, messageWrong ? WRONG : RIGHT, true);
-            m.setPadding(0, ui.dp(8), 0, 0);
-            card.addView(m);
-        }
-        col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 8));
-
-        // The last few names recited, newest first
-        if (!recent.isEmpty()) {
-            StringBuilder sb = new StringBuilder();
-            for (int i = recent.size() - 1; i >= 0 && i >= recent.size() - 6; i--) {
-                if (sb.length() > 0) sb.append("  ·  ");
-                sb.append(Names.arabicPlain(recent.get(i)));
+        // The grid
+        for (int r = 0; r * PER_ROW < len; r++) {
+            LinearLayout row = ui.row();
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL); // the names read right to left in both languages
+            for (int c = 0; c < PER_ROW; c++) {
+                int i = r * PER_ROW + c;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(58), 1);
+                lp.setMargins(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(2));
+                if (i >= len) { row.addView(new android.widget.Space(a), lp); continue; }
+                row.addView(box(ui, p, g, i, next), lp);
             }
-            TextView r = ui.arabic(sb.toString(), Ui.AR_BODY, ui.text);
-            r.setMaxLines(2);
-            col.addView(r, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+            col.addView(row);
         }
-        if (!heard.isEmpty()) {
-            TextView h = ui.centered(L.t("Heard: ") + heard, 13, ui.sub, false);
-            h.setMaxLines(2);
-            col.addView(h);
+
+        if (g.finished() || (!want && missed > 0)) {
+            col.addView(summary(ui, p, g), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 8, 4));
         }
-        TextView counts = ui.centered(L.t("Correct: ") + ss.done + "  ·  " + L.t("Mistakes: ") + ss.mistakes
-                + "  ·  " + Math.min(pos, len) + " / " + len, 14, ui.text, true);
-        counts.setPadding(0, ui.dp(8), 0, ui.dp(4));
-        col.addView(counts);
 
         // Controls
         LinearLayout row = ui.row();
-        if (!finished) {
-            row.addView(ui.bigButton(want ? "Pause" : "Start", v -> { if (want) pause(); else start(); }), ui.weight());
-        }
+        row.addView(ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
+                v -> { if (want) pause(); else start(); }), ui.weight());
         row.addView(ui.bigButton("Start again", v -> { reset(); if (want) restartListening(); refresh.run(); }), ui.weight());
-        col.addView(row);
-        if (!finished) {
-            col.addView(ui.smallButton("Show the next name", v -> {
-                message = L.t("Expected: ") + Names.arabicPlain(p.nameAt(ss.pos));
-                messageWrong = true;
-                refresh.run();
-            }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
-        }
+        col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 8, 0));
         col.addView(Pickers.choice(ui, new String[]{"Hide names while reciting", "Show names while reciting"},
                 showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }));
-
-        TextView foot = ui.text("Recognition works best with a clear voice and little background noise. "
-                + "It needs the phone's speech service, which may use the internet.", 12, ui.sub, false);
-        foot.setPadding(ui.dp(4), ui.dp(12), ui.dp(4), 0);
+        col.addView(Pickers.choice(ui, new String[]{"Vibrate on a missed name", "No vibration"},
+                buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
+        if (!heard.isEmpty()) {
+            TextView h = ui.text(L.t("Heard: ") + heard, 12, ui.sub, false);
+            h.setMaxLines(2);
+            h.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), 0);
+            col.addView(h);
+        }
+        TextView foot = ui.text("Say the names at your own pace, several at a time if you like. A box turns amber once three names after it are heard. "
+                + "Tap a box to see its name; press and hold to open it. Recognition needs the phone's speech service, which may use the internet.",
+                12, ui.sub, false);
+        foot.setLineSpacing(0, 1.2f);
+        foot.setPadding(ui.dp(4), ui.dp(10), ui.dp(4), 0);
         col.addView(foot);
+
+        // Keep the reciter's row in view; otherwise stay where the reader was.
+        final int target = scrollTo, keep = oldY;
+        scrollTo = -1;
+        final ScrollView sv = scroll;
+        sv.post(() -> {
+            int rowIndex = 1 + target / PER_ROW; // child 0 is the status line
+            if (target >= 0 && col.getChildCount() > rowIndex) {
+                View rowView = col.getChildAt(rowIndex);
+                int y = rowView.getTop() - sv.getHeight() / 3;
+                sv.scrollTo(0, Math.max(0, y));
+            } else {
+                sv.scrollTo(0, keep);
+            }
+        });
         return scroll;
     }
 
+    private static final int GREEN_FILL = 0x332E7D32, AMBER_FILL = 0x40E0A030, AMBER_EDGE = 0xFFE0A030, AMBER_TEXT = 0xFFA06000;
+
+    private View box(Ui ui, Prefs p, Recite.Grid g, int i, int next) {
+        int s = g.state[i];
+        LinearLayout box = ui.column();
+        box.setGravity(Gravity.CENTER);
+        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL : ui.card;
+        int edge = i == next && want ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
+        box.setBackground(ui.pill(fill, edge, 10));
+        TextView num = ui.centered(String.valueOf(i + 1), 10, ui.sub, false);
+        num.setIncludeFontPadding(false);
+        box.addView(num);
+        boolean show = s == Recite.Grid.DONE || showNames || peeked.contains(i);
+        TextView name = ui.arabic(show ? Names.arabicPlain(p.nameAt(i)) : "", 15, s == Recite.Grid.MISSED ? AMBER_TEXT : ui.primary);
+        name.setSingleLine(true);
+        name.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        box.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(30)));
+        // Tap a box to see its name, again to hide it; press and hold to open its page.
+        box.setOnClickListener(v -> { if (!peeked.remove(i)) peeked.add(i); refresh.run(); });
+        box.setOnLongClickListener(v -> { a.startActivity(DetailActivity.intent(a, p.nameAt(i))); return true; });
+        return box;
+    }
+
+    private View summary(Ui ui, Prefs p, Recite.Grid g) {
+        LinearLayout c = ui.column();
+        c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        c.setBackground(ui.pill(ui.card, ui.divider, 14));
+        int missed = g.count(Recite.Grid.MISSED);
+        c.addView(ui.text(missed == 0 ? "Completed. Alhamdulillah." : "Missed: ", 15, ui.primary, true));
+        if (missed > 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < g.size(); i++) {
+                if (g.state[i] != Recite.Grid.MISSED) continue;
+                if (sb.length() > 0) sb.append("  ·  ");
+                sb.append(i + 1).append(' ').append(Names.arabicPlain(p.nameAt(i)));
+            }
+            TextView t = ui.arabic(sb.toString(), Ui.AR_BODY, AMBER_TEXT);
+            ui.arabicLines(t);
+            c.addView(t);
+        }
+        return c;
+    }
+
     private void reset() {
-        session = null; // rebuilt from the current study range
+        grid = null;
+        peeked.clear();
         used = 0;
-        heard = ""; message = ""; messageWrong = false;
-        recent.clear();
+        heard = "";
+        message = "";
+        messageWrong = false;
+        scrollTo = 0;
     }
 
     // ================================ Listening ================================
@@ -162,9 +211,10 @@ public final class RecitePage implements RecognitionListener {
             showMessage(L.t("Speech recognition is not available on this phone."), true);
             return;
         }
+        if (grid != null && grid.finished()) reset();
         want = true;
         errors = 0;
-        message = L.t("Listening…");
+        message = "";
         messageWrong = false;
         restartListening();
         refresh.run();
@@ -205,10 +255,16 @@ public final class RecitePage implements RecognitionListener {
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA");
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA");
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
         i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, a.getPackageName());
+        if (Build.VERSION.SDK_INT >= 33) {
+            // Where the phone supports it, one long session that sends each stretch of speech as it ends,
+            // instead of stopping and restarting (and losing what is said in between).
+            i.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 15 * 60 * 1000L);
+        }
         try {
             recognizer.startListening(i);
         } catch (Exception e) {
@@ -226,9 +282,7 @@ public final class RecitePage implements RecognitionListener {
     @Override
     public void onPartialResults(Bundle b) {
         String text = best(b);
-        if (text == null) return;
-        // The last word or two may still change while the person is speaking, so leave them for later.
-        hear(text, false);
+        if (text != null) hear(text, false);
     }
 
     @Override
@@ -236,7 +290,21 @@ public final class RecitePage implements RecognitionListener {
         errors = 0;
         String text = best(b);
         if (text != null) hear(text, true);
-        if (want) handler.postDelayed(this::restartListening, 150);
+        if (want) handler.postDelayed(this::restartListening, 100);
+    }
+
+    /** Android 13+: one stretch of a long session has ended; the session itself goes on. */
+    @Override
+    public void onSegmentResults(Bundle b) {
+        errors = 0;
+        String text = best(b);
+        if (text != null) hear(text, true);
+        used = 0; // the next stretch starts its own words
+    }
+
+    @Override
+    public void onEndOfSegmentedSession() {
+        if (want) handler.postDelayed(this::restartListening, 100);
     }
 
     @Override
@@ -264,71 +332,45 @@ public final class RecitePage implements RecognitionListener {
             recognizer.destroy();
             recognizer = null;
         }
-        handler.postDelayed(this::restartListening, 300);
+        handler.postDelayed(this::restartListening, 250);
     }
 
     private static String best(Bundle b) {
-        ArrayList<String> r = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        java.util.ArrayList<String> r = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
         return r == null || r.isEmpty() ? null : r.get(0);
     }
 
     // ================================ Checking ================================
 
-    private Recite.Session session(Prefs p) {
-        if (session == null || session.size() != p.rangeLen()) {
-            String[] ar = new String[p.rangeLen()];
-            for (int i = 0; i < ar.length; i++) ar[i] = Names.arabic(p.nameAt(i));
-            session = new Recite.Session(ar);
-        }
-        return session;
-    }
-
     private void hear(String text, boolean last) {
         String[] words = Recite.words(text);
-        // While the person is still speaking the last word or two may change, so they wait for the final result.
-        int upTo = last ? words.length : Math.max(0, words.length - 2);
+        // While the person is still speaking the last word may change, so it waits for the next result.
+        int upTo = last ? words.length : Math.max(0, words.length - 1);
         if (words.length > 0) heard = text;
         Prefs p = new Prefs(a);
-        Recite.Session s = session(p);
+        Recite.Grid g = grid(p);
+        boolean missedNow = false, changed = false;
+        Mastery m = null;
         for (int k = used; k < upTo; k++) {
-            int before = s.pos;
-            int r = s.hear(words[k]);
-            switch (r) {
-                case Recite.Session.NAME_DONE:
-                case Recite.Session.FINISHED:
-                    learned(p, p.nameAt(before), true);
-                    message = "";
-                    messageWrong = false;
-                    if (r == Recite.Session.FINISHED) { stop(); message = ""; }
-                    break;
-                case Recite.Session.SKIPPED:
-                    learned(p, p.nameAt(s.expected), false);
-                    if (s.skipCounted && s.pos > s.expected + 1) learned(p, p.nameAt(s.expected + 1), true);
-                    if (s.finished()) stop();
-                    wrongName(p, s.expected);
-                    break;
-                case Recite.Session.WRONG:
-                    wrongName(p, s.expected);
-                    break;
-                default:
-                    break;
-            }
+            if (!g.hear(words[k]) && g.newlyMissed.isEmpty()) continue;
+            changed = true;
+            if (m == null) m = p.mastery();
+            for (int i : g.newlyDone) { m.record(p.nameAt(i), true); peeked.remove(i); }
+            for (int i : g.newlyMissed) { m.record(p.nameAt(i), false); missedNow = true; }
         }
         used = Math.max(used, upTo);
+        if (g.furthest == g.size() - 1) { // the last name heard: anything left is missed, and the round ends
+            g.close();
+            if (m == null && !g.newlyMissed.isEmpty()) m = p.mastery();
+            for (int i : g.newlyMissed) { m.record(p.nameAt(i), false); missedNow = true; }
+            stop();
+            message = "";
+            changed = true;
+        }
+        if (m != null) p.setMastery(m);
+        if (missedNow && buzzOn) buzz();
+        if (changed) scrollTo = Math.max(0, g.next() < 0 ? g.size() - 1 : g.next());
         refresh.run();
-    }
-
-    private void learned(Prefs p, int idx, boolean right) {
-        if (right) recent.add(idx);
-        Mastery m = p.mastery();
-        m.record(idx, right);
-        p.setMastery(m);
-    }
-
-    private void wrongName(Prefs p, int offset) {
-        message = L.t("Expected: ") + Names.arabicPlain(p.nameAt(offset));
-        messageWrong = true;
-        buzz();
     }
 
     private void showMessage(String m, boolean isWrong) {
@@ -340,6 +382,6 @@ public final class RecitePage implements RecognitionListener {
     private void buzz() {
         Vibrator v = a.getSystemService(Vibrator.class);
         if (v == null || !v.hasVibrator()) return;
-        v.vibrate(VibrationEffect.createWaveform(new long[]{0, 180, 90, 180}, -1));
+        v.vibrate(VibrationEffect.createOneShot(160, VibrationEffect.DEFAULT_AMPLITUDE));
     }
 }

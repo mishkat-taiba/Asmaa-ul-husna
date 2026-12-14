@@ -342,6 +342,13 @@ public final class L {
         a("Arabic speech recognition is not available on this phone.", "التعرّف على الكلام العربي غير متاح على هذا الهاتف.");
         a("Speech recognition needs the internet on this phone.", "يحتاج التعرّف على الكلام في هذا الهاتف إلى الإنترنت.");
         a("Speech recognition stopped working. Tap Start to try again.", "توقف التعرّف على الكلام. اضغط ابدأ للمحاولة مجددًا.");
+        a("Tap Start, then recite the names in order.", "اضغط ابدأ، ثم سمِّع الأسماء بالترتيب.");
+        a("Missed: ", "فات: ");
+        a("Continue", "متابعة");
+        a("Vibrate on a missed name", "اهتزاز عند فوات اسم");
+        a("No vibration", "بلا اهتزاز");
+        a("Say the names at your own pace, several at a time if you like. A box turns amber once three names after it are heard. Tap a box to see its name; press and hold to open it. Recognition needs the phone's speech service, which may use the internet.",
+                "سمِّع الأسماء على مهلك، وإن شئت عدة أسماء معًا. يصير المربع برتقاليًا إذا سُمِع بعده ثلاثة أسماء. اضغط على المربع لترى الاسم، واضغط مطولًا لفتحه. يحتاج التعرّف على الكلام إلى خدمة الكلام في الهاتف، وقد تستعمل الإنترنت.");
         a("Show names while reciting", "إظهار الأسماء أثناء التسميع");
         a("Hide names while reciting", "إخفاء الأسماء أثناء التسميع");
         a("Recited correctly in order", "سُمِّعت صحيحة بالترتيب");

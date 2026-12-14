@@ -410,111 +410,133 @@ public class LogicTest {
         Names.use("tirmidhi");
     }
 
-    // ---- Recitation, fed with text as the phone's speech recognition writes it (no vowel marks) ----
+    // ---- Recitation grid, fed with text as the phone's speech recognition writes it (no vowel marks) ----
 
     private static String plain(String ar) { return ar.replaceAll("[\\u064B-\\u065F\\u0670]", "").replace("ٱ", "ا"); }
 
-    private static Recite.Session sessionFor(String list) {
+    private static Recite.Grid gridFor(String list) {
         Names.use(list);
         String[] ar = new String[Names.count()];
         for (int i = 0; i < ar.length; i++) ar[i] = Names.arabic(i);
-        return new Recite.Session(ar);
+        return new Recite.Grid(ar);
     }
 
-    private static int[] say(Recite.Session s, String text) {
-        int wrong = 0, skipped = 0;
-        for (String w : Recite.words(text)) {
-            int r = s.hear(w);
-            if (r == Recite.Session.WRONG) wrong++;
-            if (r == Recite.Session.SKIPPED) skipped++;
-        }
-        return new int[]{wrong, skipped};
+    private static void say(Recite.Grid g, String text) {
+        for (String w : Recite.words(text)) g.hear(w);
     }
 
-    private static String allNames(int from, int to) {
+    private static String names(int... pos) {
         StringBuilder sb = new StringBuilder();
-        for (int i = from; i < to; i++) sb.append(plain(Names.arabic(i))).append(' ');
+        for (int i : pos) sb.append(plain(Names.arabic(i))).append(' ');
         return sb.toString();
     }
 
-    @Test public void recitingEveryListPerfectlyHasNoMistakes() {
+    private static int[] range(int from, int to) {
+        int[] r = new int[to - from];
+        for (int i = from; i < to; i++) r[i - from] = i;
+        return r;
+    }
+
+    @Test public void recitingEveryListPerfectlyFillsEveryBox() {
         for (String list : NamesData.LIST_ID) {
-            Recite.Session s = sessionFor(list);
-            int[] r = say(s, allNames(0, Names.count()));
-            assertEquals(list + " wrong", 0, r[0]);
-            assertEquals(list + " skipped", 0, r[1]);
-            assertTrue(list + " finished", s.finished());
-            assertEquals(list + " done", (long) Names.count(), (long) s.done);
+            Recite.Grid g = gridFor(list);
+            say(g, names(range(0, Names.count())));
+            assertEquals(list + " recited", (long) Names.count(), (long) g.count(Recite.Grid.DONE));
+            assertEquals(list + " missed", 0, g.count(Recite.Grid.MISSED));
         }
         Names.use("tirmidhi");
     }
 
-    @Test public void recitingWithTheUsualOpeningWordsIsFine() {
-        Recite.Session s = sessionFor("tirmidhi");
-        int[] r = say(s, "هو الله الذي لا إله إلا هو الرحمن الرحيم الملك القدوس جل جلاله السلام");
-        assertEquals(0, r[0]);
-        assertEquals(0, r[1]);
-        assertEquals(6, s.pos);
+    @Test public void openingWordsAndPraiseBetweenNamesAreIgnored() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, "هو الله الذي لا إله إلا هو الرحمن الرحيم الملك القدوس جل جلاله السلام");
+        assertEquals(6, g.count(Recite.Grid.DONE));
+        assertEquals(0, g.count(Recite.Grid.MISSED));
         Names.use("tirmidhi");
     }
 
-    @Test public void recitingWithoutAlAndWithOtherSpellingsIsFine() {
-        Recite.Session s = sessionFor("tirmidhi");
-        int[] r = say(s, "الله رحمن رحيم ملك قدوس سلام مؤمن مهيمن عزيز جبار متكبر");
-        assertEquals(0, r[0]);
-        assertEquals(11, s.pos);
-        // Ar-Ra'uf written with hamza on the line, and Dhu al-Jalal with the waw apart
-        Names.use("tirmidhi");
-        int rauf = Names.posOfKey("rauf"), dhul = Names.posOfKey("dhuljalal");
-        Recite.Session t = sessionFor("tirmidhi");
-        t.pos = rauf;
-        assertEquals(0, say(t, "الرءوف مالك الملك ذو الجلال و الإكرام")[0]);
-        assertEquals(dhul + 1, t.pos);
+    @Test public void namesSaidOutOfOrderWithinAFewAreAllCounted() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, names(0, 1, 2, 4, 3, 5, 7, 6));   // two pairs swapped, as happens when the phone's text arrives late
+        assertEquals(8, g.count(Recite.Grid.DONE));
+        assertEquals(0, g.count(Recite.Grid.MISSED));
         Names.use("tirmidhi");
     }
 
-    @Test public void aMissedNameIsCaughtAndTheNextOneCounted() {
-        Recite.Session s = sessionFor("tirmidhi");
-        say(s, "الله الرحمن الرحيم");
-        int r = s.hear(Recite.norm("القدوس")); // al-Malik missed
-        assertEquals(Recite.Session.SKIPPED, r);
-        assertEquals(3, s.expected);
-        assertEquals(5, s.pos);   // al-Quddus counted, as-Salam due
-        assertEquals(1, s.mistakes);
+    @Test public void aMissedNameTurnsAmberOnlyAfterThreeMore() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, names(0, 1, 2, 4, 5));            // al-Malik (3) left out
+        assertEquals(Recite.Grid.TODO, g.state[3]);
+        say(g, names(6));
+        assertEquals(Recite.Grid.MISSED, g.state[3]);
+        assertEquals(1, g.count(Recite.Grid.MISSED));
+        say(g, names(3));                         // going back for it still counts
+        assertEquals(Recite.Grid.DONE, g.state[3]);
         Names.use("tirmidhi");
     }
 
-    @Test public void aNameOutOfPlaceIsWrongAndDoesNotMoveOn() {
-        Recite.Session s = sessionFor("tirmidhi");
-        say(s, "الله الرحمن");
-        assertEquals(Recite.Session.WRONG, s.hear(Recite.norm("السلام")));   // ar-Rahim is due; as-Salam is further on
-        assertEquals(2, s.pos);
-        assertEquals(Recite.Session.NAME_DONE, s.hear(Recite.norm("الرحيم")));
+    @Test public void namesOfSeveralWordsAndSpellingsAreRecognised() {
+        Recite.Grid g = gridFor("tirmidhi");
+        int rauf = Names.posOfKey("rauf"), mulk = Names.posOfKey("malikmulk"), dhul = Names.posOfKey("dhuljalal");
+        g.furthest = rauf - 1;
+        say(g, "الرءوف مالك الملك ذو الجلال و الإكرام");
+        assertEquals(Recite.Grid.DONE, g.state[rauf]);
+        assertEquals(Recite.Grid.DONE, g.state[mulk]);
+        assertEquals(Recite.Grid.DONE, g.state[dhul]);
+        Names.use("tirmidhi");
+    }
+
+    @Test public void aOneWordNameIsNotLostBehindALongerOne() {
+        Recite.Grid g = gridFor("ibnhajar");
+        int maalik = Names.posOfKey("maalik");
+        g.furthest = maalik - 1;
+        say(g, "المالك الشديد");                   // al-Maalik, not Malik al-Mulk; the next word is a different name
+        assertEquals(Recite.Grid.DONE, g.state[maalik]);
+        assertEquals(Recite.Grid.DONE, g.state[Names.posOfKey("shadid")]);
         Names.use("tirmidhi");
     }
 
     @Test public void namesThatDifferOnlyInPatternAreToldApart() {
-        Recite.Session s = sessionFor("tirmidhi");
-        s.pos = Names.posOfKey("ghaffar");
-        assertEquals(Recite.Session.WRONG, s.hear("غفور"));                 // al-Ghafur, not al-Ghaffar
-        assertEquals(Recite.Session.NAME_DONE, s.hear("غفار"));
-        Recite.Session h = sessionFor("ibnhajar");
-        h.pos = Names.posOfKey("qadir_q");
-        assertEquals(Recite.Session.WRONG, h.hear("قادر"));                 // al-Qadir, not al-Qadeer
-        assertEquals(Recite.Session.NAME_DONE, h.hear("قدير"));
-        Recite.Session w = sessionFor("tirmidhi");
-        w.pos = Names.posOfKey("wajid");
-        assertEquals(Recite.Session.SKIPPED, w.hear("ماجد"));               // al-Wajid missed, al-Majid said
+        Recite.Grid g = gridFor("tirmidhi");
+        int ghaffar = Names.posOfKey("ghaffar"), ghafur = Names.posOfKey("ghafur");
+        g.furthest = ghaffar - 1;
+        say(g, "الغفار");
+        assertEquals(Recite.Grid.DONE, g.state[ghaffar]);
+        assertEquals(Recite.Grid.TODO, g.state[ghafur]);
+        Recite.Grid h = gridFor("ibnhajar");
+        int qadeer = Names.posOfKey("qadir_q");
+        h.furthest = qadeer - 1;
+        say(h, "القدير");
+        assertEquals(Recite.Grid.DONE, h.state[qadeer]);
+        assertEquals(Recite.Grid.TODO, h.state[Names.posOfKey("qadir")]);
         Names.use("tirmidhi");
     }
 
-    @Test public void oneStrayWordIsForgivenTwoAreNot() {
-        Recite.Session s = sessionFor("tirmidhi");
-        say(s, "الله الرحمن");
-        assertEquals(Recite.Session.NOTHING, s.hear("كتاب"));
-        assertEquals(Recite.Session.NAME_DONE, s.hear("رحيم"));
-        assertEquals(Recite.Session.NOTHING, s.hear("كتاب"));
-        assertEquals(Recite.Session.WRONG, s.hear("قلم"));
+    @Test public void wordsFarAheadAreNotTakenAsNames() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, names(0, 1));
+        say(g, plain(Names.arabic(60)));          // a name far down the list: ignored, nothing skipped
+        assertEquals(2, g.count(Recite.Grid.DONE));
+        assertEquals(0, g.count(Recite.Grid.MISSED));
+        Names.use("tirmidhi");
+    }
+
+    @Test public void jumpingAWholeRowAheadIsFollowed() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, names(0, 1, 2, 3));
+        say(g, names(20, 21, 22));                // names 4 to 19 skipped
+        assertEquals(Recite.Grid.DONE, g.state[21]);
+        assertEquals(Recite.Grid.DONE, g.state[22]);
+        assertEquals(22, g.furthest);
+        assertEquals(Recite.Grid.MISSED, g.state[10]);
+        Names.use("tirmidhi");
+    }
+
+    @Test public void strayWordsChangeNothing() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, "الله كتاب قلم الرحمن");
+        assertEquals(2, g.count(Recite.Grid.DONE));
+        assertEquals(0, g.count(Recite.Grid.MISSED));
         Names.use("tirmidhi");
     }
 }

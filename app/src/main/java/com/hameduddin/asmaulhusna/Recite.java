@@ -109,77 +109,146 @@ final class Recite {
     }
 
     /**
-     * One recitation: the names in order (as Arabic), and where the reciter has got to. hear() takes one
-     * normalised word at a time and says what happened. No Android here, so it can be tested on its own.
+     * One recitation shown as a grid. People say several names in one breath and the phone's text arrives late,
+     * so a word is matched against every name not yet recited up to WINDOW names past the furthest one heard,
+     * not only the next one. A name counts as missed only once LAG names after it have been heard, which leaves
+     * time for the phone to catch up. No Android here, so it can be tested on its own.
      */
-    static final class Session {
-        static final int NOTHING = 0, PART = 1, NAME_DONE = 2, WRONG = 3, SKIPPED = 4, FINISHED = 5;
+    static final class Grid {
+        static final int TODO = 0, DONE = 1, MISSED = 2;
+        static final int WINDOW = 8, LAG = 3;
 
-        private final String[][] names;     // each name's words
-        private final String[] firsts;      // each name's first word
-        int pos, part, unclear, done, mistakes;
-        /** After WRONG or SKIPPED: the position of the name that was due. */
-        int expected = -1;
-        /** After SKIPPED: set when the word heard was the name after the one missed, which is then counted. */
-        boolean skipCounted;
+        private final String[][] names;
+        final int[] state;
+        int furthest = -1;            // highest position recited
+        private int part;             // words heard of the names of several words still open
+        /** Positions that changed in the last call to hear(): newly recited, then newly missed. */
+        final List<Integer> newlyDone = new ArrayList<>(), newlyMissed = new ArrayList<>();
 
-        Session(String[] arabicNames) {
+        Grid(String[] arabicNames) {
             names = new String[arabicNames.length][];
-            firsts = new String[arabicNames.length];
-            for (int i = 0; i < arabicNames.length; i++) {
-                names[i] = tokens(arabicNames[i]);
-                firsts[i] = names[i].length > 0 ? names[i][0] : null;
-            }
+            for (int i = 0; i < arabicNames.length; i++) names[i] = tokens(arabicNames[i]);
+            state = new int[arabicNames.length];
         }
 
         int size() { return names.length; }
-        boolean finished() { return pos >= names.length; }
+        int count(int st) { int n = 0; for (int v : state) if (v == st) n++; return n; }
+        boolean finished() { return count(TODO) == 0; }
+        /** The first name not yet recited after the furthest one heard: where the reciter is. */
+        int next() {
+            for (int i = furthest + 1; i < names.length; i++) if (state[i] != DONE) return i;
+            return -1;
+        }
 
-        int hear(String w) {
-            if (finished() || w.isEmpty()) return NOTHING;
-            String[] due = names[pos];
-            // A word spelled exactly like another name (al-Qadir / al-Qadeer, al-Malik / al-Maalik) is that name.
-            boolean exactlyOther = part == 0 && due.length > 0 && !w.equals(due[0]) && exact(firsts, w, pos) >= 0;
-            if (!exactlyOther && part < due.length && same(w, due[part])) {
-                part++;
-                unclear = 0;
-                if (part < due.length) return PART;
-                done++;
-                return advance(NAME_DONE);
+        /** Takes one normalised word. Returns true if anything changed. */
+        boolean hear(String w) {
+            newlyDone.clear();
+            newlyMissed.clear();
+            if (w.isEmpty()) return false;
+            // The rest of a name of several words (Malik al-Mulk, Dhu al-Jalal wa-l-Ikram). Several may be open at once.
+            if (!open.isEmpty()) {
+                List<Integer> still = new ArrayList<>();
+                for (int i : open) if (part < names[i].length && same(w, names[i][part])) still.add(i);
+                if (!still.isEmpty()) {
+                    part++;
+                    for (int i : still) if (part == names[i].length) { done(i); open.clear(); return true; }
+                    open.clear();
+                    open.addAll(still);
+                    return false;
+                }
+                if (filler(w)) return false; // "و" written apart, "جل جلاله": the name is still open
+                // Not the next word of any: a one-word name with the same first word was meant (al-Maalik).
+                int single = openSingle;
+                open.clear();
+                if (single >= 0) done(single);
+                hearAgain(w);
+                return !newlyDone.isEmpty();
             }
-            if (filler(w)) return NOTHING;
-            // A name skipped: the word starts the name after the one due.
-            if (part == 0 && pos + 1 < names.length && firsts[pos + 1] != null && same(w, firsts[pos + 1])
-                    && !(exactlyOther && exact(firsts, w, pos) != pos + 1)) {
-                expected = pos;
-                mistakes++;
-                pos++;
-                part = 0;
-                unclear = 0;
-                int r = hear(w); // count the name that was said
-                skipCounted = r == NAME_DONE || r == PART || r == FINISHED;
-                return SKIPPED;
+            int limit = Math.min(names.length - 1, furthest + WINDOW);
+            int best = -1;
+            boolean bestExact = false;
+            List<Integer> multi = new ArrayList<>();
+            for (int i = 0; i <= limit; i++) {
+                if (state[i] == DONE || names[i].length == 0) continue;
+                String first = names[i][0];
+                boolean exact = w.equals(first);
+                if (!exact && !same(w, first)) continue;
+                if (names[i].length > 1) { multi.add(i); continue; }
+                if (best < 0 || (exact && !bestExact) || (exact == bestExact && closer(i, best))) {
+                    best = i;
+                    bestExact = exact;
+                }
             }
-            if (matchName(firsts, w, pos) >= 0) return wrong();
-            // A word that is none of the names: one may be the phone mishearing; two in a row is a mistake.
-            if (++unclear >= 2) return wrong();
-            return NOTHING;
+            if (!multi.isEmpty()) { // wait for the next word to know which name it is
+                open.addAll(multi);
+                part = 1;
+                openSingle = best;
+                return false;
+            }
+            if (best < 0) return farAhead(w); // opening words, the phone mishearing, or a jump further on
+            far = -1;
+            done(best);
+            return true;
         }
 
-        private int wrong() {
-            expected = pos;
-            mistakes++;
-            part = 0;
-            unclear = 0;
-            return WRONG;
+        /** The reciter jumped ahead (a whole row missed): two names in a row further on, spelled exactly, move the place there. */
+        private int far = -1;
+
+        private boolean farAhead(String w) {
+            int limit = Math.min(names.length - 1, furthest + 4 * WINDOW);
+            for (int j = furthest + WINDOW + 1; j <= limit; j++) {
+                if (state[j] == DONE || names[j].length != 1 || !w.equals(names[j][0])) continue;
+                if (far >= 0 && j == far + 1) { done(far); done(j); far = -1; return true; }
+                far = j;
+                return false;
+            }
+            return false;
         }
 
-        private int advance(int r) {
-            pos++;
-            part = 0;
-            return finished() ? FINISHED : r;
+        private final List<Integer> open = new ArrayList<>();
+        private int openSingle = -1;
+
+        /** After closing an open name, the word that closed it may itself start a name. */
+        private void hearAgain(String w) {
+            List<Integer> d = new ArrayList<>(newlyDone), m = new ArrayList<>(newlyMissed);
+            hear(w);
+            newlyDone.addAll(0, d);
+            newlyMissed.addAll(0, m);
         }
 
-        void reset() { pos = part = unclear = done = mistakes = 0; expected = -1; }
+        /** Nearer the reciter's place wins: the names ahead first, then a missed one just behind. */
+        private boolean closer(int a, int b) {
+            int da = a > furthest ? a - furthest : 1000 + furthest - a;
+            int db = b > furthest ? b - furthest : 1000 + furthest - b;
+            return da < db;
+        }
+
+        private void done(int i) {
+            state[i] = DONE;
+            newlyDone.add(i);
+            if (i > furthest) furthest = i;
+            // A name passed over by LAG names that have been heard is missed.
+            for (int j = 0; j < furthest; j++) {
+                if (state[j] != TODO) continue;
+                int after = 0;
+                for (int k = j + 1; k < names.length; k++) if (state[k] == DONE) after++;
+                if (after >= LAG || furthest == names.length - 1) { state[j] = MISSED; newlyMissed.add(j); }
+            }
+        }
+
+        /** Ending (pause at the end, or the last name heard): everything before the reciter's place is missed. */
+        void close() {
+            newlyMissed.clear();
+            for (int j = 0; j < furthest; j++) if (state[j] == TODO) { state[j] = MISSED; newlyMissed.add(j); }
+        }
+
+        void reset() {
+            java.util.Arrays.fill(state, TODO);
+            furthest = -1;
+            far = -1;
+            open.clear();
+            newlyDone.clear();
+            newlyMissed.clear();
+        }
     }
 }
