@@ -1451,7 +1451,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout lang = ui.column();
         lang.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         lang.setBackground(ui.pill(ui.card, ui.divider, 16));
-        lang.addView(ui.text("Language", 16, ui.primary, true));
+        TextView langTitle = ui.text("Language", 16, ui.primary, true);
+        langTitle.setPadding(0, 0, 0, ui.dp(8));
+        lang.addView(langTitle);
         lang.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
             if ((i == 1) == prefs.arabic()) return;
             prefs.setArabic(i == 1);
@@ -1461,9 +1463,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             recreateKeepingTab();
         }));
         TextView langNote = ui.text("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.", 13, ui.sub, false);
-        langNote.setPadding(0, ui.dp(4), 0, 0);
+        langNote.setPadding(0, ui.dp(8), 0, 0);
         lang.addView(langNote);
-        col.addView(lang, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        LinearLayout.LayoutParams langLp = ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5);
+        langLp.bottomMargin = ui.dp(16);
+        col.addView(lang, langLp);
         String[][] items = {
                 {"Study", "Which list, names you are studying, names per set"},
                 {"Appearance", "Colour theme, Arabic font, text size"},
