@@ -106,6 +106,17 @@ final class Pickers {
         return ui.grid(items, labels.length);
     }
 
+    /**
+     * Two settings in one button: it shows the one in use, and a tap switches to the other.
+     * Used in place of two side-by-side buttons wherever a setting has only two states.
+     */
+    static TextView toggle(Ui ui, String[] labels, int current, IntConsumer onPick) {
+        TextView t = ui.chip("⇆  " + L.t(labels[current]), false, ui.accent, v -> onPick.accept(1 - current));
+        t.setSingleLine(true);
+        t.setPadding(ui.dp(8), ui.dp(10), ui.dp(8), ui.dp(10));
+        return t;
+    }
+
     static TextView title(Ui ui, String s) {
         TextView tv = ui.text(s, 17, ui.primary, true);
         tv.setPadding(0, ui.dp(18), 0, ui.dp(4));

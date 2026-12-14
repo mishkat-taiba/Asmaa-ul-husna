@@ -140,7 +140,7 @@ public class WidgetConfigActivity extends Activity {
         }));
 
         controls.addView(Pickers.title(ui, "Test mode"));
-        controls.addView(Pickers.choice(ui, new String[]{"Show meanings", "Hide meanings"},
+        controls.addView(Pickers.toggle(ui, new String[]{"Show meanings", "Hide meanings"},
                 prefs.widgetHiddenSetting(id) ? 1 : 0, i -> {
                     prefs.setWidgetHiddenSetting(id, i == 1);
                     refresh();

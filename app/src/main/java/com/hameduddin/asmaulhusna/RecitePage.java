@@ -63,6 +63,7 @@ public final class RecitePage implements RecognitionListener {
     private boolean want;          // the user pressed Start and has not paused
     private Recite.Grid grid;
     private int used;              // words of the current utterance already handled
+    private final java.util.List<String> seen = new java.util.ArrayList<>(); // those words, as they were handled
     private int errors;            // recognition errors in a row (no network, no Arabic, ...)
     private boolean showNames, buzzOn = true;
     private final Set<Integer> peeked = new HashSet<>();
@@ -140,6 +141,22 @@ public final class RecitePage implements RecognitionListener {
         foot.setLineSpacing(0, 1.2f);
         foot.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
         col.addView(foot);
+        // Settings for this way of reciting, each one button that switches between its two states
+        if (mode == VOICE) {
+            col.addView(pair(ui,
+                    Pickers.toggle(ui, new String[]{"Hide names", "Show names"}, showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }),
+                    Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
+        }
+        if (mode == CALL) {
+            col.addView(pair(ui,
+                    Pickers.toggle(ui, new String[]{"The phone starts", "I start"}, p.callPhoneFirst() ? 0 : 1,
+                            i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }),
+                    Pickers.toggle(ui, new String[]{"Reply by voice", "Reply by tap"}, p.callByTap() ? 1 : 0,
+                            i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); })));
+            col.addView(pair(ui,
+                    ui.smallButton("Phone's voice", v -> voiceDialog()),
+                    Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
+        }
 
         // Status line: listening or not, and the count
         LinearLayout top = ui.row();
@@ -205,22 +222,6 @@ public final class RecitePage implements RecognitionListener {
         bar.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(4));
         bar.setBackgroundColor(ui.bg);
         bar.setElevation(ui.dp(6));
-        if (mode == VOICE) {
-            col.addView(Pickers.choice(ui, new String[]{"Hide names", "Show names"},
-                    showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }));
-        }
-        if (mode == CALL) {
-            col.addView(Pickers.choice(ui, new String[]{"The phone starts", "I start"},
-                    p.callPhoneFirst() ? 0 : 1, i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }));
-            TextView voice = ui.smallButton("Phone's voice", v -> voiceDialog());
-            col.addView(voice, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
-            col.addView(Pickers.choice(ui, new String[]{"Reply by voice", "Reply by tap"},
-                    p.callByTap() ? 1 : 0, i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); }));
-        }
-        if (mode != HAND) {
-            col.addView(Pickers.choice(ui, new String[]{"Vibrate", "No vibration"},
-                    buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
-        }
         if (mode == VOICE && canDownload) {
             col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
                     ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
@@ -248,6 +249,14 @@ public final class RecitePage implements RecognitionListener {
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return root;
+    }
+
+    private LinearLayout pair(Ui ui, View x, View y) {
+        LinearLayout r = ui.row();
+        r.addView(x, ui.weight());
+        r.addView(y, ui.weight());
+        r.setPadding(0, 0, 0, ui.dp(4));
+        return r;
     }
 
     private static final int GREEN_FILL = 0x332E7D32, AMBER_FILL = 0x40E0A030, AMBER_EDGE = 0xFFE0A030, AMBER_TEXT = 0xFFA06000;
@@ -354,7 +363,7 @@ public final class RecitePage implements RecognitionListener {
     private void reset() {
         grid = null;
         peeked.clear();
-        used = 0;
+        used = 0; seen.clear();
         heard = "";
         message = "";
         messageWrong = false;
@@ -775,7 +784,7 @@ public final class RecitePage implements RecognitionListener {
             recognizer = local ? SpeechRecognizer.createOnDeviceSpeechRecognizer(a) : SpeechRecognizer.createSpeechRecognizer(a);
             recognizer.setRecognitionListener(this);
         }
-        used = 0;
+        used = 0; seen.clear();
         try { recognizer.cancel(); } catch (Exception ignored) { } // in case it is still listening
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
@@ -829,7 +838,7 @@ public final class RecitePage implements RecognitionListener {
         errors = 0;
         String text = best(b);
         if (text != null) hear(text, true);
-        used = 0; // the next stretch starts its own words
+        used = 0; seen.clear(); // the next stretch starts its own words
     }
 
     @Override
@@ -894,6 +903,11 @@ public final class RecitePage implements RecognitionListener {
         Recite.Grid g = grid(p);
         boolean missedNow = false, changed = false;
         Mastery m = null;
+        // The phone often rewrites words it already sent ("الرحمن الرحيم" first heard as "الرحمن رحيم"). A word it
+        // changed is checked again in its new form, so a name is not lost because its first spelling did not match.
+        int same = 0;
+        while (same < used && same < words.length && same < seen.size() && words[same].equals(seen.get(same))) same++;
+        if (same < used) used = same;
         for (int k = used; k < upTo; k++) {
             if (!g.hear(words[k]) && g.newlyMissed.isEmpty()) continue;
             changed = true;
@@ -922,6 +936,8 @@ public final class RecitePage implements RecognitionListener {
             }
         }
         used = Math.max(used, upTo);
+        seen.clear();
+        for (int k = 0; k < Math.min(used, words.length); k++) seen.add(words[k]);
         if (g.furthest == g.size() - 1) { // the last name heard: anything left is missed, and the round ends
             g.close();
             if (m == null && !g.newlyMissed.isEmpty()) m = p.mastery();
