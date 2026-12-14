@@ -169,6 +169,9 @@ public final class Prefs {
     public void setArabic(boolean on) { sp.edit().putString("lang", on ? "ar" : "en").apply(); L.ar = on; }
 
     /** Recite: 0 = by voice, 1 = by hand, 2 = call and response. */
+    /** Take turns: the name of the phone's Arabic voice chosen ("" = the first one). */
+    public String callVoice() { return sp.getString("call_voice", ""); }
+    public void setCallVoice(String v) { sp.edit().putString("call_voice", v).apply(); }
     public int reciteMode() { return sp.getInt("recite_mode", 0); }
     public void setReciteMode(int m) { sp.edit().putInt("recite_mode", m).apply(); }
     /** Call and response: the phone says the first name (and every other one after it). */

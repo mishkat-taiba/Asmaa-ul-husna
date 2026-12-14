@@ -348,6 +348,13 @@ public final class L {
         a("Vibrate on a missed name", "اهتزاز عند فوات اسم");
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
+        a("OK", "حسنًا");
+        a("Phone's voice", "صوت الهاتف");
+        a("Voice ", "صوت ");
+        a("needs the internet", "يحتاج الإنترنت");
+        a("Tap a voice to hear it", "اضغط على صوت لتسمعه");
+        a("This phone has no Arabic voice. Install Google's Speech Services from the Play Store and add Arabic in its settings.",
+                "لا يوجد صوت عربي في هذا الهاتف. ثبّت «خدمات الكلام من Google» من متجر Play وأضف العربية في إعداداتها.");
         a("Say a name, then tap its box to check. Tap again if you had it wrong. Hold a box to open the name.", "قل الاسم، ثم اضغط مربعه للتحقق. اضغطه مرة أخرى إن أخطأت. اضغط مطولًا لفتح الاسم.");
         a("The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name.", "يقول الهاتف اسمًا وتقول أنت التالي. إن فاتك اهتز وقال الاسم الصحيح. اضغط مطولًا لفتح الاسم.");
         a("Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it. May use the internet.", "سمِّع على مهلك. الاسم أو الاسمان المتجاوزان يصيران برتقاليين، وإن تجاوزت أكثر انتظر حتى ترجع. اضغط المربع لترى الاسم، ومطولًا لفتحه. قد يستعمل الإنترنت.");

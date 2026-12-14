@@ -209,6 +209,8 @@ public final class RecitePage implements RecognitionListener {
         if (mode == CALL) {
             col.addView(Pickers.choice(ui, new String[]{"The phone starts", "I start"},
                     p.callPhoneFirst() ? 0 : 1, i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }));
+            TextView voice = ui.smallButton("Phone's voice", v -> voiceDialog());
+            col.addView(voice, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
             col.addView(Pickers.choice(ui, new String[]{"Reply by voice", "Reply by tap"},
                     p.callByTap() ? 1 : 0, i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); }));
         }
@@ -524,24 +526,43 @@ public final class RecitePage implements RecognitionListener {
                 return;
             }
         }
-        if (ttsFailed) { handler.postDelayed(after, 1500); return; }
         afterSpeech = after;
         String text = Names.arabic(idx);
-        if (tts == null) {
-            ttsReady = false;
-            tts = new TextToSpeech(a.getApplicationContext(), st -> handler.post(() -> {
-                if (tts == null) return;
-                int r = st == TextToSpeech.SUCCESS ? tts.setLanguage(new Locale("ar")) : TextToSpeech.LANG_NOT_SUPPORTED;
-                if (r < 0) {
-                    ttsFailed = true;
-                    showMessage(L.t("This phone has no Arabic voice, so the phone's names are shown instead of said."), false);
-                    message = "";
-                    Runnable go = afterSpeech;
-                    afterSpeech = null;
-                    if (go != null) handler.postDelayed(go, 1500);
-                    return;
-                }
-                tts.setSpeechRate(0.85f);
+        withVoice(ok -> {
+            if (!ok) {
+                Runnable go = afterSpeech;
+                afterSpeech = null;
+                if (go != null) handler.postDelayed(go, 1500); // shown on screen instead of said
+                return;
+            }
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "n" + token);
+        });
+    }
+
+    private interface Ready { void run(boolean ok); }
+    private final java.util.List<Ready> waiting = new java.util.ArrayList<>();
+    private final java.util.List<android.speech.tts.Voice> arabicVoices = new java.util.ArrayList<>();
+
+    /**
+     * Starts the phone's text-to-speech, preferring Google's engine (its Arabic voices are native speakers),
+     * with the Arabic voice chosen under "Phone's voice". ok is false when the phone has no Arabic voice.
+     */
+    private void withVoice(Ready r) {
+        if (ttsFailed) { r.run(false); return; }
+        if (tts != null && ttsReady) { r.run(true); return; }
+        waiting.add(r);
+        if (tts != null) return; // still starting
+        tts = new TextToSpeech(a.getApplicationContext(), st -> handler.post(() -> {
+            if (tts == null) return;
+            boolean ok = st == TextToSpeech.SUCCESS && chooseVoice();
+            if (!ok) {
+                ttsFailed = true;
+                try { tts.shutdown(); } catch (Exception ignored) { }
+                tts = null;
+                showMessage(L.t("This phone has no Arabic voice, so the phone's names are shown instead of said."), false);
+                message = "";
+            } else {
+                tts.setSpeechRate(0.8f);
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String id) { }
                     @Override public void onDone(String id) { done(); }
@@ -555,14 +576,66 @@ public final class RecitePage implements RecognitionListener {
                     }
                 });
                 ttsReady = true;
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "n" + token);
-            }));
-            return;
-        }
-        if (ttsReady) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "n" + token);
-        // else: still starting; it says the name as soon as it is ready (above)
+            }
+            java.util.List<Ready> w = new java.util.ArrayList<>(waiting);
+            waiting.clear();
+            for (Ready x : w) x.run(ok);
+        }), "com.google.android.tts"); // falls back to the phone's own engine when Google's is not installed
     }
 
+    /** Lists the Arabic voices installed, and uses the one chosen (else the first on the phone itself). */
+    private boolean chooseVoice() {
+        arabicVoices.clear();
+        try {
+            java.util.Set<android.speech.tts.Voice> all = tts.getVoices();
+            if (all != null) for (android.speech.tts.Voice v : all) {
+                if (!"ar".equals(v.getLocale().getLanguage())) continue;
+                if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                arabicVoices.add(v);
+            }
+        } catch (Exception ignored) { }
+        // On the phone first, then by name, so "Voice 1, 2 ..." stay the same from one day to the next
+        java.util.Collections.sort(arabicVoices, (x, y) -> x.isNetworkConnectionRequired() != y.isNetworkConnectionRequired()
+                ? (x.isNetworkConnectionRequired() ? 1 : -1) : x.getName().compareTo(y.getName()));
+        String want = new Prefs(a).callVoice();
+        for (android.speech.tts.Voice v : arabicVoices) if (v.getName().equals(want)) return tts.setVoice(v) == TextToSpeech.SUCCESS;
+        if (!arabicVoices.isEmpty()) return tts.setVoice(arabicVoices.get(0)) == TextToSpeech.SUCCESS;
+        return tts.setLanguage(new Locale("ar")) >= 0;
+    }
+
+    /** "Phone's voice": the Arabic voices on this phone; tapping one says a name with it, and keeps it. */
+    private void voiceDialog() {
+        if (want) pause();
+        withVoice(ok -> {
+            if (!ok || arabicVoices.isEmpty()) {
+                new android.app.AlertDialog.Builder(a)
+                        .setMessage(L.t("This phone has no Arabic voice. Install Google's Speech Services from the Play Store and add Arabic in its settings."))
+                        .setPositiveButton(L.t("OK"), null).show();
+                return;
+            }
+            String[] labels = new String[arabicVoices.size()];
+            int checked = -1;
+            String cur = new Prefs(a).callVoice();
+            for (int i = 0; i < labels.length; i++) {
+                android.speech.tts.Voice v = arabicVoices.get(i);
+                String region = v.getLocale().getCountry();
+                labels[i] = L.t("Voice ") + (i + 1) + (region.isEmpty() ? "" : "  (" + region + ")")
+                        + (v.isNetworkConnectionRequired() ? "  · " + L.t("needs the internet") : "");
+                if (v.getName().equals(cur)) checked = i;
+            }
+            new android.app.AlertDialog.Builder(a)
+                    .setTitle(L.t("Tap a voice to hear it"))
+                    .setSingleChoiceItems(labels, checked, (d, w) -> {
+                        android.speech.tts.Voice v = arabicVoices.get(w);
+                        new Prefs(a).setCallVoice(v.getName());
+                        tts.setVoice(v);
+                        afterSpeech = null;
+                        tts.speak("الرَّحْمَنُ الرَّحِيمُ", TextToSpeech.QUEUE_FLUSH, null, "sample");
+                    })
+                    .setPositiveButton(L.t("Done"), null)
+                    .show();
+        });
+    }
 
     // ================================ Listening ================================
 
