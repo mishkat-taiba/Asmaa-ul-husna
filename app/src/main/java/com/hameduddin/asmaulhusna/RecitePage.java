@@ -227,13 +227,19 @@ public final class RecitePage implements RecognitionListener {
         // The buttons stay at the bottom of the screen while the grid scrolls
         LinearLayout bar = ui.column();
         heardView = null;
-        if (mode != HAND) { // what the phone heard last, always in view
-            TextView h = ui.text(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard), 13, ui.sub, false);
-            heardView = h;
+        if (mode != HAND) { // what the phone heard last, always in view; the label stays, the words keep their latest end
+            LinearLayout hr = ui.row();
+            hr.setGravity(Gravity.CENTER_VERTICAL);
+            hr.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), 0);
+            hr.addView(ui.text(L.t("Heard: "), 13, ui.sub, false));
+            TextView h = ui.arabic(heard.isEmpty() ? "…" : heard, 15, ui.text);
             h.setSingleLine(true);
-            h.setEllipsize(android.text.TextUtils.TruncateAt.START); // keep the latest words
-            h.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), 0);
-            bar.addView(h);
+            h.setEllipsize(android.text.TextUtils.TruncateAt.START);
+            h.setTextDirection(View.TEXT_DIRECTION_RTL);
+            h.setPadding(ui.dp(6), 0, 0, 0);
+            heardView = h;
+            hr.addView(h, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            bar.addView(hr);
         }
         bar.addView(row);
         bar.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(4));
@@ -336,7 +342,7 @@ public final class RecitePage implements RecognitionListener {
         statusView.setText(!message.isEmpty() ? message : statusText(p));
         statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub);
         countView.setText(countText(p, g));
-        if (heardView != null) heardView.setText(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard));
+        if (heardView != null) heardView.setText(heard.isEmpty() ? "…" : heard);
         if (scrollTo >= 0) { follow(scrollTo, true); scrollTo = -1; }
     }
 
