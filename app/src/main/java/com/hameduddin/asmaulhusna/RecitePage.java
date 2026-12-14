@@ -68,6 +68,15 @@ public final class RecitePage implements RecognitionListener {
     private int rangeKey = -1;
     private ScrollView scroll;
     private int scrollTo = -1;     // box to bring into view after the next redraw
+    // The views of the page as built, so a name heard changes only its own box instead of rebuilding the page
+    // (rebuilding several times a second is what made the grid jump and stutter).
+    private Ui ui;
+    private LinearLayout col;
+    private LinearLayout[] boxes;
+    private TextView[] boxNames;
+    private int[] painted;
+    private TextView statusView, countView, heardView, mainButton;
+    private int firstRow;          // index in col of the first row of the grid
 
     public RecitePage(Activity a, Runnable refresh) {
         this.a = a;
@@ -100,7 +109,9 @@ public final class RecitePage implements RecognitionListener {
         int len = g.size(), done = g.count(Recite.Grid.DONE), missed = g.count(Recite.Grid.MISSED);
         int next = g.next();
 
+        this.ui = ui;
         LinearLayout col = ui.column();
+        this.col = col;
         int oldY = scroll != null ? scroll.getScrollY() : 0;
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
@@ -131,10 +142,15 @@ public final class RecitePage implements RecognitionListener {
         top.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
         String status = !message.isEmpty() ? message : statusText(p);
         TextView st = ui.text(status, 13, messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub, want);
+        statusView = st;
         top.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        int out = mode == CALL ? yours(p, len) : len;
-        top.addView(ui.text(done + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : ""), 13, ui.text, true));
+        countView = ui.text(countText(p, g), 13, ui.text, true);
+        top.addView(countView);
         col.addView(top);
+        firstRow = col.getChildCount();
+        boxes = new LinearLayout[len];
+        boxNames = new TextView[len];
+        painted = new int[len];
 
         // The grid
         for (int r = 0; r * PER_ROW < len; r++) {
@@ -157,13 +173,14 @@ public final class RecitePage implements RecognitionListener {
 
         // Controls
         LinearLayout row = ui.row();
+        mainButton = null;
         if (mode == VOICE) {
-            row.addView(ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
+            row.addView(mainButton = ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
                     v -> { if (want) pause(); else start(); }), ui.weight());
             row.addView(ui.bigButton("Start again", v -> { reset(); if (want) restartListening(); refresh.run(); }), ui.weight());
         } else if (mode == CALL) {
             boolean started = cur > 0 || done + missed > 0;
-            row.addView(ui.bigButton(want ? "Pause" : started && cur < len ? "Continue" : "Start",
+            row.addView(mainButton = ui.bigButton(want ? "Pause" : started && cur < len ? "Continue" : "Start",
                     v -> { if (want) pause(); else callStart(); }), ui.weight());
             row.addView(ui.bigButton("Start again", v -> { boolean was = want; stop(); reset(); if (was) callStart(); else refresh.run(); }), ui.weight());
         } else {
@@ -171,8 +188,10 @@ public final class RecitePage implements RecognitionListener {
         }
         // The buttons stay at the bottom of the screen while the grid scrolls
         LinearLayout bar = ui.column();
+        heardView = null;
         if (mode != HAND) { // what the phone heard last, always in view
             TextView h = ui.text(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard), 13, ui.sub, false);
+            heardView = h;
             h.setSingleLine(true);
             h.setEllipsize(android.text.TextUtils.TruncateAt.START); // keep the latest words
             h.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), 0);
@@ -201,14 +220,12 @@ public final class RecitePage implements RecognitionListener {
         final int target = scrollTo, keep = oldY;
         scrollTo = -1;
         final ScrollView sv = scroll;
-        sv.post(() -> {
-            int rowIndex = 3 + target / PER_ROW; // children 0 to 2: the mode switch, the instructions and the status line
-            if (target >= 0 && col.getChildCount() > rowIndex) {
-                View rowView = col.getChildAt(rowIndex);
-                int y = rowView.getTop() - sv.getHeight() / 3;
-                sv.scrollTo(0, Math.max(0, y));
-            } else {
+        sv.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() { // placed before the first frame is drawn, so the page never jumps
+                sv.getViewTreeObserver().removeOnPreDrawListener(this);
                 sv.scrollTo(0, keep);
+                if (target >= 0) follow(target, false);
+                return true;
             }
         });
         LinearLayout root = new LinearLayout(a);
@@ -221,30 +238,81 @@ public final class RecitePage implements RecognitionListener {
     private static final int GREEN_FILL = 0x332E7D32, AMBER_FILL = 0x40E0A030, AMBER_EDGE = 0xFFE0A030, AMBER_TEXT = 0xFFA06000;
 
     private View box(Ui ui, Prefs p, Recite.Grid g, int i, int next) {
-        int s = g.state[i];
         LinearLayout box = ui.column();
         box.setGravity(Gravity.CENTER);
-        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL
-                : s == PHONE ? (ui.accent & 0x00FFFFFF) | 0x1F000000 : ui.card;
-        int here = mode == CALL ? cur : next;
-        int edge = i == here && (want || mode == HAND) ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
-        box.setBackground(ui.pill(fill, edge, 10));
         TextView num = ui.centered(Names.num(at(p, i)), 10, ui.sub, false);
         num.setIncludeFontPadding(false);
         box.addView(num);
-        boolean show = s == Recite.Grid.DONE || s == PHONE || peeked.contains(i)
-                || (mode == VOICE && showNames) || (mode != VOICE && s == Recite.Grid.MISSED);
-        TextView name = ui.arabic(show ? Names.arabicPlain(at(p, i)) : "", 15,
-                s == Recite.Grid.MISSED ? AMBER_TEXT : s == PHONE ? ui.sub : ui.primary);
+        TextView name = ui.arabic("", 15, ui.primary);
         name.setSingleLine(true);
         name.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         box.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(30)));
+        boxes[i] = box;
+        boxNames[i] = name;
+        painted[i] = -1;
+        paint(p, g, i, mode == CALL ? cur : next);
         // Tap a box to see its name, again to hide it; press and hold to open its page.
         if (mode == HAND) box.setOnClickListener(v -> handTap(i));
         else if (mode == CALL) box.setOnClickListener(v -> callTap(i));
-        else box.setOnClickListener(v -> { if (!peeked.remove(i)) peeked.add(i); refresh.run(); });
+        else box.setOnClickListener(v -> { if (!peeked.remove(i)) peeked.add(i); update(); });
         box.setOnLongClickListener(v -> { a.startActivity(DetailActivity.intent(a, at(p, i))); return true; });
         return box;
+    }
+
+    /** Colours and text of one box; skipped when nothing about it has changed. */
+    private void paint(Prefs p, Recite.Grid g, int i, int here) {
+        int s = g.state[i];
+        boolean show = s == Recite.Grid.DONE || s == PHONE || peeked.contains(i)
+                || (mode == VOICE && showNames) || (mode != VOICE && s == Recite.Grid.MISSED);
+        boolean edgeOn = i == here && (want || mode == HAND);
+        int sig = s * 4 + (show ? 2 : 0) + (edgeOn ? 1 : 0);
+        if (painted[i] == sig) return;
+        painted[i] = sig;
+        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL
+                : s == PHONE ? (ui.accent & 0x00FFFFFF) | 0x1F000000 : ui.card;
+        int edge = edgeOn ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
+        boxes[i].setBackground(ui.pill(fill, edge, 10));
+        boxNames[i].setText(show ? Names.arabicPlain(at(p, i)) : "");
+        boxNames[i].setTextColor(s == Recite.Grid.MISSED ? AMBER_TEXT : s == PHONE ? ui.sub : ui.primary);
+    }
+
+    private String countText(Prefs p, Recite.Grid g) {
+        int out = mode == CALL ? yours(p, g.size()) : g.size(), missed = g.count(Recite.Grid.MISSED);
+        return g.count(Recite.Grid.DONE) + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : "");
+    }
+
+    /**
+     * Shows a change in place: the boxes that changed, the status line, the count and what was heard.
+     * Rebuilds the page only when it is not on screen.
+     */
+    private void update() {
+        if (boxes == null || scroll == null || !scroll.isAttachedToWindow()) { refresh.run(); return; }
+        Prefs p = new Prefs(a);
+        Recite.Grid g = grid(p);
+        if (boxes.length != g.size()) { refresh.run(); return; }
+        int here = mode == CALL ? cur : g.next();
+        for (int i = 0; i < boxes.length; i++) paint(p, g, i, here);
+        statusView.setText(!message.isEmpty() ? message : statusText(p));
+        statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub);
+        countView.setText(countText(p, g));
+        if (heardView != null) heardView.setText(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard));
+        if (mainButton != null) {
+            boolean started = mode == CALL ? cur > 0 : g.count(Recite.Grid.DONE) > 0;
+            boolean end = mode == CALL ? cur >= g.size() : g.finished();
+            mainButton.setText(L.t(want ? "Pause" : started && !end ? "Continue" : "Start"));
+        }
+        if (scrollTo >= 0) { follow(scrollTo, true); scrollTo = -1; }
+    }
+
+    /** Brings the row of box i into view, only when it has moved low on the screen or out of sight. */
+    private void follow(int i, boolean smooth) {
+        int rowIndex = firstRow + i / PER_ROW;
+        if (scroll == null || col == null || col.getChildCount() <= rowIndex) return;
+        View row = col.getChildAt(rowIndex);
+        int h = scroll.getHeight(), y = scroll.getScrollY(), top = row.getTop();
+        if (h == 0 || (top >= y && top + row.getHeight() <= y + h * 0.6f)) return;
+        int to = Math.max(0, top - h / 3);
+        if (smooth) scroll.smoothScrollTo(0, to); else scroll.scrollTo(0, to);
     }
 
     private View summary(Ui ui, Prefs p, Recite.Grid g) {
@@ -322,7 +390,7 @@ public final class RecitePage implements RecognitionListener {
         if (i > g.furthest) g.furthest = i;
         int n = g.next();
         scrollTo = n < 0 ? -1 : n;
-        refresh.run();
+        if (g.finished()) refresh.run(); else update(); // the summary appears once every box is marked
     }
 
     // ================================ Call and response ================================
@@ -363,13 +431,13 @@ public final class RecitePage implements RecognitionListener {
         scrollTo = cur;
         if (phoneSays(p, cur)) {
             g.state[cur] = PHONE;
-            refresh.run();
+            update();
             speak(at(p, cur), () -> { cur++; callStep(); });
             return;
         }
         yourTurn = true;
         tries = 0;
-        refresh.run();
+        update();
         if (!p.callByTap()) handler.postDelayed(this::restartListening, 150);
     }
 
@@ -382,7 +450,7 @@ public final class RecitePage implements RecognitionListener {
         grid(p).state[cur] = Recite.Grid.DONE;
         record(p, cur, true);
         cur++;
-        refresh.run();
+        update();
         handler.postDelayed(this::callStep, 300);
     }
 
@@ -395,7 +463,7 @@ public final class RecitePage implements RecognitionListener {
         grid(p).state[cur] = Recite.Grid.MISSED;
         record(p, cur, false);
         if (buzzOn) buzz();
-        refresh.run();
+        update();
         speak(at(p, cur), () -> { cur++; callStep(); });
     }
 
@@ -408,7 +476,7 @@ public final class RecitePage implements RecognitionListener {
             tapWait = true;
             g.state[i] = Recite.Grid.DONE;
             record(p, i, true);
-            refresh.run();
+            update();
             handler.postDelayed(() -> { if (tapWait) { tapWait = false; cur++; callStep(); } }, 1600);
             return;
         }
@@ -417,12 +485,12 @@ public final class RecitePage implements RecognitionListener {
             handler.removeCallbacksAndMessages(null);
             g.state[i] = Recite.Grid.MISSED;
             record(p, i, false);
-            refresh.run();
+            update();
             speak(at(p, i), () -> { cur++; callStep(); });
             return;
         }
         if (!peeked.remove(i)) peeked.add(i);
-        refresh.run();
+        update();
     }
 
     private void callHeard(String text, boolean last) {
@@ -431,7 +499,7 @@ public final class RecitePage implements RecognitionListener {
         Prefs p = new Prefs(a);
         String[] w = Recite.words(text);
         if (Recite.says(w, Recite.tokens(Names.arabic(at(p, cur))))) { callRight(); return; }
-        if (!last) { refresh.run(); return; }
+        if (!last) { update(); return; }
         if (w.length == 0 && tries++ < 1) { restartListening(); return; }
         callWrong();
     }
@@ -680,6 +748,21 @@ public final class RecitePage implements RecognitionListener {
             for (int i : g.newlyDone) { m.record(at(p, i), true); peeked.remove(i); }
             for (int i : g.newlyMissed) { m.record(at(p, i), false); missedNow = true; }
         }
+        // The last word of a partial result is still being spoken, so it waits; unless it is exactly the name due,
+        // which shows the name at once instead of one name late.
+        if (!last && upTo < words.length && upTo >= used) {
+            int due = g.next();
+            if (due >= 0 && !g.holding) {
+                String[] t = Recite.tokens(Names.arabic(at(p, due)));
+                if (t.length == 1 && words[upTo].equals(t[0]) && g.hear(words[upTo])) {
+                    changed = true;
+                    if (m == null) m = p.mastery();
+                    for (int i : g.newlyDone) { m.record(at(p, i), true); peeked.remove(i); }
+                    for (int i : g.newlyMissed) { m.record(at(p, i), false); missedNow = true; }
+                    upTo++;
+                }
+            }
+        }
         used = Math.max(used, upTo);
         if (g.furthest == g.size() - 1) { // the last name heard: anything left is missed, and the round ends
             g.close();
@@ -692,7 +775,7 @@ public final class RecitePage implements RecognitionListener {
         if (m != null) p.setMastery(m);
         if (missedNow && buzzOn) buzz();
         if (changed) scrollTo = Math.max(0, g.next() < 0 ? g.size() - 1 : g.next());
-        refresh.run();
+        if (g.furthest == g.size() - 1 && !want) refresh.run(); else update();
     }
 
     private void showMessage(String m, boolean isWrong) {
