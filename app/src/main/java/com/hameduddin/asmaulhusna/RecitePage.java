@@ -206,18 +206,23 @@ public final class RecitePage implements RecognitionListener {
 
         // Controls
         LinearLayout row = ui.row();
+        // One button at a time: Start, then Pause while running; Continue and Start again only once paused.
         mainButton = null;
-        if (mode == VOICE) {
-            row.addView(mainButton = ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
-                    v -> { if (want) pause(); else start(); }), ui.weight());
-            row.addView(ui.bigButton("Start again", v -> { reset(); if (want) restartListening(); refresh.run(); }), ui.weight());
-        } else if (mode == CALL) {
-            boolean started = cur > 0 || done + missed > 0;
-            row.addView(mainButton = ui.bigButton(want ? "Pause" : started && cur < len ? "Continue" : "Start",
-                    v -> { if (want) pause(); else callStart(); }), ui.weight());
-            row.addView(ui.bigButton("Start again", v -> { boolean was = want; stop(); reset(); if (was) callStart(); else refresh.run(); }), ui.weight());
+        boolean started = mode == CALL ? cur > 0 || done + missed > 0 : done + missed > 0;
+        boolean ended = mode == CALL ? cur >= len : g.finished();
+        Runnable go = () -> { if (mode == CALL) callStart(); else start(); };
+        Runnable again = () -> { stop(); reset(); refresh.run(); };
+        if (mode == HAND) {
+            if (started) row.addView(ui.bigButton("Start again", v -> again.run()), ui.weight());
+        } else if (want) {
+            row.addView(ui.bigButton("Pause", v -> pause()), ui.weight());
+        } else if (ended) {
+            row.addView(ui.bigButton("Start again", v -> { again.run(); go.run(); }), ui.weight());
+        } else if (started) {
+            row.addView(ui.bigButton("Continue", v -> go.run()), ui.weight());
+            row.addView(ui.bigButton("Start again", v -> { again.run(); go.run(); }), ui.weight());
         } else {
-            row.addView(ui.bigButton("Start again", v -> { reset(); refresh.run(); }), ui.weight());
+            row.addView(ui.bigButton("Start", v -> go.run()), ui.weight());
         }
         // The buttons stay at the bottom of the screen while the grid scrolls
         LinearLayout bar = ui.column();
@@ -332,11 +337,6 @@ public final class RecitePage implements RecognitionListener {
         statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub);
         countView.setText(countText(p, g));
         if (heardView != null) heardView.setText(L.t("Heard: ") + (heard.isEmpty() ? "…" : heard));
-        if (mainButton != null) {
-            boolean started = mode == CALL ? cur > 0 : g.count(Recite.Grid.DONE) > 0;
-            boolean end = mode == CALL ? cur >= g.size() : g.finished();
-            mainButton.setText(L.t(want ? "Pause" : started && !end ? "Continue" : "Start"));
-        }
         if (scrollTo >= 0) { follow(scrollTo, true); scrollTo = -1; }
     }
 
@@ -451,6 +451,7 @@ public final class RecitePage implements RecognitionListener {
         message = "";
         messageWrong = false;
         callStep();
+        refresh.run();
     }
 
     /** Whose turn is it: the phone says its name, or waits for yours. */
