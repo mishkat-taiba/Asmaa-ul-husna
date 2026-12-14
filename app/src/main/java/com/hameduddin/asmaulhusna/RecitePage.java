@@ -57,6 +57,9 @@ public final class RecitePage implements RecognitionListener {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private SpeechRecognizer recognizer;
+    // Recognition on the phone itself (Android 13+ with Arabic downloaded) answers much sooner than the online service.
+    private static Boolean onDevice;        // null = not yet checked
+    private static boolean canDownload;     // Arabic can be downloaded for it
     private boolean want;          // the user pressed Start and has not paused
     private Recite.Grid grid;
     private int used;              // words of the current utterance already handled
@@ -217,6 +220,15 @@ public final class RecitePage implements RecognitionListener {
         if (mode != HAND) {
             col.addView(Pickers.choice(ui, new String[]{"Vibrate", "No vibration"},
                     buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
+        }
+        if (mode == VOICE && canDownload) {
+            col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
+                    ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
+        }
+        if (mode == VOICE && onDevice != null) {
+            TextView how = ui.text(onDevice ? "Recognition: on this phone." : "Recognition: online.", 12, ui.sub, false);
+            how.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), 0);
+            col.addView(how);
         }
 
         // Keep the reciter's row in view; otherwise stay where the reader was.
@@ -648,6 +660,7 @@ public final class RecitePage implements RecognitionListener {
             showMessage(L.t("Speech recognition is not available on this phone."), true);
             return;
         }
+        if (onDevice == null) { checkOnDevice(this::start); return; }
         if (grid != null && grid.finished()) reset();
         want = true;
         errors = 0;
@@ -655,6 +668,62 @@ public final class RecitePage implements RecognitionListener {
         messageWrong = false;
         restartListening();
         refresh.run();
+    }
+
+    private static Intent arabicIntent() {
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA");
+        return i;
+    }
+
+    /** Whether Arabic can be recognised on the phone itself; then goes on. */
+    private void checkOnDevice(Runnable then) {
+        onDevice = false;
+        if (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(a)) { then.run(); return; }
+        final SpeechRecognizer probe;
+        try { probe = SpeechRecognizer.createOnDeviceSpeechRecognizer(a); } catch (Exception e) { then.run(); return; }
+        final boolean[] once = {false};
+        Runnable go = () -> {
+            if (once[0]) return;
+            once[0] = true;
+            try { probe.destroy(); } catch (Exception ignored) { }
+            then.run();
+        };
+        try {
+            probe.checkRecognitionSupport(arabicIntent(), a.getMainExecutor(), new android.speech.RecognitionSupportCallback() {
+                @Override public void onSupportResult(android.speech.RecognitionSupport r) {
+                    onDevice = hasArabic(r.getInstalledOnDeviceLanguages());
+                    canDownload = !onDevice && (hasArabic(r.getSupportedOnDeviceLanguages()) || hasArabic(r.getPendingOnDeviceLanguages()));
+                    go.run();
+                }
+                @Override public void onError(int error) { go.run(); }
+            });
+            handler.postDelayed(go, 1500); // a phone that never answers
+        } catch (Exception e) {
+            go.run();
+        }
+    }
+
+    private static boolean hasArabic(java.util.List<String> langs) {
+        if (langs != null) for (String l : langs) if (l != null && l.toLowerCase(Locale.ROOT).startsWith("ar")) return true;
+        return false;
+    }
+
+    /** Asks the phone to download Arabic for recognition on the phone itself. */
+    private void downloadArabic() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        try {
+            SpeechRecognizer r = SpeechRecognizer.createOnDeviceSpeechRecognizer(a);
+            r.triggerModelDownload(arabicIntent());
+            handler.postDelayed(r::destroy, 3000);
+            canDownload = false;
+            onDevice = null; // checked again at the next Start
+            showMessage(L.t("Downloading Arabic. Once it is on the phone, names will show sooner."), false);
+            message = "";
+        } catch (Exception e) {
+            showMessage(L.t("The download could not be started on this phone."), true);
+        }
     }
 
     public void onPermission(boolean granted) {
@@ -702,7 +771,8 @@ public final class RecitePage implements RecognitionListener {
     private void restartListening() {
         if (!want || (mode == CALL && !yourTurn)) return;
         if (recognizer == null) {
-            recognizer = SpeechRecognizer.createSpeechRecognizer(a);
+            boolean local = mode == VOICE && Boolean.TRUE.equals(onDevice) && Build.VERSION.SDK_INT >= 33;
+            recognizer = local ? SpeechRecognizer.createOnDeviceSpeechRecognizer(a) : SpeechRecognizer.createSpeechRecognizer(a);
             recognizer.setRecognitionListener(this);
         }
         used = 0;
@@ -775,6 +845,14 @@ public final class RecitePage implements RecognitionListener {
             showMessage(L.t("The microphone is needed to listen to your recitation."), true);
             return;
         }
+        boolean usingLocal = mode == VOICE && Boolean.TRUE.equals(onDevice);
+        if (usingLocal && (error == 12 || error == 13 || errors >= 2)) { // the phone's own recogniser failed: use the online one
+            onDevice = false;
+            errors = 0;
+            if (recognizer != null) { try { recognizer.destroy(); } catch (Exception ignored) { } recognizer = null; }
+            handler.postDelayed(this::restartListening, 250);
+            return;
+        }
         if (error == 12 || error == 13) { // ERROR_LANGUAGE_NOT_SUPPORTED / ERROR_LANGUAGE_UNAVAILABLE (Android 12+)
             stop();
             showMessage(L.t("Arabic speech recognition is not available on this phone."), true);
@@ -828,9 +906,13 @@ public final class RecitePage implements RecognitionListener {
         // which shows the name at once instead of one name late.
         if (!last && upTo < words.length && upTo >= used) {
             int due = g.next();
-            if (due >= 0 && !g.holding) {
-                String[] t = Recite.tokens(Names.arabic(at(p, due)));
-                if (t.length == 1 && words[upTo].equals(t[0]) && g.hear(words[upTo])) {
+            boolean exact = false;
+            for (int d = due; d >= 0 && d <= due + Recite.Grid.SKIP && d < g.size() && !g.holding; d++) {
+                String[] t = Recite.tokens(Names.arabic(at(p, d)));
+                if (g.state[d] != Recite.Grid.DONE && t.length == 1 && words[upTo].equals(t[0])) { exact = true; break; }
+            }
+            if (exact) {
+                if (g.hear(words[upTo])) {
                     changed = true;
                     if (m == null) m = p.mastery();
                     for (int i : g.newlyDone) { m.record(at(p, i), true); peeked.remove(i); }

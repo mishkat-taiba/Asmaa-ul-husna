@@ -348,6 +348,11 @@ public final class L {
         a("Vibrate on a missed name", "اهتزاز عند فوات اسم");
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
+        a("Download Arabic for faster recognition", "نزّل العربية لتعرّف أسرع");
+        a("Recognition: on this phone.", "التعرّف: على الهاتف نفسه.");
+        a("Recognition: online.", "التعرّف: عبر الإنترنت.");
+        a("Downloading Arabic. Once it is on the phone, names will show sooner.", "يجري تنزيل العربية. بعد اكتماله تظهر الأسماء أسرع.");
+        a("The download could not be started on this phone.", "تعذّر بدء التنزيل على هذا الهاتف.");
         a("OK", "حسنًا");
         a("Phone's voice", "صوت الهاتف");
         a("Voice ", "صوت ");
