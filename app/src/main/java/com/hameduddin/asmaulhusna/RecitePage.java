@@ -13,6 +13,8 @@ import android.os.Vibrator;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +23,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -28,9 +31,26 @@ import java.util.Set;
  * as the phone hears a name its box fills in, wherever it is in the next few names, so saying several names
  * in one breath works. A box passed over turns amber once three later names are heard (one short buzz).
  * Nothing is recorded or kept, apart from which names were recited.
+ *
+ * Three ways, chosen at the top of the page:
+ *   by voice           the phone listens to a run of names (above);
+ *   by hand            no microphone: say a name, tap its box to check it, tap again if you had it wrong;
+ *   call and response  the phone says one name and you say the next, in turn. The phone uses the recordings
+ *                      when they are in the app, otherwise the phone's Arabic voice, otherwise it shows the name.
  */
 public final class RecitePage implements RecognitionListener {
     private static final int PER_ROW = 5;
+    static final int VOICE = 0, HAND = 1, CALL = 2;
+    private static final int PHONE = 3; // call and response: a name the phone said
+
+    private int mode = -1;
+    private int cur;                // call and response: the name whose turn it is
+    private boolean yourTurn, tapWait;
+    private int tries;              // call and response: silences allowed before a turn counts as missed
+    private TextToSpeech tts;
+    private boolean ttsReady, ttsFailed;
+    private Runnable afterSpeech;   // what to do once the phone has said a name
+    private int speechToken;        // ignores the end of a name said before Pause or Start again
 
     private final Activity a;
     private final Runnable refresh;
@@ -67,6 +87,7 @@ public final class RecitePage implements RecognitionListener {
 
     public View build(Ui ui) {
         Prefs p = new Prefs(a);
+        if (mode != p.reciteMode()) { stop(); mode = p.reciteMode(); rangeKey = -1; }
         int key = p.rangeFrom() * 1000 + p.rangeLen() + Names.activeList() * 1000000;
         if (key != rangeKey) { rangeKey = key; reset(); }
         Recite.Grid g = grid(p);
@@ -80,13 +101,24 @@ public final class RecitePage implements RecognitionListener {
         col.setPadding(ui.dp(12), ui.dp(4), ui.dp(12), ui.dp(24));
         scroll.addView(col);
 
+        // How to recite: chosen here, not in Settings
+        View modes = Pickers.choice(ui, new String[]{"By voice", "By hand", "Call and response"}, mode, m -> {
+            if (m == mode) return;
+            stop();
+            new Prefs(a).setReciteMode(m);
+            refresh.run();
+        });
+        modes.setPadding(0, 0, 0, ui.dp(6));
+        col.addView(modes);
+
         // Status line: listening or not, and the count
         LinearLayout top = ui.row();
         top.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
-        String status = want ? L.t("Listening…") : message.isEmpty() ? L.t("Tap Start, then recite the names in order.") : message;
+        String status = !message.isEmpty() ? message : statusText(p);
         TextView st = ui.text(status, 13, messageWrong ? AMBER_TEXT : want ? ui.accent : ui.sub, want);
         top.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        top.addView(ui.text(done + " / " + len + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : ""), 13, ui.text, true));
+        int out = mode == CALL ? yours(p, len) : len;
+        top.addView(ui.text(done + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : ""), 13, ui.text, true));
         col.addView(top);
 
         // The grid
@@ -103,27 +135,52 @@ public final class RecitePage implements RecognitionListener {
             col.addView(row);
         }
 
-        if (g.finished() || (!want && missed > 0)) {
+        boolean over = mode == CALL ? cur >= len : g.finished();
+        if (over || (!want && missed > 0)) {
             col.addView(summary(ui, p, g), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 8, 4));
         }
 
         // Controls
         LinearLayout row = ui.row();
-        row.addView(ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
-                v -> { if (want) pause(); else start(); }), ui.weight());
-        row.addView(ui.bigButton("Start again", v -> { reset(); if (want) restartListening(); refresh.run(); }), ui.weight());
+        if (mode == VOICE) {
+            row.addView(ui.bigButton(want ? "Pause" : done > 0 && !g.finished() ? "Continue" : "Start",
+                    v -> { if (want) pause(); else start(); }), ui.weight());
+            row.addView(ui.bigButton("Start again", v -> { reset(); if (want) restartListening(); refresh.run(); }), ui.weight());
+        } else if (mode == CALL) {
+            boolean started = cur > 0 || done + missed > 0;
+            row.addView(ui.bigButton(want ? "Pause" : started && cur < len ? "Continue" : "Start",
+                    v -> { if (want) pause(); else callStart(); }), ui.weight());
+            row.addView(ui.bigButton("Start again", v -> { boolean was = want; stop(); reset(); if (was) callStart(); else refresh.run(); }), ui.weight());
+        } else {
+            row.addView(ui.bigButton("Start again", v -> { reset(); refresh.run(); }), ui.weight());
+        }
         col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 8, 0));
-        col.addView(Pickers.choice(ui, new String[]{"Hide names while reciting", "Show names while reciting"},
-                showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }));
-        col.addView(Pickers.choice(ui, new String[]{"Vibrate on a missed name", "No vibration"},
-                buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
-        if (!heard.isEmpty()) {
+        if (mode == VOICE) {
+            col.addView(Pickers.choice(ui, new String[]{"Hide names while reciting", "Show names while reciting"},
+                    showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }));
+        }
+        if (mode == CALL) {
+            col.addView(Pickers.choice(ui, new String[]{"The phone starts", "I start"},
+                    p.callPhoneFirst() ? 0 : 1, i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }));
+            col.addView(Pickers.choice(ui, new String[]{"Answer by voice", "Answer by tapping"},
+                    p.callByTap() ? 1 : 0, i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); }));
+        }
+        if (mode != HAND) {
+            col.addView(Pickers.choice(ui, new String[]{"Vibrate on a missed name", "No vibration"},
+                    buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }));
+        }
+        if (mode != HAND && !heard.isEmpty()) {
             TextView h = ui.text(L.t("Heard: ") + heard, 12, ui.sub, false);
             h.setMaxLines(2);
             h.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), 0);
             col.addView(h);
         }
-        TextView foot = ui.text("Say the names at your own pace, several at a time if you like. A box turns amber once three names after it are heard. "
+        TextView foot = ui.text(mode == HAND
+                ? "Say each name aloud, then tap its box to check it. If you had it wrong, tap it again and it turns amber. Press and hold a box to open the name."
+                : mode == CALL
+                ? "The phone says a name and you say the one after it, in turn. If you miss, it buzzes and says the right name, then carries on. "
+                + "The phone uses the app's recordings where there are any, otherwise the phone's own Arabic voice. Press and hold a box to open the name."
+                : "Say the names at your own pace, several at a time if you like. A box turns amber once three names after it are heard. "
                 + "Tap a box to see its name; press and hold to open it. Recognition needs the phone's speech service, which may use the internet.",
                 12, ui.sub, false);
         foot.setLineSpacing(0, 1.2f);
@@ -135,7 +192,7 @@ public final class RecitePage implements RecognitionListener {
         scrollTo = -1;
         final ScrollView sv = scroll;
         sv.post(() -> {
-            int rowIndex = 1 + target / PER_ROW; // child 0 is the status line
+            int rowIndex = 2 + target / PER_ROW; // children 0 and 1 are the mode switch and the status line
             if (target >= 0 && col.getChildCount() > rowIndex) {
                 View rowView = col.getChildAt(rowIndex);
                 int y = rowView.getTop() - sv.getHeight() / 3;
@@ -153,19 +210,25 @@ public final class RecitePage implements RecognitionListener {
         int s = g.state[i];
         LinearLayout box = ui.column();
         box.setGravity(Gravity.CENTER);
-        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL : ui.card;
-        int edge = i == next && want ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
+        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL
+                : s == PHONE ? (ui.accent & 0x00FFFFFF) | 0x1F000000 : ui.card;
+        int here = mode == CALL ? cur : next;
+        int edge = i == here && (want || mode == HAND) ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
         box.setBackground(ui.pill(fill, edge, 10));
         TextView num = ui.centered(String.valueOf(i + 1), 10, ui.sub, false);
         num.setIncludeFontPadding(false);
         box.addView(num);
-        boolean show = s == Recite.Grid.DONE || showNames || peeked.contains(i);
-        TextView name = ui.arabic(show ? Names.arabicPlain(p.nameAt(i)) : "", 15, s == Recite.Grid.MISSED ? AMBER_TEXT : ui.primary);
+        boolean show = s == Recite.Grid.DONE || s == PHONE || peeked.contains(i)
+                || (mode == VOICE && showNames) || (mode != VOICE && s == Recite.Grid.MISSED);
+        TextView name = ui.arabic(show ? Names.arabicPlain(p.nameAt(i)) : "", 15,
+                s == Recite.Grid.MISSED ? AMBER_TEXT : s == PHONE ? ui.sub : ui.primary);
         name.setSingleLine(true);
         name.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         box.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(30)));
         // Tap a box to see its name, again to hide it; press and hold to open its page.
-        box.setOnClickListener(v -> { if (!peeked.remove(i)) peeked.add(i); refresh.run(); });
+        if (mode == HAND) box.setOnClickListener(v -> handTap(i));
+        else if (mode == CALL) box.setOnClickListener(v -> callTap(i));
+        else box.setOnClickListener(v -> { if (!peeked.remove(i)) peeked.add(i); refresh.run(); });
         box.setOnLongClickListener(v -> { a.startActivity(DetailActivity.intent(a, p.nameAt(i))); return true; });
         return box;
     }
@@ -175,7 +238,8 @@ public final class RecitePage implements RecognitionListener {
         c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         c.setBackground(ui.pill(ui.card, ui.divider, 14));
         int missed = g.count(Recite.Grid.MISSED);
-        c.addView(ui.text(missed == 0 ? "Completed. Alhamdulillah." : "Missed: ", 15, ui.primary, true));
+        boolean over = mode == CALL ? cur >= g.size() : g.finished();
+        c.addView(ui.text(missed == 0 && over ? "Completed. Alhamdulillah." : "Missed: ", 15, ui.primary, true));
         if (missed > 0) {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < g.size(); i++) {
@@ -198,7 +262,220 @@ public final class RecitePage implements RecognitionListener {
         message = "";
         messageWrong = false;
         scrollTo = 0;
+        cur = 0;
+        yourTurn = tapWait = false;
     }
+
+    private String statusText(Prefs p) {
+        if (mode == HAND) return L.t("Say the next name, then tap its box.");
+        if (mode == CALL) {
+            if (!want) return L.t("Tap Start. The phone and you take turns.");
+            if (!yourTurn) return L.t("The phone is saying a name…");
+            return L.t(p.callByTap() ? "Your turn. Say the next name, then tap its box." : "Your turn. Say the next name.");
+        }
+        return L.t(want ? "Listening…" : "Tap Start, then recite the names in order.");
+    }
+
+    /** Call and response: how many of the names are yours to say. */
+    private int yours(Prefs p, int len) {
+        int n = 0;
+        for (int i = 0; i < len; i++) if (!phoneSays(p, i)) n++;
+        return n;
+    }
+
+    private boolean phoneSays(Prefs p, int i) {
+        return (i % 2 == 0) == p.callPhoneFirst();
+    }
+
+    private void record(Prefs p, int i, boolean ok) {
+        Mastery m = p.mastery();
+        m.record(p.nameAt(i), ok);
+        p.setMastery(m);
+    }
+
+    // ================================ By hand ================================
+
+    /** First tap: you had it (green, and the name shows). Again: you did not (amber). Again: back to green. */
+    private void handTap(int i) {
+        Prefs p = new Prefs(a);
+        Recite.Grid g = grid(p);
+        int s = g.state[i];
+        if (s == Recite.Grid.TODO) { g.state[i] = Recite.Grid.DONE; record(p, i, true); }
+        else if (s == Recite.Grid.DONE) { g.state[i] = Recite.Grid.MISSED; record(p, i, false); }
+        else g.state[i] = Recite.Grid.DONE;
+        if (i > g.furthest) g.furthest = i;
+        int n = g.next();
+        scrollTo = n < 0 ? -1 : n;
+        refresh.run();
+    }
+
+    // ================================ Call and response ================================
+
+    private void callStart() {
+        Prefs p = new Prefs(a);
+        boolean voice = !p.callByTap();
+        if (voice && a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MainActivity.REQ_MIC);
+            return; // continues in onPermission
+        }
+        if (voice && !SpeechRecognizer.isRecognitionAvailable(a)) {
+            showMessage(L.t("Speech recognition is not available on this phone. Choose Answer by tapping."), true);
+            return;
+        }
+        Recite.Grid g = grid(p);
+        if (cur >= g.size()) reset();
+        want = true;
+        errors = 0;
+        message = "";
+        messageWrong = false;
+        callStep();
+    }
+
+    /** Whose turn is it: the phone says its name, or waits for yours. */
+    private void callStep() {
+        if (!want) return;
+        Prefs p = new Prefs(a);
+        Recite.Grid g = grid(p);
+        yourTurn = tapWait = false;
+        if (cur >= g.size()) { // the end of the range
+            stop();
+            message = "";
+            scrollTo = g.size() - 1;
+            refresh.run();
+            return;
+        }
+        scrollTo = cur;
+        if (phoneSays(p, cur)) {
+            g.state[cur] = PHONE;
+            refresh.run();
+            speak(p.nameAt(cur), () -> { cur++; callStep(); });
+            return;
+        }
+        yourTurn = true;
+        tries = 0;
+        refresh.run();
+        if (!p.callByTap()) handler.postDelayed(this::restartListening, 150);
+    }
+
+    /** Your name was right. */
+    private void callRight() {
+        if (!want || !yourTurn) return;
+        Prefs p = new Prefs(a);
+        yourTurn = false;
+        cancelListening();
+        grid(p).state[cur] = Recite.Grid.DONE;
+        record(p, cur, true);
+        cur++;
+        refresh.run();
+        handler.postDelayed(this::callStep, 300);
+    }
+
+    /** Your name was wrong or did not come: buzz, the phone says it, and on to the next. */
+    private void callWrong() {
+        if (!want || !yourTurn) return;
+        Prefs p = new Prefs(a);
+        yourTurn = false;
+        cancelListening();
+        grid(p).state[cur] = Recite.Grid.MISSED;
+        record(p, cur, false);
+        if (buzzOn) buzz();
+        refresh.run();
+        speak(p.nameAt(cur), () -> { cur++; callStep(); });
+    }
+
+    /** Answering by tapping: tap the box once you have said the name; tap it again quickly if you had it wrong. */
+    private void callTap(int i) {
+        Prefs p = new Prefs(a);
+        Recite.Grid g = grid(p);
+        if (want && yourTurn && p.callByTap() && i == cur) {
+            yourTurn = false;
+            tapWait = true;
+            g.state[i] = Recite.Grid.DONE;
+            record(p, i, true);
+            refresh.run();
+            handler.postDelayed(() -> { if (tapWait) { tapWait = false; cur++; callStep(); } }, 1600);
+            return;
+        }
+        if (tapWait && i == cur && g.state[i] == Recite.Grid.DONE) { // "I had it wrong"
+            tapWait = false;
+            handler.removeCallbacksAndMessages(null);
+            g.state[i] = Recite.Grid.MISSED;
+            record(p, i, false);
+            refresh.run();
+            speak(p.nameAt(i), () -> { cur++; callStep(); });
+            return;
+        }
+        if (!peeked.remove(i)) peeked.add(i);
+        refresh.run();
+    }
+
+    private void callHeard(String text, boolean last) {
+        if (!yourTurn) return;
+        heard = text;
+        Prefs p = new Prefs(a);
+        String[] w = Recite.words(text);
+        if (Recite.says(w, Recite.tokens(Names.arabic(p.nameAt(cur))))) { callRight(); return; }
+        if (!last) { refresh.run(); return; }
+        if (w.length == 0 && tries++ < 1) { restartListening(); return; }
+        callWrong();
+    }
+
+    // ================================ The phone's voice ================================
+
+    /** Says a name: the app's recording if there is one, else the phone's Arabic voice, else shows it for a moment. */
+    private void speak(int idx, Runnable then) {
+        final int token = ++speechToken;
+        Runnable after = () -> { if (token == speechToken && want) then.run(); };
+        if (AudioPlayer.hasAudio(a, idx)) {
+            AudioPlayer pl = AudioPlayer.get(a);
+            if (pl.play(new int[]{idx}, 1)) {
+                pl.setListener((playing, n) -> {
+                    if (playing) return;
+                    pl.setListener(null);
+                    handler.postDelayed(after, 250);
+                });
+                return;
+            }
+        }
+        if (ttsFailed) { handler.postDelayed(after, 1500); return; }
+        afterSpeech = after;
+        String text = Names.arabic(idx);
+        if (tts == null) {
+            ttsReady = false;
+            tts = new TextToSpeech(a.getApplicationContext(), st -> handler.post(() -> {
+                if (tts == null) return;
+                int r = st == TextToSpeech.SUCCESS ? tts.setLanguage(new Locale("ar")) : TextToSpeech.LANG_NOT_SUPPORTED;
+                if (r < 0) {
+                    ttsFailed = true;
+                    showMessage(L.t("This phone has no Arabic voice, so the phone's names are shown instead of said."), false);
+                    message = "";
+                    Runnable go = afterSpeech;
+                    afterSpeech = null;
+                    if (go != null) handler.postDelayed(go, 1500);
+                    return;
+                }
+                tts.setSpeechRate(0.85f);
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onDone(String id) { done(); }
+                    @Override public void onError(String id) { done(); }
+                    private void done() {
+                        handler.post(() -> {
+                            Runnable go = afterSpeech;
+                            afterSpeech = null;
+                            if (go != null) handler.postDelayed(go, 250);
+                        });
+                    }
+                });
+                ttsReady = true;
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "n" + token);
+            }));
+            return;
+        }
+        if (ttsReady) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "n" + token);
+        // else: still starting; it says the name as soon as it is ready (above)
+    }
+
 
     // ================================ Listening ================================
 
@@ -221,11 +498,15 @@ public final class RecitePage implements RecognitionListener {
     }
 
     public void onPermission(boolean granted) {
-        if (granted) start();
+        if (granted) { if (mode == CALL) callStart(); else start(); }
         else showMessage(L.t("The microphone is needed to listen to your recitation."), true);
     }
 
     private void pause() {
+        if (mode == CALL && !tapWait) {
+            Recite.Grid g = grid(new Prefs(a));
+            if (cur < g.size() && g.state[cur] == PHONE) g.state[cur] = Recite.Grid.TODO; // said again on Continue
+        }
         stop();
         message = L.t("Paused");
         messageWrong = false;
@@ -235,15 +516,31 @@ public final class RecitePage implements RecognitionListener {
     /** Stops listening (leaving the page, or the app going to the background). */
     public void stop() {
         want = false;
+        yourTurn = false;
+        if (tapWait) { tapWait = false; cur++; } // the tapped name stands
+        speechToken++;
+        afterSpeech = null;
         handler.removeCallbacksAndMessages(null);
         if (recognizer != null) {
             try { recognizer.cancel(); recognizer.destroy(); } catch (Exception ignored) { }
             recognizer = null;
         }
+        if (tts != null) {
+            try { tts.stop(); tts.shutdown(); } catch (Exception ignored) { }
+            tts = null;
+            ttsReady = false;
+        }
+        AudioPlayer pl = AudioPlayer.get(a);
+        if (mode == CALL && pl.isPlaying()) { pl.setListener(null); pl.stop(); }
+    }
+
+    private void cancelListening() {
+        handler.removeCallbacksAndMessages(null);
+        if (recognizer != null) try { recognizer.cancel(); } catch (Exception ignored) { }
     }
 
     private void restartListening() {
-        if (!want) return;
+        if (!want || (mode == CALL && !yourTurn)) return;
         if (recognizer == null) {
             recognizer = SpeechRecognizer.createSpeechRecognizer(a);
             recognizer.setRecognitionListener(this);
@@ -256,10 +553,11 @@ public final class RecitePage implements RecognitionListener {
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA");
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
+        boolean call = mode == CALL;
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, call ? 1500L : 4000L);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, call ? 1200L : 3000L);
         i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, a.getPackageName());
-        if (Build.VERSION.SDK_INT >= 33) {
+        if (!call && Build.VERSION.SDK_INT >= 33) {
             // Where the phone supports it, one long session that sends each stretch of speech as it ends,
             // instead of stopping and restarting (and losing what is said in between).
             i.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS);
@@ -282,13 +580,15 @@ public final class RecitePage implements RecognitionListener {
     @Override
     public void onPartialResults(Bundle b) {
         String text = best(b);
-        if (text != null) hear(text, false);
+        if (text == null) return;
+        if (mode == CALL) callHeard(text, false); else hear(text, false);
     }
 
     @Override
     public void onResults(Bundle b) {
         errors = 0;
         String text = best(b);
+        if (mode == CALL) { callHeard(text == null ? "" : text, true); return; }
         if (text != null) hear(text, true);
         if (want) handler.postDelayed(this::restartListening, 100);
     }
@@ -322,6 +622,11 @@ public final class RecitePage implements RecognitionListener {
         }
         // No speech heard or a timeout: listen again. Anything else repeated many times: stop and say so.
         boolean quiet = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
+        if (mode == CALL && quiet && yourTurn) { // one more chance, then the name counts as missed
+            if (tries++ < 1) handler.postDelayed(this::restartListening, 150);
+            else callWrong();
+            return;
+        }
         if (!quiet && ++errors >= 6) {
             stop();
             showMessage(L.t(error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT

@@ -539,4 +539,26 @@ public class LogicTest {
         assertEquals(0, g.count(Recite.Grid.MISSED));
         Names.use("tirmidhi");
     }
+
+    @Test public void afterAJumpTheTargetStaysOnTheGap() {
+        Recite.Grid g = gridFor("tirmidhi");
+        say(g, names(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26));
+        say(g, names(35, 36));                    // 28 to 35 not caught by the phone (yet)
+        assertEquals(27, g.next());               // the box to watch is still 28, not 38
+        say(g, names(27, 28));                    // the phone catches up
+        assertEquals(29, g.next());
+        Names.use("tirmidhi");
+    }
+
+    @Test public void callAndResponseHearsTheWholeName() {
+        String[] mulk = Recite.tokens("مَالِكُ الْمُلْكِ");
+        assertTrue(Recite.says(Recite.words("مالك الملك"), mulk));
+        assertTrue(Recite.says(Recite.words("يا مالكَ المُلك"), mulk));
+        assertFalse(Recite.says(Recite.words("الملك"), mulk));
+        String[] jalal = Recite.tokens("ذُو الْجَلَالِ وَالْإِكْرَامِ");
+        assertTrue(Recite.says(Recite.words("ذو الجلال و الإكرام"), jalal));
+        assertFalse(Recite.says(Recite.words("ذو الجلال"), jalal));
+        assertFalse(Recite.says(Recite.words("العظيم"), Recite.tokens("الْعَلِيمُ")));
+        assertTrue(Recite.says(Recite.words("العليم"), Recite.tokens("الْعَلِيمُ")));
+    }
 }

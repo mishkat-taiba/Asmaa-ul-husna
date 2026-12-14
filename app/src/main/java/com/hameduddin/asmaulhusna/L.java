@@ -352,6 +352,28 @@ public final class L {
         a("Show names while reciting", "إظهار الأسماء أثناء التسميع");
         a("Hide names while reciting", "إخفاء الأسماء أثناء التسميع");
         a("Recited correctly in order", "سُمِّعت صحيحة بالترتيب");
+        a("By voice", "بالصوت");
+        a("By hand", "باليد");
+        a("Call and response", "بالتناوب");
+        a("Say the next name, then tap its box.", "قل الاسم التالي، ثم اضغط مربعه.");
+        a("Tap Start. The phone and you take turns.", "اضغط ابدأ. تتناوب أنت والهاتف.");
+        a("The phone is saying a name…", "الهاتف يقول اسمًا…");
+        a("Your turn. Say the next name, then tap its box.", "دورك. قل الاسم التالي، ثم اضغط مربعه.");
+        a("Your turn. Say the next name.", "دورك. قل الاسم التالي.");
+        a("Speech recognition is not available on this phone. Choose Answer by tapping.",
+                "التعرّف على الكلام غير متاح على هذا الهاتف. اختر «الإجابة باللمس».");
+        a("This phone has no Arabic voice, so the phone's names are shown instead of said.",
+                "لا يوجد صوت عربي في هذا الهاتف، فتُعرض أسماء الهاتف بدل نطقها.");
+        a("The phone starts", "يبدأ الهاتف");
+        a("I start", "أبدأ أنا");
+        a("Answer by voice", "الإجابة بالصوت");
+        a("Answer by tapping", "الإجابة باللمس");
+        a("Say each name aloud, then tap its box to check it. If you had it wrong, tap it again and it turns amber. Press and hold a box to open the name.",
+                "قل كل اسم بصوتك، ثم اضغط مربعه للتحقق. إن أخطأت فاضغطه مرة أخرى فيصير برتقاليًا. اضغط مطولًا على المربع لفتح الاسم.");
+        a("The phone says a name and you say the one after it, in turn. If you miss, it buzzes and says the right name, then carries on. "
+                + "The phone uses the app's recordings where there are any, otherwise the phone's own Arabic voice. Press and hold a box to open the name.",
+                "يقول الهاتف اسمًا وتقول أنت الذي بعده، بالتناوب. إن فاتك اسم اهتز الهاتف وقال الاسم الصحيح ثم تابع. "
+                + "يستعمل الهاتف تسجيلات التطبيق إن وُجدت، وإلا صوت الهاتف العربي. اضغط مطولًا على المربع لفتح الاسم.");
 
         // Notification
         a("Name of the day: ", "اسم اليوم: ");

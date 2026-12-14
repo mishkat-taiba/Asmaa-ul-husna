@@ -93,6 +93,14 @@ final class Recite {
         return prev[b.length()];
     }
 
+    /** Call and response: whether the words heard contain the name, its words in order, other words allowed between. */
+    static boolean says(String[] heard, String[] name) {
+        if (name.length == 0) return false;
+        int k = 0;
+        for (String w : heard) if (same(w, name[k]) && ++k == name.length) return true;
+        return false;
+    }
+
     /** A name other than the one due whose first word is spelled exactly like w; -1 if none. */
     static int exact(String[] firstTokens, String w, int due) {
         for (int i = 0; i < firstTokens.length; i++) if (i != due && w.equals(firstTokens[i])) return i;
@@ -134,9 +142,12 @@ final class Recite {
         int size() { return names.length; }
         int count(int st) { int n = 0; for (int v : state) if (v == st) n++; return n; }
         boolean finished() { return count(TODO) == 0; }
-        /** The first name not yet recited after the furthest one heard: where the reciter is. */
+        /**
+         * Where the reciter is: the first name not yet heard and not yet counted as missed. After a jump
+         * (or a name the phone has not caught up with) this stays on the gap until it is filled or turns amber.
+         */
         int next() {
-            for (int i = furthest + 1; i < names.length; i++) if (state[i] != DONE) return i;
+            for (int i = 0; i < names.length; i++) if (state[i] == TODO) return i;
             return -1;
         }
 

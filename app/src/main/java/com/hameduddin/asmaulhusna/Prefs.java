@@ -168,6 +168,16 @@ public final class Prefs {
     public boolean arabic() { return "ar".equals(sp.getString("lang", "en")); }
     public void setArabic(boolean on) { sp.edit().putString("lang", on ? "ar" : "en").apply(); L.ar = on; }
 
+    /** Recite: 0 = by voice, 1 = by hand, 2 = call and response. */
+    public int reciteMode() { return sp.getInt("recite_mode", 0); }
+    public void setReciteMode(int m) { sp.edit().putInt("recite_mode", m).apply(); }
+    /** Call and response: the phone says the first name (and every other one after it). */
+    public boolean callPhoneFirst() { return sp.getBoolean("call_phone_first", true); }
+    public void setCallPhoneFirst(boolean b) { sp.edit().putBoolean("call_phone_first", b).apply(); }
+    /** Call and response: answer by tapping instead of by voice. */
+    public boolean callByTap() { return sp.getBoolean("call_by_tap", false); }
+    public void setCallByTap(boolean b) { sp.edit().putBoolean("call_by_tap", b).apply(); }
+
     public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
     /** Names together: false = by frequency, true = by theme. */
     public boolean combosByTheme() { return sp.getBoolean("combos_theme", false); }
