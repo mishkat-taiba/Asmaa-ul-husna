@@ -348,6 +348,9 @@ public final class L {
         a("Vibrate on a missed name", "اهتزاز عند فوات اسم");
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
+        a("Experimental: the phone's computer voice stands in until real recordings of the names are added.",
+                "تجريبي: صوت الهاتف الآلي مؤقت حتى تُضاف تسجيلات حقيقية للأسماء.");
+        a("Change voice", "تغيير الصوت");
         a("Download Arabic for faster recognition", "نزّل العربية لتعرّف أسرع");
         a("Recognition: on this phone.", "التعرّف: على الهاتف نفسه.");
         a("Recognition: online.", "التعرّف: عبر الإنترنت.");

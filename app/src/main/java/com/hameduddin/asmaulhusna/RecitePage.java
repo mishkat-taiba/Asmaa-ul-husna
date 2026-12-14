@@ -153,9 +153,21 @@ public final class RecitePage implements RecognitionListener {
                             i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }),
                     Pickers.toggle(ui, new String[]{"Reply by voice", "Reply by tap"}, p.callByTap() ? 1 : 0,
                             i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); })));
-            col.addView(pair(ui,
-                    ui.smallButton("Phone's voice", v -> voiceDialog()),
-                    Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
+            col.addView(Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }),
+                    ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 2));
+            // The phone's synthetic voice is a stand-in until the recordings are in the app
+            LinearLayout note = ui.row();
+            note.setGravity(Gravity.CENTER_VERTICAL);
+            note.setPadding(ui.dp(12), ui.dp(8), ui.dp(8), ui.dp(8));
+            note.setBackground(ui.pill(AMBER_FILL, AMBER_EDGE, 12));
+            TextView nt = ui.text("Experimental: the phone's computer voice stands in until real recordings of the names are added.", 12, ui.text, false);
+            nt.setLineSpacing(0, 1.15f);
+            note.addView(nt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            TextView change = ui.text("Change voice", 13, ui.accent, true);
+            change.setPadding(ui.dp(10), ui.dp(8), ui.dp(4), ui.dp(8));
+            change.setOnClickListener(v -> voiceDialog());
+            note.addView(change);
+            if (!AudioPlayer.hasAudio(a, at(p, 0))) col.addView(note, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
         }
 
         // Status line: listening or not, and the count
