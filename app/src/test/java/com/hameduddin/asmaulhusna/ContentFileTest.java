@@ -57,6 +57,17 @@ public class ContentFileTest {
             }
             assertFalse("every name needs a source (a verse or a hadith): " + key, ((String) n.get("source")).trim().isEmpty());
             assertEquals("entry " + key + " is labelled for a different name", NamesData.TR[cat], n.get("name"));
+            // Arabic mode: every name has its source in Arabic; Arabic text carries no Latin letters or edition markup
+            assertFalse("no Arabic source for " + key, String.valueOf(n.get("source_ar")).trim().isEmpty());
+            for (String k : new String[]{"source_ar", "explanation_ar", "explanation_source_ar"}) {
+                Object v = n.get(k);
+                if (v == null) continue;
+                assertFalse(k + " of " + key + " has Latin letters or markup: " + v,
+                        ((String) v).matches("(?s).*[A-Za-z@#|~].*"));
+            }
+            if (n.get("explanation_ar") != null)
+                assertFalse("explanation_ar of " + key + " still has the servant's share",
+                        ((String) n.get("explanation_ar")).matches("(?s).*(وأما العبد|ومدخل العبد|وكل عبد|تنبيه$).*"));
             String video = ((String) n.get("video")).trim();
             assertTrue("video for " + key + " must be a full https:// link (YouTube or .mp4): " + video,
                     video.isEmpty() || VideoLink.isWebLink(video));
@@ -68,9 +79,14 @@ public class ContentFileTest {
         Map<String, Object> intro = (Map<String, Object>) root.get("introduction");
         assertTrue("introduction needs sections", ((List<Object>) intro.get("sections")).size() > 0);
 
+        for (String k : new String[]{"introduction_ar", "lists_info_ar"}) {
+            Map<String, Object> m = (Map<String, Object>) root.get(k);
+            assertTrue(k + " needs sections", m != null && ((List<Object>) m.get("sections")).size() > 0);
+        }
         for (Object o : (List<Object>) root.get("groups")) {
             Map<String, Object> g = (Map<String, Object>) o;
             assertTrue("group without title", g.get("title") instanceof String);
+            assertTrue("group without an Arabic title: " + g.get("title"), g.get("title_ar") instanceof String);
             Object dua = g.get("dua");
             if (dua != null) {
                 Map<String, Object> d = (Map<String, Object>) dua;

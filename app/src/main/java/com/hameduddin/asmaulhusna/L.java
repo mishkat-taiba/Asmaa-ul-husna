@@ -47,14 +47,14 @@ public final class L {
             try { n = Long.parseLong(m.group(1).replace(",", "")); } catch (Exception e) { n = 11; }
             String w = m.group(2);
             long r = n % 100;
-            if (n >= 3 && n <= 10) {
+            if (r >= 3 && r <= 10) {
                 switch (w) {
                     case "اسمًا": w = "أسماء"; break;
                     case "مرة": w = "مرات"; break;
                     case "آية": w = "آيات"; break;
                     default: w = "أزواج"; break;
                 }
-            } else if (n == 1 || n == 2 || (r == 0 && n >= 100)) {
+            } else if (n == 1 || n == 2 || r == 0 || (n > 100 && r <= 2)) {
                 switch (w) {
                     case "اسمًا": w = "اسم"; break;
                     case "زوجًا": w = "زوج"; break;
@@ -122,7 +122,7 @@ public final class L {
         a("Search: name, meaning, Arabic or number", "ابحث بالاسم أو الرقم");
         a("No names match.", "لا توجد أسماء مطابقة.");
         a("). Change it in Settings, Study. Faded names are outside your study range. ✓ = learned in the quiz.",
-                "). يمكن تغييرها من الإعدادات، الدراسة. الأسماء الباهتة خارج نطاق دراستك.");
+                "). يمكن تغييرها من الإعدادات، الدراسة. الأسماء الباهتة خارج نطاق دراستك. ✓ = سُمِّع صحيحًا.");
 
         // Names by need
         a("Call upon Him by them (7:180). Choose what you are asking for.", "﴿فَادْعُوهُ بِهَا﴾ (7:180). اختر ما تسأل الله إياه.");
@@ -339,6 +339,9 @@ public final class L {
         a("The microphone is needed to listen to your recitation.", "يلزم الميكروفون للاستماع إلى تسميعك.");
         a("Recognition works best with a clear voice and little background noise. It needs the phone's speech service, which may use the internet.",
                 "يعمل التعرّف بشكل أفضل مع صوت واضح وضجيج قليل. ويحتاج إلى خدمة الكلام في الهاتف، وقد تستعمل الإنترنت.");
+        a("Arabic speech recognition is not available on this phone.", "التعرّف على الكلام العربي غير متاح على هذا الهاتف.");
+        a("Speech recognition needs the internet on this phone.", "يحتاج التعرّف على الكلام في هذا الهاتف إلى الإنترنت.");
+        a("Speech recognition stopped working. Tap Start to try again.", "توقف التعرّف على الكلام. اضغط ابدأ للمحاولة مجددًا.");
         a("Show names while reciting", "إظهار الأسماء أثناء التسميع");
         a("Hide names while reciting", "إخفاء الأسماء أثناء التسميع");
         a("Recited correctly in order", "سُمِّعت صحيحة بالترتيب");

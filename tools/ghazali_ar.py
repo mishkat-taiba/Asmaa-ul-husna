@@ -51,6 +51,45 @@ FROM = {
 }
 LIMIT = 1100   # characters; whole paragraphs are kept, so a long first paragraph is kept whole
 
+# Where al-Ghazali turns from the Name to the servant's share inside a paragraph: the rest is left out.
+CUT = ('وكل عبد', 'ومدخل العبد', 'وأما صبر العبد', 'وأما العبد', 'والعبد إنما', 'وقد فهمت من هذا مقدار',
+       'ومملكة كل عبد', 'ورشد كل عبد', 'وقد أشرنا إلى ذلك في أول كتاب')
+DROP = ('روي أن موسى', 'والهداة من العباد')
+# Pointers to other parts of the book, which mean nothing inside the app
+TRAIL = ('وقد سبق بيان ذلك في الفن الأول', 'والكلام عليه قد سبق', 'وقد سبق الكلام فيها', 'وسيأتي ذلك',
+         'وقد سبق الكلام عليه', 'وقد سبق معناه')
+
+import json as _json, os as _os
+SURAHS = set()
+try:
+    _q = _json.load(open(_os.environ.get('QJ', '/home/claude/quran/pkg/package/dist/quran.json'), encoding='utf-8'))
+    SURAHS = {x['name'] for x in _q}
+except Exception:
+    pass
+
+def tidy(t):
+    paras = []
+    for p in t.split('\n\n'):
+        for c in CUT:
+            i = p.find(c)
+            if i >= 0: p = p[:i].rstrip()
+        for c in TRAIL:
+            if p.endswith(c): p = p[:-len(c)].rstrip()
+        p = p.replace('ومن جعله الله تعالى مقصد عباده في مهمات دينهم ودنياهم وأجرى على يده ولسانه حوائج خلقه فقد أنعم عليه بحظ من معنى هذا الوصف لكن ', 'و')
+        if p: paras.append(p)
+    t = '\n\n'.join(paras)
+    # Verses the edition marks: @QB@ ... @QE@ -> ﴿ ... ﴾
+    t = re.sub(r'@QB@\s*(.*?)\s*@QE@', r'﴿\1﴾', t)
+    # The editor's verse references "16 سورة النحل الآية 61" -> "[النحل: 61]"
+    def ref(m):
+        ay = m.group(3).replace(' ', '')
+        if re.fullmatch(r'\d{4}', ay) and int(ay[:2]) > int(ay[2:]): ay = ay[2:] + '-' + ay[:2]
+        ay = ay.replace('و', '-')
+        return ' [' + m.group(2) + ': ' + ay + ']'
+    t = re.sub(r'\s*(\d+) سورة (.+?) الآي(?:ة|ات) (\d+(?: ?و ?\d+)?)', ref, t)
+    t = re.sub(r'\s+(\S+) الآية (\d+)', lambda m: ' [' + m.group(1) + ': ' + m.group(2) + ']' if m.group(1) in SURAHS else m.group(0), t)
+    return re.sub(r'[ \t]+', ' ', t).strip()
+
 def norm(s):
     return re.sub('[ً-ْٰ]', '', s).replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
 
@@ -107,7 +146,7 @@ def build(path):
     res['jamil'] = [clean(paras[i]), clean(paras[i + 2])]
     for k in ('khafid', 'rafi'):
         res[k] = [p for p in res[k] if p.strip() != 'الخافض الرافع']
-    out = {k: '\n\n'.join(v) for k, v in res.items()}
+    out = {k: tidy('\n\n'.join(p for p in v if not p.startswith(DROP))) for k, v in res.items()}
     for k, src in FROM.items():
         if k in out: continue
         if src in out: out[k] = out[src]

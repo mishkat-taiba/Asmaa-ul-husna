@@ -36,11 +36,9 @@ public final class RecitePage implements RecognitionListener {
 
     private SpeechRecognizer recognizer;
     private boolean want;          // the user pressed Start and has not paused
-    private int pos;               // offset in the study range of the name due next
-    private int part;              // words of that name already heard (for names of more than one word)
-    private int unclear;           // words in a row that matched nothing
-    private int done, mistakes;
+    private Recite.Session session; // the names in order and where the reciter has got to
     private int used;              // words of the current utterance already handled
+    private int errors;            // recognition errors in a row (no network, no Arabic, ...)
     private boolean showNames;
     private String heard = "", message = "";
     private boolean messageWrong;
@@ -59,6 +57,8 @@ public final class RecitePage implements RecognitionListener {
         int key = p.rangeFrom() * 1000 + p.rangeLen();
         if (key != rangeKey) { rangeKey = key; reset(); }
         int len = p.rangeLen();
+        Recite.Session ss = session(p);
+        int pos = ss.pos;
 
         LinearLayout col = ui.column();
         ScrollView scroll = new ScrollView(a);
@@ -86,7 +86,7 @@ public final class RecitePage implements RecognitionListener {
         due.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1,
                 android.util.TypedValue.COMPLEX_UNIT_SP);
         due.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(84)));
-        boolean reveal = !finished && (showNames || messageWrong);
+        boolean reveal = !finished && showNames; // a mistake names the missed name below, without giving away the next
         due.setVisibility(reveal ? View.VISIBLE : View.INVISIBLE);
         card.addView(due);
         TextView hiddenNote = ui.centered(finished || reveal ? "" : "Hidden until you say it", 13, ui.sub, false);
@@ -115,7 +115,7 @@ public final class RecitePage implements RecognitionListener {
             h.setMaxLines(2);
             col.addView(h);
         }
-        TextView counts = ui.centered(L.t("Correct: ") + done + "  ·  " + L.t("Mistakes: ") + mistakes
+        TextView counts = ui.centered(L.t("Correct: ") + ss.done + "  ·  " + L.t("Mistakes: ") + ss.mistakes
                 + "  ·  " + Math.min(pos, len) + " / " + len, 14, ui.text, true);
         counts.setPadding(0, ui.dp(8), 0, ui.dp(4));
         col.addView(counts);
@@ -129,7 +129,7 @@ public final class RecitePage implements RecognitionListener {
         col.addView(row);
         if (!finished) {
             col.addView(ui.smallButton("Show the next name", v -> {
-                message = L.t("Expected: ") + Names.arabicPlain(p.nameAt(pos));
+                message = L.t("Expected: ") + Names.arabicPlain(p.nameAt(ss.pos));
                 messageWrong = true;
                 refresh.run();
             }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
@@ -145,7 +145,8 @@ public final class RecitePage implements RecognitionListener {
     }
 
     private void reset() {
-        pos = 0; part = 0; unclear = 0; done = 0; mistakes = 0; used = 0;
+        session = null; // rebuilt from the current study range
+        used = 0;
         heard = ""; message = ""; messageWrong = false;
         recent.clear();
     }
@@ -162,6 +163,7 @@ public final class RecitePage implements RecognitionListener {
             return;
         }
         want = true;
+        errors = 0;
         message = L.t("Listening…");
         messageWrong = false;
         restartListening();
@@ -197,6 +199,7 @@ public final class RecitePage implements RecognitionListener {
             recognizer.setRecognitionListener(this);
         }
         used = 0;
+        try { recognizer.cancel(); } catch (Exception ignored) { } // in case it is still listening
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA");
@@ -230,6 +233,7 @@ public final class RecitePage implements RecognitionListener {
 
     @Override
     public void onResults(Bundle b) {
+        errors = 0;
         String text = best(b);
         if (text != null) hear(text, true);
         if (want) handler.postDelayed(this::restartListening, 150);
@@ -243,7 +247,19 @@ public final class RecitePage implements RecognitionListener {
             showMessage(L.t("The microphone is needed to listen to your recitation."), true);
             return;
         }
-        // No speech, a timeout or a busy service: simply listen again.
+        if (error == 12 || error == 13) { // ERROR_LANGUAGE_NOT_SUPPORTED / ERROR_LANGUAGE_UNAVAILABLE (Android 12+)
+            stop();
+            showMessage(L.t("Arabic speech recognition is not available on this phone."), true);
+            return;
+        }
+        // No speech heard or a timeout: listen again. Anything else repeated many times: stop and say so.
+        boolean quiet = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
+        if (!quiet && ++errors >= 6) {
+            stop();
+            showMessage(L.t(error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+                    ? "Speech recognition needs the internet on this phone." : "Speech recognition stopped working. Tap Start to try again."), true);
+            return;
+        }
         if (error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY && recognizer != null) {
             recognizer.destroy();
             recognizer = null;
@@ -258,80 +274,60 @@ public final class RecitePage implements RecognitionListener {
 
     // ================================ Checking ================================
 
+    private Recite.Session session(Prefs p) {
+        if (session == null || session.size() != p.rangeLen()) {
+            String[] ar = new String[p.rangeLen()];
+            for (int i = 0; i < ar.length; i++) ar[i] = Names.arabic(p.nameAt(i));
+            session = new Recite.Session(ar);
+        }
+        return session;
+    }
+
     private void hear(String text, boolean last) {
         String[] words = Recite.words(text);
+        // While the person is still speaking the last word or two may change, so they wait for the final result.
         int upTo = last ? words.length : Math.max(0, words.length - 2);
         if (words.length > 0) heard = text;
         Prefs p = new Prefs(a);
-        for (int k = used; k < upTo; k++) word(p, words[k]);
+        Recite.Session s = session(p);
+        for (int k = used; k < upTo; k++) {
+            int before = s.pos;
+            int r = s.hear(words[k]);
+            switch (r) {
+                case Recite.Session.NAME_DONE:
+                case Recite.Session.FINISHED:
+                    learned(p, p.nameAt(before), true);
+                    message = "";
+                    messageWrong = false;
+                    if (r == Recite.Session.FINISHED) { stop(); message = ""; }
+                    break;
+                case Recite.Session.SKIPPED:
+                    learned(p, p.nameAt(s.expected), false);
+                    if (s.skipCounted && s.pos > s.expected + 1) learned(p, p.nameAt(s.expected + 1), true);
+                    if (s.finished()) stop();
+                    wrongName(p, s.expected);
+                    break;
+                case Recite.Session.WRONG:
+                    wrongName(p, s.expected);
+                    break;
+                default:
+                    break;
+            }
+        }
         used = Math.max(used, upTo);
         refresh.run();
     }
 
-    private void word(Prefs p, String w) {
-        int len = p.rangeLen();
-        if (pos >= len || w.isEmpty()) return;
-        String[] due = Recite.tokens(Names.arabic(p.nameAt(pos)));
-        String[] firsts = new String[len];
-        for (int i = 0; i < len; i++) {
-            String[] t = Recite.tokens(Names.arabic(p.nameAt(i)));
-            firsts[i] = t.length > 0 ? t[0] : null;
-        }
-        // A word spelled exactly as another name (al-Qadir / al-Qadeer, al-Malik / al-Maalik) is that name.
-        boolean exactlyOther = part == 0 && !w.equals(due.length > 0 ? due[0] : "") && Recite.exact(firsts, w, pos) >= 0;
-        if (!exactlyOther && part < due.length && Recite.same(w, due[part])) {
-            part++;
-            unclear = 0;
-            if (part == due.length) finishName(p, true);
-            return;
-        }
-        if (Recite.filler(w) && !(due.length > 0 && Recite.same(w, due[0]))) return;
-        // A name skipped: the word is the start of the name after the one due.
-        if (part == 0 && pos + 1 < len) {
-            String[] after = Recite.tokens(Names.arabic(p.nameAt(pos + 1)));
-            if (after.length > 0 && Recite.same(w, after[0])) {
-                wrong(p, L.t("Expected: ") + Names.arabicPlain(p.nameAt(pos)));
-                finishName(p, false);
-                word(p, w);
-                return;
-            }
-        }
-        // Another of the names, out of its place
-        int other = Recite.matchName(firsts, w, pos);
-        if (other >= 0) {
-            wrong(p, L.t("Expected: ") + Names.arabicPlain(p.nameAt(pos)));
-            return;
-        }
-        // A word that is none of the names. One may be the phone mishearing; two in a row is a mistake.
-        if (++unclear >= 2) {
-            unclear = 0;
-            wrong(p, L.t("Expected: ") + Names.arabicPlain(p.nameAt(pos)));
-        }
-    }
-
-    private void finishName(Prefs p, boolean right) {
-        int idx = p.nameAt(pos);
-        if (right) {
-            done++;
-            recent.add(idx);
-            message = "";
-            messageWrong = false;
-        }
+    private void learned(Prefs p, int idx, boolean right) {
+        if (right) recent.add(idx);
         Mastery m = p.mastery();
         m.record(idx, right);
         p.setMastery(m);
-        pos++;
-        part = 0;
-        if (pos >= p.rangeLen()) {
-            stop();
-            message = "";
-        }
     }
 
-    private void wrong(Prefs p, String msg) {
-        mistakes++;
-        part = 0;
-        showMessage(msg, true);
+    private void wrongName(Prefs p, int offset) {
+        message = L.t("Expected: ") + Names.arabicPlain(p.nameAt(offset));
+        messageWrong = true;
         buzz();
     }
 

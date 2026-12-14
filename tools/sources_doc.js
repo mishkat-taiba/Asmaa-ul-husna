@@ -39,7 +39,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 2.0 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 2.0.1 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));

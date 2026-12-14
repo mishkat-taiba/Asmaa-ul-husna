@@ -53,7 +53,7 @@ final class Recite {
     }
 
     static boolean filler(String w) {
-        for (String f : FILLER) if (f.equals(w)) return true;
+        for (String f : FILLER) if (norm(f).equals(w)) return true;
         return false;
     }
 
@@ -106,5 +106,80 @@ final class Recite {
             if (same(w, firstTokens[i])) return i;
         }
         return -1;
+    }
+
+    /**
+     * One recitation: the names in order (as Arabic), and where the reciter has got to. hear() takes one
+     * normalised word at a time and says what happened. No Android here, so it can be tested on its own.
+     */
+    static final class Session {
+        static final int NOTHING = 0, PART = 1, NAME_DONE = 2, WRONG = 3, SKIPPED = 4, FINISHED = 5;
+
+        private final String[][] names;     // each name's words
+        private final String[] firsts;      // each name's first word
+        int pos, part, unclear, done, mistakes;
+        /** After WRONG or SKIPPED: the position of the name that was due. */
+        int expected = -1;
+        /** After SKIPPED: set when the word heard was the name after the one missed, which is then counted. */
+        boolean skipCounted;
+
+        Session(String[] arabicNames) {
+            names = new String[arabicNames.length][];
+            firsts = new String[arabicNames.length];
+            for (int i = 0; i < arabicNames.length; i++) {
+                names[i] = tokens(arabicNames[i]);
+                firsts[i] = names[i].length > 0 ? names[i][0] : null;
+            }
+        }
+
+        int size() { return names.length; }
+        boolean finished() { return pos >= names.length; }
+
+        int hear(String w) {
+            if (finished() || w.isEmpty()) return NOTHING;
+            String[] due = names[pos];
+            // A word spelled exactly like another name (al-Qadir / al-Qadeer, al-Malik / al-Maalik) is that name.
+            boolean exactlyOther = part == 0 && due.length > 0 && !w.equals(due[0]) && exact(firsts, w, pos) >= 0;
+            if (!exactlyOther && part < due.length && same(w, due[part])) {
+                part++;
+                unclear = 0;
+                if (part < due.length) return PART;
+                done++;
+                return advance(NAME_DONE);
+            }
+            if (filler(w)) return NOTHING;
+            // A name skipped: the word starts the name after the one due.
+            if (part == 0 && pos + 1 < names.length && firsts[pos + 1] != null && same(w, firsts[pos + 1])
+                    && !(exactlyOther && exact(firsts, w, pos) != pos + 1)) {
+                expected = pos;
+                mistakes++;
+                pos++;
+                part = 0;
+                unclear = 0;
+                int r = hear(w); // count the name that was said
+                skipCounted = r == NAME_DONE || r == PART || r == FINISHED;
+                return SKIPPED;
+            }
+            if (matchName(firsts, w, pos) >= 0) return wrong();
+            // A word that is none of the names: one may be the phone mishearing; two in a row is a mistake.
+            if (++unclear >= 2) return wrong();
+            return NOTHING;
+        }
+
+        private int wrong() {
+            expected = pos;
+            mistakes++;
+            part = 0;
+            unclear = 0;
+            return WRONG;
+        }
+
+        private int advance(int r) {
+            pos++;
+            part = 0;
+            return finished() ? FINISHED : r;
+        }
+
+        void reset() { pos = part = unclear = done = mistakes = 0; expected = -1; }
     }
 }

@@ -565,7 +565,7 @@
      }
     ]
    },
-   "note_ar": "وفي القرآن أيضًا «الخلّاق» مرتين. ومنها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 56:59)."
+   "note_ar": "وفي القرآن أيضًا «الخلّاق» مرتين. ومنها مرة بصيغة الجمع للتعظيم (مثل 56:59)."
   },
   "bari": {
    "count": 3,
@@ -1885,7 +1885,7 @@
     ]
    },
    "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 37:75).",
-   "note_ar": "منها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 37:75)."
+   "note_ar": "منها مرة بصيغة الجمع للتعظيم (مثل 37:75)."
   },
   "wasi": {
    "count": 9,
@@ -2649,7 +2649,7 @@
      }
     ]
    },
-   "note_ar": "والأكثر في القرآن صيغة «قدير»، 45 مرة. ومنها 5 بصيغة التعظيم حيث يقول الله «نحن» (مثل 23:18)."
+   "note_ar": "والأكثر في القرآن صيغة «قدير»، 45 مرة. ومنها 5 بصيغة الجمع للتعظيم (مثل 23:18)."
   },
   "muqtadir": {
    "count": 4,
@@ -2660,7 +2660,7 @@
     "54:55"
    ],
    "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 43:42).",
-   "note_ar": "منها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 43:42)."
+   "note_ar": "منها مرة بصيغة الجمع للتعظيم (مثل 43:42)."
   },
   "muqaddim": {
    "count": 0,
@@ -2928,7 +2928,7 @@
     ]
    },
    "note": "All in the plural of majesty, where Allah says \"We\" (for example 32:22).",
-   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 32:22)."
+   "note_ar": "كلها بصيغة الجمع للتعظيم (مثل 32:22)."
   },
   "afuww": {
    "count": 5,
@@ -3319,7 +3319,7 @@
     ]
    },
    "note": "All in the plural of majesty, where Allah says \"We\" (for example 15:23).",
-   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 15:23)."
+   "note_ar": "كلها بصيغة الجمع للتعظيم (مثل 15:23)."
   },
   "rashid": {
    "count": 0,
@@ -3396,7 +3396,7 @@
    ],
    "sample": true,
    "note": "In all its forms: 85 as Rabb on its own and 880 joined to a pronoun (rabbuka, Your Lord; rabbi, my Lord). Counted with the Quranic Arabic Corpus. Not counted: a human master or king in Surah Yusuf and Pharaoh's claim (79:24). A few of the verses are shown.",
-   "note_ar": "بكل صيغه: 85 «رب» وحدها و880 متصلة بضمير (ربك، ربي). عُدّت بمدوّنة القرآن العربية. ولم يُعدّ: السيد أو الملك من البشر في سورة يوسف، ودعوى فرعون (79:24). تُعرض بعض الآيات."
+   "note_ar": "بكل صيغه: 85 «رب» وحدها و880 متصلة بضمير (ربك، ربي). عُدّت بالمدوّنة اللغوية للقرآن الكريم. ولم يُعدّ: السيد أو الملك من البشر في سورة يوسف، ودعوى فرعون (79:24). تُعرض بعض الآيات."
   },
   "mubin": {
    "count": 1,
@@ -3585,7 +3585,7 @@
     ]
    },
    "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 15:9).",
-   "note_ar": "منها مرتان بصيغة التعظيم حيث يقول الله «نحن» (مثل 15:9)."
+   "note_ar": "منها مرتان بصيغة الجمع للتعظيم (مثل 15:9)."
   },
   "fatir": {
    "count": 6,
@@ -3842,7 +3842,7 @@
     ]
    },
    "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 21:51).",
-   "note_ar": "منها مرتان بصيغة التعظيم حيث يقول الله «نحن» (مثل 21:51)."
+   "note_ar": "منها مرتان بصيغة الجمع للتعظيم (مثل 21:51)."
   },
   "sadiq": {
    "count": 1,
@@ -3875,7 +3875,7 @@
     ]
    },
    "note": "All in the plural of majesty, where Allah says \"We\" (for example 6:146).",
-   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 6:146)."
+   "note_ar": "كلها بصيغة الجمع للتعظيم (مثل 6:146)."
   },
   "munir": {
    "count": 0,
@@ -4539,7 +4539,7 @@
    ],
    "sample": true,
    "note": "2,699 as Allah and 5 as Allahumma, the Name used in calling on Him (3:26). Counted with the Quranic Arabic Corpus. A few of the verses are shown.",
-   "note_ar": "2,699 «الله» و5 «اللهم»، وهو الاسم الذي يُدعى به (3:26). عُدّت بمدوّنة القرآن العربية. تُعرض بعض الآيات."
+   "note_ar": "2,699 «الله» و5 «اللهم»، وهو الاسم الذي يُدعى به (3:26). عُدّت بالمدوّنة اللغوية للقرآن الكريم. تُعرض بعض الآيات."
   }
  },
  "extra": {},
