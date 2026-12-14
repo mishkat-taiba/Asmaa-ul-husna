@@ -463,15 +463,16 @@ public class LogicTest {
         Names.use("tirmidhi");
     }
 
-    @Test public void aMissedNameTurnsAmberOnlyAfterThreeMore() {
+    @Test public void aSkippedNameTurnsAmberAtOnce() {
         Recite.Grid g = gridFor("tirmidhi");
-        say(g, names(0, 1, 2, 4, 5));            // al-Malik (3) left out
-        assertEquals(Recite.Grid.TODO, g.state[3]);
-        say(g, names(6));
+        say(g, names(0, 1, 2, 4));               // al-Malik (3) left out
         assertEquals(Recite.Grid.MISSED, g.state[3]);
         assertEquals(1, g.count(Recite.Grid.MISSED));
         say(g, names(3));                         // going back for it still counts
         assertEquals(Recite.Grid.DONE, g.state[3]);
+        say(g, names(7));                         // two skipped: still accepted
+        assertEquals(Recite.Grid.DONE, g.state[7]);
+        assertEquals(2, g.count(Recite.Grid.MISSED));
         Names.use("tirmidhi");
     }
 
@@ -515,20 +516,24 @@ public class LogicTest {
     @Test public void wordsFarAheadAreNotTakenAsNames() {
         Recite.Grid g = gridFor("tirmidhi");
         say(g, names(0, 1));
-        say(g, plain(Names.arabic(60)));          // a name far down the list: ignored, nothing skipped
+        say(g, plain(Names.arabic(60)));          // a name far down the list: not accepted, nothing skipped
         assertEquals(2, g.count(Recite.Grid.DONE));
         assertEquals(0, g.count(Recite.Grid.MISSED));
+        assertTrue(g.holding);
         Names.use("tirmidhi");
     }
 
-    @Test public void jumpingAWholeRowAheadIsFollowed() {
+    @Test public void skippingThreeOrMoreWaitsForTheRightName() {
         Recite.Grid g = gridFor("tirmidhi");
         say(g, names(0, 1, 2, 3));
-        say(g, names(20, 21, 22));                // names 4 to 19 skipped
-        assertEquals(Recite.Grid.DONE, g.state[21]);
-        assertEquals(Recite.Grid.DONE, g.state[22]);
-        assertEquals(22, g.furthest);
-        assertEquals(Recite.Grid.MISSED, g.state[10]);
+        say(g, names(7, 8, 9));                   // names 4 to 6 skipped: too many
+        assertEquals(4, g.count(Recite.Grid.DONE));
+        assertEquals(0, g.count(Recite.Grid.MISSED));
+        assertTrue(g.holding);
+        assertEquals(4, g.next());
+        say(g, names(4, 5, 6, 7));                // back to the gap, and on
+        assertFalse(g.holding);
+        assertEquals(8, g.count(Recite.Grid.DONE));
         Names.use("tirmidhi");
     }
 
@@ -540,12 +545,13 @@ public class LogicTest {
         Names.use("tirmidhi");
     }
 
-    @Test public void afterAJumpTheTargetStaysOnTheGap() {
+    @Test public void theTargetStaysOnTheGap() {
         Recite.Grid g = gridFor("tirmidhi");
         say(g, names(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26));
-        say(g, names(35, 36));                    // 28 to 35 not caught by the phone (yet)
+        say(g, names(35, 36));                    // the phone dropped 28 to 35
         assertEquals(27, g.next());               // the box to watch is still 28, not 38
-        say(g, names(27, 28));                    // the phone catches up
+        assertEquals(Recite.Grid.TODO, g.state[35]);
+        say(g, names(27, 28));
         assertEquals(29, g.next());
         Names.use("tirmidhi");
     }

@@ -347,8 +347,20 @@ public final class L {
         a("Continue", "متابعة");
         a("Vibrate on a missed name", "اهتزاز عند فوات اسم");
         a("No vibration", "بلا اهتزاز");
-        a("Say the names at your own pace, several at a time if you like. A box turns amber once three names after it are heard. Tap a box to see its name; press and hold to open it. Recognition needs the phone's speech service, which may use the internet.",
-                "سمِّع الأسماء على مهلك، وإن شئت عدة أسماء معًا. يصير المربع برتقاليًا إذا سُمِع بعده ثلاثة أسماء. اضغط على المربع لترى الاسم، واضغط مطولًا لفتحه. يحتاج التعرّف على الكلام إلى خدمة الكلام في الهاتف، وقد تستعمل الإنترنت.");
+        a("Go back to ", "ارجع إلى ");
+        a("Say a name, then tap its box to check. Tap again if you had it wrong. Hold a box to open the name.", "قل الاسم، ثم اضغط مربعه للتحقق. اضغطه مرة أخرى إن أخطأت. اضغط مطولًا لفتح الاسم.");
+        a("The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name.", "يقول الهاتف اسمًا وتقول أنت التالي. إن فاتك اهتز وقال الاسم الصحيح. اضغط مطولًا لفتح الاسم.");
+        a("Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it. May use the internet.", "سمِّع على مهلك. الاسم أو الاسمان المتجاوزان يصيران برتقاليين، وإن تجاوزت أكثر انتظر حتى ترجع. اضغط المربع لترى الاسم، ومطولًا لفتحه. قد يستعمل الإنترنت.");
+        a("Hide names", "إخفاء الأسماء");
+        a("Show names", "إظهار الأسماء");
+        a("Vibrate", "اهتزاز");
+        a("Voice", "بالصوت");
+        a("Take turns", "بالتناوب");
+        a("Reply by voice", "الرد بالصوت");
+        a("Reply by tap", "الرد باللمس");
+        a("Speech recognition is not available on this phone. Choose Reply by tap.", "التعرّف على الكلام غير متاح على هذا الهاتف. اختر «الرد باللمس».");
+        a("Say the names at your own pace, several at a time if you like. If you skip one or two names they turn amber. Skip more and it waits until you go back. Tap a box to see its name; press and hold to open it. Recognition needs the phone's speech service, which may use the internet.",
+                "سمِّع الأسماء على مهلك، وإن شئت عدة أسماء معًا. إن تجاوزت اسمًا أو اسمين صارا برتقاليين، وإن تجاوزت أكثر انتظر حتى ترجع. اضغط على المربع لترى الاسم، واضغط مطولًا لفتحه. يحتاج التعرّف على الكلام إلى خدمة الكلام في الهاتف، وقد تستعمل الإنترنت.");
         a("Show names while reciting", "إظهار الأسماء أثناء التسميع");
         a("Hide names while reciting", "إخفاء الأسماء أثناء التسميع");
         a("Recited correctly in order", "سُمِّعت صحيحة بالترتيب");

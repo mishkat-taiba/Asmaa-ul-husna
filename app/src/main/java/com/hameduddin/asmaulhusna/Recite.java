@@ -117,18 +117,22 @@ final class Recite {
     }
 
     /**
-     * One recitation shown as a grid. People say several names in one breath and the phone's text arrives late,
-     * so a word is matched against every name not yet recited up to WINDOW names past the furthest one heard,
-     * not only the next one. A name counts as missed only once LAG names after it have been heard, which leaves
-     * time for the phone to catch up. No Android here, so it can be tested on its own.
+     * One recitation shown as a grid. People say several names in one breath, so a word is matched against the
+     * next few names, not only the one due. Up to SKIP names may be passed over: they turn amber at once (and turn
+     * green if said later). A name further on than that is not accepted: the grid holds at the gap until the right
+     * name is said, so whole stretches are never skipped. No Android here, so it can be tested on its own.
      */
     static final class Grid {
         static final int TODO = 0, DONE = 1, MISSED = 2;
-        static final int WINDOW = 8, LAG = 3;
+        static final int SKIP = 2;
 
         private final String[][] names;
         final int[] state;
         int furthest = -1;            // highest position recited
+        /** A name too far ahead was heard: the reciter should go back to next(). Cleared by the next name accepted. */
+        boolean holding;
+        /** Set by hear() when this word started a hold (so the phone buzzes once, not for every word). */
+        boolean newlyHeld;
         private int part;             // words heard of the names of several words still open
         /** Positions that changed in the last call to hear(): newly recited, then newly missed. */
         final List<Integer> newlyDone = new ArrayList<>(), newlyMissed = new ArrayList<>();
@@ -142,12 +146,9 @@ final class Recite {
         int size() { return names.length; }
         int count(int st) { int n = 0; for (int v : state) if (v == st) n++; return n; }
         boolean finished() { return count(TODO) == 0; }
-        /**
-         * Where the reciter is: the first name not yet heard and not yet counted as missed. After a jump
-         * (or a name the phone has not caught up with) this stays on the gap until it is filled or turns amber.
-         */
+        /** Where the reciter is: the first name after the furthest one heard that is not yet recited. */
         int next() {
-            for (int i = 0; i < names.length; i++) if (state[i] == TODO) return i;
+            for (int i = furthest + 1; i < names.length; i++) if (state[i] == TODO) return i;
             return -1;
         }
 
@@ -155,6 +156,7 @@ final class Recite {
         boolean hear(String w) {
             newlyDone.clear();
             newlyMissed.clear();
+            newlyHeld = false;
             if (w.isEmpty()) return false;
             // The rest of a name of several words (Malik al-Mulk, Dhu al-Jalal wa-l-Ikram). Several may be open at once.
             if (!open.isEmpty()) {
@@ -175,7 +177,8 @@ final class Recite {
                 hearAgain(w);
                 return !newlyDone.isEmpty();
             }
-            int limit = Math.min(names.length - 1, furthest + WINDOW);
+            int gap = next();
+            int limit = Math.min(names.length - 1, (gap < 0 ? furthest : gap) + SKIP);
             int best = -1;
             boolean bestExact = false;
             List<Integer> multi = new ArrayList<>();
@@ -196,22 +199,19 @@ final class Recite {
                 openSingle = best;
                 return false;
             }
-            if (best < 0) return farAhead(w); // opening words, the phone mishearing, or a jump further on
-            far = -1;
+            if (best < 0) return tooFar(w); // opening words, the phone mishearing, or a name too far on
             done(best);
             return true;
         }
 
-        /** The reciter jumped ahead (a whole row missed): two names in a row further on, spelled exactly, move the place there. */
-        private int far = -1;
-
-        private boolean farAhead(String w) {
-            int limit = Math.min(names.length - 1, furthest + 4 * WINDOW);
-            for (int j = furthest + WINDOW + 1; j <= limit; j++) {
-                if (state[j] == DONE || names[j].length != 1 || !w.equals(names[j][0])) continue;
-                if (far >= 0 && j == far + 1) { done(far); done(j); far = -1; return true; }
-                far = j;
-                return false;
+        /** A name beyond the names that may be skipped: not accepted; the grid holds at the gap. */
+        private boolean tooFar(String w) {
+            if (filler(w)) return false;
+            for (int j = 0; j < names.length; j++) {
+                if (state[j] == DONE || names[j].length == 0 || !w.equals(names[j][0])) continue;
+                if (holding) return false;
+                holding = newlyHeld = true;
+                return true;
             }
             return false;
         }
@@ -237,14 +237,10 @@ final class Recite {
         private void done(int i) {
             state[i] = DONE;
             newlyDone.add(i);
+            holding = false;
             if (i > furthest) furthest = i;
-            // A name passed over by LAG names that have been heard is missed.
-            for (int j = 0; j < furthest; j++) {
-                if (state[j] != TODO) continue;
-                int after = 0;
-                for (int k = j + 1; k < names.length; k++) if (state[k] == DONE) after++;
-                if (after >= LAG || furthest == names.length - 1) { state[j] = MISSED; newlyMissed.add(j); }
-            }
+            // Names passed over (at most SKIP) are missed straight away.
+            for (int j = 0; j < furthest; j++) if (state[j] == TODO) { state[j] = MISSED; newlyMissed.add(j); }
         }
 
         /** Ending (pause at the end, or the last name heard): everything before the reciter's place is missed. */
@@ -256,7 +252,7 @@ final class Recite {
         void reset() {
             java.util.Arrays.fill(state, TODO);
             furthest = -1;
-            far = -1;
+            holding = newlyHeld = false;
             open.clear();
             newlyDone.clear();
             newlyMissed.clear();
