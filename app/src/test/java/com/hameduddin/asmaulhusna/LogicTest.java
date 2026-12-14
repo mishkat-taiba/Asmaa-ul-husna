@@ -26,12 +26,18 @@ public class LogicTest {
         Names.use("ibnmajah");
         assertEquals(100, Names.count());
         assertEquals("Al-Wahid", Names.translit(1));
+        Names.use("ibnhajar");
+        assertEquals(99, Names.count());
+        assertEquals(99, Names.total());
+        assertEquals("Allah", Names.translit(0));
+        assertEquals("As-Samad", Names.translit(98));
+        assertEquals("Al-Muhit", Names.translit(34));
         Names.use("mishkat");
         assertEquals(100, Names.count());
         assertEquals(99, Names.total());
         Names.use("combined");
-        assertEquals(125, Names.count());
-        assertEquals(124, Names.total());
+        assertEquals(142, Names.count());
+        assertEquals(141, Names.total());
         Names.use("nonsense");
         assertEquals("tirmidhi", Names.listId());
     }

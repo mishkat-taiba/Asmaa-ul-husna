@@ -175,6 +175,25 @@ n('tamm', 'التَّامُّ', 'At-Tamm', 'The Complete', [], 'Its source is th
 n('qadim', 'الْقَدِيمُ', 'Al-Qadim', 'The Ancient Without Beginning', [], 'Its source is the list in Sunan Ibn Majah 3861.', 'Not found in the Qur\'an as a name.')
 n('witr', 'الْوِتْرُ', 'Al-Witr', 'The Single', [], 'Sahih al-Bukhari 6410: "He is single (witr) and loves what is single."')
 
+# Names in Ibn Hajar's list (Fath al-Bari, Kitab al-Da'awat) that are in neither narration.
+n('muhit', 'الْمُحِيطُ', 'Al-Muhit', 'The All-Encompassing', [(4, 126, 'محيطا'), (41, 54, 'محيط')])
+n('qadir_q', 'الْقَدِيرُ', 'Al-Qadeer', 'The All-Powerful', [(30, 54, 'القدير'), (2, 20, 'قدير')])
+n('mawla', 'الْمَوْلَى', 'Al-Mawla', 'The Protector', [(8, 40, 'المولي'), (22, 78, 'المولي')])
+n('nasir', 'النَّصِيرُ', 'An-Nasir', 'The Helper', [(8, 40, 'النصير'), (4, 45, 'نصيرا')])
+n('maalik', 'الْمَالِكُ', 'Al-Maalik', 'The Owner', [(1, 4, 'ملك'), (3, 26, 'ملك الملك')])
+n('shakir', 'الشَّاكِرُ', 'Ash-Shakir', 'The Grateful', [(2, 158, 'شاكر'), (4, 147, 'شاكرا')])
+n('mustaan', 'الْمُسْتَعَانُ', "Al-Musta'an", 'The One Whose Help Is Sought', [(12, 18, 'المستعان'), (21, 112, 'المستعان')])
+n('ghafir', 'الْغَافِرُ', 'Al-Ghafir', 'The Forgiver', [(40, 3, 'غافر')])
+n('kafil', 'الْكَفِيلُ', 'Al-Kafil', 'The Surety', [(16, 91, 'كفيلا')])
+n('ghalib', 'الْغَالِبُ', 'Al-Ghalib', 'The Prevailing', [(12, 21, 'غالب')])
+n('rafi2', 'الرَّفِيعُ', "Ar-Rafee'", 'The Exalted in Rank', [(40, 15, 'رفيع')])
+n('maleek', 'الْمَلِيكُ', 'Al-Maleek', 'The Sovereign', [(54, 55, 'مليك')])
+n('khallaq', 'الْخَلَّاقُ', 'Al-Khallaq', 'The Ever-Creating', [(15, 86, 'الخلق'), (36, 81, 'الخلق')])
+n('akram', 'الْأَكْرَمُ', 'Al-Akram', 'The Most Generous', [(96, 3, 'الاكرم')])
+n('ala', 'الْأَعْلَى', "Al-A'la", 'The Most High', [(87, 1, 'الاعلي'), (92, 20, 'الاعلي')])
+n('hafi', 'الْحَفِيُّ', 'Al-Hafiyy', 'The Ever-Gracious', [(19, 47, 'حفيا')])
+n('ilah', 'الْإِلَٰهُ', 'Al-Ilah', 'The God', [(2, 163, 'اله وحد'), (114, 3, 'اله')])
+
 # ---- Lists ----
 TIRMIDHI = ['allah', 'rahman', 'rahim', 'malik', 'quddus', 'salam', 'mumin', 'muhaymin', 'aziz', 'jabbar', 'mutakabbir',
             'khaliq', 'bari', 'musawwir', 'ghaffar', 'qahhar', 'wahhab', 'razzaq', 'fattah', 'alim', 'qabid', 'basit',
@@ -197,25 +216,41 @@ IBN_MAJAH = ['allah', 'wahid', 'samad', 'awwal', 'akhir', 'zahir', 'batin', 'kha
              'hafiz2', 'wakil', 'fatir', 'sami2', 'muti', 'muhyi', 'mumit', 'mani', 'jami', 'hadi', 'kafi', 'abad',
              'aalim', 'sadiq', 'nur', 'munir', 'tamm', 'qadim', 'witr', 'ahad']
 
+# Ibn Hajar al-'Asqalani, Fath al-Bari, Kitab al-Da'awat (on Sahih al-Bukhari 6410): ninety-nine names found
+# in the Qur'an in the form of a name. He kept al-Tirmidhi's names that are in the Qur'an, replaced the 27 that
+# are not with 27 that are, and gave the whole list in this order "so that it may be memorised".
+IBN_HAJAR = ['allah', 'rahman', 'rahim', 'malik', 'quddus', 'salam', 'mumin', 'muhaymin', 'aziz', 'jabbar',
+             'mutakabbir', 'khaliq', 'bari', 'musawwir', 'ghaffar', 'qahhar', 'tawwab', 'wahhab', 'khallaq', 'razzaq',
+             'fattah', 'alim', 'halim', 'azim', 'wasi', 'hakim', 'hayy', 'qayyum', 'sami', 'basir', 'latif', 'khabir',
+             'ali', 'kabir', 'muhit', 'qadir_q', 'mawla', 'nasir', 'karim', 'raqib', 'qarib', 'mujib', 'wakil', 'hasib',
+             'hafiz', 'muqit', 'wadud', 'majid', 'warith', 'shahid', 'waliyy', 'hamid', 'haqq', 'mubin', 'qawi',
+             'matin', 'ghani', 'maalik', 'shadid', 'qadir', 'muqtadir', 'qahir', 'kafi', 'shakir', 'mustaan', 'fatir',
+             'badi', 'ghafir', 'awwal', 'akhir', 'zahir', 'batin', 'kafil', 'ghalib', 'hakam', 'aalim', 'rafi2',
+             'hafiz2', 'muntaqim', 'qaim', 'muhyi', 'jami', 'maleek', 'mutaali', 'nur', 'hadi', 'ghafur', 'shakur',
+             'afuww', 'rauf', 'akram', 'ala', 'barr', 'hafi', 'rabb', 'ilah', 'wahid', 'ahad', 'samad']
+
 # The custom list (Mishkat Taiba): Allah, then the common 99 with al-Ahad, al-Muntaqim after ar-Ra'uf.
 CUSTOM = ['allah'] + [k for k in TIRMIDHI[1:] if k != 'muntaqim']
 CUSTOM.insert(CUSTOM.index('samad'), 'ahad')
 CUSTOM.insert(CUSTOM.index('rauf') + 1, 'muntaqim')
 
-# Combined: every name from both narrations, Tirmidhi's order first, then those only in Ibn Majah.
+# Combined: every name from every list, Tirmidhi's order first, then those only in Ibn Majah, then Ibn Hajar.
 COMBINED = ['allah'] + [k for k in TIRMIDHI[1:]]
 COMBINED.insert(COMBINED.index('samad'), 'ahad')
 COMBINED += [k for k in IBN_MAJAH if k not in COMBINED]
+COMBINED += [k for k in IBN_HAJAR if k not in COMBINED]   # then those only in Ibn Hajar's list
 
 LISTS = [
     dict(id='tirmidhi', title="Imam al-Tirmidhi's narration", short='Tirmidhi', allah_numbered=True, names=TIRMIDHI,
          source="Jami' at-Tirmidhi 3507"),
     dict(id='ibnmajah', title="Imam Ibn Majah's narration", short='Ibn Majah', allah_numbered=True, names=IBN_MAJAH,
          source='Sunan Ibn Majah 3861'),
+    dict(id='ibnhajar', title="Ibn Hajar al-'Asqalani's list from the Qur'an", short='Ibn Hajar', allah_numbered=True,
+         names=IBN_HAJAR, source="Ibn Hajar, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410"),
     dict(id='mishkat', title='Mishkat Taiba custom list', short='Mishkat Taiba', allah_numbered=False, names=CUSTOM,
          source='Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba'),
-    dict(id='combined', title='All names from both narrations', short='Combined', allah_numbered=False, names=COMBINED,
-         source="Jami' at-Tirmidhi 3507 and Sunan Ibn Majah 3861 together"),
+    dict(id='combined', title='All names from every list', short='Combined', allah_numbered=False, names=COMBINED,
+         source="Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861 and Ibn Hajar's list together"),
 ]
 
 if __name__ == '__main__':

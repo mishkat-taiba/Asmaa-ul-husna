@@ -63,6 +63,8 @@ D = {
  'q59_10': (('q', 59, 10), 'ربنا اغفر لنا', 'رحيم', 'Our Lord, forgive us and our brothers who went before us in faith, and put no rancour in our hearts towards those who believe. Our Lord, You are Kind and Merciful.', ''),
  'q60_5': (('q', 60, 5), 'ربنا لا تجعلنا', 'الحكيم', 'Our Lord, do not make us a trial for those who disbelieve, and forgive us, our Lord. You are the Mighty, the Wise.', ''),
  'q66_8': (('q', 66, 8), 'ربنا اتمم', 'قدير', 'Our Lord, perfect our light for us and forgive us. You have power over all things.', 'The du\'a of the believers on the Day of Judgement.'),
+ 'q2_286': (('q', 2, 286), 'ربنا لا تؤاخذنا', 'الكافرين', 'Our Lord, do not take us to task if we forget or make a mistake. Our Lord, do not lay on us a burden like the one You laid on those before us. Our Lord, do not lay on us what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so help us against the disbelieving people.', 'The closing du\'a of Surah al-Baqarah.'),
+ 'q21_112': (('q', 21, 112), 'رب احكم', 'تصفون', 'My Lord, judge with truth. Our Lord is the Most Merciful, whose help is sought against what you describe.', 'The du\'a of the Prophet (peace be upon him) at the end of Surah al-Anbiya\'.'),
  'q2_201': (('q', 2, 201), 'ربنا اتنا', 'النار', 'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.', ''),
  'b834': (('h', 'bukhari', 834), 'اللهم اني ظلمت', 'الغفور الرحيم', 'O Allah, I have wronged myself greatly, and none forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful.', 'Taught by the Prophet (peace be upon him) to Abu Bakr for his prayer.'),
  'b844': (('h', 'bukhari', 844), 'لا اله الا الله وحده', 'منك الجد', 'There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.', 'Said by the Prophet (peace be upon him) after each obligatory prayer.'),
@@ -106,6 +108,8 @@ NAME_DUA = {
  'hadi': 'd1425', 'badi': 'd1495', 'warith': 'q21_89', 'rashid': 'q18_10', 'rashid2': 'q18_10', 'rabb': 'q2_201',
  'waqi': 'q2_201', 'fatir': 'q12_101', 'aalim': 'q39_46', 'tamm': 'q66_8', 'hafiz2': 'd5074', 'sami2': 'q2_127',
  'muti': 'b844', 'qaim': 't3524',
+ 'qadir_q': 'b844', 'khallaq': 'm771s', 'maalik': 'q3_26', 'maleek': 'm771', 'ala': 'm772', 'ghafir': 'b834',
+ 'mawla': 'q2_286', 'nasir': 'q2_286', 'ilah': 'd1493', 'mustaan': 'q21_112',
 }
 
 def build():

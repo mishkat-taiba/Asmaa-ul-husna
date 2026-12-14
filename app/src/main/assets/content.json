@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 17,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -1895,6 +1895,218 @@
       "dua": "",
       "class_notes": "",
       "video": ""
+    },
+    {
+      "key": "muhit",
+      "name": "Al-Muhit",
+      "explanation": "",
+      "source": "Qur'an 4:126 (An-Nisa); Qur'an 41:54 (Fussilat)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "qadir_q",
+      "name": "Al-Qadeer",
+      "explanation": "Al-Qadeer, the All-Powerful, shares its root with al-Qadir and al-Muqtadir. Al-Ghazali explains, under al-Qadir, that power is what brings a thing into being as will and knowledge determine, and that the able one is he who acts if he wills and refrains if he wills. It is the form the Qur'an uses most, in 'Allah has power over all things'.",
+      "source": "Qur'an 30:54 (Ar-Rum); Qur'an 2:20 (Al-Baqarah)",
+      "dua": {
+        "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "translation": "There is no god but Allah alone, with no partner. His is the dominion and His the praise, and He has power over all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy does not avail him against You.",
+        "note": "Said by the Prophet (peace be upon him) after each obligatory prayer.",
+        "reference": "Sahih al-Bukhari 844"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "mawla",
+      "name": "Al-Mawla",
+      "explanation": "Al-Mawla, the Protector, has the meaning of al-Waliyy. Al-Ghazali explains, under al-Waliyy, that He is the One who loves and supports: He subdues the enemies of the religion and supports His friends. He cites 'Allah is the Mawla of those who believe, and the disbelievers have no mawla' (47:11), meaning they have no helper.",
+      "source": "Qur'an 8:40 (Al-Anfal); Qur'an 22:78 (Al-Hajj)",
+      "dua": {
+        "arabic": "رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ",
+        "translation": "Our Lord, do not take us to task if we forget or make a mistake. Our Lord, do not lay on us a burden like the one You laid on those before us. Our Lord, do not lay on us what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so help us against the disbelieving people.",
+        "note": "The closing du'a of Surah al-Baqarah.",
+        "reference": "Qur'an 2:286"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "nasir",
+      "name": "An-Nasir",
+      "explanation": "An-Nasir, the Helper, is the One who gives victory and support. Al-Ghazali explains, under al-Waliyy, that Allah's support is plain to see: He subdues the enemies of the religion and supports His friends, as in 'Allah has decreed: I and My messengers will surely prevail' (58:21).",
+      "source": "Qur'an 8:40 (Al-Anfal); Qur'an 4:45 (An-Nisa)",
+      "dua": {
+        "arabic": "رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ",
+        "translation": "Our Lord, do not take us to task if we forget or make a mistake. Our Lord, do not lay on us a burden like the one You laid on those before us. Our Lord, do not lay on us what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so help us against the disbelieving people.",
+        "note": "The closing du'a of Surah al-Baqarah.",
+        "reference": "Qur'an 2:286"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "maalik",
+      "name": "Al-Maalik",
+      "explanation": "Al-Maalik, the Owner, is the One whose will is carried out in all He owns, as He wills. Al-Ghazali explains, under Malik al-Mulk, that all existing things form one kingdom, bound to one another, and Allah is its Owner: He brings into being and ends, preserves and lets pass away.",
+      "source": "Qur'an 1:4 (Al-Fatihah); Qur'an 3:26 (Ali 'Imran)",
+      "dua": {
+        "arabic": "ٱللَّهُمَّ مَٰلِكَ ٱلۡمُلۡكِ تُؤۡتِي ٱلۡمُلۡكَ مَن تَشَآءُ وَتَنزِعُ ٱلۡمُلۡكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلۡخَيۡرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ",
+        "translation": "O Allah, Owner of all sovereignty. You give sovereignty to whom You will and take it from whom You will. You honour whom You will and humble whom You will. In Your hand is all good. You have power over all things.",
+        "note": "",
+        "reference": "Qur'an 3:26"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "shakir",
+      "name": "Ash-Shakir",
+      "explanation": "Ash-Shakir, the Grateful, shares its root with ash-Shakur. Al-Ghazali explains, under ash-Shakur, that Allah rewards small acts of obedience with great ranks, and gives endless bliss for deeds done over a few days. Whoever repays a good deed many times over is said to show it gratitude.",
+      "source": "Qur'an 2:158 (Al-Baqarah); Qur'an 4:147 (An-Nisa)",
+      "dua": "",
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "mustaan",
+      "name": "Al-Musta'an",
+      "explanation": "",
+      "source": "Qur'an 12:18 (Yusuf); Qur'an 21:112 (Al-Anbya)",
+      "dua": {
+        "arabic": "رَبِّ ٱحۡكُم بِٱلۡحَقِّۗ وَرَبُّنَا ٱلرَّحۡمَٰنُ ٱلۡمُسۡتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+        "translation": "My Lord, judge with truth. Our Lord is the Most Merciful, whose help is sought against what you describe.",
+        "note": "The du'a of the Prophet (peace be upon him) at the end of Surah al-Anbiya'.",
+        "reference": "Qur'an 21:112"
+      },
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "ghafir",
+      "name": "Al-Ghafir",
+      "explanation": "Al-Ghafir, the Forgiver, is the plain form from which al-Ghaffar and al-Ghafur come. Al-Ghazali explains that ghafr means to cover: Allah covers sins in this world and passes over their punishment in the next. Al-Ghaffar stresses forgiveness repeated again and again, and al-Ghafur forgiveness that is complete.",
+      "source": "Qur'an 40:3 (Ghafir)",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+        "translation": "O Allah, I have wronged myself greatly, and none forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful.",
+        "note": "Taught by the Prophet (peace be upon him) to Abu Bakr for his prayer.",
+        "reference": "Sahih al-Bukhari 834"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "kafil",
+      "name": "Al-Kafil",
+      "explanation": "",
+      "source": "Qur'an 16:91 (An-Nahl)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "ghalib",
+      "name": "Al-Ghalib",
+      "explanation": "",
+      "source": "Qur'an 12:21 (Yusuf)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "rafi2",
+      "name": "Ar-Rafee'",
+      "explanation": "",
+      "source": "Qur'an 40:15 (Ghafir)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "maleek",
+      "name": "Al-Maleek",
+      "explanation": "Al-Maleek, the Sovereign, shares its root with al-Malik. Al-Ghazali explains, under al-Malik, that the true King is the One who needs nothing, while everything needs Him for its existence and continuance. Everything besides Him is His possession.",
+      "source": "Qur'an 54:55 (Al-Qamar)",
+      "dua": {
+        "arabic": "اللَّهُمَّ أَنْتَ الْمَلِكُ لاَ إِلَهَ إِلاَّ أَنْتَ أَنْتَ رَبِّي وَأَنَا عَبْدُكَ ظَلَمْتُ نَفْسِي وَاعْتَرَفْتُ بِذَنْبِي فَاغْفِرْ لِي ذُنُوبِي جَمِيعًا إِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+        "translation": "O Allah, You are the King, there is no god but You. You are my Lord and I am Your servant. I have wronged myself and I admit my sin, so forgive all my sins; none forgives sins but You.",
+        "note": "Part of the Prophet's opening du'a in prayer.",
+        "reference": "Sahih Muslim 771"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "khallaq",
+      "name": "Al-Khallaq",
+      "explanation": "Al-Khallaq, the Ever-Creating, shares its root with al-Khaliq. Al-Ghazali explains, under al-Khaliq, that the Creator is the One who determines things before they exist. As he explains al-Ghaffar as forgiveness repeated again and again, the form khallaq points to creating again and again.",
+      "source": "Qur'an 15:86 (Al-Hijr); Qur'an 36:81 (Ya-Sin)",
+      "dua": {
+        "arabic": "سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ تَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
+        "translation": "My face prostrates to the One who created it and shaped it, and brought forth its hearing and sight. Blessed is Allah, the best of creators.",
+        "note": "Said by the Prophet (peace be upon him) in prostration.",
+        "reference": "Sahih Muslim 771"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "akram",
+      "name": "Al-Akram",
+      "explanation": "",
+      "source": "Qur'an 96:3 (Al-'Alaq)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "ala",
+      "name": "Al-A'la",
+      "explanation": "Al-A'la, the Most High, shares its root with al-'Ali and al-Muta'ali. Al-Ghazali explains, under al-'Ali, that He is the One above whose rank there is no rank, and all ranks are beneath Him. The height meant is of rank and perfection, not of place.",
+      "source": "Qur'an 87:1 (Al-A'la); Qur'an 92:20 (Al-Layl)",
+      "dua": {
+        "arabic": "سُبْحَانَ رَبِّيَ الأَعْلَى",
+        "translation": "Glory be to my Lord, the Most High.",
+        "note": "Said by the Prophet (peace be upon him) in prostration.",
+        "reference": "Sahih Muslim 772"
+      },
+      "class_notes": "",
+      "video": "",
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+    },
+    {
+      "key": "hafi",
+      "name": "Al-Hafiyy",
+      "explanation": "",
+      "source": "Qur'an 19:47 (Maryam)",
+      "dua": "",
+      "class_notes": "",
+      "video": ""
+    },
+    {
+      "key": "ilah",
+      "name": "Al-Ilah",
+      "explanation": "",
+      "source": "Qur'an 2:163 (Al-Baqarah); Qur'an 114:3 (An-Nas)",
+      "dua": {
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "translation": "O Allah, I ask You, as I bear witness that You are Allah, there is no god but You, the One, the Self-Sufficient, who does not beget and was not begotten, and to whom no one is equal.",
+        "note": "The Prophet (peace be upon him) said this man had asked Allah by His Greatest Name.",
+        "reference": "Sunan Abi Dawud 1493 (sahih)"
+      },
+      "class_notes": "",
+      "video": ""
     }
   ],
   "lists_info": {
@@ -1927,13 +2139,18 @@
         "reference": "Al-Mustadrak of al-Hakim; Fath al-Bari of Ibn Hajar, Kitab al-Da'awat; Sharh Sahih Muslim of al-Nawawi, on hadith 2677; Musnad Ahmad 3704"
       },
       {
+        "heading": "Ibn Hajar al-'Asqalani's list from the Qur'an",
+        "text": "Ibn Hajar held that the listing of the names was most likely not the Prophet's own words. So he went through the Qur'an himself. He kept the names in al-Tirmidhi's narration that appear in the Qur'an in the form of a name. He set aside the 27 that do not, such as al-Qabid, al-Basit, al-Khafid and ar-Rafi'. In their place he put 27 names that do, such as ar-Rabb, al-Ilah, al-Muhit, al-Qadeer, al-Mawla and an-Nasir. The result is 99 names, Allah counted first, all from the Qur'an. He then listed them in full \"so that they may be memorised\". Some come with another word in the verse, such as ash-Shadid from Shadid al-'Iqab. Al-Hafiyy is from the words of Ibrahim (peace be upon him): \"He has been gracious to me\" (19:47).",
+        "reference": "Ibn Hajar al-'Asqalani, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410"
+      },
+      {
         "heading": "Al-Ahad",
         "text": "Al-Ahad, the One, is in the Qur'an: \"Say: He is Allah, the One (Ahad).\" It is in Ibn Majah's narration but not in al-Tirmidhi's. Many common lists keep al-Tirmidhi's names, set the Name Allah apart, and add al-Ahad so that there are still 99. The Mishkat Taiba custom list does the same.",
         "reference": "Qur'an 112:1; Sunan Ibn Majah 3861"
       },
       {
         "heading": "The lists in this app",
-        "text": "Imam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order. This is the default.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nMishkat Taiba custom list: Allah on His own and unnumbered, then 99 names numbered 1 to 99. Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba.\n\nAll names from both narrations: Allah, then 124 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration.\n\nYour quiz progress and notes stay with each name when you change the list.",
+        "text": "Imam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order. This is the default.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nIbn Hajar al-'Asqalani's list from the Qur'an: 99 names, Allah counted first, in Ibn Hajar's order.\n\nMishkat Taiba custom list: Allah on His own and unnumbered, then 99 names numbered 1 to 99. Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba.\n\nAll names from every list: Allah, then 141 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration, then those found only in Ibn Hajar's list.\n\nYour quiz progress and notes stay with each name when you change the list.",
         "reference": ""
       }
     ]

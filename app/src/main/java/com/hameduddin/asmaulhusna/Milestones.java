@@ -4,7 +4,7 @@ package com.hameduddin.asmaulhusna;
 public final class Milestones {
     private Milestones() {}
 
-    /** Steps for names learned. The last step is the whole list (99, 100 or 124). */
+    /** Steps for names learned. The last step is the whole list (99, 100 or 141). */
     public static int[] knownSteps(int total) {
         java.util.List<Integer> s = new java.util.ArrayList<>();
         for (int v : new int[]{1, 10, 25, 50, 75}) if (v < total) s.add(v);

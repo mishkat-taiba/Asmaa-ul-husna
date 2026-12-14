@@ -39,7 +39,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.7 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.8 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
@@ -62,7 +62,10 @@ children.push(p('References checked on sunnah.com (English and Arabic text, numb
   ['Sahih Muslim 91', 'Allah is beautiful and loves beauty (al-Jamil)'],
   ['Sahih Muslim 179', 'He lowers the scale and lifts it (al-Khafid, ar-Rafi\')'],
 ].forEach(([a, b]) => children.push(bullet([{ text: a, bold: true }, ': ' + b])));
-children.push(h2('1.4 Statements of scholars'));
+children.push(h2('1.4 Ibn Hajar\'s list'));
+children.push(bullet([{ text: 'Ibn Hajar al-\'Asqalani, Fath al-Bari, Kitab al-Da\'awat, on Sahih al-Bukhari 6410', bold: true }, ' (volume 11, pages 216 to 218 in the printing the digital text follows). Read in the original Arabic from the OpenITI corpus (github.com/OpenITI/0875AH, text 0852IbnHajarCasqalani.FathBari.Shamela0001673-ara1) and checked against the two other digital copies there (JK000166 and Shia001792Vols). All three give the same list of 99 names in the same order. The app uses that order. Ibn Hajar keeps al-Tirmidhi\'s names that occur in the Qur\'an in the form of a name, sets aside the 27 that do not, and adds 27 that do. The 17 names in his list that are in neither narration were added to the app: al-Muhit, al-Qadeer, al-Mawla, an-Nasir, al-Maalik, ash-Shakir, al-Musta\'an, al-Ghafir, al-Kafil, al-Ghalib, ar-Rafee\', al-Maleek, al-Khallaq, al-Akram, al-A\'la, al-Hafiyy, al-Ilah.']));
+children.push(bullet('Where his short list of the 27 additions differs from the full list he gives afterwards (al-Hakim in one, al-\'Alim and al-Musta\'an in the other), the app follows the full list, which he gave "so that it may be memorised".'));
+children.push(h2('1.5 Statements of scholars'));
 children.push(p('Summarised in the app on the page "About the lists". These were taken from secondary sources quoting the works below, not read in the original works:'));
 [
   ['al-Hakim, al-Mustadrak', 'al-Bukhari and Muslim narrated the hadith without the list, because al-Walid ibn Muslim alone narrated the list'],
@@ -70,15 +73,15 @@ children.push(p('Summarised in the app on the page "About the lists". These were
   ['al-Nawawi, Sharh Sahih Muslim, on hadith 2677', 'the scholars agree the hadith does not limit Allah\'s names to ninety-nine'],
   ['Musnad Ahmad 3704 (numbering differs between editions)', 'the du\'a "I ask You by every name that is Yours ... or kept with Yourself in the knowledge of the unseen"'],
 ].forEach(([a, b]) => children.push(bullet([{ text: a, bold: true }, ': ' + b])));
-children.push(h2('1.5 Explanations of the names and du\'as'));
+children.push(h2('1.6 Explanations of the names and du\'as'));
 children.push(bullet([{ text: 'al-Ghazali, al-Maqsad al-Asna fi Sharh Ma\'ani Asma\' Allah al-Husna', bold: true }, ', Arabic text edited by Bassam \'Abd al-Wahhab al-Jabi (al-Jaffan wa al-Jabi, Cyprus, 1987), from the OpenITI corpus (github.com/OpenITI/0525AH). The explanations in the app are short summaries in our own words. Al-Ghazali\'s section on the believer\'s share of each Name is summarised once, in the introduction (Part 1, chapter 4), not on each name.']));
 children.push(bullet([{ text: 'al-Qurtubi, al-Asna fi Sharh Asma\' Allah al-Husna', bold: true }, ', from the OpenITI corpus (github.com/OpenITI/0675AH). Used for the introduction page on calling on Allah by His Names (the occasion of revelation of 7:180 and the views of al-Ash\'ari, al-Baqillani and al-Khattabi).']));
-children.push(bullet('The explanation of every name that al-Ghazali treats is based on him. The names he does not treat (al-Ahad and most names found only in the Ibn Majah list) are marked "To be added". Al-Qurtubi\'s text was not used for them, because the digital copy has many scanning errors. Two names outside al-Ghazali\'s list are explained from his own words elsewhere in the book: al-Qadim (from his section on al-Baqi) and al-Kafi (from al-Hasib). Al-Jamil is from his section on al-Jalil.'));
+children.push(bullet('The explanation of every name that al-Ghazali treats is based on him. The names he does not treat (al-Ahad and most names found only in the Ibn Majah list) are marked "To be added". Al-Qurtubi\'s text was not used for them, because the digital copy has many scanning errors. Names outside al-Ghazali\'s list are explained from his own words elsewhere in the book, and each says where: al-Qadim (from al-Baqi), al-Kafi (from al-Hasib), al-Jamil (from al-Jalil), and from Ibn Hajar\'s list al-Qadeer, al-Khallaq, al-Maalik, al-Maleek, al-A\'la, al-Ghafir, ash-Shakir, al-Mawla and an-Nasir.'));
 children.push(bullet('Du\'as: only from the Qur\'an or hadith. No du\'a is composed. A du\'a is given for a name when it contains that Name, or a word from its root, said of Allah. Where none was found the app says "To be added". Annex E lists the source for each name.'));
-children.push(h2('1.6 Fonts'));
+children.push(h2('1.7 Fonts'));
 children.push(bullet('Scheherazade New (shown in the app as "Naskh"): SIL Global. Noto Naskh Arabic Bold (the logo) and Noto Nastaliq Urdu: The Noto Project Authors, github.com/notofonts. Reem Kufi: github.com/aliftype/reem-kufi. All under the SIL Open Font License 1.1.'));
-children.push(h2('1.7 Tools that produced the data'));
-children.push(p('All in the tools folder of the GitHub repository (github.com/mishkat-taiba/Asmaa-ul-husna): catalogue.py (names, lists, sources of each name), combos.py (finding names in the text), verbs.py (verb counts), quran_study.py (counts, pairs, descriptions; writes app/src/main/assets/quran.json), gen_data.py (writes the app\'s name data and content.json).'));
+children.push(h2('1.8 Tools that produced the data'));
+children.push(p('All in the tools folder of the GitHub repository (github.com/mishkat-taiba/Asmaa-ul-husna): catalogue.py (names, lists, sources of each name), combos.py (finding names in the text), verbs.py (verb counts), quran_study.py (counts, pairs, descriptions; writes app/src/main/assets/quran.json), gen_data.py (writes the app\'s name data and content.json), duas.py and explanations.py (du\'as and explanations), doc_data.py and sources_doc.js (this document).'));
 
 children.push(h1('2. Method'));
 children.push(h2('2.1 Counting a name'));
@@ -105,11 +108,17 @@ children.push(p('For each name, verbs from its root (and the verb forms that car
 ].forEach(t => children.push(bullet(t)));
 children.push(h2('2.3 Names together and descriptions'));
 children.push(p('Two names count as a pair when they stand side by side in the same state (both with al- or both without) and both were counted for Allah under 2.1. Descriptions (for example Shadid al-\'Iqab) were found by matching the words letter by letter.'));
-children.push(h2('2.4 Names with neither form'));
+children.push(h2('2.4 The names added from Ibn Hajar\'s list'));
+[
+  'Counted by the same rules as 2.1. Read verse by verse and counted only where the word refers to Allah: al-Mawla 8:40, 22:78; an-Nasir 4:45, 8:40, 22:78, 25:31; ash-Shakir 2:158, 4:147; al-Ghalib 12:21; al-A\'la 87:1, 92:20; al-Hafiyy 19:47. Left out of al-Muhit: 11:84, a day that encompasses.',
+  'Al-Ilah: counted where the word itself refers to Allah, mostly "ilahun wahid", One God, and 43:84 and 114:3. Not counted: "la ilaha", there is no god; forms with a pronoun such as ilahukum; and false gods.',
+  'Al-Qadeer (45 times) and al-Khallaq (2) were already counted as other forms of al-Qadir and al-Khaliq. They are now names in their own right.',
+].forEach(t => children.push(bullet(t)));
+children.push(h2('2.5 Names with neither form'));
 children.push(p('Where a name appears neither as a name nor as a verb about Allah, the app says its source is the hadith.'));
 
 children.push(h1('3. Results'));
-children.push(table([2300, 1700, 2560, 1400, 1400], ['Name', 'Arabic', 'Narrations', 'As a name', 'As a verb'],
+children.push(table([2300, 1700, 2560, 1400, 1400], ['Name', 'Arabic', 'Lists', 'As a name', 'As a verb'],
   D.rows.map(r => [r.tr, r.ar, r.lists, r.noun, r.verb])));
 
 children.push(new Paragraph({ children: [new PageBreak()] }));
@@ -155,6 +164,7 @@ children.push(h2('Considered and not used'));
   ['al-Bari\'', 'no du\'a found with this Name or its root said of Allah.'],
   ['al-Qa\'im', 'Jami\' at-Tirmidhi 3524 uses al-Qayyum, a different Name from the same root, so it is shown under al-Qayyum only.'],
   ['al-Qurtubi, al-Asna', 'not used for explanations because of scanning errors in the digital text.'],
+  ['as-Sa\'di, Tafsir Taysir al-Karim al-Rahman (English: Explanation to the Beautiful and Perfect Names of Allah)', 'considered as a list and not added. Ibn Hajar\'s list was chosen instead.'],
 ].forEach(([a, b]) => children.push(bullet([{ text: a, bold: true }, ': ' + b])));
 
 const doc = new Document({

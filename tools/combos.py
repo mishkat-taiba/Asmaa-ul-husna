@@ -28,10 +28,9 @@ for k, e in N.items():
     if a.startswith('ال'): a = a[2:]
     base.setdefault(core(a), []).append(k)
 
-EXTRA = {'خلّاق': 'khallaq', 'قدير': 'qadir_q'}
+EXTRA = {}   # al-Khallaq and al-Qadeer are catalogue names now
 for f, k in EXTRA.items(): base.setdefault(f, []).append(k)
 NAME = {k: e['translit'] for k, e in N.items()}
-NAME.update({'khallaq': 'Al-Khallaq', 'qadir_q': 'Al-Qadir (qadir)'})
 
 def match(tok):
     t = skel(tok)

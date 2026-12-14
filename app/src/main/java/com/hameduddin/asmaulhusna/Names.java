@@ -30,7 +30,7 @@ public final class Names {
 
     // ---- The active list ----
     public static int count() { return NamesData.LIST[active].length; }
-    /** Number of counted names (99, 100 or 124). */
+    /** Number of counted names (99, 100 or 141). */
     public static int total() { return listTotal(active); }
     /** Whether Allah carries number 1 in this list. */
     public static boolean allahNumbered() { return NamesData.LIST_ALLAH_NUMBERED[active]; }

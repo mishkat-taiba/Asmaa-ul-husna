@@ -140,6 +140,10 @@ ROOTS = {
     'muti': ('عطو', {'4'}), 'kafi': ('كفي', {'1'}), 'abad': ('أبد', None), 'aalim': ('علم', {'1'}),
     'sadiq': ('صدق', {'1'}), 'munir': ('نور', None), 'tamm': ('تمم', {'4'}), 'qadim': ('قدم', None),
     'witr': ('وتر', None), 'khallaq': ('خلق', {'1'}), 'qadir_q': ('قدر', {'1'}),
+    'muhit': ('حوط', {'4'}), 'mawla': ('ولي', {'5'}), 'nasir': ('نصر', {'1'}), 'maalik': ('ملك', None),
+    'shakir': ('شكر', {'1'}), 'ghafir': ('غفر', {'1'}), 'kafil': ('كفل', {'1'}),
+    'ghalib': ('غلب', {'1'}), 'rafi2': ('رفع', {'1'}), 'maleek': ('ملك', None), 'akram': ('كرم', {'2', '4'}),
+    'ala': ('علو', {'6'}), 'hafi': ('حفو', None), 'ilah': ('أله', None),
 }
 # Verbs with this lemma are a different meaning and are left out.
 SKIP_LEMMA = {'mumin': {'آمَنَ'}}   # 'to believe'; Allah's 'aamanahum' (106:4) is added below

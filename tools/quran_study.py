@@ -24,6 +24,7 @@ EXCLUDE = {
     'khaliq': [], 'bari': [], 'musawwir': [], 'qayyum': [], 'wadud': [], 'mujib': [], 'muqit': [],
     'samad': [], 'qadir': [], 'muqtadir': [], 'fatir': [], 'aalim': [], 'qahir': [], 'badi': [],
     'rabb': [], 'khallaq': [], 'qadir_q': [],
+    'muhit': ['11:84'], 'maalik': [], 'mustaan': [], 'ghafir': [], 'kafil': [], 'rafi2': [], 'maleek': [], 'akram': [],
 }
 # Names used mostly of others: only these verses refer to Allah.
 INCLUDE = {
@@ -49,6 +50,8 @@ INCLUDE = {
     'haqq': ['10:32', '18:44', '20:114', '22:6', '22:62', '23:116', '24:25', '31:30'],
     'shadid': ['2:196', '2:211', '3:11', '5:2', '5:98', '8:13', '8:25', '8:48', '8:52', '13:6', '13:13', '40:3',
                '40:22', '59:4', '59:7'],
+    'mawla': ['8:40', '22:78'], 'nasir': ['4:45', '8:40', '22:78', '25:31'], 'shakir': ['2:158', '4:147'],
+    'ghalib': ['12:21'], 'ala': ['87:1', '92:20'], 'hafi': ['19:47'],
 }
 # Forms the word matcher does not reach (other spelling or two words), checked by hand.
 ADD = {
@@ -63,10 +66,10 @@ NOTES = {
     'qadir': 'The Qur\'an more often uses the form Qadir (with ya), 45 times.',
     'khaliq': 'The Qur\'an also uses al-Khallaq, 2 times.',
 }
-EXTRA = {
-    'khallaq': ('الْخَلَّاقُ', 'Al-Khallaq', 'The Ever-Creating'),
-    'qadir_q': ('قَدِيرٌ', 'Qadir', 'All-Powerful'),
-}
+EXTRA = {}   # al-Khallaq and al-Qadeer were extra forms here; they are names in Ibn Hajar's list now
+NOTES['ilah'] = ('Counted where the word itself refers to Allah: "ilahun wahid", One God, and 43:84 and 114:3. '
+                 'Not counted: "la ilaha", there is no god, forms with a pronoun such as ilahukum, and false gods.')
+NOTES['qadir_q'] = 'Always of Allah, most often in "Allah has power over all things".'
 
 occ = collections.defaultdict(list)
 for su in Q:
@@ -88,6 +91,9 @@ for k, inc in INCLUDE.items():
     assert not missing, (k, missing)
 for k, refs in ADD.items():
     accepted[k] += [(r, -1) for r in refs]
+_V = {f"{su['id']}:{v['id']}": v['text'].split() for su in Q for v in su['verses']}
+accepted['ilah'] = [(r, i) for r, i in occ.get('ilah', [])
+                    if (i + 1 < len(_V[r]) and skel(_V[r][i + 1]).startswith('واحد')) or r in ('43:84', '114:3')]
 
 def sortkey(r):
     s, a = r.split(':'); return int(s), int(a)
@@ -189,12 +195,14 @@ for su in Q:
             if (ka, ref, i) in ok and (kb, ref, i + 1) in ok:
                 pairs[(ka, kb)].append(ref)
 
-MERCY = {'rahman', 'rahim', 'ghafur', 'ghaffar', 'tawwab', 'rauf', 'afuww', 'wadud', 'barr', 'halim', 'shakur'}
+MERCY = {'rahman', 'rahim', 'ghafur', 'ghaffar', 'tawwab', 'rauf', 'afuww', 'wadud', 'barr', 'halim', 'shakur',
+         'shakir', 'ghafir'}
 HEAR = {'sami', 'basir', 'qarib', 'mujib'}
-KNOW = {'alim', 'khabir', 'latif', 'wasi', 'fattah', 'khallaq', 'hafiz'}
-PRAISE = {'ghani', 'hamid', 'majid', 'karim', 'waliyy'}
+KNOW = {'alim', 'khabir', 'latif', 'wasi', 'fattah', 'khallaq', 'hafiz', 'muhit'}
+PRAISE = {'ghani', 'hamid', 'majid', 'karim', 'waliyy', 'mawla', 'nasir', 'akram', 'hafi', 'kafil'}
 MAJESTY = {'wahid', 'hayy', 'qayyum', 'ali', 'azim', 'kabir', 'malik', 'haqq', 'mubin', 'quddus', 'salam', 'mumin',
-           'muhaymin', 'awwal', 'akhir', 'zahir', 'batin', 'khaliq', 'bari', 'musawwir'}
+           'muhaymin', 'awwal', 'akhir', 'zahir', 'batin', 'khaliq', 'bari', 'musawwir', 'maalik', 'maleek', 'ala',
+           'ilah', 'rafi2'}
 THEMES = ['Mercy and forgiveness', 'Hearing and seeing', 'Knowledge and awareness', 'Self-sufficiency and praise',
           'Oneness and majesty', 'Might and wisdom']
 def theme(a, b):
