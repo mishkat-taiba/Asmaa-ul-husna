@@ -179,7 +179,7 @@ public final class L {
 
         // Settings
         a("Which list, names you are studying, names per set", "القائمة، والأسماء التي تدرسها، وعدد الأسماء في المجموعة");
-        a("Language, colour theme, Arabic font, text size", "اللغة، والألوان، والخط، وحجم النص");
+        a("Colour theme, Arabic font, text size", "الألوان، والخط، وحجم النص");
         a("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.",
                 "العربية: الأسماء والآيات والأدعية بالعربية وحدها، والشرح بكلام الغزالي نفسه، والاتجاه من اليمين إلى اليسار.");
         a("Add widgets, and their look and behaviour", "إضافة الأدوات وشكلها وعملها");

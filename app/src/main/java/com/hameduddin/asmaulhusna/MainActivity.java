@@ -1447,9 +1447,26 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 18);
+        // Language first, where it is easy to find; both names are shown in their own language.
+        LinearLayout lang = ui.column();
+        lang.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        lang.setBackground(ui.pill(ui.card, ui.divider, 16));
+        lang.addView(ui.text("Language", 16, ui.primary, true));
+        lang.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
+            if ((i == 1) == prefs.arabic()) return;
+            prefs.setArabic(i == 1);
+            if (tab == TAB_QUIZ) tab = TAB_SETS;
+            NamesWidgetProvider.refreshAll(this);
+            DailyNotifier.schedule(this);
+            recreateKeepingTab();
+        }));
+        TextView langNote = ui.text("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.", 13, ui.sub, false);
+        langNote.setPadding(0, ui.dp(4), 0, 0);
+        lang.addView(langNote);
+        col.addView(lang, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         String[][] items = {
                 {"Study", "Which list, names you are studying, names per set"},
-                {"Appearance", "Language, colour theme, Arabic font, text size"},
+                {"Appearance", "Colour theme, Arabic font, text size"},
                 {"Widgets", "Add widgets, and their look and behaviour"},
                 {"Name of the day", "Daily notification and its time"},
                 {"About", "Version, privacy, sources"}};
@@ -1467,6 +1484,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             row.setOnClickListener(v -> showMore(page));
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
+        String version = "";
+        try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
+        TextView ver = ui.centered("Version " + version, 12, ui.sub, false);
+        ver.setPadding(0, ui.dp(14), 0, 0);
+        col.addView(ver);
         return scroll;
     }
 
@@ -1537,17 +1559,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildLookSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
-        col.addView(sectionTitle("Language"));
-        col.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
-            if ((i == 1) == prefs.arabic()) return;
-            prefs.setArabic(i == 1);
-            if (tab == TAB_QUIZ) tab = TAB_SETS;
-            NamesWidgetProvider.refreshAll(this);
-            DailyNotifier.schedule(this);
-            recreateKeepingTab();
-        }));
-        col.addView(body("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left."));
-
         col.addView(sectionTitle("Colour theme"));
         col.addView(Pickers.themes(this, ui, prefs.themeIndex(), false, i -> {
             prefs.setThemeIndex(i);
