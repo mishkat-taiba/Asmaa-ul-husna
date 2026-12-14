@@ -76,6 +76,7 @@ public final class RecitePage implements RecognitionListener {
     private TextView[] boxNames;
     private int[] painted;
     private TextView statusView, countView, heardView, mainButton;
+    private int lastTapped = -1;   // by hand: the box tapped last, the one with the border
     private int firstRow;          // index in col of the first row of the grid
 
     public RecitePage(Activity a, Runnable refresh) {
@@ -250,7 +251,7 @@ public final class RecitePage implements RecognitionListener {
         boxes[i] = box;
         boxNames[i] = name;
         painted[i] = -1;
-        paint(p, g, i, mode == CALL ? cur : next);
+        paint(p, g, i, mode == CALL ? cur : mode == HAND ? lastTapped : next);
         // Tap a box to see its name, again to hide it; press and hold to open its page.
         if (mode == HAND) box.setOnClickListener(v -> handTap(i));
         else if (mode == CALL) box.setOnClickListener(v -> callTap(i));
@@ -268,7 +269,7 @@ public final class RecitePage implements RecognitionListener {
         int sig = s * 4 + (show ? 2 : 0) + (edgeOn ? 1 : 0);
         if (painted[i] == sig) return;
         painted[i] = sig;
-        int fill = s == Recite.Grid.DONE ? GREEN_FILL : s == Recite.Grid.MISSED ? AMBER_FILL
+        int fill = s == Recite.Grid.DONE ? (mode == HAND ? ui.card : GREEN_FILL) : s == Recite.Grid.MISSED ? AMBER_FILL
                 : s == PHONE ? (ui.accent & 0x00FFFFFF) | 0x1F000000 : ui.card;
         int edge = edgeOn ? ui.accent : s == Recite.Grid.MISSED ? AMBER_EDGE : ui.divider;
         boxes[i].setBackground(ui.pill(fill, edge, 10));
@@ -290,7 +291,7 @@ public final class RecitePage implements RecognitionListener {
         Prefs p = new Prefs(a);
         Recite.Grid g = grid(p);
         if (boxes.length != g.size()) { refresh.run(); return; }
-        int here = mode == CALL ? cur : g.next();
+        int here = mode == CALL ? cur : mode == HAND ? lastTapped : g.next();
         for (int i = 0; i < boxes.length; i++) paint(p, g, i, here);
         statusView.setText(!message.isEmpty() ? message : statusText(p));
         statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub);
@@ -345,6 +346,7 @@ public final class RecitePage implements RecognitionListener {
         messageWrong = false;
         scrollTo = 0;
         cur = 0;
+        lastTapped = -1;
         yourTurn = tapWait = false;
     }
 
@@ -388,6 +390,7 @@ public final class RecitePage implements RecognitionListener {
         else if (s == Recite.Grid.DONE) { g.state[i] = Recite.Grid.MISSED; record(p, i, false); }
         else g.state[i] = Recite.Grid.DONE;
         if (i > g.furthest) g.furthest = i;
+        lastTapped = i;
         int n = g.next();
         scrollTo = n < 0 ? -1 : n;
         if (g.finished()) refresh.run(); else update(); // the summary appears once every box is marked
