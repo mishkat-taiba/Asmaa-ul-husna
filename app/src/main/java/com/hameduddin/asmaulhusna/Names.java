@@ -22,9 +22,9 @@ public final class Names {
     public static int lists() { return NamesData.LIST_ID.length; }
     public static int activeList() { return active; }
     public static String listId() { return NamesData.LIST_ID[active]; }
-    public static String listTitle(int l) { return NamesData.LIST_TITLE[l]; }
+    public static String listTitle(int l) { return L.ar ? NamesData.LIST_TITLE_AR[l] : NamesData.LIST_TITLE[l]; }
     public static String listShort(int l) { return NamesData.LIST_SHORT[l]; }
-    public static String listSource(int l) { return NamesData.LIST_SOURCE[l]; }
+    public static String listSource(int l) { return L.ar ? NamesData.LIST_SOURCE_AR[l] : NamesData.LIST_SOURCE[l]; }
     /** Names counted in a list: Allah is counted in the narrations, not in the custom and combined lists. */
     public static int listTotal(int l) { return NamesData.LIST[l].length - (NamesData.LIST_ALLAH_NUMBERED[l] ? 0 : 1); }
 
@@ -42,8 +42,15 @@ public final class Names {
     public static String arabic(int pos) { return NamesData.AR[cat(pos)]; }
     public static String translit(int pos) { return NamesData.TR[cat(pos)]; }
     public static String meaning(int pos) { return NamesData.EN[cat(pos)]; }
+    /** The name as a label: the Arabic in Arabic mode, the transliteration in English. */
+    public static String title(int pos) { return L.ar ? arabicPlain(pos) : translit(pos); }
+    /** The Arabic without vowel marks, for short labels. */
+    public static String arabicPlain(int pos) { return arabic(pos).replaceAll("[\u064B-\u0652\u0670]", ""); }
     /** "Tirmidhi, Ibn Majah": the narrations that list this name. */
-    public static String listedIn(int pos) { return NamesData.LISTED_IN[cat(pos)]; }
+    public static String listedIn(int pos) {
+        String s = NamesData.LISTED_IN[cat(pos)];
+        return L.ar ? s.replace("Tirmidhi", "الترمذي").replace("Ibn Majah", "ابن ماجه").replace("Ibn Hajar", "ابن حجر").replace(", ", "، ") : s;
+    }
 
     /** Position of a catalogue name in the active list, or -1 when the list does not have it. */
     public static int posOfCat(int c) {
@@ -71,7 +78,7 @@ public final class Names {
     /** Short label for ranges and pickers. */
     public static String label(int pos) {
         if (allahNumbered()) return String.valueOf(pos + 1);
-        return pos == 0 ? "Allah" : String.valueOf(pos);
+        return pos == 0 ? (L.ar ? "الله" : "Allah") : String.valueOf(pos);
     }
 
     /** Header line on a card or details page. */

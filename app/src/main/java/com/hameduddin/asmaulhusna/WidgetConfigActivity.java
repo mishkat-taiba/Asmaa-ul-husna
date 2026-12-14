@@ -56,7 +56,7 @@ public class WidgetConfigActivity extends Activity {
 
         LinearLayout root = ui.column();
         root.setBackgroundColor(ui.bg);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        root.setLayoutDirection(L.dir());
         Ui.applyInsets(root);
 
         LinearLayout bar = ui.row();

@@ -9,6 +9,14 @@
   "Oneness and majesty",
   "Might and wisdom"
  ],
+ "themes_ar": [
+  "الرحمة والمغفرة",
+  "السمع والبصر",
+  "العلم والخبرة",
+  "الغنى والحمد",
+  "الوحدانية والجلال",
+  "العزة والحكمة"
+ ],
  "names": {
   "rahman": {
    "count": 57,
@@ -556,7 +564,8 @@
       "word": "يَخْلُقُ"
      }
     ]
-   }
+   },
+   "note_ar": "وفي القرآن أيضًا «الخلّاق» مرتين. ومنها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 56:59)."
   },
   "bari": {
    "count": 3,
@@ -577,7 +586,8 @@
      }
     ]
    },
-   "note": "Includes 2 with a pronoun joined (bari'ikum, your Maker, 2:54)."
+   "note": "Includes 2 with a pronoun joined (bari'ikum, your Maker, 2:54).",
+   "note_ar": "منها مرتان متصلة بضمير (بارئكم، 2:54)."
   },
   "musawwir": {
    "count": 1,
@@ -1202,7 +1212,8 @@
      }
     ]
    },
-   "note": "All with a pronoun joined (rafi'uka, I will raise you, 3:55)."
+   "note": "All with a pronoun joined (rafi'uka, I will raise you, 3:55).",
+   "note_ar": "كلها متصلة بضمير (رافعك، 3:55)."
   },
   "muizz": {
    "count": 0,
@@ -1873,7 +1884,8 @@
      }
     ]
    },
-   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 37:75)."
+   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 37:75).",
+   "note_ar": "منها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 37:75)."
   },
   "wasi": {
    "count": 9,
@@ -2269,7 +2281,8 @@
      }
     ]
    },
-   "note": "Includes 6 with a pronoun joined (waliyyuna, our Protector, 7:155)."
+   "note": "Includes 6 with a pronoun joined (waliyyuna, our Protector, 7:155).",
+   "note_ar": "منها 6 متصلة بضمير (وليّنا، 7:155)."
   },
   "hamid": {
    "count": 17,
@@ -2578,7 +2591,8 @@
     "40:16",
     "41:6"
    ],
-   "note": "Mostly in \"ilahun wahid\", One God."
+   "note": "Mostly in \"ilahun wahid\", One God.",
+   "note_ar": "أكثرها في «إلهٌ واحد»."
   },
   "ahad": {
    "count": 1,
@@ -2634,7 +2648,8 @@
       "word": "وَيَقْدِرُ"
      }
     ]
-   }
+   },
+   "note_ar": "والأكثر في القرآن صيغة «قدير»، 45 مرة. ومنها 5 بصيغة التعظيم حيث يقول الله «نحن» (مثل 23:18)."
   },
   "muqtadir": {
    "count": 4,
@@ -2644,7 +2659,8 @@
     "54:42",
     "54:55"
    ],
-   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 43:42)."
+   "note": "Includes 1 in the plural of majesty, where Allah says \"We\" (for example 43:42).",
+   "note_ar": "منها مرة بصيغة التعظيم حيث يقول الله «نحن» (مثل 43:42)."
   },
   "muqaddim": {
    "count": 0,
@@ -2911,7 +2927,8 @@
      }
     ]
    },
-   "note": "All in the plural of majesty, where Allah says \"We\" (for example 32:22)."
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 32:22).",
+   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 32:22)."
   },
   "afuww": {
    "count": 5,
@@ -3141,7 +3158,8 @@
    "refs": [
     "24:35"
    ],
-   "note": "\"Allah is the Light of the heavens and the earth.\""
+   "note": "\"Allah is the Light of the heavens and the earth.\"",
+   "note_ar": "﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾."
   },
   "hadi": {
    "count": 2,
@@ -3300,7 +3318,8 @@
      }
     ]
    },
-   "note": "All in the plural of majesty, where Allah says \"We\" (for example 15:23)."
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 15:23).",
+   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 15:23)."
   },
   "rashid": {
    "count": 0,
@@ -3376,7 +3395,8 @@
     "114:1"
    ],
    "sample": true,
-   "note": "In all its forms: 85 as Rabb on its own and 880 joined to a pronoun (rabbuka, Your Lord; rabbi, my Lord). Counted with the Quranic Arabic Corpus. Not counted: a human master or king in Surah Yusuf and Pharaoh's claim (79:24). A few of the verses are shown."
+   "note": "In all its forms: 85 as Rabb on its own and 880 joined to a pronoun (rabbuka, Your Lord; rabbi, my Lord). Counted with the Quranic Arabic Corpus. Not counted: a human master or king in Surah Yusuf and Pharaoh's claim (79:24). A few of the verses are shown.",
+   "note_ar": "بكل صيغه: 85 «رب» وحدها و880 متصلة بضمير (ربك، ربي). عُدّت بمدوّنة القرآن العربية. ولم يُعدّ: السيد أو الملك من البشر في سورة يوسف، ودعوى فرعون (79:24). تُعرض بعض الآيات."
   },
   "mubin": {
    "count": 1,
@@ -3472,7 +3492,8 @@
       "word": "وَشَدَدْنَآ"
      }
     ]
-   }
+   },
+   "note_ar": "في «شديد العقاب» و«شديد المحال»."
   },
   "waqi": {
    "count": 0,
@@ -3563,7 +3584,8 @@
      }
     ]
    },
-   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 15:9)."
+   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 15:9).",
+   "note_ar": "منها مرتان بصيغة التعظيم حيث يقول الله «نحن» (مثل 15:9)."
   },
   "fatir": {
    "count": 6,
@@ -3819,7 +3841,8 @@
      }
     ]
    },
-   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 21:51)."
+   "note": "Includes 2 in the plural of majesty, where Allah says \"We\" (for example 21:51).",
+   "note_ar": "منها مرتان بصيغة التعظيم حيث يقول الله «نحن» (مثل 21:51)."
   },
   "sadiq": {
    "count": 1,
@@ -3851,7 +3874,8 @@
      }
     ]
    },
-   "note": "All in the plural of majesty, where Allah says \"We\" (for example 6:146)."
+   "note": "All in the plural of majesty, where Allah says \"We\" (for example 6:146).",
+   "note_ar": "كلها بصيغة التعظيم حيث يقول الله «نحن» (مثل 6:146)."
   },
   "munir": {
    "count": 0,
@@ -4025,7 +4049,8 @@
       "word": "وَيَقْدِرُ"
      }
     ]
-   }
+   },
+   "note_ar": "لا يأتي إلا لله، وأكثره في ﴿إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ﴾."
   },
   "mawla": {
    "count": 2,
@@ -4499,7 +4524,8 @@
     "43:84",
     "114:3"
    ],
-   "note": "Counted where the word itself refers to Allah: \"ilahun wahid\", One God, and 43:84 and 114:3. Not counted: \"la ilaha\", there is no god, forms with a pronoun such as ilahukum, and false gods."
+   "note": "Counted where the word itself refers to Allah: \"ilahun wahid\", One God, and 43:84 and 114:3. Not counted: \"la ilaha\", there is no god, forms with a pronoun such as ilahukum, and false gods.",
+   "note_ar": "عُدّ حيث تعود الكلمة نفسها إلى الله: «إلهٌ واحد»، و43:84 و114:3. ولم يُعدّ: «لا إله»، والصيغ المتصلة بضمير مثل «إلهكم»، والآلهة الباطلة."
   },
   "allah": {
    "count": 2704,
@@ -4512,7 +4538,8 @@
     "112:1"
    ],
    "sample": true,
-   "note": "2,699 as Allah and 5 as Allahumma, the Name used in calling on Him (3:26). Counted with the Quranic Arabic Corpus. A few of the verses are shown."
+   "note": "2,699 as Allah and 5 as Allahumma, the Name used in calling on Him (3:26). Counted with the Quranic Arabic Corpus. A few of the verses are shown.",
+   "note_ar": "2,699 «الله» و5 «اللهم»، وهو الاسم الذي يُدعى به (3:26). عُدّت بمدوّنة القرآن العربية. تُعرض بعض الآيات."
   }
  },
  "extra": {},
@@ -5516,7 +5543,8 @@
     "musawwir",
     "aziz",
     "hakim"
-   ]
+   ],
+   "title_ar": "خاتمة سورة الحشر"
   },
   {
    "ref": "57:3",
@@ -5527,7 +5555,8 @@
     "zahir",
     "batin",
     "alim"
-   ]
+   ],
+   "title_ar": "سورة الحديد"
   },
   {
    "ref": "62:1",
@@ -5537,7 +5566,8 @@
     "quddus",
     "aziz",
     "hakim"
-   ]
+   ],
+   "title_ar": "سورة الجمعة"
   },
   {
    "ref": "2:255",
@@ -5547,7 +5577,8 @@
     "qayyum",
     "ali",
     "azim"
-   ]
+   ],
+   "title_ar": "آية الكرسي"
   },
   {
    "ref": "112:1–2",
@@ -5555,7 +5586,8 @@
    "keys": [
     "ahad",
     "samad"
-   ]
+   ],
+   "title_ar": "سورة الإخلاص"
   }
  ],
  "descriptions": [

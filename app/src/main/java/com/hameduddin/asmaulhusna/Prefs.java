@@ -14,6 +14,7 @@ public final class Prefs {
     public Prefs(Context c) {
         sp = c.getApplicationContext().getSharedPreferences("asma_prefs", Context.MODE_PRIVATE);
         migrate();
+        L.ar = arabic();
         Names.use(sp.getString("names_list", Names.DEFAULT_LIST));
     }
 
@@ -162,6 +163,10 @@ public final class Prefs {
     public int gridStart() { return sp.getInt("grid_start", 0); }
     public int gridSetStart(int n) { return SetMath.setStart(gridStart(), n, rangeLen()); }
     public void setGridStart(int v) { sp.edit().putInt("grid_start", v).apply(); }
+
+    /** "en" or "ar". In Arabic the whole app reads right to left and English text is left out. */
+    public boolean arabic() { return "ar".equals(sp.getString("lang", "en")); }
+    public void setArabic(boolean on) { sp.edit().putString("lang", on ? "ar" : "en").apply(); L.ar = on; }
 
     public boolean gridHidden() { return sp.getBoolean("grid_hidden", false); }
     /** Names together: false = by frequency, true = by theme. */

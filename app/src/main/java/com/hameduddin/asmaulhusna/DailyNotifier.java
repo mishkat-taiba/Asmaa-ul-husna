@@ -72,15 +72,15 @@ public class DailyNotifier extends BroadcastReceiver {
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
         if (nm == null) return;
         nm.deleteNotificationChannel(OLD_CHANNEL);
-        NotificationChannel ch = new NotificationChannel(CHANNEL, "Name of the day",
+        NotificationChannel ch = new NotificationChannel(CHANNEL, L.t("Name of the day"),
                 NotificationManager.IMPORTANCE_DEFAULT);
         ch.setShowBadge(false); // no dot or number on the app icon
         nm.createNotificationChannel(ch);
 
         int idx = SetMath.dailyName(LocalDate.now().toEpochDay(), p.rangeFrom(), p.rangeLen());
         String explanation = Content.get(ctx, idx, Content.EXPLANATION);
-        String body = Names.arabic(idx) + "  ·  " + Names.meaning(idx)
-                + (explanation.isEmpty() ? "" : "\n\n" + explanation);
+        String head = L.ar ? Names.arabic(idx) : Names.arabic(idx) + "  ·  " + Names.meaning(idx);
+        String body = head + (explanation.isEmpty() ? "" : "\n\n" + explanation);
 
         Intent main = new Intent(ctx, MainActivity.class)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -90,8 +90,8 @@ public class DailyNotifier extends BroadcastReceiver {
 
         Notification n = new Notification.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("Name of the day: " + Names.translit(idx))
-                .setContentText(Names.arabic(idx) + "  ·  " + Names.meaning(idx))
+                .setContentTitle(L.t("Name of the day: ") + Names.title(idx))
+                .setContentText(head)
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(open)
                 .setAutoCancel(true)

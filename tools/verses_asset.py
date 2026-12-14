@@ -26,6 +26,7 @@ for e in N.values():
     for su, a, _ in e['quran']: add(f'{su}:{a}')
 out = {'_source': "Arabic: quran-json 3.1.2 (Uthmani). English: Marmaduke Pickthall, The Meaning of the Glorious Koran (1930), public domain.",
        'surahs': [s['transliteration'] for s in Q],
+       'surahs_ar': [s['name'] for s in Q],
        'verses': {f'{s}:{a}': [ar[(s, a)], pk[(s, a)]] for s, a in sorted(refs)}}
 json.dump(out, open(os.path.join(HERE, '..', 'app', 'src', 'main', 'assets', 'verses.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(refs))

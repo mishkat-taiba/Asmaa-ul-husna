@@ -188,8 +188,10 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
             rv.setTextViewTextSize(AR[v], TypedValue.COMPLEX_UNIT_SP, sz[1] * scale);
             rv.setTextViewTextSize(TR[v], TypedValue.COMPLEX_UNIT_SP, sz[2] * scale);
             rv.setTextViewTextSize(EN[v], TypedValue.COMPLEX_UNIT_SP, sz[3] * scale);
-            rv.setViewVisibility(TR[v], noTranslit ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
-            rv.setViewVisibility(EN[v], noMeaning ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            rv.setViewVisibility(TR[v], L.ar || noTranslit ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            rv.setViewVisibility(EN[v], L.ar || noMeaning ? View.GONE : hidden ? View.INVISIBLE : View.VISIBLE);
+            // Arabic has no meanings to hide, so Hide covers the names themselves.
+            rv.setViewVisibility(AR[v], L.ar && hidden ? View.INVISIBLE : View.VISIBLE);
             // With the transliteration gone, the meaning can use two lines.
             rv.setInt(EN[v], "setMaxLines", noTranslit || n == 3 ? 2 : 1);
 
@@ -204,8 +206,8 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.title, PendingIntent.getActivity(ctx, id * 100 + 10,
                 openSet(ctx, n, start), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
 
-        rv.setTextViewText(R.id.title, "Names " + Names.span(first, last));
-        rv.setTextViewText(R.id.btn_toggle, ctx.getString(hidden ? R.string.show : R.string.hide));
+        rv.setTextViewText(R.id.title, L.t("Names " + Names.span(first, last)));
+        rv.setTextViewText(R.id.btn_toggle, L.ar ? (hidden ? "إظهار" : "إخفاء") : ctx.getString(hidden ? R.string.show : R.string.hide));
         rv.setOnClickPendingIntent(R.id.btn_next, action(ctx, cls, ACTION_NEXT, id, 1));
         rv.setOnClickPendingIntent(R.id.btn_prev, action(ctx, cls, ACTION_PREV, id, 2));
         rv.setOnClickPendingIntent(R.id.btn_toggle, action(ctx, cls, ACTION_TOGGLE, id, 3));

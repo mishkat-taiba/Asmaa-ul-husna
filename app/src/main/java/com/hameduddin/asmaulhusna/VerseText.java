@@ -57,6 +57,7 @@ final class VerseText {
 
     /** Makes every verse reference in the text tappable. Call on a TextView before showing it. */
     static void linkify(Activity a, Ui ui, TextView tv, CharSequence text) {
+        if (L.ar && text instanceof String) text = L.t((String) text);
         SpannableStringBuilder sb = new SpannableStringBuilder(text);
         Matcher m = REF.matcher(text);
         boolean any = false;
@@ -86,6 +87,7 @@ final class VerseText {
         int s = Integer.parseInt(m.group(1)), from = Integer.parseInt(m.group(2));
         int to = m.group(3) != null ? Integer.parseInt(m.group(3)) : from;
         JSONArray surahs = root(a).optJSONArray("surahs");
+        if (L.ar) surahs = root(a).optJSONArray("surahs_ar");
         String surah = surahs != null && s - 1 < surahs.length() ? surahs.optString(s - 1) : "";
 
         LinearLayout col = ui.column();
@@ -100,14 +102,17 @@ final class VerseText {
             ar.setPadding(0, ui.dp(12), 0, ui.dp(8));
             ar.setTextIsSelectable(true);
             col.addView(ar);
+            if (L.ar) continue; // Arabic only
             TextView en = ui.text((to > from ? "(" + v + ") " : "") + x.optString(1), 16 * ui.scale, ui.text, false);
             en.setLineSpacing(0, 1.35f);
             en.setTextIsSelectable(true);
             col.addView(en);
         }
-        TextView credit = ui.text(CREDIT, 11, ui.sub, false);
-        credit.setPadding(0, ui.dp(12), 0, 0);
-        col.addView(credit);
+        if (!L.ar) {
+            TextView credit = ui.text(CREDIT, 11, ui.sub, false);
+            credit.setPadding(0, ui.dp(12), 0, 0);
+            col.addView(credit);
+        }
         ScrollView scroll = new ScrollView(a);
         scroll.addView(col);
 
@@ -117,7 +122,11 @@ final class VerseText {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(14);
         col.addView(close, lp);
-        if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        if (d.getWindow() != null) {
+            d.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            d.getWindow().getDecorView().setLayoutDirection(L.dir());
+        }
+        col.setLayoutDirection(L.dir());
         d.show();
     }
 

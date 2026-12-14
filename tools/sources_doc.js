@@ -39,7 +39,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 1.9.8 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 2.0 of the app, November 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
@@ -78,9 +78,15 @@ children.push(bullet([{ text: 'al-Ghazali, al-Maqsad al-Asna fi Sharh Ma\'ani As
 children.push(bullet([{ text: 'al-Qurtubi, al-Asna fi Sharh Asma\' Allah al-Husna', bold: true }, ', from the OpenITI corpus (github.com/OpenITI/0675AH). Used for the introduction page on calling on Allah by His Names (the occasion of revelation of 7:180 and the views of al-Ash\'ari, al-Baqillani and al-Khattabi).']));
 children.push(bullet('The explanation of every name that al-Ghazali treats is based on him. The names he does not treat (al-Ahad and most names found only in the Ibn Majah list) are marked "To be added". Al-Qurtubi\'s text was not used for them, because the digital copy has many scanning errors. Names outside al-Ghazali\'s list are explained from his own words elsewhere in the book, and each says where: al-Qadim (from al-Baqi), al-Kafi (from al-Hasib), al-Jamil (from al-Jalil), and from Ibn Hajar\'s list al-Qadeer, al-Khallaq, al-Maalik, al-Maleek, al-A\'la, al-Ghafir, ash-Shakir, al-Mawla and an-Nasir.'));
 children.push(bullet('Du\'as: only from the Qur\'an or hadith. No du\'a is composed. A du\'a is given for a name when it contains that Name, or a word from its root, said of Allah. Where none was found the app says "To be added". Annex E lists the source for each name.'));
-children.push(h2('1.7 Fonts'));
+children.push(h2('1.7 Arabic mode'));
+[
+  'Explanations: al-Ghazali\'s own words from al-Maqsad al-Asna (the same OpenITI text as 1.6). For each name the paragraphs that explain its meaning are taken as they stand, stopping where he turns to the believer\'s share (tanbih). Nothing is reworded. Names he explains under another name say so (for example al-Qadim, from his explanation of al-Baqi). Script: tools/ghazali_ar.py.',
+  'Sources of each name, notes on the Qur\'an counts, the introduction and the notes on the lists: the English text translated into Arabic for the app, with hadith and verses quoted in their original wording. Surah names from the quran-json package. Script and text: tools/arabic.py.',
+  'Verses open in Arabic only. Du\'as show the Arabic and the source, without the English.',
+].forEach(t => children.push(bullet(t)));
+children.push(h2('1.8 Fonts'));
 children.push(bullet('Scheherazade New (shown in the app as "Naskh"): SIL Global. Noto Naskh Arabic Bold (the logo) and Noto Nastaliq Urdu: The Noto Project Authors, github.com/notofonts. Reem Kufi: github.com/aliftype/reem-kufi. All under the SIL Open Font License 1.1.'));
-children.push(h2('1.8 Tools that produced the data'));
+children.push(h2('1.9 Tools that produced the data'));
 children.push(p('All in the tools folder of the GitHub repository (github.com/mishkat-taiba/Asmaa-ul-husna): catalogue.py (names, lists, sources of each name), combos.py (finding names in the text), verbs.py (verb counts), quran_study.py (counts, pairs, descriptions; writes app/src/main/assets/quran.json), gen_data.py (writes the app\'s name data and content.json), duas.py and explanations.py (du\'as and explanations), doc_data.py and sources_doc.js (this document).'));
 
 children.push(h1('2. Method'));

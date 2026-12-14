@@ -2,9 +2,12 @@
 import json, sys
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from catalogue import N, LISTS, Q
+import arabic as AR
 
 ROOT = __import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'app', 'src', 'main')
 SURAH = {s['id']: s['transliteration'] for s in Q}
+SURAH_AR = {s['id']: s['name'] for s in Q}
+GHZ = json.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'data', 'ghazali_ar.json'), encoding='utf-8'))
 keys = list(N.keys())
 idx = {k: i for i, k in enumerate(keys)}
 
@@ -25,6 +28,19 @@ def source_text(e):
         parts.append(h)
     return '\n'.join(parts)
 
+def source_text_ar(e):
+    parts = []
+    if e['quran']:
+        parts.append('؛ '.join(f"سورة {SURAH_AR[s]} {s}:{a}" for s, a, _ in e['quran']))
+    if e['note']:
+        parts.append(AR.NOTE_AR[e['note']])
+    if e['hadith']:
+        h = e['hadith']
+        if e['quran'] and h.startswith('Its source is the list in '):
+            h = 'Also listed in ' + h[len('Its source is the list in '):]
+        parts.append(AR.HADITH_AR[h])
+    return '\n'.join(parts)
+
 def in_lists(k):
     return [L['short'] for L in LISTS if k in L['names'] and L['id'] in ('tirmidhi', 'ibnmajah', 'ibnhajar')]
 
@@ -43,6 +59,8 @@ for k in keys:
 lines.append('    };')
 for name, field in (('LIST_ID', 'id'), ('LIST_TITLE', 'title'), ('LIST_SHORT', 'short'), ('LIST_SOURCE', 'source')):
     lines.append(f'    static final String[] {name} = {{' + ', '.join(jstr(L[field]) for L in LISTS) + '};')
+lines.append('    static final String[] LIST_TITLE_AR = {' + ', '.join(jstr(AR.LIST_AR[L['id']][0]) for L in LISTS) + '};')
+lines.append('    static final String[] LIST_SOURCE_AR = {' + ', '.join(jstr(AR.LIST_AR[L['id']][1]) for L in LISTS) + '};')
 lines.append('    static final boolean[] LIST_ALLAH_NUMBERED = {' + ', '.join('true' if L['allah_numbered'] else 'false' for L in LISTS) + '};')
 lines.append('    static final int[][] LIST = {')
 for L in LISTS:
@@ -54,16 +72,24 @@ open(ROOT + '/java/com/hameduddin/asmaulhusna/NamesData.java', 'w', encoding='ut
 # content.json: one entry per catalogue name, keyed by "key"; keep any text already written.
 p = ROOT + '/assets/content.json'
 d = json.load(open(p, encoding='utf-8'))
-old_by_name = {}
+old_by_key = {}
 for e in d.get('names', []):
-    old_by_name[e.get('name')] = e
+    old_by_key[e.get('key', e.get('name'))] = e
 new = []
 for k in keys:
     e = N[k]
-    old = old_by_name.get(e['translit'], {})
+    old = old_by_key.get(k, {})
     entry = {'key': k, 'name': e['translit'], 'explanation': '', 'source': '', 'dua': '', 'class_notes': '', 'video': ''}
     entry.update({x: v for x, v in old.items() if x not in ('n',)})   # keep every field already written
     entry['key'], entry['name'], entry['source'] = k, e['translit'], source_text(e)
+    entry['source_ar'] = source_text_ar(e)
+    if k in GHZ['text']:
+        entry['explanation_ar'] = GHZ['text'][k]
+        src = GHZ['from'].get(k)
+        entry['explanation_source_ar'] = AR.GHAZALI_SOURCE_AR if not src else \
+            AR.GHAZALI_SOURCE_AR[:-1] + '، من شرحه لاسم ' + __import__('re').sub('[\u064b-\u0652\u0670]', '', N[src]['arabic']) + '.'
+    else:
+        entry.pop('explanation_ar', None); entry.pop('explanation_source_ar', None)
     new.append(entry)
 d['names'] = new
 # groups: name numbers -> keys (old numbers referred to the custom list positions)
@@ -71,6 +97,12 @@ custom = [L for L in LISTS if L['id'] == 'mishkat'][0]['names']
 for g in d.get('groups', []):
     if g['names'] and isinstance(g['names'][0], int):
         g['names'] = [custom[i] for i in g['names']]
+for g in d.get('groups', []):
+    t, note, ref = AR.GROUPS_AR[g['title']]
+    g['title_ar'], g['note_ar'] = t, note
+    if g.get('dua'): g['dua']['reference_ar'] = ref
+d['introduction_ar'] = AR.INTRO_AR
+d['lists_info_ar'] = AR.LISTS_INFO_AR
 d['_how_to_edit'] = ("Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show "
                      "'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. "
                      "Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".")

@@ -50,7 +50,7 @@ public final class QuizPage {
             for (int idx : pool) if (AudioPlayer.hasAudio(a, idx)) withAudio.add(idx);
             if (withAudio.isEmpty()) {
                 p.setQuizMode(QuizEngine.ARABIC_TO_MEANING);
-                Toast.makeText(a, "No recordings yet, so listening questions are not available.", Toast.LENGTH_LONG).show();
+                Toast.makeText(a, L.t("No recordings yet, so listening questions are not available."), Toast.LENGTH_LONG).show();
                 mode = QuizEngine.ARABIC_TO_MEANING;
                 answer = p.mastery().pick(random, pool, lastAnswer);
             } else {
@@ -88,9 +88,9 @@ public final class QuizPage {
         }
         if (milestone != null) {
             new android.app.AlertDialog.Builder(a)
-                    .setTitle("Milestone reached")
-                    .setMessage(milestone + ". Alhamdulillah.")
-                    .setPositiveButton("Continue", null)
+                    .setTitle(L.t("Milestone reached"))
+                    .setMessage(L.t(milestone + ". Alhamdulillah."))
+                    .setPositiveButton(L.t("Continue"), null)
                     .show();
         }
     }
@@ -99,7 +99,7 @@ public final class QuizPage {
         String[] choices = {"Start a new session (clears this session's score)",
                 "Reset all quiz progress (learned names and milestones)"};
         new android.app.AlertDialog.Builder(a)
-                .setTitle("Reset quiz")
+                .setTitle(L.t("Reset quiz"))
                 .setItems(choices, (d, which) -> {
                     if (which == 0) {
                         sessionRight = 0;
@@ -108,10 +108,10 @@ public final class QuizPage {
                         refresh.run();
                     } else {
                         new android.app.AlertDialog.Builder(a)
-                                .setTitle("Reset all progress?")
-                                .setMessage("This clears every learned name and milestone on this phone. It cannot be undone.")
-                                .setNegativeButton("Cancel", null)
-                                .setPositiveButton("Reset", (d2, w) -> {
+                                .setTitle(L.t("Reset all progress?"))
+                                .setMessage(L.t("This clears every learned name and milestone on this phone. It cannot be undone."))
+                                .setNegativeButton(L.t("Cancel"), null)
+                                .setPositiveButton(L.t("Reset"), (d2, w) -> {
                                     Mastery m = p.mastery();
                                     m.reset();
                                     p.setMastery(m);
@@ -124,7 +124,7 @@ public final class QuizPage {
                                 .show();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(L.t("Cancel"), null)
                 .show();
     }
 

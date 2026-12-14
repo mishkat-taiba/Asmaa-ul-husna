@@ -56,7 +56,7 @@ final class VideoEmbed {
         String id = VideoLink.youtubeId(url);
         if (url.isEmpty() || !VideoLink.isWebLink(url)) {
             addPlayOverlay(frame, "Video explanation coming soon");
-            frame.setOnClickListener(v -> Toast.makeText(a, "The video for this name has not been added yet.", Toast.LENGTH_SHORT).show());
+            frame.setOnClickListener(v -> Toast.makeText(a, L.t("The video for this name has not been added yet."), Toast.LENGTH_SHORT).show());
         } else if (id != null) {
             android.widget.ImageView thumb = new android.widget.ImageView(a);
             thumb.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
@@ -146,7 +146,7 @@ final class VideoEmbed {
         video.setVideoURI(Uri.parse(url));
         video.setOnPreparedListener(mp -> video.start());
         video.setOnErrorListener((mp, what, extra) -> {
-            Toast.makeText(a, "This video could not be played.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, L.t("This video could not be played."), Toast.LENGTH_SHORT).show();
             return true;
         });
         FrameLayout.LayoutParams vlp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -158,7 +158,7 @@ final class VideoEmbed {
         try {
             a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(a, "No app can open this link.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, L.t("No app can open this link."), Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -68,10 +68,11 @@ public final class Ui {
         try { ar.setTypeface(ctx.getResources().getFont(R.font.naskh_bold)); } catch (Exception ignored) { }
         ar.setIncludeFontPadding(false);
         ar.setPadding(0, dp(englishSp * 0.3f), 0, dp(englishSp * 0.06f));
-        words.addView(en);
+        if (!L.ar) words.addView(en);
+        else ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.5f); // in Arabic the Arabic title stands alone
         words.addView(ar);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(starPx, starPx);
-        if (stacked) slp.bottomMargin = dp(englishSp * 0.8f); else slp.rightMargin = dp(englishSp * 0.7f);
+        if (stacked) slp.bottomMargin = dp(englishSp * 0.8f); else slp.setMarginEnd(dp(englishSp * 0.7f));
         box.addView(star, slp);
         box.addView(words);
         return box;
@@ -135,6 +136,7 @@ public final class Ui {
     public void applyWindow(android.app.Activity a) {
         android.view.Window w = a.getWindow();
         w.getDecorView().setBackgroundColor(bg);
+        w.getDecorView().setLayoutDirection(L.dir());
         if (Build.VERSION.SDK_INT < 35) {
             w.setStatusBarColor(bg);
             w.setNavigationBarColor(bg);
@@ -166,8 +168,9 @@ public final class Ui {
 
     public TextView text(String s, float sp, int color, boolean bold) {
         TextView tv = new TextView(ctx);
-        tv.setText(s);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        tv.setText(L.t(s));
+        // Arabic reads better a little larger than Latin text of the same size.
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, L.ar ? sp * 1.12f : sp);
         tv.setTextColor(color);
         if (bold) tv.setTypeface(Typeface.DEFAULT_BOLD);
         return tv;
@@ -199,7 +202,7 @@ public final class Ui {
     /** Gives a button the width of its longest label, so it does not resize when its label changes. */
     public void widthFor(TextView tv, String... labels) {
         float w = 0;
-        for (String l : labels) w = Math.max(w, tv.getPaint().measureText(l));
+        for (String l : labels) w = Math.max(w, tv.getPaint().measureText(L.t(l)));
         tv.setWidth((int) Math.ceil(w) + tv.getPaddingLeft() + tv.getPaddingRight() + dp(2));
     }
 

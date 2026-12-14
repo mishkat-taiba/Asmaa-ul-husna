@@ -1,0 +1,392 @@
+package com.hameduddin.asmaulhusna;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * The app's language. In Arabic mode every screen reads right to left, English text (transliteration,
+ * meanings, translations) is left out, and the interface text below is shown in Arabic.
+ * t() looks up the whole text first; text built from pieces ("Set 3 of 12") is translated piece by piece.
+ */
+public final class L {
+    private L() { }
+
+    /** True when the app is in Arabic. Set from Prefs whenever a screen or widget is drawn. */
+    public static boolean ar;
+
+    /** View.LAYOUT_DIRECTION_RTL (1) in Arabic, else LAYOUT_DIRECTION_LTR (0). Plain numbers keep this class free of Android. */
+    public static int dir() { return ar ? 1 : 0; }
+
+    private static final Map<String, String> M = new HashMap<>();
+    private static final List<String> PIECES = new ArrayList<>();
+
+    private static void a(String en, String arabic) { M.put(en, arabic); }
+
+    public static String t(String s) {
+        if (!ar || s == null || s.isEmpty()) return s;
+        String v = M.get(s);
+        if (v != null) return v;
+        String out = s;
+        for (String k : PIECES) if (out.contains(k)) out = out.replace(k, M.get(k));
+        return fix(out);
+    }
+
+    /** Arabic counting: 3 to 10 take the plural (أسماء), 11 and above the singular (اسمًا). */
+    private static final Pattern COUNT = Pattern.compile("(\\d[\\d,]*) (اسمًا|مرة|آية|زوجًا)");
+
+    private static String fix(String s) {
+        Matcher m = COUNT.matcher(s);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            long n;
+            try { n = Long.parseLong(m.group(1).replace(",", "")); } catch (Exception e) { n = 11; }
+            String w = m.group(2);
+            long r = n % 100;
+            if (n >= 3 && n <= 10) {
+                switch (w) {
+                    case "اسمًا": w = "أسماء"; break;
+                    case "مرة": w = "مرات"; break;
+                    case "آية": w = "آيات"; break;
+                    default: w = "أزواج"; break;
+                }
+            } else if (n == 1 || n == 2 || (r == 0 && n >= 100)) {
+                switch (w) {
+                    case "اسمًا": w = "اسم"; break;
+                    case "زوجًا": w = "زوج"; break;
+                    default: break;
+                }
+            }
+            m.appendReplacement(sb, Matcher.quoteReplacement(m.group(1) + " " + w));
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    static {
+        // Menu and page titles
+        a("Introduction", "المقدمة");
+        a("All names", "جميع الأسماء");
+        a("Names by need", "الأسماء بحسب الحاجة");
+        a("Names together", "أسماء مقترنة");
+        a("Study in sets", "الدراسة في مجموعات");
+        a("Flashcards", "البطاقات");
+        a("Quiz", "الاختبار");
+        a("Recite", "التسميع");
+        a("My progress", "تقدّمي");
+        a("Settings", "الإعدادات");
+        a("DISCOVER", "اكتشف");
+        a("LEARN", "تعلّم");
+        a("Study", "الدراسة");
+        a("Appearance", "المظهر");
+        a("Widgets", "الأدوات");
+        a("Name of the day", "اسم اليوم");
+        a("About", "عن التطبيق");
+        a("About the lists", "عن القوائم");
+        a("Menu", "القائمة");
+        a("Back", "رجوع");
+        a("‹ Back", "رجوع");
+        a("Asma ul Husna", "أسماء الله الحسنى");
+
+        // Introduction
+        a("Skip", "تخطَّ");
+        a("Swipe to begin", "اسحب للبدء");
+        a("Begin", "ابدأ");
+        a("Next ›", "التالي");
+        a("‹ Prev", "السابق");
+        a("The Most Beautiful Names of Allah", "أسماء الله الحسنى");
+
+        // Sets
+        a("Show meanings", "إظهار الأسماء");
+        a("Hide meanings", "إخفاء الأسماء");
+        a("Tap a name for its details  ·  swipe right for the next set", "اضغط على الاسم لتفاصيله  ·  اسحب يمينًا للمجموعة التالية");
+        a("Listen to this set", "استمع إلى هذه المجموعة");
+        a("Listen to these names", "استمع إلى هذه الأسماء");
+        a("Stop", "إيقاف");
+
+        // Flashcards
+        a("‹ Set", "المجموعة السابقة");
+        a("Set ›", "المجموعة التالية");
+        a("Tap to reveal", "اضغط للإظهار");
+        a("Always show meaning", "إظهار الاسم دائمًا");
+        a("Tap to reveal  ·  swipe for next", "اضغط لإظهار الاسم  ·  اسحب للتالي");
+        a("Shuffle", "خلط");
+        a("In order", "بالترتيب");
+        a("Open details for this name", "تفاصيل هذا الاسم");
+
+        // All names
+        a("Search: name, meaning, Arabic or number", "ابحث بالاسم أو الرقم");
+        a("No names match.", "لا توجد أسماء مطابقة.");
+        a("). Change it in Settings, Study. Faded names are outside your study range. ✓ = learned in the quiz.",
+                "). يمكن تغييرها من الإعدادات، الدراسة. الأسماء الباهتة خارج نطاق دراستك.");
+
+        // Names by need
+        a("Call upon Him by them (7:180). Choose what you are asking for.", "﴿فَادْعُوهُ بِهَا﴾ (7:180). اختر ما تسأل الله إياه.");
+        a("No groups added yet.", "لم تُضف مجموعات بعد.");
+        a("This group is no longer available.", "هذه المجموعة لم تعد متاحة.");
+        a("Du'a", "الدعاء");
+        a("Names", "الأسماء");
+
+        // Names together
+        a("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah. Tap a verse number to read the verse.",
+                "أسماء الله التي جاءت مقترنة في القرآن، وقد عُدّت حيث يعود الاسمان إلى الله. اضغط على رقم الآية لقراءتها.");
+        a("By frequency", "بحسب التكرار");
+        a("By theme", "بحسب الموضوع");
+        a("To be added.", "سيضاف لاحقًا.");
+        a("Themes", "الموضوعات");
+        a("Pairs, most frequent first", "الأزواج، الأكثر تكرارًا أولًا");
+        a("More", "المزيد");
+        a("Passages with many names", "آيات جمعت أسماء كثيرة");
+        a("Descriptions", "أوصاف مضافة");
+        a("Phrases such as Rabb al-'Alamin and Shadid al-'Iqab", "مثل رب العالمين وشديد العقاب");
+        a("Found by a search of the Qur'an text, with each verse checked. Printed indexes may count one or two differently.",
+                "استُخرجت بالبحث في نص القرآن مع مراجعة كل آية. قد تختلف الفهارس المطبوعة في موضع أو موضعين.");
+        a("Phrases that describe Allah by joining a name to another word. Tap a verse number to read the verse.",
+                "عبارات وُصف الله بها بإضافة اسم إلى كلمة أخرى. اضغط على رقم الآية لقراءتها.");
+        a("Includes a form found in the Qur'an, not in this list", "فيه صيغة واردة في القرآن وليست في هذه القائمة");
+        a("Form found in the Qur'an, not in this list", "صيغة واردة في القرآن وليست في هذه القائمة");
+        a("This pair is no longer available.", "هذا الزوج لم يعد متاحًا.");
+        a("Verses", "الآيات");
+        a("Mercy and forgiveness", "الرحمة والمغفرة");
+        a("Knowledge and wisdom", "العلم والحكمة");
+        a("Might and power", "العزة والقدرة");
+        a("Hearing and seeing", "السمع والبصر");
+        a("Praise and generosity", "الحمد والكرم");
+        a("Majesty and sovereignty", "الجلال والملك");
+        a("Other pairs", "أزواج أخرى");
+        a("59:22–24, 57:3, 62:1, Ayat al-Kursi, al-Ikhlas", "الحشر 22–24، الحديد 3، الجمعة 1، آية الكرسي، الإخلاص");
+
+        // Progress
+        a("Study range", "نطاق الدراسة");
+        a("Each square is a name: empty = new, light = practising, full = learned.",
+                "كل مربع اسم: فارغ = جديد، فاتح = قيد التعلّم، ممتلئ = محفوظ.");
+        a("Milestones", "المراحل");
+        a("Practise in the quiz", "تدرّب في الاختبار");
+        a("Reset my progress", "مسح تقدّمي");
+        a("Reset progress?", "مسح التقدّم؟");
+        a("This clears all quiz levels and milestones on this phone.", "يمسح هذا كل المستويات والمراحل على هذا الهاتف.");
+        a("Cancel", "إلغاء");
+        a("Reset", "مسح");
+        a("First name learned", "حفظ أول اسم");
+        a("10 questions answered", "10 أسئلة");
+        a("100 questions answered", "100 سؤال");
+        a("500 questions answered", "500 سؤال");
+        a("1,000 questions answered", "1,000 سؤال");
+
+        // Settings
+        a("Which list, names you are studying, names per set", "القائمة، والأسماء التي تدرسها، وعدد الأسماء في المجموعة");
+        a("Language, colour theme, Arabic font, text size", "اللغة، والألوان، والخط، وحجم النص");
+        a("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.",
+                "العربية: الأسماء والآيات والأدعية بالعربية وحدها، والشرح بكلام الغزالي نفسه، والاتجاه من اليمين إلى اليسار.");
+        a("Add widgets, and their look and behaviour", "إضافة الأدوات وشكلها وعملها");
+        a("Daily notification and its time", "التنبيه اليومي ووقته");
+        a("Version, privacy, sources", "الإصدار والخصوصية والمصادر");
+        a("Which list", "القائمة");
+        a("Scholars have listed the names in different ways. Choose the list you want to learn. Your progress and notes stay with each name.",
+                "سرد العلماء الأسماء بطرق مختلفة. اختر القائمة التي تريد حفظها. يبقى تقدّمك وملاحظاتك مع كل اسم.");
+        a("Why the lists differ", "لماذا تختلف القوائم");
+        a("Choose the names you are studying now, for example a few at a time. Sets, flashcards, quiz and widgets use only these.",
+                "اختر الأسماء التي تدرسها الآن، بضعة أسماء في كل مرة مثلًا. المجموعات والبطاقات والتسميع والأدوات تستعمل هذه الأسماء فقط.");
+        a("From", "من");
+        a("To", "إلى");
+        a("Save range", "حفظ النطاق");
+        a("Range saved. Widgets updated.", "حُفظ النطاق وحُدّثت الأدوات.");
+        a("Names per set", "عدد الأسماء في المجموعة");
+        a("For Study in sets and Flashcards. Each widget keeps its own size.", "للدراسة في مجموعات والبطاقات. لكل أداة حجمها الخاص.");
+        a("Language", "اللغة");
+        a("Colour theme", "الألوان");
+        a("Arabic font", "الخط العربي");
+        a("Widgets always use the phone's own Arabic font; Android does not allow others there.",
+                "تستعمل الأدوات خط الهاتف دائمًا، فنظام أندرويد لا يسمح بغيره فيها.");
+        a("Text size", "حجم النص");
+        a("Applies to the app and the widgets.", "يطبّق على التطبيق والأدوات.");
+        a("Add a widget", "إضافة أداة");
+        a("3 names", "3 أسماء");
+        a("5 names", "5 أسماء");
+        a("9 names", "9 أسماء");
+        a("Or long-press an empty spot on your home screen, tap Widgets, and find Asma ul Husna.",
+                "أو اضغط مطولًا على مكان فارغ في الشاشة الرئيسية، ثم الأدوات، وابحث عن أسماء الله الحسنى.");
+        a("Your widgets", "أدواتك");
+        a("No widgets placed yet.", "لم تُضف أدوات بعد.");
+        a("-name widget", " أسماء في الأداة");
+        a("Tip: long-press a widget on your home screen and tap Settings (or the pencil) to change it there.",
+                "يمكنك الضغط مطولًا على الأداة في الشاشة الرئيسية ثم الإعدادات (أو القلم) لتغييرها من هناك.");
+        a("Look of new widgets", "شكل الأدوات الجديدة");
+        a("Edit default look", "تعديل الشكل الافتراضي");
+        a("Lock screen", "شاشة القفل");
+        a("Android 16 phones that allow lock screen widgets (for example recent Pixel updates): open the widget area on the lock screen, tap Edit or Customize, and add Asma ul Husna. Samsung allows only approved apps there; use the home screen widget instead.",
+                "في هواتف أندرويد 16 التي تسمح بأدوات شاشة القفل: افتح منطقة الأدوات في شاشة القفل، واضغط تعديل، ثم أضف أسماء الله الحسنى. سامسونج لا تسمح هناك إلا بتطبيقات معتمدة، فاستعمل أداة الشاشة الرئيسية.");
+        a("One name from your study range each day. It may arrive a few minutes after the time you choose.",
+                "اسم من نطاق دراستك كل يوم. قد يصل بعد الوقت الذي تختاره ببضع دقائق.");
+        a("Daily notification", "التنبيه اليومي");
+        a("Name of the day is on.", "تم تفعيل اسم اليوم.");
+        a("Notifications are blocked. Allow them in the phone's Settings → Apps → Asma ul Husna.",
+                "التنبيهات محظورة. اسمح بها من إعدادات الهاتف ← التطبيقات ← أسماء الله الحسنى.");
+        a("Long-press an empty spot on your home screen, tap Widgets, then find Asma ul Husna.",
+                "اضغط مطولًا على مكان فارغ في الشاشة الرئيسية، ثم الأدوات، وابحث عن أسماء الله الحسنى.");
+        a("Allah counted first", "لفظ الجلالة أولها");
+        a("Allah set apart, then 1 to ", "لفظ الجلالة وحده، ثم من 1 إلى ");
+        a(". Widgets updated.", ". حُدّثت الأدوات.");
+        a("Sources", "المصادر");
+        a("Privacy", "الخصوصية");
+        a("Fonts", "الخطوط");
+        a("You are learning: ", "تدرس: ");
+        a("The hadith that Allah has ninety-nine names is in Sahih al-Bukhari (2736, 6410) and Sahih Muslim (2677). ",
+                "حديث «إن لله تسعة وتسعين اسمًا» في صحيح البخاري (2736، 6410) وصحيح مسلم (2677). ");
+        a("Each name's page shows where it is from in the Qur'an or hadith.", "وفي صفحة كل اسم موضعه من القرآن أو الحديث.");
+        a("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube.",
+                "لا حساب ولا إعلانات ولا تتبّع. يُحفظ تقدّمك وملاحظاتك على هذا الهاتف (وفي نسختك الاحتياطية في أندرويد إن كنت تستعملها). تُنزّل الشروح المحدّثة من صفحة التطبيق على GitHub، وتُشغّل المقاطع من YouTube.");
+        a("Naskh: Scheherazade New by SIL. Logo: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License.",
+                "النسخ: Scheherazade New من SIL. الشعار: Noto Naskh Arabic. النستعليق: Noto Nastaliq Urdu. الكوفي: Reem Kufi. وكلها برخصة SIL المفتوحة للخطوط.");
+        a("Version ", "الإصدار ");
+        a("Recognition: the phone's own speech service.", "التعرّف على الصوت: خدمة الكلام في الهاتف.");
+
+        // Appearance names
+        a("Phone default", "خط الهاتف");
+        a("Naskh", "النسخ");
+        a("Nastaliq", "النستعليق");
+        a("Kufi", "الكوفي");
+        a("Emerald", "زمردي");
+        a("Classic", "كلاسيكي");
+        a("Desert", "صحراوي");
+        a("Ocean", "بحري");
+        a("Rose", "وردي");
+        a("Ink", "حبر");
+        a("Emerald Night", "زمردي ليلي");
+        a("Midnight", "منتصف الليل");
+        a("Black", "أسود");
+        a("Theme", "الألوان");
+        a("White", "أبيض");
+        a("Cream", "كريمي");
+        a("Gold", "ذهبي");
+        a("Mint", "نعناعي");
+        a("Green", "أخضر");
+        a("Red", "أحمر");
+        a("Navy", "كحلي");
+        a("Same as app", "مثل التطبيق");
+
+        // Name page
+        a("The Greatest Name", "الاسم الأعظم");
+        a("Share", "مشاركة");
+        a("Video explanation", "شرح مرئي");
+        a("Explanation", "الشرح");
+        a("Where it is from", "موضعه");
+        a("Listed by: ", "ورد في: ");
+        a("In the Qur'an", "في القرآن");
+        a("As a name", "اسمًا");
+        a("As a verb about Allah", "فعلًا مسندًا إلى الله");
+        a("Source", "المصدر");
+        a("Its source is the hadith.", "مصدره الحديث.");
+        a("Comes together with", "يقترن بـ");
+        a("Du'a with this name", "الدعاء بهذا الاسم");
+        a("Notes", "ملاحظات");
+        a("My notes", "ملاحظاتي");
+        a("Write your own notes. They stay on this phone.", "اكتب ملاحظاتك. تبقى على هذا الهاتف.");
+        a("Swipe left or right for the next name", "اسحب يمينًا أو يسارًا للاسم التالي");
+        a("Recitation coming soon.", "التلاوة قريبًا.");
+        a("Play recitation", "تشغيل التلاوة");
+        a("Close", "إغلاق");
+        a("Could not create the image.", "تعذّر إنشاء الصورة.");
+        a("Video explanation coming soon", "الشرح المرئي قريبًا");
+        a("The video for this name has not been added yet.", "لم يُضف مقطع لهذا الاسم بعد.");
+        a("Watch the video", "شاهد المقطع");
+        a("Open in YouTube", "افتح في YouTube");
+        a("This video could not be played.", "تعذّر تشغيل المقطع.");
+        a("No app can open this link.", "لا يوجد تطبيق يفتح هذا الرابط.");
+
+        // Widget settings
+        a("Default widget look", "الشكل الافتراضي للأدوات");
+        a("Done", "تم");
+        a("Preview not available on this phone.", "المعاينة غير متاحة على هذا الهاتف.");
+        a("Transparency", "الشفافية");
+        a("Background", "الخلفية");
+        a("Name cards", "بطاقات الأسماء");
+        a("Text colour", "لون النص");
+        a("Helpful when the background is see-through.", "مفيد عندما تكون الخلفية شفافة.");
+        a("Arabic", "العربي");
+        a("Other text", "النص الآخر");
+        a("Move to the next set", "الانتقال إلى المجموعة التالية");
+        a("Manually", "يدويًا");
+        a("Daily", "يوميًا");
+        a("Weekly", "أسبوعيًا");
+        a("Test mode", "وضع الاختبار");
+        a("\nThis is the look for widgets you add from now on. To change a widget that is already on your screen, long-press it and tap Settings, or use Settings → Widgets in the app.",
+                "\nهذا شكل الأدوات التي تضيفها من الآن. لتغيير أداة موجودة في الشاشة، اضغط عليها مطولًا ثم الإعدادات، أو من الإعدادات ← الأدوات في التطبيق.");
+
+        // Recite
+        a("Recite the names in order. The phone listens, and vibrates if a name is missed or out of place.",
+                "سمِّع الأسماء بالترتيب. يستمع الهاتف ويهتز إذا فاتك اسم أو جاء في غير موضعه.");
+        a("Start", "ابدأ");
+        a("Start again", "ابدأ من جديد");
+        a("Pause", "إيقاف مؤقت");
+        a("Listening…", "يستمع…");
+        a("Paused", "متوقف");
+        a("Next name", "الاسم التالي");
+        a("Show the next name", "أظهر الاسم التالي");
+        a("Hidden until you say it", "مخفي حتى تقوله");
+        a("Expected: ", "المتوقّع: ");
+        a("Heard: ", "سُمِع: ");
+        a("Correct: ", "صحيح: ");
+        a("Mistakes: ", "أخطاء: ");
+        a("Completed. Alhamdulillah.", "تمّ التسميع. الحمد لله.");
+        a("Where to start", "من أين تبدأ");
+        a("From the beginning", "من البداية");
+        a("Speech recognition is not available on this phone.", "التعرّف على الكلام غير متاح على هذا الهاتف.");
+        a("The microphone is needed to listen to your recitation.", "يلزم الميكروفون للاستماع إلى تسميعك.");
+        a("Recognition works best with a clear voice and little background noise. It needs the phone's speech service, which may use the internet.",
+                "يعمل التعرّف بشكل أفضل مع صوت واضح وضجيج قليل. ويحتاج إلى خدمة الكلام في الهاتف، وقد تستعمل الإنترنت.");
+        a("Show names while reciting", "إظهار الأسماء أثناء التسميع");
+        a("Hide names while reciting", "إخفاء الأسماء أثناء التسميع");
+        a("Recited correctly in order", "سُمِّعت صحيحة بالترتيب");
+
+        // Notification
+        a("Name of the day: ", "اسم اليوم: ");
+
+        // Pieces of longer text (translated inside other text)
+        a("Studying: ", "تدرس: ");
+        a(" to ", " إلى ");
+        a(" names", " اسمًا");
+        a("Names ", "الأسماء ");
+        a("Set ", "المجموعة ");
+        a(" of ", " من ");
+        a("Name ", "الاسم ");
+        a("All ", "جميع ");
+        a(" names learned", " اسمًا محفوظًا");
+        a(" learned", " محفوظ");
+        a(" quiz questions answered", " سؤالًا في الاختبار");
+        a(" times. For example:", " مرة. منها:");
+        a(" times", " مرة");
+        a(" time", " مرة");
+        a(", referring to Allah, with and without al-.", "، يعود إلى الله، بأل وبدونها.");
+        a(", for example ", "، منها ");
+        a(" in the Qur'an  ·  ", " في القرآن  ·  ");
+        a(" pairs", " زوجًا");
+        a(" pair", " زوج");
+        a("Show all ", "أظهر كل ");
+        a(" verses", " آية");
+        a(" more", " أخرى");
+        a("  ·  and ", "  ·  و");
+        a("Allah, ", "الله، ");
+        a("Allah", "الله");
+        a("Surah ", "سورة ");
+        a(" learned)", " محفوظ)");
+        a("Sahih al-Bukhari", "صحيح البخاري");
+        a("Sahih Muslim", "صحيح مسلم");
+        a("Sunan Abi Dawud", "سنن أبي داود");
+        a("Jami' at-Tirmidhi", "جامع الترمذي");
+        a("Sunan Ibn Majah", "سنن ابن ماجه");
+        a("Qur'an ", "القرآن ");
+        a("(hasan isnaad)", "(إسناده حسن)");
+        a("(sahih)", "(صحيح)");
+        a("(hasan)", "(حسن)");
+
+        for (String k : M.keySet()) {
+            if (k.length() >= 3 && k.matches(".*[A-Za-z].*") && !Character.isDigit(k.charAt(0))) PIECES.add(k);
+        }
+        Collections.sort(PIECES, (x, y) -> y.length() - x.length());
+    }
+}

@@ -105,12 +105,20 @@ final class QuranData {
     static String note(Context c, String key) {
         JSONObject n = root(c).optJSONObject("names");
         JSONObject e = n == null ? null : n.optJSONObject(key);
-        return e == null ? "" : e.optString("note", "");
+        return e == null ? "" : e.optString(L.ar ? "note_ar" : "note", "");
     }
 
     static synchronized String[] themes(Context c) {
         if (themes == null) themes = strings(root(c).optJSONArray("themes"));
         return themes;
+    }
+
+    /** A theme's name for display (the pairs keep the English name as their id). */
+    static String themeLabel(Context c, String theme) {
+        if (!L.ar) return theme;
+        String[] en = themes(c), ar = strings(root(c).optJSONArray("themes_ar"));
+        for (int i = 0; i < en.length && i < ar.length; i++) if (en[i].equals(theme)) return ar[i];
+        return theme;
     }
 
     static synchronized List<Pair> pairs(Context c) {
@@ -140,7 +148,7 @@ final class QuranData {
             p.arabic = o.optString("arabic");
             p.translit = o.optString("translit");
             p.meaning = o.optString("meaning");
-            p.title = o.optString("title");
+            p.title = o.optString(L.ar && o.has("title_ar") ? "title_ar" : "title");
             p.ref = o.optString("ref");
             p.refs = strings(o.optJSONArray("refs"));
             p.keys = strings(o.optJSONArray("keys"));
@@ -177,12 +185,15 @@ final class QuranData {
         return x == null ? null : x.optJSONObject(key);
     }
 
-    /** "Al-Ghafur ar-Rahim" */
+    /** "Al-Ghafur ar-Rahim", or "الغفور الرحيم" in Arabic */
     static String pairName(Context c, Pair p) {
+        if (L.ar) return plain(arabic(c, p.a)) + " " + plain(arabic(c, p.b));
         String b = translit(c, p.b);
         if (!b.isEmpty()) b = Character.toLowerCase(b.charAt(0)) + b.substring(1);
         return translit(c, p.a) + " " + b;
     }
+
+    static String plain(String ar) { return ar.replaceAll("[\\u064B-\\u0652\\u0670]", ""); }
 
     /** Verse references as one line: 2:173 · 2:182 · ... */
     static String refLine(String[] refs, int max) {

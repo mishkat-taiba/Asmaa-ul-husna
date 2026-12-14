@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 20,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -58,7 +58,7 @@
         "rahman",
         "rahim",
         "wadud",
-        "muntaqim",
+        "rauf",
         "latif",
         "karim",
         "barr"
@@ -66,8 +66,11 @@
       "dua": {
         "arabic": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
         "translation": "Our Lord, grant us mercy from Yourself and set right our affair for us.",
-        "reference": "Surah Al-Kahf 18:10"
-      }
+        "reference": "Surah Al-Kahf 18:10",
+        "reference_ar": "سورة الكهف 18:10"
+      },
+      "title_ar": "الرحمة والمحبة",
+      "note_ar": "حين تحتاج إلى رحمته ولطفه ورعايته."
     },
     {
       "title": "Forgiveness",
@@ -76,14 +79,17 @@
         "ghaffar",
         "ghafur",
         "tawwab",
-        "rauf",
+        "afuww",
         "halim"
       ],
       "dua": {
         "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
         "translation": "O Allah, You are the Pardoner and You love to pardon, so pardon me.",
-        "reference": "Sunan al-Tirmidhi"
-      }
+        "reference": "Sunan al-Tirmidhi",
+        "reference_ar": "جامع الترمذي"
+      },
+      "title_ar": "المغفرة",
+      "note_ar": "حين تطلب المغفرة وتتوب إليه."
     },
     {
       "title": "Provision and ease",
@@ -100,8 +106,11 @@
       "dua": {
         "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
         "translation": "O Allah, suffice me with what You have made lawful instead of what You have forbidden, and by Your bounty make me independent of all besides You.",
-        "reference": "Sunan al-Tirmidhi"
-      }
+        "reference": "Sunan al-Tirmidhi",
+        "reference_ar": "جامع الترمذي"
+      },
+      "title_ar": "الرزق والتيسير",
+      "note_ar": "حين تسأل الرزق والفتح والفرج."
     },
     {
       "title": "Protection and safety",
@@ -118,8 +127,11 @@
       "dua": {
         "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
         "translation": "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
-        "reference": "Sunan Abi Dawud and Sunan al-Tirmidhi"
-      }
+        "reference": "Sunan Abi Dawud and Sunan al-Tirmidhi",
+        "reference_ar": "سنن أبي داود وجامع الترمذي"
+      },
+      "title_ar": "الحفظ والأمان",
+      "note_ar": "حين تخاف أو تسأل الحفظ."
     },
     {
       "title": "Guidance",
@@ -133,8 +145,11 @@
       "dua": {
         "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
         "translation": "O Allah, I ask You for guidance, piety, chastity and self-sufficiency.",
-        "reference": "Sahih Muslim"
-      }
+        "reference": "Sahih Muslim",
+        "reference_ar": "صحيح مسلم"
+      },
+      "title_ar": "الهداية",
+      "note_ar": "حين تسأل الهداية والبصيرة."
     },
     {
       "title": "He hears and answers",
@@ -149,8 +164,11 @@
       "dua": {
         "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
         "translation": "Our Lord, accept from us. You are the All-Hearing, the All-Knowing.",
-        "reference": "Surah Al-Baqarah 2:127"
-      }
+        "reference": "Surah Al-Baqarah 2:127",
+        "reference_ar": "سورة البقرة 2:127"
+      },
+      "title_ar": "يسمع ويجيب",
+      "note_ar": "حين تدعو."
     },
     {
       "title": "Strength in hardship",
@@ -167,8 +185,11 @@
       "dua": {
         "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
         "translation": "There is no god but You. Glory be to You. I have been among the wrongdoers.",
-        "reference": "Surah Al-Anbiya 21:87, the du'a of Yunus"
-      }
+        "reference": "Surah Al-Anbiya 21:87, the du'a of Yunus",
+        "reference_ar": "سورة الأنبياء 21:87، دعاء يونس"
+      },
+      "title_ar": "القوة في الشدة",
+      "note_ar": "حين تواجه الصعاب."
     },
     {
       "title": "Knowledge and wisdom",
@@ -182,8 +203,11 @@
       "dua": {
         "arabic": "رَبِّ زِدْنِي عِلْمًا",
         "translation": "My Lord, increase me in knowledge.",
-        "reference": "Surah Ta-Ha 20:114"
-      }
+        "reference": "Surah Ta-Ha 20:114",
+        "reference_ar": "سورة طه 20:114"
+      },
+      "title_ar": "العلم والحكمة",
+      "note_ar": "حين تحتاج إلى فهم أو قرار."
     },
     {
       "title": "Justice",
@@ -198,8 +222,11 @@
       "dua": {
         "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنْتَ خَيْرُ الْفَاتِحِينَ",
         "translation": "Our Lord, judge between us and our people in truth, and You are the best of judges.",
-        "reference": "Surah Al-A'raf 7:89"
-      }
+        "reference": "Surah Al-A'raf 7:89",
+        "reference_ar": "سورة الأعراف 7:89"
+      },
+      "title_ar": "العدل",
+      "note_ar": "حين تُظلم، أو تطلب الإنصاف."
     },
     {
       "title": "Creation and life",
@@ -218,8 +245,11 @@
       "dua": {
         "arabic": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
         "translation": "Our Lord, You did not create this in vain. Glory be to You; protect us from the punishment of the Fire.",
-        "reference": "Surah Al 'Imran 3:191"
-      }
+        "reference": "Surah Al 'Imran 3:191",
+        "reference_ar": "سورة آل عمران 3:191"
+      },
+      "title_ar": "الخلق والحياة",
+      "note_ar": "تأملًا في الخلق والحياة والبعث."
     },
     {
       "title": "Majesty and greatness",
@@ -239,8 +269,11 @@
       "dua": {
         "arabic": "تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",
         "translation": "Blessed is the name of your Lord, Owner of Majesty and Honour.",
-        "reference": "Surah Ar-Rahman 55:78"
-      }
+        "reference": "Surah Ar-Rahman 55:78",
+        "reference_ar": "سورة الرحمن 55:78"
+      },
+      "title_ar": "الجلال والعظمة",
+      "note_ar": "تمجيدًا له."
     },
     {
       "title": "Oneness and eternity",
@@ -259,8 +292,11 @@
       "dua": {
         "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ",
         "translation": "Say: He is Allah, the One. Allah, the Eternal Refuge.",
-        "reference": "Surah Al-Ikhlas 112:1-2"
-      }
+        "reference": "Surah Al-Ikhlas 112:1-2",
+        "reference_ar": "سورة الإخلاص 112:1-2"
+      },
+      "title_ar": "الوحدانية والبقاء",
+      "note_ar": "إقرارًا بوحدانيته وبقائه."
     }
   ],
   "names": [
@@ -277,7 +313,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفاتحة 1:1؛ سورة طه 20:14؛ سورة الحشر 59:22؛ سورة الإخلاص 112:1\nاسم الله العَلَم، الجامع لمعاني الأسماء كلها.",
+      "explanation_ar": "فأما قوله الله فهو اسم للموجود الحق الجامع لصفات الإلهية المنعوت بنعوت الربوبية المتفرد بالوجود الحقيقي فإن كل موجود سواه غير مستحق الوجود بذاته وإنما استفاد الوجود منه فهو من حيث ذاته هالك ومن الجهة التي تليه موجود فكل موجود هالك إلا وجهه والأشبه أنه جار في الدلالة على هذا المعنى مجرى أسماء الأعلام وكل ما ذكر في اشتقاقه وتعريفه تعسف وتكلف\n\nاعلم أن هذا الإسم أعظم أسماء الله عز وجل التسعة والتسعين لأنه دال على الذات الجامعة لصفات الإلهية كلها حتى لا يشذ منها شيء وسائر الأسماء لا يدل آحادها إلا على آحاد المعاني من علم أو قدرة أو فعل أو غيره ولأنه أخص الأسماء إذ لا يطلقه أحد على غيره لا حقيقة ولا مجازا وسائر الأسماء قد يسمى به غيره كالقادر والعليم والرحيم وغيره فلهذين الوجهين يشبه أن يكون هذا الاسم أعظم هذه الأسماء",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "rahman",
@@ -292,7 +331,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفاتحة 1:3",
+      "explanation_ar": "اسمان مشتقان من الرحمة والرحمة تستدعي مرحوما ولا مرحوم إلا وهو محتاج والذي ينقضي بسببه حاجة المحتاج من غير قصد وإرادة وعناية بالمحتاج لا يسمى رحيما والذي يريد قضاء حاجة المحتاج ولا يقضيها فإن كان قادرا على قضائها لم يسم رحيما إذ لو تمت الإرادة لوفى بها وإن كان عاجزا فقد يسمى رحيما باعتبار ما اعتوره من الرقة ولكنه ناقص وإنما الرحمة التامة إفاضة الخير على المحتاجين وإرادته لهم عناية بهم والرحمة العامة هي التي تتناول المستحق وغير المستحق ورحمة الله عز وجل تامة وعامة أما تمامها فمن حيث أنه أراد قضاء حاجات المحتاجين وقضاها وأما عمومها فمن حيث شمولها المستحق وغير المستحق وعم الدنيا والآخرة وتناول الضرورات والحاجات والمزايا الخارجة عنهما فهو الرحيم المطلق حقا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "rahim",
@@ -307,7 +349,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفاتحة 1:3",
+      "explanation_ar": "اسمان مشتقان من الرحمة والرحمة تستدعي مرحوما ولا مرحوم إلا وهو محتاج والذي ينقضي بسببه حاجة المحتاج من غير قصد وإرادة وعناية بالمحتاج لا يسمى رحيما والذي يريد قضاء حاجة المحتاج ولا يقضيها فإن كان قادرا على قضائها لم يسم رحيما إذ لو تمت الإرادة لوفى بها وإن كان عاجزا فقد يسمى رحيما باعتبار ما اعتوره من الرقة ولكنه ناقص وإنما الرحمة التامة إفاضة الخير على المحتاجين وإرادته لهم عناية بهم والرحمة العامة هي التي تتناول المستحق وغير المستحق ورحمة الله عز وجل تامة وعامة أما تمامها فمن حيث أنه أراد قضاء حاجات المحتاجين وقضاها وأما عمومها فمن حيث شمولها المستحق وغير المستحق وعم الدنيا والآخرة وتناول الضرورات والحاجات والمزايا الخارجة عنهما فهو الرحيم المطلق حقا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "malik",
@@ -322,7 +367,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "الملك هو الذي يستغني في ذاته وصفاته عن كل موجود ويحتاج إليه كل موجود بل لا يستغني عنه شيء في شيء لا في ذاته ولا في صفاته ولا في وجوده ولا في بقائه بل كل شيء فوجوده منه أو مما هو منه فكل شيء سواه هو له مملوك في ذاته وصفاته وهو مستغن عن كل شيء فهذا هو الملك مطلقا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "quddus",
@@ -337,7 +385,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو المنزه عن كل وصف يدركه حس أو يتصوره خيال أو يسبق إليه وهم أو يختلج به ضمير أو يقضي به تفكير ولست أقول منزه عن العيوب والنقائص فإن ذكر ذلك يكاد يقرب من ترك الأدب فليس من الأدب أن يقول القائل ملك البلد ليس بحائك ولاحجام فإن نفي الوجود يكاد يوهم إمكان الوجود وفي ذلك الإيهام نقص\n\nبل أقول القدوس هو المنزه عن كل وصف من أوصاف الكمال الذي يظنه أكثر الخلق كمالا في حقه لأن الخلق أولا نظروا إلى أنفسهم وعرفوا صفاتهم وأدركوا انقسامها إلى ما هو كمال ولكنه في حقهم مثل علمهم وقدرتهم وسمعهم وبصرهم وكلامهم وإرادتهم واختيارهم ووضعوا هذه الألفاظ بإزاء هذه المعاني وقالوا إن هذه هي أسماء الكمال وإلى ما هو نقص في حقهم مثل جهلهم وعجزهم وعماهم وصممهم وخرسهم فوضعوا بإزاء هذه المعاني هذه الألفاظ",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "salam",
@@ -352,7 +403,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو الذي تسلم ذاته عن العيب وصفاته عن النقص وأفعاله عن الشر حتى إذا كان كذلك لم يكن في الوجود سلامة إلا وكانت معزية إليه صادرة منه وقد فهمت أن أفعاله تعالى سالمة عن الشر أعني الشر المطلق المراد لذاته لا لخير حاصل في ضمنه أعظم منه وليس في الوجود شر بهذه الصفة كما سبق الإيماء إليه إلا لله سبحانه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mumin",
@@ -367,7 +421,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو الذي يعزى إليه الأمن والأمان بإفادته أسبابه وسده طرق المخاوف ولا يتصور أمن وأمان إلا في محل الخوف ولا خوف إلا عند إمكان العدم والنقص والهلاك والمؤمن المطلق هو الذي لا يتصور أمن وأمان إلا ويكون مستفادا من جهته وهو الله سبحانه وتعالى\n\nوليس يخفى أن الأعمى يخاف أن يناله هلاك من حيث لا يرى فعينه البصيرة تفيده أمنا منه والأقطع يخاف آفة لا تندفع إلا باليد فاليد السليمة أمان منها وهكذا جميع الحواس والأطراف والمؤمن خالقها ومصورها ومقويها\n\nولو قدرنا إنسانا وحده مطلوبا من جهة أعدائه وهو ملقى في مضيعة لا تتحرك عليه أعضاؤه لضعفه وإن تحركت فلا سلاح معه وإن كان معه سلاح لم يقاوم أعداءه وحده وإن كان له جنود لم يأمن أن تنكسر جنوده ولا يجد حصنا يأوي إليه فجاء من عالج ضعفه فقواه وأمده بجنوده وأسلحته وبنى حوله حصنا حصينا فقد أفاده أمنا وأمانا فالبحري أن يسمى مؤمنا في حقه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muhaymin",
@@ -377,7 +434,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "معناه في حق الله عز وجل أنه القائم على خلقه بأعمالهم وأرزاقهم وآجالهم وإنما قيامه عليهم باطلاعه واستيلائه وحفظه وكل مشرف على كنه الأمر مستول عليه حافظ له فهو مهيمن عليه والإشراف يرجع إلى العلم والاستيلاء إلى كمال القدرة والحفظ إلى الفعل فالجامع بين هذه المعاني اسمه المهين ولن يجتمع ذلك على الإطلاق والكمال إلا لله عز وجل ولذلك قيل إنه من أسماء الله تعالى في الكتب القديمة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "aziz",
@@ -392,7 +452,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو الخطير الذي يقل وجود مثله وتشتد الحاجة إليه ويصعب الوصول إليه فما لم يجتمع عليه هذه المعاني الثلاثة لم يطلق عليه اسم العزيز فكم من شيء يقل وجوده ولكن إذا لم يعظم خطره ولم يكثر نفعه لم يسم عزيزا وكم من شئ يعظم خطره ويكثر نفعه ولا يوجد نظيره ولكن إذا لم يصعب الوصول إليه لم يسم عزيزا كالشمس مثلا فإنه لا نظير لها والأرض كذلك والنفع عظيم في كل واحد منهما والحاجة شديدة إليهما ولكن لا يوصفان بالعزة لأنه لا يصعب الوصول إلى مشاهدتهما فلا بد من اجتماع المعاني الثلاثة\n\nثم في كل واحد من المعاني الثلاثة كمال ونقصان والكمال في قلة الوجود أن يرجع إلى واحد إذ لا أقل من الواحد ويكون بحيث يستحيل وجود مثله وليس هذا إلا الله تعالى فإن الشمس وإن كانت واحدة في الوجود فليست واحدة في الإمكان فيمكن وجود مثلها في الكمال والنفاسة وشدة الحاجة أن يحتاج إليه كل شيء في كل شيء حتى في وجوده وبقائه وصفاته وليس ذلك على الكمال إلا لله عز وجل والكمال في صعوبة المنال أن يستحيل الوصول إليه على معنى الإحاطة بكنهه وليس ذلك على الكمال إلا لله عز وجل فإنا قد بينا أنه لا يعرف الله إلا الله فهو العزيز المطلق الحق لا يوازيه فيه غيره",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "jabbar",
@@ -407,7 +470,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو الذي ينفذ مشيئته على سبيل الإجبار في كل واحد ولا تنفذ فيه مشيئة أحد الذي لا يخرج أحد من قبضته وتقصر الأيدي دون حمى حضرته فالجبار المطلق هو الله سبحانه وتعالى فإنه يجبر كل أحد ولا يجبره أحد ولا مثنوية في حقه في الطرفين",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mutakabbir",
@@ -422,7 +488,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:23",
+      "explanation_ar": "هو الذي يرى الكل حقيرا بالإضافة إلى ذاته ولا يرى العظمة والكبرياء إلا لنفسه فينظر إلى غيره نظر الملوك إلى العبيد فإن كانت هذه الرؤية صادقة كان التكبر حقا وكان صاحبها متكبرا حقا ولا يتصور ذلك على الإطلاق إلا لله عز وجل وإن كان ذلك التكبر والاستعظام باطلا ولم يكن ما يراه من التفرد بالعظمة كما يراه كان التكبر باطلا ومذموما وكل من رأى العظمة والكبرياء لنفسه على الخصوص دون غيره كانت رؤيته كاذبة ونظره باطلا إلا الله سبحانه وتعالى",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "khaliq",
@@ -437,7 +506,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:24",
+      "explanation_ar": "قد يظن أن هذه الأسماء مترادفة وأن الكل يرجع إلى الخلق والاختراع ولا ينبغي أن يكون كذلك بل كل ما يخرج من العدم إلى الوجود فيفتقر إلى تقدير أولا وإلى الإيجاد على وفق التقدير ثانيا وإلى التصوير بعد الإيجاد ثالثا والله سبحانه وتعالى خالق من حيث أنه مقدر وبارئ من حيث أنه مخترع موجد ومصور من حيث أنه مرتب صور المخترعات أحسن ترتيب\n\nوهذا كالبناء مثلا فإنه يحتاج إلى مقدر يقدر ما لا بد له منه من الخشب واللبن ومساحة الأرض وعدد الأبنية وطولها وعرضها وهذا يتولاه المهندس فيرسمه ويصوره ثم يحتاج إلى بناء يتولى الأعمال التي عندها يحدث أصول الأبنية ثم يحتاج إلى مزين ينقش ظاهره ويزين صورته فيتولاه غير البناء هذه هي العادة في التقدير والبناء والتصوير وليس كذلك في أفعال الله عز وجل بل هو المقدر والموجد والمزين فهو الخالق البارئ المصور",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "bari",
@@ -447,7 +519,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:24",
+      "explanation_ar": "قد يظن أن هذه الأسماء مترادفة وأن الكل يرجع إلى الخلق والاختراع ولا ينبغي أن يكون كذلك بل كل ما يخرج من العدم إلى الوجود فيفتقر إلى تقدير أولا وإلى الإيجاد على وفق التقدير ثانيا وإلى التصوير بعد الإيجاد ثالثا والله سبحانه وتعالى خالق من حيث أنه مقدر وبارئ من حيث أنه مخترع موجد ومصور من حيث أنه مرتب صور المخترعات أحسن ترتيب\n\nوهذا كالبناء مثلا فإنه يحتاج إلى مقدر يقدر ما لا بد له منه من الخشب واللبن ومساحة الأرض وعدد الأبنية وطولها وعرضها وهذا يتولاه المهندس فيرسمه ويصوره ثم يحتاج إلى بناء يتولى الأعمال التي عندها يحدث أصول الأبنية ثم يحتاج إلى مزين ينقش ظاهره ويزين صورته فيتولاه غير البناء هذه هي العادة في التقدير والبناء والتصوير وليس كذلك في أفعال الله عز وجل بل هو المقدر والموجد والمزين فهو الخالق البارئ المصور",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "musawwir",
@@ -462,7 +537,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحشر 59:24",
+      "explanation_ar": "قد يظن أن هذه الأسماء مترادفة وأن الكل يرجع إلى الخلق والاختراع ولا ينبغي أن يكون كذلك بل كل ما يخرج من العدم إلى الوجود فيفتقر إلى تقدير أولا وإلى الإيجاد على وفق التقدير ثانيا وإلى التصوير بعد الإيجاد ثالثا والله سبحانه وتعالى خالق من حيث أنه مقدر وبارئ من حيث أنه مخترع موجد ومصور من حيث أنه مرتب صور المخترعات أحسن ترتيب\n\nوهذا كالبناء مثلا فإنه يحتاج إلى مقدر يقدر ما لا بد له منه من الخشب واللبن ومساحة الأرض وعدد الأبنية وطولها وعرضها وهذا يتولاه المهندس فيرسمه ويصوره ثم يحتاج إلى بناء يتولى الأعمال التي عندها يحدث أصول الأبنية ثم يحتاج إلى مزين ينقش ظاهره ويزين صورته فيتولاه غير البناء هذه هي العادة في التقدير والبناء والتصوير وليس كذلك في أفعال الله عز وجل بل هو المقدر والموجد والمزين فهو الخالق البارئ المصور",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "ghaffar",
@@ -477,7 +555,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة ص 38:66",
+      "explanation_ar": "هو الذي أظهر الجميل وستر القبيح والذنوب من جملة القبائح التي سترها بإسبال الستر عليها في الدنيا والتجاوز عن عقوبتها في الآخرة والغفر هو الستر\n\nوأول ستره على العبد أن جعل مقابح بدنه التي تستقبحها الأعين مستورة في باطنه مغطاة بجمال ظاهره فكم بين باطن العبد وظاهره في النظافة والقذارة وفي القبح والجمال فانظر ما الذي أظهره وما الذي ستره\n\nوستره الثاني أن جعل مستقر خواطره المذمومة وإرادته القبيحة سر قلبه حتى لا يطلع أحد على سره ولو انكشف للخلق ما يخطر بباله في مجاري وسواسه وما ينطوي عليه ضميره من الغش والخيانة وسوء الظن بالناس لمقتوه بل سعوا في تلف روحه وأهلكوه فانظر كيف ستر عن غيره أسراره وعوراته\n\nوستره الثالث مغفرته ذنوبه التي كان يستحق الافتضاح بها على ملأ الخلق وقد وعد أن يبدل سيئاته حسنات ليستر مقابح ذنوبه بثواب حسناته مهما مات على الإيمان",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "qahhar",
@@ -487,7 +568,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرعد 13:16",
+      "explanation_ar": "القهار هو الذي يقصم ظهور الجبابرة من أعدائه فيقهرهم بالإماتة والإذلال بل الذي لا موجود إلا وهو مسخر تحت قهره ومقدرته عاجز في قبضته",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wahhab",
@@ -502,7 +586,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:8",
+      "explanation_ar": "الهبة هي العطية الخالية عن الأعواض والأغراض فإذا كثرت العطايا بهذه الصفة سمي صاحبها وهابا وجوادا ولن يتصور الجود والهبة حقيقة إلا من الله تعالى فإنه الذي يعطي كل محتاج ما يحتاج إليه لا لعوض ولا لغرض عاجل ولا آجل ومن وهب وله في هبته غرض يناله عاجلا وآجلا من ثناء أو مدح أو مودة أو تخلص من مذمة أو اكتساب شرف وذكر فهو معامل معتاض وليس بوهاب ولا جواد فليس العوض كله عينا يتناول بل كل ما ليس بحاصل ويقصد الواهب حصوله بالهبة فهو عوض ومن وهب وجاد ليشرف أو ليثنى عليه أو لئلا يذم فهو معامل وإنما الجواد الحق هو الذي يفيض منه الفوائد على المستفيد لا لغرض يعود إليه بل الذي يفعل شيئا لو لم يفعل لكان يقبح به فهو بما يفعله متخلص وذلك غرض وعوض",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "razzaq",
@@ -517,7 +604,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الذاريات 51:58",
+      "explanation_ar": "هو الذي خلق الأرزاق والمرتزقة وأوصلها إليهم وخلق لهم أسباب التمتع بها\n\nوالرزق رزقان ظاهر وهي الأقوات والأطعمة وذلك للظواهر وهي الأبدان وباطن وهي المعارف والمكاشفات وذلك للقلوب والأسرار وهذا أشرف الرزقين فإن ثمرته حياة الأبد وثمرة الرزق الظاهر قوة الجسد إلى مدة قريبة الأمد والله عز وجل هو المتولي لخلق الرزقين والمتفضل بالإيصال إلى كلا الفريقين ولكنه يبسط الرزق لمن يشاء ويقدر",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "fattah",
@@ -532,7 +622,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة سبإ 34:26",
+      "explanation_ar": "هو الذي ينفتح بعنايته كل منغلق وبهدايته ينكشف كل مشكل فتارة يفتح الممالك لأنبيائه ويخرجها من أيدي أعدائه ويقول @QB@ إنا فتحنا لك فتحا مبينا @QE@ 48 سورة الفتح الآية 1 وتارة يرفع الحجاب عن قلوب أوليائه ويفتح لهم الأبواب إلى ملكوت سمائه وجمال كبريائه ويقول @QB@ ما يفتح الله للناس من رحمة فلا ممسك لها @QE@ 35 سورة فاطر الآية 2 ومن بيده مفاتح الغيب ومفاتيح الرزق فبالحري أن يكون فتاحا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "alim",
@@ -547,7 +640,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:32",
+      "explanation_ar": "معناه ظاهر وكماله أن يحيط بكل شيء علما ظاهره وباطنه دقيقه وجليله أوله وآخره عاقبته وفاتحته وهذا من حيث كثرة المعلومات وهي لا نهاية لها ثم يكون العلم في ذاته من حيث الوضوح والكشف على أتم ما يمكن فيه بحيث لا يتصور مشاهدة وكشف أظهر منه ثم لا يكون مستفادا من المعلومات بل تكون المعلومات مستفادة منه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "qabid",
@@ -557,7 +653,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:245\nفي القرآن فعلًا.\nسنن أبي داود 3451: «إن الله هو المسعِّر القابض الباسط الرازق».",
+      "explanation_ar": "هو الذي يقبض الأرواح عن الأشباح عند الممات ويبسط الأرواح في الأجساد عند الحياة ويقبض الصدقات من الأغنياء ويبسط الأرزاق للضعفاء يبسط الرزق على الأغنياء حتى لا يبقي فاقة ويقبضه عن الفقراء حتى لا يبقي طاقة ويقبض القلوب فيضيقها بما يكشف لها من قلة مبالاته وتعاليه وجلاله ويبسطها بما يتقرب إليها من بره ولطفه وجماله",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "basit",
@@ -567,7 +666,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:245\nفي القرآن فعلًا.\nسنن أبي داود 3451 (مع القابض).",
+      "explanation_ar": "هو الذي يقبض الأرواح عن الأشباح عند الممات ويبسط الأرواح في الأجساد عند الحياة ويقبض الصدقات من الأغنياء ويبسط الأرزاق للضعفاء يبسط الرزق على الأغنياء حتى لا يبقي فاقة ويقبضه عن الفقراء حتى لا يبقي طاقة ويقبض القلوب فيضيقها بما يكشف لها من قلة مبالاته وتعاليه وجلاله ويبسطها بما يتقرب إليها من بره ولطفه وجماله",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "khafid",
@@ -577,7 +679,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "لم يرد في القرآن اسمًا.\nصحيح مسلم 179: «يخفض القسط ويرفعه». وورد أيضًا في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي يخفض الكفار بالإشقاء ويرفع المؤمنين بالإسعاد يرفع أولياءه بالتقريب ويخفض أعداءه بالإبعاد ومن رفع مشاهدته عن المحسوسات والمتخيلات وإرادته عن ذميم الشهوات فقد رفعه إلى أفق الملائكة المقربين ومن قصر مشاهدته على المحسوسات وهمته على ما يشارك فيه البهائم من الشهوات فقد خفضه إلى أسفل السافلين ولا يفعل ذلك إلا الله تعالى فهو الخافض الرافع",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "rafi",
@@ -587,7 +692,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:83\nفي القرآن فعلًا: ﴿نَرْفَعُ دَرَجَاتٍ مَّن نَّشَاءُ﴾.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي يخفض الكفار بالإشقاء ويرفع المؤمنين بالإسعاد يرفع أولياءه بالتقريب ويخفض أعداءه بالإبعاد ومن رفع مشاهدته عن المحسوسات والمتخيلات وإرادته عن ذميم الشهوات فقد رفعه إلى أفق الملائكة المقربين ومن قصر مشاهدته على المحسوسات وهمته على ما يشارك فيه البهائم من الشهوات فقد خفضه إلى أسفل السافلين ولا يفعل ذلك إلا الله تعالى فهو الخافض الرافع",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muizz",
@@ -602,7 +710,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:26\nفي القرآن فعلًا.",
+      "explanation_ar": "هو الذي يؤتي الملك من يشاء ويسلبه ممن يشاء والملك الحقيقي إنما هو في الخلاص من ذل الحاجة وقهر الشهوة ووصمة الجهل فمن رفع الحجاب عن قلبه حتى شاهد جمال حضرته ورزقه القناعة حتى استغنى بها عن خلقه وأمده بالقوة والتأييد حتى استولى بها على صفات نفسه فقد أعزه وآتاه الملك عاجلا وسيعزه في الآخرة بالتقريب ويناديه @QB@ يا أيتها النفس المطمئنة ارجعي إلى ربك راضية مرضية فادخلي في عبادي وادخلي جنتي @QE@ 89 سورة الفجر الآيات 3027\n\nومن مد عينه إلى الخلق حتى احتاج إليهم وسلط عليه الحرص حتى لم يقنع بالكفاية واستدرجه بمكره حتى اغتر بنفسه وبقي في ظلمة الجهل فقد أذله وسلبه الملك وذلك صنع الله عز وجل كما يشاء حيث يشاء فهو المعز المذل يعز من يشاء ويذل من يشاء وهذا الذليل هو الذي يخاطب ويقال له ولكنكم فتنتم أنفسكم وتربصتم وارتبتم وغرتكم الأماني حتى جاء أمر الله وغركم بالله الغرور فاليوم لا يؤخذ منكم فدية 57 سورة الحديد الآية 14 و 15 وهذا غاية الذل وكل عبد استعمل في تيسير أسباب العز على يده ولسانه فهو ذو حظ من هذا الوصف",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mudhill",
@@ -617,7 +728,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:26\nفي القرآن فعلًا.",
+      "explanation_ar": "هو الذي يؤتي الملك من يشاء ويسلبه ممن يشاء والملك الحقيقي إنما هو في الخلاص من ذل الحاجة وقهر الشهوة ووصمة الجهل فمن رفع الحجاب عن قلبه حتى شاهد جمال حضرته ورزقه القناعة حتى استغنى بها عن خلقه وأمده بالقوة والتأييد حتى استولى بها على صفات نفسه فقد أعزه وآتاه الملك عاجلا وسيعزه في الآخرة بالتقريب ويناديه @QB@ يا أيتها النفس المطمئنة ارجعي إلى ربك راضية مرضية فادخلي في عبادي وادخلي جنتي @QE@ 89 سورة الفجر الآيات 3027\n\nومن مد عينه إلى الخلق حتى احتاج إليهم وسلط عليه الحرص حتى لم يقنع بالكفاية واستدرجه بمكره حتى اغتر بنفسه وبقي في ظلمة الجهل فقد أذله وسلبه الملك وذلك صنع الله عز وجل كما يشاء حيث يشاء فهو المعز المذل يعز من يشاء ويذل من يشاء وهذا الذليل هو الذي يخاطب ويقال له ولكنكم فتنتم أنفسكم وتربصتم وارتبتم وغرتكم الأماني حتى جاء أمر الله وغركم بالله الغرور فاليوم لا يؤخذ منكم فدية 57 سورة الحديد الآية 14 و 15 وهذا غاية الذل وكل عبد استعمل في تيسير أسباب العز على يده ولسانه فهو ذو حظ من هذا الوصف",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "sami",
@@ -632,7 +746,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الإسراء 17:1",
+      "explanation_ar": "هو الذي لا يعزب عن إدراكه مسموع وإن خفي فيسمع السر والنجوى بل ما هو أدق من ذلك وأخفى ويدرك دبيب النملة السوداء على الصخرة الصماء في الليلة الظلماء يسمع حمد الحامدين فيجازيهم ودعاء الداعين فيستجيب لهم ويسمع بغير أصمخة وآذان كما يفعل بغير جارحة ويتكلم بغير لسان وسمعه منزه عن أن يتطرق إليه الحدثان ومهما نزهت السميع عن تغير يعتريه عند حدوث المسموعات وقدسته عن أن يسمع بأذن أو بآلة وأداة علمت أن السمع في حقه عبارة عن صفة ينكشف بها كمال صفات المسموعات ومن لم يدقق نظره فيه وقع بالضرورة في محض التشبيه فخذ منه حذرك ودقق فيه نظرك",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "basir",
@@ -647,7 +764,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الإسراء 17:1",
+      "explanation_ar": "هو الذي يشاهد ويرى حتى لا يعزب عنه ما تحت الثرى وإبصاره أيضا منزه عن أن يكون بحدقة وأجفان ومقدس عن أن يرجع إلى انطباع الصور والألوان في ذاته كما ينطبع في حدقة الإنسان فإن ذلك من التغير والتأثر المقتضي للحدثان وإذا نزه عن ذلك كان البصر في حقه عبارة عن الصفة التي ينكشف بها كمال نعوت المبصرات وذلك أوضح وأجلى مما يفهم من إدراك البصر القاصر على ظواهر المرئيات",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hakam",
@@ -662,7 +782,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:114\nسنن أبي داود 4955: «إن الله هو الحَكَم، وإليه الحُكم».",
+      "explanation_ar": "وهو الحاكم المحكم والقاضي المسلم الذي لا راد لحكمه ولا معقب لقضائه ومن حكمه في حق العباد أن ليس للإنسان إلا ما سعى وأن سعيه سوف يرى وأن الأبرار لفي نعيم وأن الفجار لفي جحيم ومعنى حكمه للبر والفاجر بالسعادة والشقاوة أنه جعل البر والفجور سببا يسوق صاحبهما إلى السعادة والشقاوة كما جعل الأدوية والسموم أسباب تسوق متناوليها إلى الشقاء والهلاك\n\nوإذا كان معنى الحكمة ترتيب الأسباب وتوجيهها إلى المسببات كان المتصف بها على الإطلاق حكما مطلقا لأنه مسبب كل الأسباب جملتها وتفصيلها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "adl",
@@ -672,7 +795,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:115\nفي القرآن: ﴿وَتَمَّتْ كَلِمَتُ رَبِّكَ صِدْقًا وَعَدْلًا﴾.\nورد في قائمة جامع الترمذي 3507.",
+      "explanation_ar": "معناه العادل وهو الذي يصدر منه فعل العدل المضاد للجور والظلم ولن يعرف العادل من لم يعرف عدله ولا يعرف عدله من لم يعرف فعله فمن أراد أن يفهم هذا الوصف فينبغي أن يحيط علما بأفعال الله تعالى من ملكوت السموات إلى منتهى الثرى حتى إذا لم ير في خلق الرحمن من تفاوت ثم رجع البصر فما رأى من فطور ثم رجع مرة أخرى فانقلب إليه البصر خاسئا وهو حسير وقد بهره جمال الحضرة الربوبية وحيره اعتدالها وانتظامها فعند ذلك يعبق بفهمه شيء من معاني عدله تعالى وتقدس\n\nوقد خلق أقسام الموجودات جسمانيها وروحانيها كاملها وناقصها وأعطى كل شيء خلقه وهو بذلك جواد ورتبها في مواضعها اللائقة بها وهو بذلك عدل فمن الأجسام العظام في العالم الأرض والماء والهواء والسموات والكواكب وقد خلقها ورتبها فوضع الأرض في أسفل السافلين وجعل الماء فوقها والهواء فوق الماء والسموات فوق الهواء ولو عكس هذا الترتيب لبطل النظام",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "latif",
@@ -682,7 +808,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:103",
+      "explanation_ar": "إنما يستحق هذا الاسم من يعلم دقائق المصالح وغوامضها وما دق منها وما لطف ثم يسلك في إيصالها إلى المستصلح سبيل الرفق دون العنف فإذا اجتمع الرفق في الفعل واللطف في الإدراك تم معنى اللطف ولا يتصور كمال ذلك في العلم والفعل إلا لله سبحانه وتعالى فأما إحاطته بالدقائق والخفايا فلا يمكن تفصيل ذلك بل الخفي مكشوف في علمه كالجلي من غير فرق وأما رفقه في الأفعال ولطفه فيها فلا يدخل أيضا تحت الحصر إذ لا يعرف اللطف في الفعل إلا من عرف تفاصيل أفعاله وعرف دقائق الرفق فيها وبقدر اتساع المعرفة فيها تتسع المعرفة لمعنى اسم اللطيف وشرح ذلك يستدعي تطويلا ثم لا يتصور أن يفي بعشر عشيره مجلدات كثيرة وإنما يمكن التنبيه على بعض جمله",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "khabir",
@@ -692,7 +821,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:103",
+      "explanation_ar": "هو الذي لا تعزب عنه الأخبار الباطنة فلا يجري في الملك والملكوت شيء ولا تتحرك ذرة ولا تسكن ولا تضطرب نفس ولا تطمئن إلا ويكون عنده خبرها وهو بمعنى العليم ولكن العلم إذا أضيف إلى الخفايا الباطنة سمي خبرة ويسمى صاحبها خبيرا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "halim",
@@ -707,7 +839,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:225",
+      "explanation_ar": "هو الذي يشاهد معصية العصاة ويرى مخالفة الأمر ثم لا يستفزه غضب ولا يعتريه غيظ ولا يحمله على المسارعة إلى الانتقام مع غاية الاقتدار عجلة وطيش كما قال تعالى ولو يؤاخذ الله الناس بظلمهم ما ترك عليها من دابة 16 سورة النحل الآية 61",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "azim",
@@ -722,7 +857,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:255",
+      "explanation_ar": "اعلم أن اسم العظيم في أول الوضع إنما أطلق على الأجسام يقال هذا جسم عظيم وهذا الجسم أعظم من ذلك الجسم إذا كان امتداد مساحته في الطول والعرض والعمق أكثر منه ثم هو ينقسم إلى عظيم يملأ العين ويأخذ منها مأخذا وإلى ما لا يتصور أن يحيط البصر بجميع أطرافه كالأرض والسماء فإن الفيل عظيم ولكن البصر قد يحيط بأطرافه فهو عظيم بالإضافة إلى ما دونه وأما الأرض فلا يتصور أن يحيط البصر بأطرافها وكذا السماء فذلك هو العظيم المطلق في مدركات البصر\n\nفافهم أن في مدركات البصائر أيضا تفاوتا فمنها ما تحيط العقول بكنه حقيقته ومنها ما تقصر العقول عنه وما تقصر العقول عنه ينقسم إلى ما يتصور أن يحيط به بعض العقول وإن قصر عنه أكثرها وإلى ما لا يتصور أن يحيط العقل أصلا بكنه حقيقته وذلك هو العظيم المطلق الذي جاوز جميع حدود العقول حتى لا تتصور الإحاطة بكنهه وذلك هو الله تعالى وقد سبق بيان ذلك في الفن الأول",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "ghafur",
@@ -737,7 +875,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة يونس 10:107",
+      "explanation_ar": "بمعنى الغفار ولكنه بشيء ينبئ عن نوع مبالغة لا ينبئ عنها الغفار فإن الغفار مبالغة في المغفرة بالإضافة إلى مغفرة متكررة مرة بعد أخرى فالفعال ينبئ عن كثرة الفعل والفعول ينبئ عن جودته وكماله وشموله فهو غفور بمعنى أنه تام المغفرة والغفران كاملها حتى يبلغ أقصى درجات المغفرة والكلام عليه قد سبق",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "shakur",
@@ -747,7 +888,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة فاطر 35:30",
+      "explanation_ar": "هو الذي يجازي بيسير الطاعات كثير الدرجات ويعطي بالعمل في أيام معدودة نعيما في الآخرة غير محدود ومن جازى الحسنة بأضعافها يقال إنه شكر تلك الحسنة ومن أثنى على المحسن أيضا يقال إنه شكر فإن نظرت إلى معنى الزيادة في المجازاة لم يكن الشكور المطلق إلا الله عز وجل لأن زياداته في المجازاة غير محصورة ولا محدودة فإن نعيم الجنة لا آخر له والله سبحانه وتعالى يقول كلوا واشربوا هنيئا بما أسلفتم في الأيام الخالية 69 سورة الحاقة الآية 24 وإن نظرت إلى معنى الثناء فثناء كل مثن على فعل غيره والرب عز وجل إذا أثنى على أعمال عباده فقد أثنى على فعل نفسه لأن أعمالهم من خلقه فإن كان الذي أعطى فأثنى شكورا فالذي أعطى وأثنى على المعطي أحق بأن يكون شكورا وثناء الله تعالى على عباده كقوله والذاكرين الله كثيرا والذاكرات 33 سورة الأحزاب الآية 35 وكقوله نعم العبد إنه أواب 38 سورة ص الآية 30 وما يجري مجراه فكل ذلك عطية منه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "ali",
@@ -762,7 +906,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:255",
+      "explanation_ar": "هو الذي لا رتبة فوق رتبته وجميع المراتب منحطة عنه وذلك لأن العلي مشتق من العلو والعلو مأخوذ من العلو المقابل للسفل وذلك إما في درجات محسوسة كالدرج والمراقي وجميع الأجسام الموضوعة بعضها فوق بعض وإما في الرتب المعقولة للموجودات المرتبة نوعا من الترتيب العقلي فكل ما له الفوقية في المكان فله العلو المكاني وكل ما له الفوقية في الرتبة فله العلو في الرتبة والتدريجات العقلية مفهومة كالتدريجات الحسية ومثال الدرجات العقلية هو التفاوت الذي بين السبب والمسبب والعلة والمعلول والفاعل والقابل والكامل والناقص فإذا قدرت شيئا فهو سبب لشيء ثان وذلك الثاني سبب لثالث والثالث لرابع إلى عشر درجات مثلا فالعاشر واقع في الرتبة الأخيرة فهو الأسفل الأدنى والأول واقع في الدرجة الأولى من السببية فهو الأعلى ويكون الأول فوق الثاني فوقية بالمعنى لا بالمكان والعلو عبارة عن الفوقية\n\nفإذا فهمت معنى التدريج العقلي فاعلم أن الموجودات لا يمكن قسمتها إلى درجات متفاوتة في العقل إلا ويكون الحق سبحانه وتعالى في الدرجة العليا من درجات أقسامها حتى لا يتصور أن يكون فوقه درجة وذلك هو العلي المطلق وكل ما سواه فيكون عليا بالإضافة إلى ما دونه ويكون دنيا أو سافلا بالإضافة إلى ما فوقه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "kabir",
@@ -777,7 +924,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحج 22:62",
+      "explanation_ar": "هو ذو الكبرياء والكبرياء عبارة عن كمال الذات وأعني بكمال الذات كمال الوجود وكمال الوجود يرجع إلى شيئين\n\nأحدهما دوامه أزلا وأبدا فكل وجود مقطوع بعدم سابق أو لاحق فهو ناقص ولذلك يقال للإنسان إذا طالت مدة وجوده إنه كبير أي كبير السن طويل مدة البقاء ولا يقال عظيم السن فالكبير يستعمل فيما لا يستعمل فيه العظيم فإن كان ما طال مدة وجوده مع كونه محدود مدة البقاء كبيرا فالدائم الأزلي الأبدي الذي يستحيل عليه العدم أولى أن يكون كبيرا\n\nوالثاني أن وجوده هو الوجود الذي يصدر عنه وجود كل موجود فإن كان الذي تم وجوده في نفسه كاملا وكبيرا فالذي حصل منه الوجود لجميع الموجودات أولى أن يكون كاملا وكبيرا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hafiz",
@@ -792,7 +942,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة هود 11:57",
+      "explanation_ar": "هو الحافظ جدا ولن يفهم ذلك إلا بعد فهم معنى الحفظ وهو على وجهين\n\nأحدهما إدامة وجود الموجودات وإبقاؤها ويضاده الإعدام والله تعالى هو الحافظ للسموات والأرض والملائكة والموجودات التي يطول أمد بقائها والتي لا يطول أمد بقائها مثل الحيوانات والنبات وغيرهما\n\nوالوجه الثاني وهو أظهر المعنيين أن الحفظ صيانة المتعاديات والمتضادات بعضها عن بعض وأعني بهذا التعادي ما بين الماء والنار فإنهما يتعاديان بطباعهما فإما أن يطفئ الماء النار وإما أن تحيل النار الماء إن غلبت الماء بخارا ثم هواء والتضاد والتعادي ظاهر بين الحرارة والبرودة إذ تقهر إحداهما الأخرى وكذلك بين الرطوبة واليبوسة وسائر الأجسام الأرضية مركبة من هذه الأصول المتعادية إذ لا بد للحيوان من حرارة غريزية لو بطلت لبطلت حياته ولا بد له من رطوبة تكون غذاء لبدنه كالدم وما يجري مجراه ولا بد من يبوسة بها تتماسك أعضاؤه خصوصا ما صلب منها كالعظام ولا بد من برودة تكسر سورة الحرارة حتى تعتدل ولا تحرق ولا تحلل الرطوبات الباطنة بسرعة وهذه متعاديات متنازعات",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muqit",
@@ -802,7 +955,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النساء 4:85",
+      "explanation_ar": "معناه خالق الأقوات وموصلها إلى الأبدان وهي الأطعمة وإلى القلوب وهي المعرفة فيكون بمعنى الرزاق إلا أنه أخص منه إذ الرزق يتناول القوت وغير القوت والقوت ما يكتفى به في قوام البدن\n\nوإما أن يكون معناه المستولي على الشيء القادر عليه والاستيلاء يتم بالقدرة والعلم وعليه يدل قوله عز وجل وكان الله على كل شيء مقيتا 4 سورة النساء الآية 85 أي مطلعا قادرا فيكون معناه راجعا إلى القدرة والعلم أما العلم فقد سبق وأما القدرة فستأتي ويكون بهذا المعنى وصفه بالمقيت أتم من وصفه بالقادر وحده وبالعالم وحده لأنه دال على اجتماع المعنيين وبذلك يخرج هذا الاسم عن الترادف",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hasib",
@@ -817,7 +973,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النساء 4:6",
+      "explanation_ar": "هو الكافي وهو الذي من كان له كان حسبه والله سبحانه وتعالى حسيب كل أحد وكافيه وهذا وصف لا تتصور حقيقته لغيره فإن الكفاية إنما يحتاج إليها المكفي لوجوده ولدوام وجوده ولكمال وجوده وليس في الوجود شيء هو وحده كاف لشيء إلا الله عز وجل فإنه وحده كاف لكل شيء لا لبعض الأشياء أي هو وحده كاف ليحصل به وجود الأشياء ويدوم به وجودها ويكمل به وجودها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "jalil",
@@ -832,7 +991,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرحمن 55:27\nفي القرآن: ﴿ذُو الْجَلَالِ وَالْإِكْرَامِ﴾.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الموصوف بنعوت الجلال ونعوت الجلال هي العز والملك والتقدس والعلم والغنى والقدرة وغيرها من الصفات التي ذكرناها فالجامع لجميعها هو الجليل المطلق والموصوف ببعضها جلالته بقدر ما نال من هذه النعوت فالجليل المطلق هو الله عز وجل فقط فكأن الكبير يرجع إلى كمال الذات والجليل إلى كمال الصفات والعظيم يرجع إلى كمال الذات والصفات جميعا منسوبا إلى إدراك البصيرة إذا كان بحيث يستغرق البصيرة ولا تستغرقه البصيرة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "karim",
@@ -847,7 +1009,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الإنفطار 82:6",
+      "explanation_ar": "هو الذي إذا قدر عفا وإذا وعد وفى وإذا أعطى زاد على منتهى الرجاء ولا يبالي كم أعطى ولمن أعطى وإن رفعت حاجة إلى غيره لا يرضى وإذا جفي عاتب وما استقصى ولا يضيع من لاذ به والتجأ ويغنيه عن الوسائل والشفعاء فمن اجتمع له جميع ذلك لا بالتكلف فهو الكريم المطلق وذلك لله سبحانه وتعالى فقط",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "raqib",
@@ -862,7 +1027,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النساء 4:1",
+      "explanation_ar": "هو العليم الحفيظ فمن راعى الشيء حتى لم يغفل عنه ولاحظه ملاحظة دائمة لازمة لزوما لو عرفه الممنوع عنه لما أقدم عليه سمي رقيبا فكأنه يرجع إلى العلم والحفظ ولكن باعتبار كونه لازما دائما بالإضافة إلى ممنوع عنه محروس عن المتناول",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mujib",
@@ -872,7 +1040,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة هود 11:61",
+      "explanation_ar": "هو الذي يقال مسألة السائلين بالإسعاف ودعاء الداعين بالإجابة وضرورة المضطرين بالكفاية بل ينعم قبل النداء ويتفضل قبل الدعاء وليس ذلك إلا لله عز وعلا فإنه يعلم حاجة المحتاجين قبل سؤالهم وقد علمها في الأزل فدبر أسباب كفاية الحاجات بخلق الأطعمة والأقوات وتيسير الأسباب والآلات الموصلة إلى جميع المهمات",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wasi",
@@ -887,7 +1058,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:115",
+      "explanation_ar": "مشتق من السعة والسعة تضاف مرة إلى العلم إذا اتسع وأحاط بالمعلومات الكثيرة وتضاف أخرى إلى الإحسان وبسط النعم وكيف ما قدر وعلى أي شيء نزل فالواسع المطلق هو الله سبحانه وتعالى لأنه إن نظر إلى علمه فلا ساحل لبحر معلوماته بل تنفد البحار لو كانت مدادا لكلماته وإن نظر إلى إحسانه ونعمه فلا نهاية لمقدوراته وكل سعة وإن عظمت فتنتهي إلى طرف والذي لا ينتهي إلى طرف فهو أحق باسم السعة والله سبحانه وتعالى هو الواسع المطلق لأن كل واسع بالإضافة إلى ما هو أوسع منه ضيق وكل سعة تنتهي إلى طرف فالزيادة عليه متصورة وما لا نهاية له ولا طرف فلا يتصور عليه زيادة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hakim",
@@ -902,7 +1076,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:32",
+      "explanation_ar": "ذو الحكمة والحكمة عبارة عن معرفة أفضل الأشياء بأفضل العلوم وأجل الأشياء هو الله سبحانه وقد سبق أنه لا يعرف كنه معرفته غيره فهو الحكيم الحق لأنه يعلم أجل الأشياء بأجل العلوم إذ أجل العلوم هو العلم الأزلي الدائم الذي لا يتصور زواله المطابق للمعلوم مطابقة لا يتطرق إليه خفاء ولا شبهة ولا يتصف بذلك إلا علم الله سبحانه وتعالى وقد يقال لمن يحسن دقائق الصناعات ويحكمها ويتقن صنعتها حكيم وكمال ذلك أيضا ليس إلا لله تعالى فهو الحكيم الحق",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wadud",
@@ -912,7 +1089,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البروج 85:14",
+      "explanation_ar": "هو الذي يحب الخير لجميع الخلق فيحسن إليهم ويثني عليهم وهو قريب من معنى الرحيم لكن الرحمة إضافة إلى مرحوم والمرحوم هو المحتاج والمضطر وأفعال الرحيم تستدعي مرحوما ضعيفا وأفعال الودود لا تستدعي ذلك بل الإنعام على سبيل الابتداء من نتائج الود وكما أن معنى رحمته سبحانه وتعالى إرادته الخير للمرحوم وكفايته له وهو منزه عن رقة الرحمة فكذلك وده إرادته الكرامة والنعمة وإحسانه وإنعامه وهو منزه عن ميل المودة والرحمة لكن المودة والرحمة لا تراد في حق المرحوم والمودود إلا لثمرتهما وفائدتهما لا للرقة والميل فالفائدة هي لباب الرحمة والمودة وروحهما وذلك هو المتصور في حق الله سبحانه وتعالى دون ما هو مقارن لهما وغير مشروط في الإفادة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "majid",
@@ -927,7 +1107,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة هود 11:73",
+      "explanation_ar": "هو الشريف ذاته الجميل أفعاله الجزيل عطاؤه ونوله فكأن شرف الذات إذا قارنه حسن الفعال سمي مجدا وهو الماجد أيضا ولكن أحدهما أدل على المبالغة وكأنه يجمع معاني اسم الجليل والوهاب والكريم وقد سبق الكلام فيها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "baith",
@@ -937,7 +1120,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحج 22:7\nفي القرآن فعلًا.",
+      "explanation_ar": "هو الذي يحيي الخلق يوم النشور ويبعث من في القبور ويحصل ما في الصدور والبعث هو النشأة الآخرة ومعرفة هذا الاسم موقوفة على معرفة حقيقة البعث وذلك من أغمض المعارف وأكثر الخلق منه على توهمات مجملة وتخيلات مبهمة وغايتهم فيه تخيلهم أن الموت عدم والبعث إيجاد مبتدأ بعد عدم مثل الإيجاد الأول فظنهم أن الموت عدم غلط وظنهم أن الإيجاد الثاني مثل الإيجاد الأول غلط\n\nفأما ظنهم أن الموت عدم فهو باطل بل القبر إما حفرة من حفر النيران أو روضة من رياض الجنة والميت إما من السعداء وأولئك ليسوا أمواتا بل أحياء عند ربهم يرزقون فرحين بما آتاهم الله من فضله 3 سورة آل عمران الآية 169 و 170 وإما من الأشقياء وهم أيضا أحياء ولذلك ناداهم رسول الله صلى الله عليه وسلم في وقعة بدر وقال إني وجدت ما وعدني ربي حقا فهل وجدتم ما وعد ربكم حقا ثم لما قيل له كيف تنادي قوما قد جيفوا قال ما أنتم بأسمع لما أقول منهم لكنهم لا يقدرون أن يجيبوا والمشاهدة الباطنة دلت أرباب البصائر على أن الإنسان خلق للأبد وأنه لا سبيل عليه للعدم نعم تارة يقطع تصرفه عن الجسد فيقال مات وتارة يعاد إليه فيقال أحيي وبعث أي أحيي جسده وكشف ذلك بالحقيقة مما لا يحتمله هذا الكتاب",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "shahid",
@@ -952,7 +1138,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النساء 4:79",
+      "explanation_ar": "يرجع معناه إلى العليم مع خصوص إضافة فإن الله عز وجل عالم الغيب والشهادة والغيب عبارة عما بطن والشهادة عما ظهر وهو الذي يشاهد فإذا اعتبر العلم مطلقا فهو العليم وإذا أضيف إلى الغيب والأمور الباطنة فهو الخبير وإذا أضيف إلى الأمور الظاهرة فهو الشهيد وقد يعتبر مع هذا أن يشهد على الخلق يوم القيامة بما علم وشاهد منهم والكلام في هذا الاسم يقرب من الكلام في العليم والخبير فلا نعيده",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "haqq",
@@ -967,7 +1156,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحج 22:6",
+      "explanation_ar": "هو في مقابلة الباطل والأشياء قد تستبان بأضدادها وكل ما يخبر عنه فإما باطل مطلقا وإما حق مطلقا وإما حق من وجه باطل من وجه فالممتنع بذاته هو الباطل مطلقا والواجب بذاته هو الحق مطلقا والممكن بذاته الواجب بغيره هو حق من وجه باطل من وجه فهو من حيث ذاته لا وجود له فهو باطل وهو من جهة غيره مستفيد للوجود فهو من هذا الوجه الذي يلي مفيد الوجود موجود فهو من ذلك الوجه حق ومن جهة نفسه باطل فلذلك قال تعالى كل شيء هالك إلا وجهه 28 سورة القصص الآية 88 وهو كذلك أزلا وأبدا ليس ذلك في حال دون حال لأن كل شيء سواه أزلا وأبدا من حيث ذاته لا يستحق الوجود ومن جهته يستحق فهو باطل بذاته حق بغيره وعند هذا تعرف أن الحق المطلق هو الموجود الحقيقي بذاته الذي منه يأخذ كل حق حقيقته",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wakil",
@@ -982,7 +1174,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:173",
+      "explanation_ar": "هو الموكول إليه الأمور ولكن الموكول إليه ينقسم إلى من يوكل إليه بعض الأمور وذلك ناقص وإلى من يوكل إليه الكل وليس ذلك إلا الله سبحانه وتعالى والموكول إليه ينقسم إلى من يستحق أن يكون موكولا إليه لا بذاته ولكن بالتفويض والتوكيل وهذا ناقص لأنه فقير إلى التفويض والتولية وإلى من يستحق بذاته أن تكون الأمور موكولة إليه والقلوب متوكلة عليه لا بتولية وتفويض من جهة غيره وذلك هو الوكيل المطلق والوكيل أيضا ينقسم إلى من يفي بما وكل إليه وفاء تاما من غير قصور وإلى من لا يفي بالجميع والوكيل المطلق هو الذي الأمور موكولة إليه وهو ملي بالقيام بها وفي بإتمامها وذلك هو الله تعالى فقط وقد فهمت من هذا مقدار مدخل العبد في معنى هذا الاسم",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "qawi",
@@ -992,7 +1187,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحج 22:40",
+      "explanation_ar": "القوة تدل على القدرة التامة والمتانة تدل على شدة القوة والله سبحانه وتعالى من حيث إنه بالغ القدرة تامها قوي ومن حيث إنه شديدة القوة متين وذلك يرجع إلى معاني القدرة وسيأتي ذلك",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "matin",
@@ -1002,7 +1200,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الذاريات 51:58",
+      "explanation_ar": "القوة تدل على القدرة التامة والمتانة تدل على شدة القوة والله سبحانه وتعالى من حيث إنه بالغ القدرة تامها قوي ومن حيث إنه شديدة القوة متين وذلك يرجع إلى معاني القدرة وسيأتي ذلك",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "waliyy",
@@ -1017,7 +1218,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الشورى 42:28",
+      "explanation_ar": "هو المحب الناصر ومعنى وده ومحبته قد سبق ومعنى نصرته ظاهر فإنه يقمع أعداء الدين وينصر أولياءه قال الله سبحانه وتعالى الله ولي الذين آمنوا وقال تعالى ذلك بأن الله مولى الذين آمنوا وأن الكافرين لا مولى لهم محمد الآية 11 أي لا ناصر لهم وقال عز وجل كتب الله لأغلبن أنا ورسلي 58 سورة المجادلة الآية 21",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hamid",
@@ -1032,7 +1236,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة فاطر 35:15",
+      "explanation_ar": "هو المحمود المثنى عليه والله عز وجل هو الحميد بحمده لنفسه أزلا وبحمد عباده له أبدا ويرجع هذا إلى صفات الجلال والعلو والكمال منسوبا إلى ذكر الذاكرين له فإن الحمد هو ذكر أوصاف الكمال من حيث هو كمال",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muhsi",
@@ -1042,7 +1249,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الجن 72:28\nفي القرآن فعلًا.",
+      "explanation_ar": "هو العالم ولكن إذا أضيف العلم إلى المعلومات من حيث يحصي المعلومات ويعدها ويحيط بها سمي إحصاء والمحصي المطلق هو الذي ينكشف في علمه حد كل معلوم وعدده ومبلغه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mubdi",
@@ -1052,7 +1262,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البروج 85:13\nفي القرآن فعلًا.",
+      "explanation_ar": "معناه الموجد لكن الإيجاد إذا لم يكن مسبوقا بمثله سمي إبداء وإذا كان مسبوقا بمثله سمي إعادة والله سبحانه وتعالى بدأ خلق الناس ثم هو الذي يعيدهم أي يحشرهم والأشياء كلها منه بدأت وإليه تعود وبه بدأت وبه تعود",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muid",
@@ -1062,7 +1275,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البروج 85:13\nفي القرآن فعلًا.",
+      "explanation_ar": "معناه الموجد لكن الإيجاد إذا لم يكن مسبوقا بمثله سمي إبداء وإذا كان مسبوقا بمثله سمي إعادة والله سبحانه وتعالى بدأ خلق الناس ثم هو الذي يعيدهم أي يحشرهم والأشياء كلها منه بدأت وإليه تعود وبه بدأت وبه تعود",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muhyi",
@@ -1077,7 +1293,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الروم 30:50",
+      "explanation_ar": "هذا أيضا يرجع إلى الإيجاد ولكن الموجود إذ كان هو الحياة سمي فعله إحياء وإذا كان هو الموت سمي فعله إماتة ولا خالق للموت والحياة إلا الله سبحانه وتعالى فلا مميت ولا محيي إلا الله عز وجل وقد سبقت الإشارة إلى معنى الحياة في اسم الباعث فلا نعيده",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mumit",
@@ -1092,7 +1311,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحجر 15:23\nفي القرآن فعلًا.",
+      "explanation_ar": "هذا أيضا يرجع إلى الإيجاد ولكن الموجود إذ كان هو الحياة سمي فعله إحياء وإذا كان هو الموت سمي فعله إماتة ولا خالق للموت والحياة إلا الله سبحانه وتعالى فلا مميت ولا محيي إلا الله عز وجل وقد سبقت الإشارة إلى معنى الحياة في اسم الباعث فلا نعيده",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hayy",
@@ -1107,7 +1329,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:255",
+      "explanation_ar": "هو الفعال الدراك حتى إن من لا فعل له أصلا ولا إدراك فهو ميت وأقل درجات الإدراك أن يشعر المدرك بنفسه فما لا يشعر بنفسه فهو الجماد والميت فالحي الكامل المطلق هو الذي يندرج جميع المدركات تحت إدراكه وجميع الموجودات تحت فعله حتى لا يشذ عن علمه مدرك ولا عن فعله مفعول وذلك الله عز وجل فهو الحي المطلق وكل حي سواه فحياته بقدر إدراكه وفعله وكل ذلك محصور في قلة ثم إن الأحياء يتفاوتون فيه فمراتبهم بقدر تفاوتهم كما سبقت الإشارة إليه في مراتب الملائكة والإنس والبهائم",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "qayyum",
@@ -1122,7 +1347,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:255",
+      "explanation_ar": "اعلم أن الأشياء تنقسم إلى ما يفتقر إلى محل كالأغراض والأوصاف فيقال فيها إنها ليست قائمة بأنفسها وإلى ما يحتاج إلى محل فيقال إنه قائم بنفسه كالجواهر إلا أن الجوهر وإن قام بنفسه مستغنيا عن محل يقوم به فليس مستغنيا عن أمور لا بد منها لوجوده وتكون شرطا في وجوده فلا يكون قائما بنفسه لأنه يحتاج في قوامه إلى وجود غيره وإن لم يحتج إلى محل\n\nفإن كان في الوجود موجود يكفي ذاته بذاته ولا قوام له بغيره ولا يشترط في دوام وجوده وجود غيره فهو القائم بنفسه مطلقا فإن كان مع ذلك يقوم به كل موجود حتى لا يتصور للأشياء وجود ولا دوام وجود إلا به فهو القيوم لأن قوامه بذاته وقوام كل شيء به وليس ذلك إلا الله سبحانه وتعالى\n\nومدخل العبد في هذا الوصف بقدر استغنائه عما سوى الله تعالى",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wajid",
@@ -1132,7 +1360,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النور 24:39\nفي القرآن فعلًا.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي لا يعوزه شيء وهو في مقابلة الفاقد ولعل من فاته ما لا حاجة به إلى وجوده لا يسمى فاقدا والذي يحضره ما لا تعلق له بذاته ولا بكمال ذاته لا يسمى واجدا بل الواجد من لا يعوزه شيء مما لا بد منه وكل ما لا بد منه في صفات الإلهية وكمالها فهو موجود لله سبحانه وتعالى فهو بهذا الاعتبار واجد وهو الواجد المطلق ومن عداه إن كان واجدا لشيء من صفات الكمال وأسبابه فهو فاقد لأشياء فلا يكون واجدا إلا بالإضافة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "maajid",
@@ -1147,7 +1378,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البروج 85:15\nفي القرآن صيغة قريبة: المجيد.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "بمعنى المجيد كالعالم بمعنى العليم لكن الفعيل أكثر مبالغة وقد سبق معناه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "wahid",
@@ -1162,7 +1396,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرعد 13:16",
+      "explanation_ar": "هو الذي لا يتجرأ ولا يثنى\n\nأما الذي لا يتجزأ فكالجوهر الواحد الذي لا ينقسم فيقال إنه واحد بمعنى أنه لا جزء له وكذا النقطة لا جزء لها والله تعالى واحد بمعنى أنه يستحيل تقدير الانقسام في ذاته\n\nوأما الذي لا يتثنى فهو الذي لا نظير له كالشمس مثلا فإنها وإن كانت قابلة للانقسام بالوهم متجزئة في ذاتها لأنها من قبيل الأجسام فهي لا نظير لها إلا أنه يمكن أن يكون لها نظير فإن كان في الوجود موجود يتفرد بخصوص وجوده تفردا لا يتصور أن يشاركه غيره فيه أصلا فهو الواحد المطلق أزلا وأبدا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "ahad",
@@ -1176,7 +1413,8 @@
         "reference": "Sunan Abi Dawud 1493 (sahih)"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الإخلاص 112:1"
     },
     {
       "key": "samad",
@@ -1191,7 +1429,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الإخلاص 112:2",
+      "explanation_ar": "هو الذي يصمد إليه في الحوائج ويقصد إليه في الرغائب إذ ينتهي إليه منتهى السؤدد ومن جعله الله تعالى مقصد عباده في مهمات دينهم ودنياهم وأجرى على يده ولسانه حوائج خلقه فقد أنعم عليه بحظ من معنى هذا الوصف لكن الصمد المطلق هو الذي يقصد إليه في جميع الحوائج وهو الله سبحانه وتعالى",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "qadir",
@@ -1206,7 +1447,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنعام 6:65",
+      "explanation_ar": "معناهما ذو القدرة لكن المقتدر أكثر مبالغة والقدرة عبارة عن المعنى الذي به يوجد الشيء متقدرا بتقدير الإرادة والعلم واقعا على وفقهما والقادر هو الذي إن شاء فعل وإن شاء لم يفعل وليس من شرطه أن يشاء لا محالة فإن الله قادر على إقامة القيامة الآن لأنه لو شاء أقامها فإن كان لا يقيمها لأنه لم يشأها ولا يشاؤها لما جرى في سابق علمه من تقدير أجلها ووقتها فلذلك لا يقدح في القدرة والقادر المطلق هو الذي يخترع كل موجود اختراعا يتفرد به ويستغني فيه عن معاونة غيره وهو الله تعالى\n\nوأما العبد فله قدرة على الجملة ولكنها ناقصة إذ لا يتناول إلا بعض الممكنات ولا يصلح للاختراع بل الله تعالى هو المخترع لمقدورات العبد بواسطة قدرته مهما هيأ له جميع أسباب الوجود لمقدوره وتحت هذا غور لا يحتمل مثل هذا الكتاب كشفه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muqtadir",
@@ -1221,7 +1465,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة القمر 54:42",
+      "explanation_ar": "معناهما ذو القدرة لكن المقتدر أكثر مبالغة والقدرة عبارة عن المعنى الذي به يوجد الشيء متقدرا بتقدير الإرادة والعلم واقعا على وفقهما والقادر هو الذي إن شاء فعل وإن شاء لم يفعل وليس من شرطه أن يشاء لا محالة فإن الله قادر على إقامة القيامة الآن لأنه لو شاء أقامها فإن كان لا يقيمها لأنه لم يشأها ولا يشاؤها لما جرى في سابق علمه من تقدير أجلها ووقتها فلذلك لا يقدح في القدرة والقادر المطلق هو الذي يخترع كل موجود اختراعا يتفرد به ويستغني فيه عن معاونة غيره وهو الله تعالى\n\nوأما العبد فله قدرة على الجملة ولكنها ناقصة إذ لا يتناول إلا بعض الممكنات ولا يصلح للاختراع بل الله تعالى هو المخترع لمقدورات العبد بواسطة قدرته مهما هيأ له جميع أسباب الوجود لمقدوره وتحت هذا غور لا يحتمل مثل هذا الكتاب كشفه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muqaddim",
@@ -1236,7 +1483,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "صحيح البخاري 1120: «أنت المقدِّم وأنت المؤخِّر».",
+      "explanation_ar": "هو الذي يقرب ويبعد ومن قربه فقد قدمه ومن أبعده فقد أخره وقد قدم أنبياءه وأولياءه بتقريبهم وهدايتهم وأخر أعداءه بإبعادهم وضرب الحجاب بينه وبينهم والملك إذا قرب شخصين مثلا ولكن جعل أحدهما أقرب إلى نفسه يقال قدمه أي جعله قدام غيره",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muakhkhir",
@@ -1251,7 +1501,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "صحيح البخاري 1120 (مع المقدِّم).",
+      "explanation_ar": "هو الذي يقرب ويبعد ومن قربه فقد قدمه ومن أبعده فقد أخره وقد قدم أنبياءه وأولياءه بتقريبهم وهدايتهم وأخر أعداءه بإبعادهم وضرب الحجاب بينه وبينهم والملك إذا قرب شخصين مثلا ولكن جعل أحدهما أقرب إلى نفسه يقال قدمه أي جعله قدام غيره",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "awwal",
@@ -1266,7 +1519,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحديد 57:3",
+      "explanation_ar": "اعلم أن الأول يكون أولا بالإضافة إلى شيء والآخر يكون آخرا بالإضافة إلى شيء وهما متناقضان فلا يتصور أن يكون الشيء الواحد من وجه واحد بالإضافة إلى شيء واحد أولا وآخرا جميعا بل إذا نظرت إلى ترتيب الوجود ولاحظت سلسلة الموجودات المترتبة فالله تعالى بالإضافة إليها أول إذ الموجودات كلها استفادت الوجود منه وأما هو فموجود بذاته وما استفاد الوجود من غيره\n\nومهما نظرت إلى ترتيب السلوك ولاحظت مراتب منازل السائرين إليه فهو آخر إذ هو آخر ما يرتقي إليه درجات العارفين وكل معرفة تحصل قبل معرفته فهي مرقاة إلى معرفته والمنزل الأقصى هو معرفة الله سبحانه وتعالى فهو آخر بالإضافة إلى السلوك أول بالإضافة إلى الوجود فمنه المبدأ أولا وإليه المرجع والمصير آخرا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "akhir",
@@ -1281,7 +1537,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحديد 57:3",
+      "explanation_ar": "اعلم أن الأول يكون أولا بالإضافة إلى شيء والآخر يكون آخرا بالإضافة إلى شيء وهما متناقضان فلا يتصور أن يكون الشيء الواحد من وجه واحد بالإضافة إلى شيء واحد أولا وآخرا جميعا بل إذا نظرت إلى ترتيب الوجود ولاحظت سلسلة الموجودات المترتبة فالله تعالى بالإضافة إليها أول إذ الموجودات كلها استفادت الوجود منه وأما هو فموجود بذاته وما استفاد الوجود من غيره\n\nومهما نظرت إلى ترتيب السلوك ولاحظت مراتب منازل السائرين إليه فهو آخر إذ هو آخر ما يرتقي إليه درجات العارفين وكل معرفة تحصل قبل معرفته فهي مرقاة إلى معرفته والمنزل الأقصى هو معرفة الله سبحانه وتعالى فهو آخر بالإضافة إلى السلوك أول بالإضافة إلى الوجود فمنه المبدأ أولا وإليه المرجع والمصير آخرا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "zahir",
@@ -1296,7 +1555,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحديد 57:3",
+      "explanation_ar": "هذان الوصفان أيضا من المضافات فإن الظاهر يكون ظاهرا لشيء وباطنا لشيء ولا يكون من وجه واحد ظاهرا وباطنا بل يكون ظاهرا من وجه بالإضافة إلى إدراك وباطنا من وجه آخر فإن الظهور والبطون إنما يكون بالإضافة إلى الإدراكات والله سبحانه وتعالى باطن إن طلب من إدراك الحواس وخزانة الخيال ظاهر إن طلب من خزانة العقل بطريق الاستدلال فإن قلت أما كونه باطنا بالإضافة إلى إدراك الحواس فظاهر وأما كونه ظاهرا للعقل فغامض إذ الظاهر ما لا يتمارى فيه ولا يختلف الناس في إدراكه وهذا مما قد وقع فيه الريب الكثير للخلق فكيف يكون ظاهرا فاعلم أنه إنما خفي مع ظهوره لشدة ظهوره فظهوره سبب بطونه ونوره هو حجاب نوره وكل ما جاوز حده انعكس على ضده\n\nولعلك تتعجب من هذا الكلام وتستبعده ولا تفهمه إلا بمثال",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "batin",
@@ -1311,7 +1573,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحديد 57:3",
+      "explanation_ar": "هذان الوصفان أيضا من المضافات فإن الظاهر يكون ظاهرا لشيء وباطنا لشيء ولا يكون من وجه واحد ظاهرا وباطنا بل يكون ظاهرا من وجه بالإضافة إلى إدراك وباطنا من وجه آخر فإن الظهور والبطون إنما يكون بالإضافة إلى الإدراكات والله سبحانه وتعالى باطن إن طلب من إدراك الحواس وخزانة الخيال ظاهر إن طلب من خزانة العقل بطريق الاستدلال فإن قلت أما كونه باطنا بالإضافة إلى إدراك الحواس فظاهر وأما كونه ظاهرا للعقل فغامض إذ الظاهر ما لا يتمارى فيه ولا يختلف الناس في إدراكه وهذا مما قد وقع فيه الريب الكثير للخلق فكيف يكون ظاهرا فاعلم أنه إنما خفي مع ظهوره لشدة ظهوره فظهوره سبب بطونه ونوره هو حجاب نوره وكل ما جاوز حده انعكس على ضده\n\nولعلك تتعجب من هذا الكلام وتستبعده ولا تفهمه إلا بمثال",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "waali",
@@ -1326,7 +1591,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرعد 13:11",
+      "explanation_ar": "هو الذي دبر أمور الخلق ووليها أي تولاها وكان مليا بولايتها وكأن الولاية تشعر بالتدبير والقدرة والفعل وما لم يجتمع جميع ذلك فيه لم ينطلق اسم الوالي عليه ولا والي للأمور إلا الله سبحانه وتعالى فإنه المتفرد بتدبيرها أولا والمنفذ للتدبير بالتحقيق ثانيا والقائم عليها بالإدامة والإبقاء ثالثا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mutaali",
@@ -1341,7 +1609,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرعد 13:9",
+      "explanation_ar": "بمعنى العلي مع نوع من المبالغة وقد سبق معناه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "barr",
@@ -1351,7 +1622,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الطور 52:28",
+      "explanation_ar": "هو المحسن والبر المطلق هو الذي منه كل مبرة وإحسان والعبد إنما يكون برا بقدر ما يتعاطاه من البر ولا سيما بوالديه وأستاذه وشيوخه\n\nروي أن موسى عليه السلام لما كلمه ربه رأى رجلا قائما عند ساق العرش فتعجب من علو مكانه فقال يا رب بم بلغ هذا العبد هذا المحل فقال إنه كان لا يحسد عبدا من عبادي على ما آتيته وكان بارا بوالديه هذا بر العبد فأما تفصيل بر الله تعالى وإحسانه إلى خلقه فيطول شرحه وفي بعض ما ذكرناه ما ينبه عليه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "tawwab",
@@ -1366,7 +1640,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:37",
+      "explanation_ar": "هو الذي يرجع إلى تيسير أسباب التوبة لعباده مرة بعد أخرى بما يظهر لهم من آياته ويسوق إليهم من تنبيهاته ويطلعهم عليه من تخويفاته وتحذيراته حتى إذا اطلعوا بتعريفه على غوائل الذنوب استشعروا الخوف بتخويفه فرجعوا إلى التوبة فرجع إليهم فصل الله تعالى بالقبول",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muntaqim",
@@ -1376,7 +1653,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة السجدة 32:22؛ سورة آل عمران 3:4\nفي القرآن: ﴿إِنَّا مِنَ الْمُجْرِمِينَ مُنتَقِمُونَ﴾ و﴿وَاللَّهُ عَزِيزٌ ذُو انتِقَامٍ﴾.",
+      "explanation_ar": "هو الذي يقصم ظهور العتاة وينكل بالجناة ويشدد العقاب على الطغاة وذلك بعد الإعذار والإنذار وبعد التمكين والإمهال وهو أشد للانتقام من المعاجلة بالعقوبة فإنه إذا عوجل بالعقوبة لم يمعن في المعصية فلم يستوجب غاية النكال في العقوبة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "afuww",
@@ -1391,7 +1671,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النساء 4:43",
+      "explanation_ar": "هو الذي يمحو السيئات ويتجاوز عن المعاصي وهو قريب من الغفور ولكنه أبلغ منه فإن الغفران ينبئ عن الستر والعفو ينبئ عن المحو والمحو أبلغ من الستر",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "rauf",
@@ -1406,7 +1689,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:143",
+      "explanation_ar": "ذو الرأفة والرأفة شدة الرحمة فهو بمعنى الرحيم مع المبالغة فيه وقد سبق الكلام عليه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "malikmulk",
@@ -1421,7 +1707,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:26",
+      "explanation_ar": "هو الذي ينفذ مشيئته في مملكته كيف شاء وكما شاء إيجادا وإعداما وإبقاء وإفناء والملك هاهنا بمعنى المملكة والمالك بمعنى القادر التام القدرة والموجودات كلها مملكة واحدة وهو مالكها وقادرها وإنما كانت الموجودات كلها مملكة واحدة لأنها مرتبطة بعضها ببعض فإنها وإن كانت كثيرة من وجه فلها وحدة من وجه ومثاله بدن الإنسان فإنه مملكة لحقيقة الإنسان وهي أعضاء كثيرة مختلفة ولكنها كالمتعاونة على تحقيق غرض مدبر واحد فكانت مملكة واحدة فكذلك العالم كله كشخص واحد وأجزاء العالم كأعضائه وهي متعاونة على مقصود واحد وهو إتمام غاية الخير الممكن وجوده على ما اقتضاه الجود الإلهي ولأجل انتظامها على ترتيب متسق وارتباطها برابطة واحدة كانت مملكة واحدة والله تعالى مالكها فقط\n\nومملكة كل عبد بدنه خاصة فإذا نفذت مشيئته في صفات قلبه وجوارحه فهو مالك مملكة نفسه بقدر ما أعطي من القدرة عليها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "dhuljalal",
@@ -1436,7 +1725,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرحمن 55:27",
+      "explanation_ar": "هو الذي لا جلال ولا كمال إلا وهو له ولا كرامة ولا مكرمة إلا وهي صادرة منه فالجلال له في ذاته والكرامة فائضة منه على خلقه وفنون إكرامه خلقه لا تكاد تنحصر وتتناهى وعليه دل قوله تعالى ولقد كرمنا بني آدم 17 سورة الإسراء الآية 70",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "muqsit",
@@ -1446,7 +1738,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:18\nفي القرآن: ﴿قَائِمًا بِالْقِسْطِ﴾.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي ينتصف للمظلوم من الظالم وكما له في أن يضيف إلى إرضاء المظلوم إرضاء الظالم وذلك غاية العدل والإنصاف ولا يقدر عليه إلا الله سبحانه وتعالى\n\nومثاله ما روي عن النبي صلى الله عليه وسلم أنه بينما هو جالس إذ ضحك حتى بدت ثناياه فقال عمر رضي الله عنه بأبي أنت وأمي يا رسول الله ما الذي أضحكك قال رجلان من أمتي جثيا بين يدي رب العزة فقال أحدهما يا رب خذ لي مظلمتي من هذا فقال الله عز وجل رد على أخيك مظلمته فقال يا رب لم يبق لي من حسناتي شيء فقال عز وجل للطالب كيف تصنع بأخيك لم يبق من حسناته شيء فقال يا رب فليحمل عني من أوزاري ثم فاضت عينا رسول الله صلى الله عليه وسلم بالبكاء وقال إن ذلك ليوم عظيم يوم يحتاج الناس إلى أن يحمل عنهم من أوزارهم قال فيقول الله عز وجل للمتظلم ارفع بصرك فانظر في الجنان فقال يا رب أرى مدائن من فضة وقصورا من ذهب مكللة باللؤلؤ لأي نبي هذا أو لأي صديق أو لأي شهيد قال الله عز وجل هذا لمن أعطى الثمن قال يا رب ومن يملك ذلك قال أنت تملكه قال بماذا يا رب قال بعفوك عن أخيك قال يا رب قد عفوت عنه قال الله عز وجل خذ بيد أخيك فأدخله الجنة ثم قال صلى الله عليه وسلم اتقوا الله وأصلحوا ذات بينكم فإن الله تبارك وتعالى يصلح بين المؤمنين يوم القيامة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "jami",
@@ -1461,7 +1756,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة آل عمران 3:9",
+      "explanation_ar": "هو المؤلف بين المتماثلات والمتباينات والمتضادات\n\nأما جمع الله المتماثلات فكجمعه الخلق الكثير من الإنس على ظهر الأرض وكحشره إياهم في صعيد القيامة\n\nوأما المتباينات فكجمعه بين السموات والكواكب والهواء والأرض والبحار والحيوانات والنبات والمعادن المختلفة كل ذلك متباين الأشكال والألوان والطعوم والأوصاف وقد جمعها في الأرض وجمع بين الكل في العالم وكذلك جمعه بين العظم والعصب والعرق والعضلة والمخ والبشرة والدم وسائر الأخلاط في بدن الحيوان\n\nوأما المتضادات فكجمعه بين الحرارة والبرودة والرطوبة واليبوسة في أمزجة الحيوانات وهي متنافرات متعاديات وذلك أبلغ وجوه الجمع",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "ghani",
@@ -1476,7 +1774,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة فاطر 35:15",
+      "explanation_ar": "الغني هو الذي لا تعلق له بغيره لا في ذاته ولا في صفات ذاته بل يكون منزها عن العلاقة مع الأغيار فمن تتعلق ذاته أو صفات ذاته بأمر خارج من ذاته يتوقف عليه وجوده أو كماله فهو فقير محتاج إلى الكسب ولا يتصور ذلك إلا لله سبحانه وتعالى\n\nوالله عز وجل هو المغني أيضا ولكن الذي أغناه لا يتصور أن يصير بإغنائه غنيا مطلقا فإن أقل أموره أنه محتاج إلى المغني فلا يكون غنيا بل يستغني عن غير الله بأن يمده بما يحتاج إليه لا بأن يقطع عنه أصل الحاجة والغني الحقيقي هو الذي لا حاجة له إلى أحد أصلا والذي يحتاج ومعه ما يحتاج فهو غني بالمجاز وهو غاية ما يدخل في الإمكان في حق غير الله سبحانه وتعالى\n\nوأما فقد الحاجة فلا ولكن إذا لم يبق حاجة إلا إلى الله تعالى سمي غنيا ولو لم يبق له أصل الحاجة لما صح قوله تعالى والله الغني وأنتم الفقراء 47 سورة محمد الآية 38 ولولا أنه يتصور أن يستغني عن كل شيء سوى الله عز وجل لما صح لله تعالى وصف المغني",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mughni",
@@ -1491,7 +1792,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة التوبة 9:28\nفي القرآن فعلًا.",
+      "explanation_ar": "الغني هو الذي لا تعلق له بغيره لا في ذاته ولا في صفات ذاته بل يكون منزها عن العلاقة مع الأغيار فمن تتعلق ذاته أو صفات ذاته بأمر خارج من ذاته يتوقف عليه وجوده أو كماله فهو فقير محتاج إلى الكسب ولا يتصور ذلك إلا لله سبحانه وتعالى\n\nوالله عز وجل هو المغني أيضا ولكن الذي أغناه لا يتصور أن يصير بإغنائه غنيا مطلقا فإن أقل أموره أنه محتاج إلى المغني فلا يكون غنيا بل يستغني عن غير الله بأن يمده بما يحتاج إليه لا بأن يقطع عنه أصل الحاجة والغني الحقيقي هو الذي لا حاجة له إلى أحد أصلا والذي يحتاج ومعه ما يحتاج فهو غني بالمجاز وهو غاية ما يدخل في الإمكان في حق غير الله سبحانه وتعالى\n\nوأما فقد الحاجة فلا ولكن إذا لم يبق حاجة إلا إلى الله تعالى سمي غنيا ولو لم يبق له أصل الحاجة لما صح قوله تعالى والله الغني وأنتم الفقراء 47 سورة محمد الآية 38 ولولا أنه يتصور أن يستغني عن كل شيء سوى الله عز وجل لما صح لله تعالى وصف المغني",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "mani",
@@ -1506,7 +1810,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "صحيح البخاري 844: «اللهم لا مانع لما أعطيت، ولا معطي لما منعت».",
+      "explanation_ar": "هو الذي يرد أسباب الهلاك والنقصان في الأديان والأبدان بما يخلقه من الأسباب المعدة للحفظ وقد سبق معنى الحفيظ وكل حفظ فمن ضرورته منع ودفع فمن فهم معنى الحفيظ فهم معنى المانع والمنع إضافة إلى السبب المهلك والحفظ إضافة إلى المحروس عن الهلاك وهو مقصود المنع وغايته إذ المنع يراد للحفظ والحفظ لا يراد للمنع فكل حافظ مانع وليس كل مانع حافظا إلا إذا كان مانعا مطلقا لجميع أسباب الهلاك والنقص حتى يحصل الحفظ من ضرورته",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "darr",
@@ -1516,7 +1823,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفتح 48:11\nفي القرآن: ﴿فَمَن يَمْلِكُ لَكُم مِّنَ اللَّهِ شَيْئًا إِنْ أَرَادَ بِكُمْ ضَرًّا أَوْ أَرَادَ بِكُمْ نَفْعًا﴾.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي يصدر منه الخير والشر والنفع والضر وكل ذلك منسوب إلى الله تعالى إما بواسطة الملائكة والإنس والجمادات أو بغير واسطة فلا تظنن أن السم يقتل ويضر بنفسه وأن الطعام يشبع وينفع بنفسه وأن الملك والإنسان والشيطان أو شيئا من المخلوقات من فلك أو كوكب أو غيرهما يقدر على خير أو شر أو نفع أو ضر بنفسه بل كل ذلك أسباب مسخرة لا يصدر منها إلا ما سخرت له\n\nوجملة ذلك بالإضافة إلى القدرة الأزلية كالقلم بالإضافة إلى الكاتب في اعتقاد العامي وكما أن السلطان إذا وقع بكرامة أو عقوبة لم ير ضرر ذلك ولا نفعه من القلم بل من الذي القلم مسخر له فكذلك سائر الوسائط والأسباب وإنما قلنا في اعتقاد العامي لأن الجاهل هو الذي يرى القلم مسخرا للكاتب والعارف يعلم أنه مسخر في يده لله سبحانه وتعالى وهو الذي الكاتب مسخر له فإنه مهما خلق الكاتب وخلق له القدرة وسلط القدرة وسلط عليه الداعية الجازمة التي لا تردد فيها صدر منه حركة الأصابع والقلم لا محالة شاء أم أبى بل لا يمكنه أن لا يشاء فإذا الكاتب بقلم الإنسان ويده هو الله تعالى وإذا عرفت هذا في الحيوان المختار فهو في الجماد أظهر",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "nafi",
@@ -1526,7 +1836,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفتح 48:11\nانظر 48:11، مع الضارّ.\nورد في قائمتي جامع الترمذي 3507 وسنن ابن ماجه 3861.",
+      "explanation_ar": "هو الذي يصدر منه الخير والشر والنفع والضر وكل ذلك منسوب إلى الله تعالى إما بواسطة الملائكة والإنس والجمادات أو بغير واسطة فلا تظنن أن السم يقتل ويضر بنفسه وأن الطعام يشبع وينفع بنفسه وأن الملك والإنسان والشيطان أو شيئا من المخلوقات من فلك أو كوكب أو غيرهما يقدر على خير أو شر أو نفع أو ضر بنفسه بل كل ذلك أسباب مسخرة لا يصدر منها إلا ما سخرت له\n\nوجملة ذلك بالإضافة إلى القدرة الأزلية كالقلم بالإضافة إلى الكاتب في اعتقاد العامي وكما أن السلطان إذا وقع بكرامة أو عقوبة لم ير ضرر ذلك ولا نفعه من القلم بل من الذي القلم مسخر له فكذلك سائر الوسائط والأسباب وإنما قلنا في اعتقاد العامي لأن الجاهل هو الذي يرى القلم مسخرا للكاتب والعارف يعلم أنه مسخر في يده لله سبحانه وتعالى وهو الذي الكاتب مسخر له فإنه مهما خلق الكاتب وخلق له القدرة وسلط القدرة وسلط عليه الداعية الجازمة التي لا تردد فيها صدر منه حركة الأصابع والقلم لا محالة شاء أم أبى بل لا يمكنه أن لا يشاء فإذا الكاتب بقلم الإنسان ويده هو الله تعالى وإذا عرفت هذا في الحيوان المختار فهو في الجماد أظهر",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "nur",
@@ -1541,7 +1854,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة النور 24:35",
+      "explanation_ar": "هو الظاهر الذي به كل ظهور فإن الظاهر في نفسه المظهر لغيره يسمى نورا ومهما قوبل الوجود بالعدم كان الظهور لا محالة للوجود ولا ظلام أظلم من العدم فالبريء عن ظلمة العدم بل عن إمكان العدم المخرج كل الأشياء من ظلمة العدم إلى ظهور الوجود جدير بأن يسمى نورا والوجود نور فائض على الأشياء كلها من نور ذاته فهو نور السموات والأرض وكما أنه لا ذرة من نور الشمس إلا وهي دالة على وجود الشمس المنورة فلا ذرة من موجودات السموات والأرض وما بينهما إلا وهي بجواز وجودها دالة على وجوب وجود موجدها وما ذكرناه في معنى الظاهر يفهمك معنى النور ويغنيك عن التعسفات المذكورة في معناه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "hadi",
@@ -1556,7 +1872,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفرقان 25:31",
+      "explanation_ar": "هو الذي هدى خواص عباده أولا إلى معرفة ذاته حتى استشهدوا بها على الأشياء وهدى عوام عباده إلى مخلوقاته حتى استشهدوا بها على ذاته وهدى كل مخلوق إلى ما لا بد له منه في قضاء حاجاته فهدى الطفل إلى التقام الثدي عند انفصاله والفرخ إلى التقاط الحب وقت خروجه والنحل إلى بناء بيته على شكل التسديس لكونه أوفق الأشكال لبدنه وأحواها وأبعدها عن أن يتخللها فرج ضائعة وشرح ذلك يطول وعنه عبر قوله تعالى الذي أعطى كل شيء خلقه ثم هدى 20 سورة طه الآية 50 وقال تعالى والذي قدر فهدى 87 سورة الأعلى الآية 3\n\nوالهداة من العباد الأنبياء والعلماء الذين أرشدوا الخلق إلى السعادة الأخروية وهدوهم إلى صراط الله المستقيم بل الله الهادي لهم على ألسنتهم وهم مسخرون تحت قدرته وتدبيره",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "badi",
@@ -1571,7 +1890,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:117",
+      "explanation_ar": "هو الذي لا عهد بمثله فإن لم يكن بمثله عهد لا في ذاته ولا في صفاته ولا في أفعاله ولا في كل أمر راجع إليه فهو البديع المطلق وإن كان شيء من ذلك معهودا فليس ببديع مطلق ولا يليق هذا الاسم مطلقا إلا بالله سبحانه وتعالى فإنه ليس له قبل فيكون مثله معهودا قبله وكل موجود بعده فحاصل بإيجاده وهو غير مناسب لموجده فهو بديع أزلا وأبدا\n\nوكل عبد اختص بخاصية في النبوة أو الولاية أو العلم لم يعهد مثلها إما في سائر الأوقات وإما في عصره فهو بديع بالإضافة إلى ما هو منفرد به وفي الوقت الذي هو منفرد فيه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "baqi",
@@ -1581,7 +1903,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الرحمن 55:27\nفي القرآن: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ﴾.",
+      "explanation_ar": "هو الموجود الواجب وجوده بذاته ولكنه إذا أضيف في الذهن إلى الاستقبال سمي باقيا وإذا أضيف إلى الماضي سمي قديما والباقي المطلق هو الذي لا ينتهي تقدير وجوده في الاستقبال إلى آخر ويعبر عنه بأنه أبدي\n\nوالقديم المطلق هو الذي لا ينتهي تمادي وجوده في الماضي إلى أول ويعبر عنه بأنه أزلي وقولك واجب الوجود بذاته متضمن لجميع ذلك وإنما هذه الأسامي بحسب إضافة هذا الوجود في الذهن إلى الماضي والمستقبل\n\nوإنما يدخل في الماضي والمستقبل المتغيرات لأنهما عبارتان عن الزمان ولا يدخل في الزمان إلا التغير والحركة إذ الحركة إنما تنقسم إلى ماض ومستقبل والمتغير يدخل في الزمان بواسطة التغير فما جل عن التغير والحركة فليس في زمان فليس فيه ماض ومستقبل فلا ينفصل فيه القدم عن البقاء بل الماضي والمستقبل إنما يكون لنا إذ مضى علينا وفينا أمور وستتجدد أمور ولا بد من أمور تحدث شيئا بعد شيء حتى تنقسم إلى ماض قد انعدم وانقطع وإلى راهن حاضر وإلى ما يتوقع تجدده من بعد فحيث لا تجدد ولا انقضاء فلا زمان",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "warith",
@@ -1596,7 +1921,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحجر 15:23",
+      "explanation_ar": "هو الذي يرجع إليه الأملاك بعد فناء الملاك وذلك هو الله سبحانه وتعالى إذ هو الباقي بعد فناء الخلق وإليه مرجع كل شيء ومصيره وهو القائل إذ ذاك لمن الملك اليوم 40 سورة غافر الآية 16 وهو المجيب لله الواحد القهار 40 سورة غافر الآية 16 وهذا بحسب ظن الأكثرين إذ يظنون لأنفسهم ملكا وملكا فينكشف لهم ذلك اليوم حقيقة الحال وهذا النداء عبارة عن حقيقة ما ينكشف لهم في ذلك الوقت\n\nفأما أرباب البصائر فإنهم أبدا مشاهدون لمعنى هذا النداء سامعون له من غير صوت ولا حرف موقنون بأن الملك لله الواحد القهار في كل يوم وفي كل ساعة وفي كل لحظة وكذلك كان أزلا وأبدا وهذا إنما يدركه من أدرك حقيقة التوحيد في الفعل وعلم أن المنفرد بالفعل في الملك والملكوت واحد وقد أشرنا إلى ذلك في أول كتاب التوكل من كتاب إحياء علوم الدين فليطلب منه فإن هذا الكتاب لا يحتمله",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "rashid",
@@ -1611,7 +1939,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الجن 72:10\nليس في القرآن اسمًا. والآية تذكر الرَّشَد الذي يريده الرب.\nورد في قائمة جامع الترمذي 3507.",
+      "explanation_ar": "هو الذي تنساق تدبيراته إلى غاياتها على سنن السداد من غير إشارة مشير وتسديد مسدد وإرشاد مرشد وهو الله سبحانه وتعالى\n\nورشد كل عبد بقدر هدايته في تدابيره إلى ما يشاكل الصواب من مقاصده ودينه ودنياه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "sabur",
@@ -1621,7 +1952,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "صحيح البخاري 6099: «ما أحدٌ أصبرُ على أذًى سمعه من الله».",
+      "explanation_ar": "هو الذي لا تحمله العجلة على المسارعة إلى الفعل قبل أوانه بل ينزل الأمور بقدر معلوم ويجريها على سنن محدود لا يؤخرها على آجالها المقدورة لها تأخير متكاسل ولا يقدمها على أوقاتها تقديم مستعجل بل يودع كل شيء في أوانه على الوجه الذي يجب أن يكون وكما ينبغي وكل ذلك من غير مقاساة داع على مضادة الإرادة\n\nوأما صبر العبد فلا يخلو عن مقاساة لأن معنى صبره هو ثبات داعي الدين أو العقل في مقابلة داعي الشهوة أو الغضب فإذا تجاذبه داعيان متضادان فدفع الداعي إلى الإقدام والمبادرة ومال إلى باعث التأخير سمي صبورا إذ جعل باعث العجلة مقهورا وباعث العجلة في حق الله سبحانه معدوم فهو أبعد عن العجلة ممن باعثه موجود ولكنه مقهور فهو أحق بهذا الاسم بعد أن أخرجت عن الاعتبار تناقض البواعث ومصابرتها بطريق المجاهدة",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى."
     },
     {
       "key": "jamil",
@@ -1631,7 +1965,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "صحيح مسلم 91: «إن الله جميل يحب الجمال».",
+      "explanation_ar": "ثم صفات الجلال إذا نسبت إلى البصيرة المدركة لها سميت جمالا وسمي المتصف به جميلا واسم الجميل في الأصل وضع للصورة الظاهرة المدركة بالبصر مهما كانت بحيث تلائم البصر وتوافقه ثم نقل إلى الصورة الباطنة التي تدرك بالبصائر حتى يقال سيرة حسنة جميلة ويقال خلق جميل وذلك يدرك بالبصائر لا بالأبصار والصورة الباطنة إذا كانت كاملة متناسبة جامعة جميع كمالاتها اللائقة بها كما ينبغي وعلى ما ينبغي فهي جميلة بالإضافة إلى البصيرة الباطنة المدركة لها وملائمة لها ملاءمة يدرك صاحبها عند مطالعتها من اللذة والبهجة والاهتزاز أكثر مما يدركه الناظر بالبصر الظاهر إلى الصورة الجميلة فالجميل الحق المطلق هو الله سبحانه وتعالى فقط لأن كل ما في العالم من جمال وكمال وبهاء وحسن فهو من أنوار ذاته وآثار صفاته وليس في الوجود موجود له الكمال المطلق الذي لا مثنوية فيه لا وجوبا ولا إمكانا سواه ولذلك يدرك عارفه والناظر إلى جماله من البهجة والسرور واللذة والغبطة ما يستحقر معه نعيم الجنة وجمال الصورة المبصرة بل لا مناسبة بين جمال الصورة الظاهرة وبين جمال المعاني الباطنة المدركة بالبصائر\n\nفإذا ثبت أنه جليل وجميل فكل جميل فهو محبوب ومعشوق عند مدرك جماله فلذلك كان الله عز وجل محبوبا ولكن عند العارفين كما تكون الصورة الجميلة الظاهرة محبوبة ولكن عند المبصرين لا عند العميان",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الجليل."
     },
     {
       "key": "qahir",
@@ -1640,7 +1977,8 @@
       "source": "Qur'an 6:18 (Al-An'am)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الأنعام 6:18"
     },
     {
       "key": "qarib",
@@ -1649,7 +1987,8 @@
       "source": "Qur'an 11:61 (Hud)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة هود 11:61"
     },
     {
       "key": "rashid2",
@@ -1663,7 +2002,8 @@
         "reference": "Qur'an 18:10"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "baarr",
@@ -1672,7 +2012,8 @@
       "source": "Qur'an 52:28 (At-Tur)\nThe Qur'an uses the related form al-Barr.\nAlso listed in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الطور 52:28\nفي القرآن صيغة قريبة: البَرّ.\nوورد أيضًا في قائمة سنن ابن ماجه 3861."
     },
     {
       "key": "rabb",
@@ -1686,7 +2027,8 @@
         "reference": "Qur'an 2:201"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الفاتحة 1:2"
     },
     {
       "key": "mubin",
@@ -1695,7 +2037,8 @@
       "source": "Qur'an 24:25 (An-Nur)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة النور 24:25"
     },
     {
       "key": "burhan",
@@ -1704,7 +2047,8 @@
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "shadid",
@@ -1713,7 +2057,8 @@
       "source": "Qur'an 2:165 (Al-Baqarah)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة البقرة 2:165"
     },
     {
       "key": "waqi",
@@ -1727,7 +2072,8 @@
         "reference": "Qur'an 2:201"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة غافر 40:21"
     },
     {
       "key": "dhulquwwa",
@@ -1736,7 +2082,8 @@
       "source": "Qur'an 51:58 (Adh-Dhariyat)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الذاريات 51:58"
     },
     {
       "key": "qaim",
@@ -1745,7 +2092,8 @@
       "source": "Qur'an 13:33 (Ar-Ra'd)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الرعد 13:33"
     },
     {
       "key": "daim",
@@ -1754,7 +2102,8 @@
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "hafiz2",
@@ -1768,7 +2117,8 @@
         "reference": "Sunan Abi Dawud 5074 (sahih)"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة يوسف 12:64"
     },
     {
       "key": "fatir",
@@ -1782,7 +2132,8 @@
         "reference": "Qur'an 12:101"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الأنعام 6:14"
     },
     {
       "key": "sami2",
@@ -1796,7 +2147,8 @@
         "reference": "Qur'an 2:127"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "في القرآن صيغة قريبة: السميع.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "muti",
@@ -1810,7 +2162,8 @@
         "reference": "Sahih al-Bukhari 844"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "صحيح البخاري 844 (مع المانع)."
     },
     {
       "key": "kafi",
@@ -1820,7 +2173,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الزمر 39:36",
+      "explanation_ar": "هو الكافي وهو الذي من كان له كان حسبه والله سبحانه وتعالى حسيب كل أحد وكافيه وهذا وصف لا تتصور حقيقته لغيره فإن الكفاية إنما يحتاج إليها المكفي لوجوده ولدوام وجوده ولكمال وجوده وليس في الوجود شيء هو وحده كاف لشيء إلا الله عز وجل فإنه وحده كاف لكل شيء لا لبعض الأشياء أي هو وحده كاف ليحصل به وجود الأشياء ويدوم به وجودها ويكمل به وجودها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الحسيب."
     },
     {
       "key": "abad",
@@ -1829,7 +2185,8 @@
       "source": "Not found in the Qur'an as a name.\nIts source is the list in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "aalim",
@@ -1843,7 +2200,8 @@
         "reference": "Qur'an 39:46"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الأنعام 6:73"
     },
     {
       "key": "sadiq",
@@ -1852,7 +2210,8 @@
       "source": "Qur'an 6:146 (Al-An'am)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة الأنعام 6:146"
     },
     {
       "key": "munir",
@@ -1861,7 +2220,8 @@
       "source": "Related in meaning to an-Nur (24:35).\nIts source is the list in Sunan Ibn Majah 3861.",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "قريب في معناه من النور (24:35).\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "tamm",
@@ -1875,7 +2235,8 @@
         "reference": "Qur'an 66:8"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
       "key": "qadim",
@@ -1885,7 +2246,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "لم يرد في القرآن اسمًا.\nمصدره القائمة في سنن ابن ماجه 3861.",
+      "explanation_ar": "هو الموجود الواجب وجوده بذاته ولكنه إذا أضيف في الذهن إلى الاستقبال سمي باقيا وإذا أضيف إلى الماضي سمي قديما والباقي المطلق هو الذي لا ينتهي تقدير وجوده في الاستقبال إلى آخر ويعبر عنه بأنه أبدي\n\nوالقديم المطلق هو الذي لا ينتهي تمادي وجوده في الماضي إلى أول ويعبر عنه بأنه أزلي وقولك واجب الوجود بذاته متضمن لجميع ذلك وإنما هذه الأسامي بحسب إضافة هذا الوجود في الذهن إلى الماضي والمستقبل\n\nوإنما يدخل في الماضي والمستقبل المتغيرات لأنهما عبارتان عن الزمان ولا يدخل في الزمان إلا التغير والحركة إذ الحركة إنما تنقسم إلى ماض ومستقبل والمتغير يدخل في الزمان بواسطة التغير فما جل عن التغير والحركة فليس في زمان فليس فيه ماض ومستقبل فلا ينفصل فيه القدم عن البقاء بل الماضي والمستقبل إنما يكون لنا إذ مضى علينا وفينا أمور وستتجدد أمور ولا بد من أمور تحدث شيئا بعد شيء حتى تنقسم إلى ماض قد انعدم وانقطع وإلى راهن حاضر وإلى ما يتوقع تجدده من بعد فحيث لا تجدد ولا انقضاء فلا زمان",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الباقي."
     },
     {
       "key": "witr",
@@ -1894,7 +2258,8 @@
       "source": "Sahih al-Bukhari 6410: \"He is single (witr) and loves what is single.\"",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "صحيح البخاري 6410: «وهو وِترٌ يحب الوتر»."
     },
     {
       "key": "muhit",
@@ -1903,7 +2268,8 @@
       "source": "Qur'an 4:126 (An-Nisa); Qur'an 41:54 (Fussilat)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة النساء 4:126؛ سورة فصلت 41:54"
     },
     {
       "key": "qadir_q",
@@ -1918,7 +2284,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الروم 30:54؛ سورة البقرة 2:20",
+      "explanation_ar": "معناهما ذو القدرة لكن المقتدر أكثر مبالغة والقدرة عبارة عن المعنى الذي به يوجد الشيء متقدرا بتقدير الإرادة والعلم واقعا على وفقهما والقادر هو الذي إن شاء فعل وإن شاء لم يفعل وليس من شرطه أن يشاء لا محالة فإن الله قادر على إقامة القيامة الآن لأنه لو شاء أقامها فإن كان لا يقيمها لأنه لم يشأها ولا يشاؤها لما جرى في سابق علمه من تقدير أجلها ووقتها فلذلك لا يقدح في القدرة والقادر المطلق هو الذي يخترع كل موجود اختراعا يتفرد به ويستغني فيه عن معاونة غيره وهو الله تعالى\n\nوأما العبد فله قدرة على الجملة ولكنها ناقصة إذ لا يتناول إلا بعض الممكنات ولا يصلح للاختراع بل الله تعالى هو المخترع لمقدورات العبد بواسطة قدرته مهما هيأ له جميع أسباب الوجود لمقدوره وتحت هذا غور لا يحتمل مثل هذا الكتاب كشفه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم القادر."
     },
     {
       "key": "mawla",
@@ -1933,7 +2302,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنفال 8:40؛ سورة الحج 22:78",
+      "explanation_ar": "هو المحب الناصر ومعنى وده ومحبته قد سبق ومعنى نصرته ظاهر فإنه يقمع أعداء الدين وينصر أولياءه قال الله سبحانه وتعالى الله ولي الذين آمنوا وقال تعالى ذلك بأن الله مولى الذين آمنوا وأن الكافرين لا مولى لهم محمد الآية 11 أي لا ناصر لهم وقال عز وجل كتب الله لأغلبن أنا ورسلي 58 سورة المجادلة الآية 21",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الولي."
     },
     {
       "key": "nasir",
@@ -1948,7 +2320,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأنفال 8:40؛ سورة النساء 4:45",
+      "explanation_ar": "هو المحب الناصر ومعنى وده ومحبته قد سبق ومعنى نصرته ظاهر فإنه يقمع أعداء الدين وينصر أولياءه قال الله سبحانه وتعالى الله ولي الذين آمنوا وقال تعالى ذلك بأن الله مولى الذين آمنوا وأن الكافرين لا مولى لهم محمد الآية 11 أي لا ناصر لهم وقال عز وجل كتب الله لأغلبن أنا ورسلي 58 سورة المجادلة الآية 21",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الولي."
     },
     {
       "key": "maalik",
@@ -1963,7 +2338,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الفاتحة 1:4؛ سورة آل عمران 3:26",
+      "explanation_ar": "هو الذي ينفذ مشيئته في مملكته كيف شاء وكما شاء إيجادا وإعداما وإبقاء وإفناء والملك هاهنا بمعنى المملكة والمالك بمعنى القادر التام القدرة والموجودات كلها مملكة واحدة وهو مالكها وقادرها وإنما كانت الموجودات كلها مملكة واحدة لأنها مرتبطة بعضها ببعض فإنها وإن كانت كثيرة من وجه فلها وحدة من وجه ومثاله بدن الإنسان فإنه مملكة لحقيقة الإنسان وهي أعضاء كثيرة مختلفة ولكنها كالمتعاونة على تحقيق غرض مدبر واحد فكانت مملكة واحدة فكذلك العالم كله كشخص واحد وأجزاء العالم كأعضائه وهي متعاونة على مقصود واحد وهو إتمام غاية الخير الممكن وجوده على ما اقتضاه الجود الإلهي ولأجل انتظامها على ترتيب متسق وارتباطها برابطة واحدة كانت مملكة واحدة والله تعالى مالكها فقط\n\nومملكة كل عبد بدنه خاصة فإذا نفذت مشيئته في صفات قلبه وجوارحه فهو مالك مملكة نفسه بقدر ما أعطي من القدرة عليها",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم مالك الملك."
     },
     {
       "key": "shakir",
@@ -1973,7 +2351,10 @@
       "dua": "",
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة البقرة 2:158؛ سورة النساء 4:147",
+      "explanation_ar": "هو الذي يجازي بيسير الطاعات كثير الدرجات ويعطي بالعمل في أيام معدودة نعيما في الآخرة غير محدود ومن جازى الحسنة بأضعافها يقال إنه شكر تلك الحسنة ومن أثنى على المحسن أيضا يقال إنه شكر فإن نظرت إلى معنى الزيادة في المجازاة لم يكن الشكور المطلق إلا الله عز وجل لأن زياداته في المجازاة غير محصورة ولا محدودة فإن نعيم الجنة لا آخر له والله سبحانه وتعالى يقول كلوا واشربوا هنيئا بما أسلفتم في الأيام الخالية 69 سورة الحاقة الآية 24 وإن نظرت إلى معنى الثناء فثناء كل مثن على فعل غيره والرب عز وجل إذا أثنى على أعمال عباده فقد أثنى على فعل نفسه لأن أعمالهم من خلقه فإن كان الذي أعطى فأثنى شكورا فالذي أعطى وأثنى على المعطي أحق بأن يكون شكورا وثناء الله تعالى على عباده كقوله والذاكرين الله كثيرا والذاكرات 33 سورة الأحزاب الآية 35 وكقوله نعم العبد إنه أواب 38 سورة ص الآية 30 وما يجري مجراه فكل ذلك عطية منه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الشكور."
     },
     {
       "key": "mustaan",
@@ -1987,7 +2368,8 @@
         "reference": "Qur'an 21:112"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة يوسف 12:18؛ سورة الأنبياء 21:112"
     },
     {
       "key": "ghafir",
@@ -2002,7 +2384,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة غافر 40:3",
+      "explanation_ar": "هو الذي أظهر الجميل وستر القبيح والذنوب من جملة القبائح التي سترها بإسبال الستر عليها في الدنيا والتجاوز عن عقوبتها في الآخرة والغفر هو الستر\n\nوأول ستره على العبد أن جعل مقابح بدنه التي تستقبحها الأعين مستورة في باطنه مغطاة بجمال ظاهره فكم بين باطن العبد وظاهره في النظافة والقذارة وفي القبح والجمال فانظر ما الذي أظهره وما الذي ستره\n\nوستره الثاني أن جعل مستقر خواطره المذمومة وإرادته القبيحة سر قلبه حتى لا يطلع أحد على سره ولو انكشف للخلق ما يخطر بباله في مجاري وسواسه وما ينطوي عليه ضميره من الغش والخيانة وسوء الظن بالناس لمقتوه بل سعوا في تلف روحه وأهلكوه فانظر كيف ستر عن غيره أسراره وعوراته\n\nوستره الثالث مغفرته ذنوبه التي كان يستحق الافتضاح بها على ملأ الخلق وقد وعد أن يبدل سيئاته حسنات ليستر مقابح ذنوبه بثواب حسناته مهما مات على الإيمان",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الغفار."
     },
     {
       "key": "kafil",
@@ -2011,7 +2396,8 @@
       "source": "Qur'an 16:91 (An-Nahl)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة النحل 16:91"
     },
     {
       "key": "ghalib",
@@ -2020,7 +2406,8 @@
       "source": "Qur'an 12:21 (Yusuf)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة يوسف 12:21"
     },
     {
       "key": "rafi2",
@@ -2029,7 +2416,8 @@
       "source": "Qur'an 40:15 (Ghafir)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة غافر 40:15"
     },
     {
       "key": "maleek",
@@ -2044,7 +2432,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة القمر 54:55",
+      "explanation_ar": "الملك هو الذي يستغني في ذاته وصفاته عن كل موجود ويحتاج إليه كل موجود بل لا يستغني عنه شيء في شيء لا في ذاته ولا في صفاته ولا في وجوده ولا في بقائه بل كل شيء فوجوده منه أو مما هو منه فكل شيء سواه هو له مملوك في ذاته وصفاته وهو مستغن عن كل شيء فهذا هو الملك مطلقا",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الملك."
     },
     {
       "key": "khallaq",
@@ -2059,7 +2450,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الحجر 15:86؛ سورة يس 36:81",
+      "explanation_ar": "قد يظن أن هذه الأسماء مترادفة وأن الكل يرجع إلى الخلق والاختراع ولا ينبغي أن يكون كذلك بل كل ما يخرج من العدم إلى الوجود فيفتقر إلى تقدير أولا وإلى الإيجاد على وفق التقدير ثانيا وإلى التصوير بعد الإيجاد ثالثا والله سبحانه وتعالى خالق من حيث أنه مقدر وبارئ من حيث أنه مخترع موجد ومصور من حيث أنه مرتب صور المخترعات أحسن ترتيب\n\nوهذا كالبناء مثلا فإنه يحتاج إلى مقدر يقدر ما لا بد له منه من الخشب واللبن ومساحة الأرض وعدد الأبنية وطولها وعرضها وهذا يتولاه المهندس فيرسمه ويصوره ثم يحتاج إلى بناء يتولى الأعمال التي عندها يحدث أصول الأبنية ثم يحتاج إلى مزين ينقش ظاهره ويزين صورته فيتولاه غير البناء هذه هي العادة في التقدير والبناء والتصوير وليس كذلك في أفعال الله عز وجل بل هو المقدر والموجد والمزين فهو الخالق البارئ المصور",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم الخالق."
     },
     {
       "key": "akram",
@@ -2068,7 +2462,8 @@
       "source": "Qur'an 96:3 (Al-'Alaq)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة العلق 96:3"
     },
     {
       "key": "ala",
@@ -2083,7 +2478,10 @@
       },
       "class_notes": "",
       "video": "",
-      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna."
+      "explanation_source": "Based on al-Ghazali, al-Maqsad al-Asna fi Sharh Ma'ani Asma' Allah al-Husna.",
+      "source_ar": "سورة الأعلى 87:1؛ سورة الليل 92:20",
+      "explanation_ar": "هو الذي لا رتبة فوق رتبته وجميع المراتب منحطة عنه وذلك لأن العلي مشتق من العلو والعلو مأخوذ من العلو المقابل للسفل وذلك إما في درجات محسوسة كالدرج والمراقي وجميع الأجسام الموضوعة بعضها فوق بعض وإما في الرتب المعقولة للموجودات المرتبة نوعا من الترتيب العقلي فكل ما له الفوقية في المكان فله العلو المكاني وكل ما له الفوقية في الرتبة فله العلو في الرتبة والتدريجات العقلية مفهومة كالتدريجات الحسية ومثال الدرجات العقلية هو التفاوت الذي بين السبب والمسبب والعلة والمعلول والفاعل والقابل والكامل والناقص فإذا قدرت شيئا فهو سبب لشيء ثان وذلك الثاني سبب لثالث والثالث لرابع إلى عشر درجات مثلا فالعاشر واقع في الرتبة الأخيرة فهو الأسفل الأدنى والأول واقع في الدرجة الأولى من السببية فهو الأعلى ويكون الأول فوق الثاني فوقية بالمعنى لا بالمكان والعلو عبارة عن الفوقية\n\nفإذا فهمت معنى التدريج العقلي فاعلم أن الموجودات لا يمكن قسمتها إلى درجات متفاوتة في العقل إلا ويكون الحق سبحانه وتعالى في الدرجة العليا من درجات أقسامها حتى لا يتصور أن يكون فوقه درجة وذلك هو العلي المطلق وكل ما سواه فيكون عليا بالإضافة إلى ما دونه ويكون دنيا أو سافلا بالإضافة إلى ما فوقه",
+      "explanation_source_ar": "الغزالي، المقصد الأسنى في شرح معاني أسماء الله الحسنى، من شرحه لاسم العلي."
     },
     {
       "key": "hafi",
@@ -2092,7 +2490,8 @@
       "source": "Qur'an 19:47 (Maryam)",
       "dua": "",
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة مريم 19:47"
     },
     {
       "key": "ilah",
@@ -2106,7 +2505,8 @@
         "reference": "Sunan Abi Dawud 1493 (sahih)"
       },
       "class_notes": "",
-      "video": ""
+      "video": "",
+      "source_ar": "سورة البقرة 2:163؛ سورة الناس 114:3"
     }
   ],
   "lists_info": {
@@ -2151,6 +2551,99 @@
       {
         "heading": "The lists in this app",
         "text": "Imam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order. This is the default.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nIbn Hajar al-'Asqalani's list from the Qur'an: 99 names, Allah counted first, in Ibn Hajar's order.\n\nMishkat Taiba custom list: Allah on His own and unnumbered, then 99 names numbered 1 to 99. Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba.\n\nAll names from every list: Allah, then 141 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration, then those found only in Ibn Hajar's list.\n\nYour quiz progress and notes stay with each name when you change the list.",
+        "reference": ""
+      }
+    ]
+  },
+  "introduction_ar": {
+    "title": "الأسماء الحسنى",
+    "subtitle": "أسماء الله الحسنى",
+    "sections": [
+      {
+        "heading": "الأسماء الحسنى",
+        "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
+        "text": "",
+        "reference": "سورة الأعراف 7:180"
+      },
+      {
+        "heading": "الوعد",
+        "arabic": "إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ",
+        "text": "قال النبي ﷺ.",
+        "reference": "صحيح البخاري 2736؛ صحيح مسلم 2677"
+      },
+      {
+        "heading": "معنى «أحصاها»",
+        "arabic": "",
+        "text": "فسّر العلماء الإحصاء بأكثر من العدّ: حفظ الأسماء، وفهم معانيها، ودعاء الله بها، والعمل بمقتضاها.",
+        "reference": ""
+      },
+      {
+        "heading": "دعاء الله بأسمائه",
+        "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
+        "text": "ذكر القرطبي أن الآية نزلت في رجل من المسلمين كان يقول في دعائه: يا رحمن يا رحيم، وأن الأشعري والباقلاني والخطابي جعلوا التسعة والتسعين هي الأسماء التي نُدعى إلى الدعاء بها. والنبي ﷺ يبيّن الطريق: يختم سؤاله بالاسم الموافق له، فإذا سأل المغفرة والرحمة ختم بقوله: «إنك أنت الغفور الرحيم». وفي صفحة كل اسم دعاء من القرآن أو الحديث فيه ذلك الاسم.",
+        "reference": "القرآن 7:180؛ القرطبي، الأسنى في شرح أسماء الله الحسنى؛ صحيح البخاري 834"
+      },
+      {
+        "heading": "التخلّق بالأسماء",
+        "arabic": "",
+        "text": "علّم الغزالي أن معرفة الاسم ينبغي أن تغيّر صاحبها. فلكل اسم حظّ يأخذه المؤمن في أخلاقه على قدر طاقة البشر: من الرحيم الرحمةُ بالمحتاجين، ومن السلام قلبٌ سليم من الغل، ومن الملك أن يملك المرء شهواته. ولا يعني هذا أي مشابهة لله، فهو سبحانه ليس كمثله شيء. وإنما يعني أن يصوغ معنى كل اسم حياة صاحبه.",
+        "reference": "الغزالي، المقصد الأسنى، القسم الأول، الفصل الرابع"
+      },
+      {
+        "heading": "عن القوائم",
+        "arabic": "",
+        "text": "ذكر الحديث العدد ولم يسرد الأسماء. وجاء السرد في روايات أخرى، أشهرها روايتا الترمذي وابن ماجه، وهما مختلفتان. يبدأ هذا التطبيق برواية الترمذي، ويمكنك اختيار قائمة أخرى من الإعدادات، الدراسة، حيث بيان الاختلاف وأقوال العلماء.",
+        "reference": "جامع الترمذي 3507؛ سنن ابن ماجه 3861"
+      },
+      {
+        "heading": "طريقة استعمال التطبيق",
+        "arabic": "",
+        "text": "افتح القائمة (☰) في أعلى الشاشة.\nاكتشف: القائمة كاملة، والأسماء بحسب الحاجة.\nتعلّم: الدراسة في مجموعات، والبطاقات، والتسميع.\nاضغط على أي اسم لشرحه ودعائه ومقطعه وتلاوته.",
+        "reference": ""
+      }
+    ]
+  },
+  "lists_info_ar": {
+    "note": "",
+    "sections": [
+      {
+        "heading": "حديث التسعة والتسعين",
+        "text": "قال النبي ﷺ: «إن لله تسعة وتسعين اسمًا، مائة إلا واحدًا، من أحصاها دخل الجنة». والحديث في الصحيحين. وقد ذكر العدد ولم يسرد الأسماء.",
+        "reference": "صحيح البخاري 2736 و6410؛ صحيح مسلم 2677"
+      },
+      {
+        "heading": "لماذا تختلف القوائم",
+        "text": "لم تُسرد الأسماء إلا في روايات قليلة بأسانيد أخرى، أشهرها روايتا الترمذي وابن ماجه. والقائمتان مختلفتان، وكلتاهما ضعيفة. وذهب كثير من المحدّثين إلى أن السرد من كلام بعض الرواة، جمعوا الأسماء من القرآن والسنة، وليس من لفظ النبي ﷺ. ولذلك اختار العلماء والقوائم المطبوعة الأسماء على وجوه متقاربة.",
+        "reference": "جامع الترمذي 3507؛ سنن ابن ماجه 3861"
+      },
+      {
+        "heading": "رواية الإمام الترمذي",
+        "text": "رواها الوليد بن مسلم عن شعيب بن أبي حمزة عن أبي الزناد عن الأعرج عن أبي هريرة. وتعدّ لفظ الجلالة أول التسعة والتسعين، وليس فيها الأحد. وحكم الترمذي على الحديث بالغرابة، وذكر أن سرد الأسماء لا يُعرف إلا من هذا الطريق.",
+        "reference": "جامع الترمذي 3507"
+      },
+      {
+        "heading": "رواية الإمام ابن ماجه",
+        "text": "رُويت من طريق زهير بن محمد بقائمة وترتيب مختلفين. وفيها الأحد وأسماء كثيرة ليست في رواية الترمذي. وتسرد 102 لفظًا، لكن الرحيم والصمد يتكرّر كلٌّ منهما، فهي 100 اسم مختلف مع لفظ الجلالة. ولعل هذا أصل العدد 102 الذي يذكره الناس.",
+        "reference": "سنن ابن ماجه 3861"
+      },
+      {
+        "heading": "أقوال العلماء",
+        "text": "ذكر الحاكم أن البخاري ومسلمًا أخرجا الحديث دون السرد، لتفرّد الوليد بن مسلم بذكر الأسماء.\n\nونظر ابن حجر العسقلاني في الروايات التي سردت الأسماء، فرجّح أن السرد مدرج من بعض الرواة، وعدّ رواية الوليد، وهي رواية الترمذي، أصحّها.\n\nوقال النووي: اتفق العلماء على أن الحديث لا يحصر أسماء الله في تسعة وتسعين، وإنما معناه أن من أحصى هذه التسعة والتسعين دخل الجنة. وقد علّم النبي ﷺ الدعاء: «أسألك بكل اسمٍ هو لك، سمّيت به نفسك، أو أنزلته في كتابك، أو علّمته أحدًا من خلقك، أو استأثرت به في علم الغيب عندك».",
+        "reference": "المستدرك للحاكم؛ فتح الباري لابن حجر، كتاب الدعوات؛ شرح صحيح مسلم للنووي، الحديث 2677؛ مسند أحمد 3704"
+      },
+      {
+        "heading": "قائمة ابن حجر العسقلاني من القرآن",
+        "text": "رأى ابن حجر أن سرد الأسماء الأرجح أنه ليس من لفظ النبي ﷺ، فتتبّعها بنفسه في القرآن. فأبقى من رواية الترمذي ما ورد في القرآن بصيغة الاسم، وترك سبعة وعشرين لم ترد كذلك، منها القابض والباسط والخافض والرافع. ووضع مكانها سبعة وعشرين وردت في القرآن، منها الرب والإله والمحيط والقدير والمولى والنصير. فصارت تسعة وتسعين اسمًا، أولها لفظ الجلالة، كلها من القرآن. ثم قال: «وهذا سردها لتُحفظ». وبعضها مضاف في الآية، كالشديد من «شديد العقاب». والحفيّ من قول إبراهيم عليه السلام: ﴿إِنَّهُ كَانَ بِي حَفِيًّا﴾ (19:47).",
+        "reference": "ابن حجر العسقلاني، فتح الباري، كتاب الدعوات، شرح صحيح البخاري 6410"
+      },
+      {
+        "heading": "الأحد",
+        "text": "الأحد في القرآن: ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾. وهو في رواية ابن ماجه دون رواية الترمذي. وكثير من القوائم المشهورة تأخذ أسماء الترمذي، وتفرد لفظ الجلالة، وتضيف الأحد ليبقى العدد تسعة وتسعين. وكذلك قائمة مشكاة طيبة.",
+        "reference": "القرآن 112:1؛ سنن ابن ماجه 3861"
+      },
+      {
+        "heading": "القوائم في هذا التطبيق",
+        "text": "رواية الإمام الترمذي: 99 اسمًا، أولها لفظ الجلالة، بترتيب الترمذي. وهي الافتراضية.\n\nرواية الإمام ابن ماجه: 100 اسم، أولها لفظ الجلالة، بترتيب ابن ماجه، كل اسم مرة واحدة.\n\nقائمة ابن حجر العسقلاني من القرآن: 99 اسمًا، أولها لفظ الجلالة، بترتيب ابن حجر.\n\nقائمة مشكاة طيبة: لفظ الجلالة وحده دون رقم، ثم 99 اسمًا مرقّمة من 1 إلى 99. على رواية الترمذي مع الأحد، بترتيب مشكاة طيبة.\n\nجميع الأسماء من كل القوائم: لفظ الجلالة ثم 141 اسمًا. أسماء الترمذي بترتيبه مع الأحد، ثم ما انفردت به رواية ابن ماجه، ثم ما انفردت به قائمة ابن حجر.\n\nيبقى تقدّمك وملاحظاتك مع كل اسم عند تغيير القائمة.",
         "reference": ""
       }
     ]

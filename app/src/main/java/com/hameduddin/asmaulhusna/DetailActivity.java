@@ -53,7 +53,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
 
         LinearLayout root = ui.column();
         root.setBackgroundColor(ui.bg);
-        root.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_LTR);
+        root.setLayoutDirection(L.dir());
         Ui.applyInsets(root);
 
         // Top bar
@@ -66,7 +66,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         TextView next = ui.smallButton("›", v -> go(1));
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        nlp.setMargins(ui.dp(6), 0, 0, 0);
+        nlp.setMarginStart(ui.dp(6));
         bar.addView(next, nlp);
         root.addView(bar);
 
@@ -83,7 +83,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
                 float dx = e2.getX() - e1.getX();
                 float dy = e2.getY() - e1.getY();
                 if (Math.abs(dx) < ui.dp(80) || Math.abs(dx) < Math.abs(dy) * 1.5f) return false;
-                go(dx < 0 ? 1 : -1);
+                go((dx < 0) != L.ar ? 1 : -1);
                 return true;
             }
         });
@@ -166,11 +166,12 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         }
         if (next == idx) return;
         int w = Math.max(scroll.getWidth(), ui.dp(300));
-        scroll.animate().translationX(-dir * w * 0.3f).alpha(0f).setDuration(110).withEndAction(() -> {
+        int side = L.ar ? -1 : 1; // the page slides the way the reader is moving
+        scroll.animate().translationX(-dir * side * w * 0.3f).alpha(0f).setDuration(110).withEndAction(() -> {
             idx = next;
             render();
             scroll.scrollTo(0, 0);
-            scroll.setTranslationX(dir * w * 0.3f);
+            scroll.setTranslationX(dir * side * w * 0.3f);
             scroll.animate().translationX(0).alpha(1f).setDuration(150).start();
         }).start();
     }
@@ -181,7 +182,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         AudioPlayer.get(this).stop();
         body.removeAllViews();
         playButton = null;
-        counter.setText(Names.position(idx));
+        counter.setText(L.t(Names.position(idx)));
 
         // Arabic, transliteration and meaning: centred, with the same gap between each.
         // Tapping the Arabic plays the recitation; a small red play icon sits at the right edge.
@@ -195,16 +196,20 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         names.addView(ar);
         TextView tr = ui.name(Names.translit(idx), 24, ui.text, true);
         tr.setPadding(0, gap, 0, 0);
-        names.addView(tr);
         TextView meaning = ui.name(Names.meaning(idx), 18, ui.sub, false);
         meaning.setPadding(0, gap, 0, ui.dp(12));
-        names.addView(meaning);
+        if (!L.ar) {
+            names.addView(tr);
+            names.addView(meaning);
+        } else {
+            ar.setPadding(0, 0, 0, ui.dp(12));
+        }
         head.addView(names, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // Drawn as an icon (not a ▶ character) so phones can't turn it into a coloured emoji
         playButton = new android.widget.ImageView(this);
         playButton.setColorFilter(PLAY_RED);
-        playButton.setContentDescription("Play recitation");
+        playButton.setContentDescription(L.t("Play recitation"));
         playButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         playButton.setOnClickListener(v -> togglePlay());
         android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(
@@ -219,6 +224,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         Mastery m = prefs.mastery();
         String lvl = m.known(idx) ? "Learned (quiz level " + m.level(idx) + " of " + Mastery.MAX + ")"
                 : m.level(idx) > 0 ? "Practising (quiz level " + m.level(idx) + " of " + Mastery.MAX + ")" : "Not yet practised in the quiz";
+        if (L.ar) lvl = m.known(idx) ? "سُمِّع صحيحًا" : ""; // no quiz in Arabic; recitation marks names as learned
         info.addView(ui.text(lvl, 13, ui.sub, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         info.addView(ui.smallButton("Share", v -> ShareImage.share(this, idx, ui)));
         body.addView(info, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
@@ -313,14 +319,14 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         ar.setTextIsSelectable(true);
         ar.setPadding(0, ui.dp(6), 0, ui.dp(8));
         c.addView(ar);
-        String tr = d.optString("translation", "");
+        String tr = L.ar ? "" : d.optString("translation", "");
         if (!tr.isEmpty()) {
             TextView t = ui.text(tr, 16 * ui.scale, ui.text, false);
             t.setLineSpacing(0, 1.3f);
             t.setTextIsSelectable(true);
             c.addView(t);
         }
-        String note = d.optString("note", "");
+        String note = L.ar ? "" : d.optString("note", "");
         if (!note.isEmpty()) {
             TextView n = ui.text(note, 14 * ui.scale, ui.sub, false);
             n.setPadding(0, ui.dp(6), 0, 0);
@@ -336,6 +342,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private TextView quranLine(String label, String text) {
+        label = L.t(label);
+        text = L.t(text);
         android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(label + ": " + text);
         sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, label.length() + 1, 0);
         TextView t = ui.text("", 16 * ui.scale, ui.text, false);
@@ -370,6 +378,12 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         boolean empty = text.isEmpty();
         TextView tv = ui.text(empty ? "To be added." : text, 16 * ui.scale, empty ? ui.sub : ui.text, false);
         tv.setLineSpacing(0, 1.3f);
+        if (L.ar && !empty) {
+            // Long Arabic reads best in the Arabic font, a little larger, with room between lines.
+            if (ui.arabicFace() != null) tv.setTypeface(ui.arabicFace());
+            tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 19 * ui.scale);
+            tv.setLineSpacing(0, 1.45f);
+        }
         tv.setTextIsSelectable(true);
         if (!empty) VerseText.linkify(this, ui, tv, text); // verse references open the verse
         c.addView(tv);
@@ -379,7 +393,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout c = card("My notes");
         EditText et = new EditText(this);
         et.setText(prefs.note(idx));
-        et.setHint("Write your own notes. They stay on this phone.");
+        et.setHint(L.t("Write your own notes. They stay on this phone."));
         et.setTextColor(ui.text);
         et.setHintTextColor(ui.sub);
         et.setTextSize(16);
@@ -401,7 +415,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         if (p.isPlaying()) {
             p.stop();
         } else if (!p.play(new int[]{idx}, 1)) {
-            Toast.makeText(this, "Recitation coming soon.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, L.t("Recitation coming soon."), Toast.LENGTH_SHORT).show();
         }
         updatePlayButton();
     }

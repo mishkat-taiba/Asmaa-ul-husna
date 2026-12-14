@@ -33,8 +33,7 @@ public final class Content {
 
     private static final String CACHE = "content.json";
     private static JSONObject[] byIndex;
-    private static JSONObject intro;
-    private static JSONObject listsInfo;
+    private static JSONObject root;
     private static JSONArray groups;
     private static boolean fetching;
 
@@ -44,7 +43,10 @@ public final class Content {
     public static synchronized String get(Context c, int pos, String key) {
         load(c);
         JSONObject o = byIndex[Names.cat(pos)];
-        return o == null ? "" : o.optString(key, "").trim();
+        if (o == null) return "";
+        // In Arabic, written text comes from the Arabic fields only (explanation_ar, source_ar, ...).
+        if (L.ar && !key.equals(VIDEO) && !key.equals(DUA)) return o.optString(key + "_ar", "").trim();
+        return o.optString(key, "").trim();
     }
 
     /** A field that holds an object, such as a du'a {arabic, translation, note, reference}; null if none. */
@@ -61,11 +63,10 @@ public final class Content {
         JSONObject use = bundled;
         if (cached != null && (use == null || cached.optInt("version") > use.optInt("version"))) use = cached;
         byIndex = new JSONObject[NamesData.KEY.length];
-        intro = null;
+        root = null;
         groups = null;
         if (use == null) return;
-        intro = use.optJSONObject("introduction");
-        listsInfo = use.optJSONObject("lists_info");
+        root = use;
         groups = use.optJSONArray("groups");
         JSONArray arr = use.optJSONArray("names");
         if (arr == null) return;
@@ -92,13 +93,17 @@ public final class Content {
     /** "About the lists": a title, a note and sections (heading, text, reference). May be null. */
     public static synchronized JSONObject listsInfo(Context c) {
         load(c);
-        return listsInfo;
+        if (root == null) return null;
+        JSONObject a = L.ar ? root.optJSONObject("lists_info_ar") : null;
+        return a != null ? a : L.ar ? null : root.optJSONObject("lists_info");
     }
 
     /** The introduction page: a title and a list of sections (heading, arabic, text, reference). */
     public static synchronized JSONObject intro(Context c) {
         load(c);
-        return intro;
+        if (root == null) return null;
+        JSONObject a = L.ar ? root.optJSONObject("introduction_ar") : null;
+        return a != null ? a : L.ar ? null : root.optJSONObject("introduction");
     }
 
     /** Downloads newer content in the background, then runs onUpdated on the main thread. */

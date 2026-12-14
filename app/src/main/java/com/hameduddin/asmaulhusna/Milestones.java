@@ -18,7 +18,8 @@ public final class Milestones {
         int[] st = knownSteps(total);
         String[] l = new String[st.length];
         for (int i = 0; i < st.length; i++)
-            l[i] = i == st.length - 1 ? "All " + total + " names learned" : st[i] == 1 ? "First name learned" : st[i] + " names learned";
+            l[i] = L.ar ? (i == st.length - 1 ? "حفظ جميع الأسماء (" + total + ")" : st[i] == 1 ? "حفظ أول اسم" : "حفظ " + st[i] + " اسمًا")
+                    : i == st.length - 1 ? "All " + total + " names learned" : st[i] == 1 ? "First name learned" : st[i] + " names learned";
         return l;
     }
 

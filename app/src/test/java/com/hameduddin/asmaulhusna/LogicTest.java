@@ -1,5 +1,6 @@
 package com.hameduddin.asmaulhusna;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -361,5 +362,51 @@ public class LogicTest {
         assertEquals("10 names learned", Milestones.newlyReached(st, lb, 9, 10));
         assertNull(Milestones.newlyReached(st, lb, 10, 11));
         assertNull(Milestones.newlyReached(st, lb, 11, 10));
+    }
+
+    @Test public void arabicTextIsTranslatedWholeAndInPieces() {
+        L.ar = true;
+        try {
+            assertEquals("الإعدادات", L.t("Settings"));
+            assertEquals("المجموعة 3 من 12", L.t("Set 3 of 12"));
+            assertEquals("الاسم 5 من 99", L.t("Name 5 of 99"));
+            assertEquals("3 أسماء", L.t("3 names"));
+            assertEquals("تدرس: 1 إلى 99  ·  99 اسمًا", L.t("Studying: 1 to 99  ·  99 names"));
+            assertEquals("مرات", L.t("5 times").split(" ")[1]);
+            assertEquals("صحيح البخاري 834", L.t("Sahih al-Bukhari 834"));
+            assertEquals("سنن أبي داود 1516 (صحيح)", L.t("Sunan Abi Dawud 1516 (sahih)"));
+            assertEquals("القرآن 2:286", L.t("Qur'an 2:286"));
+        } finally {
+            L.ar = false;
+        }
+        assertEquals("Settings", L.t("Settings"));
+    }
+
+    @Test public void recitationMatchesNamesAsTheyAreSpoken() {
+        assertArrayEquals(new String[]{"ذو", "جلال", "اكرام"}, Recite.tokens("ذُو الْجَلَالِ وَالْإِكْرَامِ"));
+        assertArrayEquals(new String[]{"مالك", "ملك"}, Recite.tokens("مَالِكُ الْمُلْكِ"));
+        assertEquals("رحمن", Recite.words("الرحمن")[0]);
+        assertTrue(Recite.same(Recite.norm("المؤمن"), Recite.tokens("الْمُؤْمِنُ")[0]));
+        assertTrue(Recite.same(Recite.norm("المهيمن"), Recite.tokens("الْمُهَيْمِنُ")[0]));
+        assertTrue(Recite.same(Recite.norm("القدوس"), Recite.norm("القدّوس")));
+        assertTrue(Recite.same(Recite.norm("الرؤوف"), Recite.norm("الرءوف")));   // spelled two ways
+        assertFalse(Recite.same(Recite.norm("الرحيم"), Recite.norm("الحكيم")));
+        assertFalse(Recite.same(Recite.norm("العزيز"), Recite.norm("الجبار")));
+        assertTrue(Recite.filler(Recite.norm("هو")));
+        assertTrue(Recite.filler(Recite.norm("الله")));
+        assertEquals(2, Recite.matchName(new String[]{"الله", "رحمن", "رحيم"}, "رحيم", 1));
+        assertEquals(-1, Recite.matchName(new String[]{"الله", "رحمن", "رحيم"}, "رحيم", 2));
+    }
+
+    @Test public void everyNameStartsDifferentlyFromItsNeighbour() {
+        // Recitation tells names apart by their first word; neighbours in a list must not look alike.
+        for (int l = 0; l < Names.lists(); l++) {
+            Names.use(NamesData.LIST_ID[l]);
+            for (int i = 1; i < Names.count(); i++) {
+                String a = Recite.tokens(Names.arabic(i - 1))[0], b = Recite.tokens(Names.arabic(i))[0];
+                assertFalse(NamesData.LIST_ID[l] + " " + a + " / " + b, Recite.same(a, b) && !Names.key(i).startsWith(Names.key(i - 1)));
+            }
+        }
+        Names.use("tirmidhi");
     }
 }

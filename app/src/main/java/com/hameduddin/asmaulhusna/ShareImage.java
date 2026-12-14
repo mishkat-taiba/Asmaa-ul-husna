@@ -41,9 +41,9 @@ public final class ShareImage {
                     .putExtra(Intent.EXTRA_TEXT, Names.translit(idx) + ": " + Names.meaning(idx))
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             send.setClipData(ClipData.newRawUri(Names.translit(idx), uri));
-            a.startActivity(Intent.createChooser(send, "Share " + Names.translit(idx)));
+            a.startActivity(Intent.createChooser(send, L.t("Share") + " " + Names.title(idx)));
         } catch (Exception e) {
-            Toast.makeText(a, "Could not create the image.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, L.t("Could not create the image."), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -60,13 +60,15 @@ public final class ShareImage {
 
         int width = W - 200;
         float y = 170;
-        y = draw(c, Names.position(idx), 40, t.accent, Typeface.DEFAULT_BOLD, width, y) + 70;
+        y = draw(c, L.t(Names.position(idx)), 40, t.accent, Typeface.DEFAULT_BOLD, width, y) + 70;
         y = draw(c, Names.arabic(idx), Names.arabic(idx).length() > 14 ? 120 : 170, t.primary,
                 arabicFace != null ? arabicFace : Typeface.DEFAULT, width, y) + 60;
-        y = draw(c, Names.translit(idx), 72, t.text, Typeface.DEFAULT_BOLD, width, y) + 24;
-        draw(c, Names.meaning(idx), 52, t.sub, Typeface.DEFAULT, width, y);
+        if (!L.ar) {
+            y = draw(c, Names.translit(idx), 72, t.text, Typeface.DEFAULT_BOLD, width, y) + 24;
+            draw(c, Names.meaning(idx), 52, t.sub, Typeface.DEFAULT, width, y);
+        }
 
-        draw(c, "Asma ul Husna", 34, t.accent, Typeface.DEFAULT_BOLD, width, H - 160);
+        draw(c, L.t("Asma ul Husna"), 34, t.accent, Typeface.DEFAULT_BOLD, width, H - 160);
         return bmp;
     }
 
