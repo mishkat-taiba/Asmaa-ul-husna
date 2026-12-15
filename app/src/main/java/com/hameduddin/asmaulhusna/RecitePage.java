@@ -358,10 +358,15 @@ public final class RecitePage implements RecognitionListener {
         num.setIncludeFontPadding(false);
         box.addView(num);
         boxNums[i] = num;
+        // Shrinks to fit, and a name of several words may take two lines, so it is never cut off
         TextView name = ui.arabic("", 15, ui.primary);
-        name.setSingleLine(true);
-        name.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        box.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(30)));
+        name.setGravity(Gravity.CENTER);
+        name.setMaxLines(2);
+        name.setIncludeFontPadding(false);
+        name.setLineSpacing(0, 0.95f);
+        name.setPadding(ui.dp(3), 0, ui.dp(3), 0);
+        name.setAutoSizeTextTypeUniformWithConfiguration(8, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        box.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(36)));
         boxes[i] = box;
         boxNames[i] = name;
         painted[i] = -1;

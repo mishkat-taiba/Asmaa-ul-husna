@@ -1027,11 +1027,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 TextView num = ui.centered(known ? (n.isEmpty() ? "✓" : n + " ✓") : n, 11, ui.sub, false);
                 num.setIncludeFontPadding(false);
                 box.addView(num);
-                TextView ar = ui.arabic(Names.arabic(idx), 15, ui.primary);
-                ar.setSingleLine(true);
-                ar.setGravity(Gravity.CENTER);
-                ar.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-                box.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(32)));
+                box.addView(boxName(Names.arabic(idx)), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(36)));
                 box.setAlpha(prefs.inRange(idx) || idx == 0 ? 1f : 0.5f);
                 box.setContentDescription((n.isEmpty() ? "" : n + ", ") + Names.title(idx) + (known ? ", " + L.t("learned") : ""));
                 box.setOnClickListener(v -> openDetail(idx));
@@ -1039,6 +1035,21 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
             results.addView(row);
         }
+    }
+
+    /**
+     * A name inside a small box: shrinks to fit, and a name of several words (ذو الجلال والإكرام, مالك الملك)
+     * may take two lines, so it is never cut off.
+     */
+    private TextView boxName(String s) {
+        TextView ar = ui.arabic(s, 15, ui.primary);
+        ar.setGravity(Gravity.CENTER);
+        ar.setMaxLines(2);
+        ar.setIncludeFontPadding(false);
+        ar.setLineSpacing(0, 0.95f);
+        ar.setPadding(ui.dp(3), 0, ui.dp(3), 0);
+        ar.setAutoSizeTextTypeUniformWithConfiguration(8, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        return ar;
     }
 
     private View buildList() {
