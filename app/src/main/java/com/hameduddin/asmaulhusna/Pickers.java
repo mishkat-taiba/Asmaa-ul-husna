@@ -122,12 +122,12 @@ final class Pickers {
         TextView t = ui.chip("", false, ui.accent, v -> onPick.accept(1 - current));
         String value = L.t(labels[current]);
         if (caption == null) {
-            t.setText("⇆  " + value);
+            t.setText("⇆ " + value);
         } else {
             // One line, the same 44 dp as every other control: "Names: Hidden", the setting in grey, its value bold
             String cap = L.t(caption);
-            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder("⇆  " + cap + ": " + value);
-            int c0 = 3, c1 = c0 + cap.length() + 1;
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder("⇆ " + cap + ": " + value);
+            int c0 = 2, c1 = c0 + cap.length() + 1;
             sb.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), c0, c1, 0);
             sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), c1, sb.length(), 0);
             t.setText(sb);
@@ -136,7 +136,8 @@ final class Pickers {
         // If a phone is too narrow for the whole label, shorten the setting's name, never its value
         if (caption != null) t.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);
-        t.setPadding(ui.dp(Ui.PAD_H), ui.dp(8), ui.dp(Ui.PAD_H), ui.dp(8));
+        t.setPadding(ui.dp(Ui.PAD_CHOICE), ui.dp(8), ui.dp(Ui.PAD_CHOICE), ui.dp(8));
+        Ui.fitOneLine(t, 11); // smaller text before a cut name
         return t;
     }
 

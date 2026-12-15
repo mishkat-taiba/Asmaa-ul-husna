@@ -164,24 +164,25 @@ public final class QuizPage {
         TextView score = ui.centered("This session: " + sessionRight + " of " + sessionTotal
                 + "   ·   Learned: " + mastery.knownCount(p.rangeFrom(), p.rangeTo()) + " of " + p.rangeLen(),
                 13, ui.sub, false);
-        score.setPadding(0, ui.dp(12), 0, ui.dp(4));
+        boolean compact = ui.shortScreen(); // a small phone or large text: all four answers stay on screen
+        score.setPadding(0, ui.dp(compact ? 6 : 12), 0, ui.dp(compact ? 2 : 4));
         col.addView(score);
         TextView reset = ui.centered("Reset quiz", 13, ui.accent, true);
-        reset.setPadding(0, ui.dp(4), 0, ui.dp(8));
+        reset.setPadding(0, ui.dp(compact ? 2 : 4), 0, ui.dp(compact ? 4 : 8));
         reset.setOnClickListener(v -> resetDialog(p));
         col.addView(reset);
 
         // Prompt
         LinearLayout card = ui.column();
         card.setGravity(Gravity.CENTER);
-        card.setPadding(ui.dp(16), ui.dp(22), ui.dp(16), ui.dp(22));
-        card.setMinimumHeight(ui.dp(170));
+        card.setPadding(ui.dp(16), ui.dp(compact ? 12 : 22), ui.dp(16), ui.dp(compact ? 12 : 22));
+        card.setMinimumHeight(ui.dp(compact ? 110 : 170));
         card.setBackground(ui.pill(ui.card, ui.divider, 20));
         int idx = q.answer;
         switch (q.mode) {
             case QuizEngine.ARABIC_TO_MEANING:
                 TextView qa = ui.centered("What does this name mean?", 13, ui.accent, true);
-                qa.setPadding(0, 0, 0, ui.dp(14));
+                qa.setPadding(0, 0, 0, ui.dp(compact ? 6 : 14));
                 card.addView(qa);
                 card.addView(ui.arabic(Names.arabic(idx), Ui.AR_QUIZ, ui.primary));
                 break;
@@ -218,9 +219,9 @@ public final class QuizPage {
                 else if (i == chosen) { fill = WRONG; stroke = 0; color = Color.WHITE; }
             }
             TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 16, color, true);
-            b.setPadding(ui.dp(12), ui.dp(arabicOptions ? 6 : 14), ui.dp(12), ui.dp(arabicOptions ? 6 : 14));
+            b.setPadding(ui.dp(12), ui.dp(arabicOptions || compact ? 6 : 14), ui.dp(12), ui.dp(arabicOptions || compact ? 6 : 14));
             b.setBackground(ui.pill(fill, stroke, 16));
-            b.setMinHeight(ui.dp(60)); // all four options the same height
+            b.setMinHeight(ui.dp(compact ? 52 : 60)); // all four options the same height
             b.setGravity(Gravity.CENTER);
             b.setOnClickListener(v -> { answer(p, pos); refresh.run(); });
             col.addView(b, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));

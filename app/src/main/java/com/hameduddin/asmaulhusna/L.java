@@ -539,7 +539,7 @@ public final class L {
         a(" times. For example:", " مرة. منها:");
         a(" times", " مرة");
         a(" time", " مرة");
-        a(", referring to Allah, with and without al-.", "، يعود إلى الله، بأل وبدونها.");
+        a(", referring to Allah, with or without the article al-, counted together.", "، يعود إلى الله، بأل وبدونها.");
         a(", for example ", "، منها ");
         a(" in the Qur'an  ·  ", " في القرآن  ·  ");
         a(" pairs", " زوجًا");

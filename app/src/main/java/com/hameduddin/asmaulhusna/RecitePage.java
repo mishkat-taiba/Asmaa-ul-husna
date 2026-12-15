@@ -212,6 +212,7 @@ public final class RecitePage implements RecognitionListener {
         st.setEllipsize(android.text.TextUtils.TruncateAt.END);
         statusView = st;
         top.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        Ui.fitOneLine(st, 10.5f);
         countView = ui.text(countText(p, g), 13, ui.text, true);
         top.addView(countView);
         android.widget.ImageView help = new android.widget.ImageView(a);
@@ -433,7 +434,8 @@ public final class RecitePage implements RecognitionListener {
             else if (g.state[i] == Recite.Grid.MISSED) missed++;
         }
         int out = mode == CALL ? yours(p, g.size()) : g.size() - skip;
-        return done + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : "");
+        // Kept left to right in Arabic too ("0 / 100", not "100 / 0")
+        return "\u2066" + done + " / " + out + "\u2069" + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : "");
     }
 
     /**
@@ -539,7 +541,7 @@ public final class RecitePage implements RecognitionListener {
             if (missed.length() > 0) missed.append(',');
             missed.append(at(p, i));
         }
-        p.setReciteFinished(done + " / " + out, missed.toString());
+        p.setReciteFinished("\u2066" + done + " / " + out + "\u2069", missed.toString());
     }
 
     /** For Home: a run that was started and not finished, as "37 of 99", or null. */

@@ -733,10 +733,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(Names.arabic(idx), roomy ? Ui.AR_GRID_3 : Ui.AR_GRID_9, ui.primary);
         ar.setMaxLines(1);
         if (L.ar) ar.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE); // test yourself on the names
-        int maxSp = Math.round((roomy ? Ui.AR_GRID_3 : Ui.AR_GRID_9) * ui.scale);
+        int maxSp = Math.round((roomy ? Ui.AR_GRID_3 : Ui.AR_GRID_9) * ui.scale * (L.ar ? 1.6f : 1f));
         ar.setAutoSizeTextTypeUniformWithConfiguration(10, Math.max(11, maxSp), 1, TypedValue.COMPLEX_UNIT_SP);
-        t.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                Math.round(ui.dp(roomy ? 44 : 34) * ui.fit())));
+        if (L.ar) { // no English lines below: the Arabic takes the whole box, centred
+            ar.setGravity(Gravity.CENTER);
+            t.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        } else {
+            t.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    Math.round(ui.dp(roomy ? 44 : 34) * ui.fit())));
+        }
         TextView tr = ui.name(Names.translit(idx), roomy ? 13 : 11, ui.text, true);
         tr.setLines(1);
         tr.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -896,14 +901,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             chip.setPadding(0, ui.dp(8), 0, ui.dp(8));
             chips.add(chip);
         }
-        col.addView(ui.grid(chips, chips.size() <= 5 ? chips.size() : 5));
+        boolean compact = ui.shortScreen();
+        // On a short screen all the card numbers go on one line, which leaves the card more room
+        col.addView(ui.grid(chips, chips.size() <= 5 || compact ? chips.size() : 5));
 
         // The card
         int idx = prefs.nameAt(currentOffset());
         LinearLayout card = ui.column();
         card.setGravity(Gravity.CENTER);
-        card.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
-        card.setMinimumHeight(ui.dp(230));
+        card.setPadding(ui.dp(18), ui.dp(compact ? 8 : 12), ui.dp(18), ui.dp(compact ? 8 : 12));
+        card.setMinimumHeight(ui.dp(compact ? 150 : 230));
+        float arSp = compact ? 30 : Ui.AR_CARD;
         card.setBackground(ui.pill(ui.card, ui.divider, 24));
         card.setElevation(ui.dp(2));
         card.addView(ui.centered(Names.position(idx), 13, ui.accent, true));
@@ -911,29 +919,29 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         // In Arabic there is no meaning to reveal, so the card asks for the name itself.
         if (L.ar) ar.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
-        ar.setPadding(0, ui.dp(12), 0, ui.dp(12));
+        ar.setPadding(0, ui.dp(compact ? 4 : 12), 0, ui.dp(compact ? 4 : 12));
         ar.setSingleLine(true);
-        ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
+        ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(arSp * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
         ar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, Ui.AR_CARD * ui.fit() * 2.1f,
-                        getResources().getDisplayMetrics())) + ui.dp(20)));
+                Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, arSp * ui.fit() * (compact ? 1.8f : 2.1f),
+                        getResources().getDisplayMetrics())) + ui.dp(compact ? 8 : 20)));
         card.addView(ar);
         // Every line is always there with a fixed number of lines; hidden lines are only made
         // invisible, so the Arabic never moves when the card is revealed.
         if (!L.ar) {
-            TextView tr = ui.name(Names.translit(idx), 26, ui.text, true);
+            TextView tr = ui.name(Names.translit(idx), compact ? 22 : 26, ui.text, true);
             tr.setSingleLine(true);
             tr.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
             card.addView(tr);
-            TextView en = ui.name(Names.meaning(idx), 18, ui.sub, false);
-            en.setPadding(0, ui.dp(8), 0, 0);
+            TextView en = ui.name(Names.meaning(idx), compact ? 16 : 18, ui.sub, false);
+            en.setPadding(0, ui.dp(compact ? 4 : 8), 0, 0);
             en.setLines(2);
             en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
             card.addView(en);
         }
         // One tap reveals; once revealed, a tap opens the name's page (it replaces the separate button)
         TextView hint = ui.centered(show ? "Tap for the full page  ·  swipe for next" : "Tap to reveal  ·  swipe for next", 14, ui.sub, false);
-        hint.setPadding(0, ui.dp(8), 0, 0);
+        hint.setPadding(0, ui.dp(compact ? 4 : 8), 0, 0);
         card.addView(hint);
         card.setContentDescription(L.t(show ? "Tap for the full page" : "Tap to reveal"));
 

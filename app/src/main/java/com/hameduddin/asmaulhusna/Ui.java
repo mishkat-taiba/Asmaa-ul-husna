@@ -264,6 +264,15 @@ public final class Ui {
     }
 
     /** Text size multiplier from both the app's Text size and the phone's own font size. */
+    /**
+     * A short screen for its text size (a small phone, or large text): pages with actions at the bottom
+     * (Cards, Quiz) draw a more compact card so the actions stay on screen.
+     */
+    public boolean shortScreen() {
+        android.content.res.Configuration c = ctx.getResources().getConfiguration();
+        return c.screenHeightDp / Math.max(1f, c.fontScale * scale) < 720;
+    }
+
     public float fit() {
         return Math.max(1f, scale * ctx.getResources().getConfiguration().fontScale);
     }
@@ -374,5 +383,35 @@ public final class Ui {
             }
             return insets;
         });
+    }
+
+    /**
+     * Keeps a one-line label whole: if it does not fit (a large font size, a narrow phone), the text is made a
+     * little smaller, down to minSp, before anything is cut. Follows later text changes too.
+     */
+    public static void fitOneLine(TextView t, float minSp) {
+        final float base = t.getTextSize();
+        final float min = minSp * t.getResources().getDisplayMetrics().scaledDensity;
+        Runnable fit = () -> {
+            int avail = t.getWidth() - t.getTotalPaddingLeft() - t.getTotalPaddingRight();
+            if (avail <= 0) return;
+            android.text.TextPaint p = new android.text.TextPaint(t.getPaint());
+            p.setFakeBoldText(true); // part of the label may be bold: measure as if all of it were
+            String s = t.getText().toString();
+            float size = base;
+            while (size > min) {
+                p.setTextSize(size);
+                if (p.measureText(s) <= avail) break;
+                size -= 0.5f;
+            }
+            if (Math.abs(t.getTextSize() - size) > 0.1f) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size);
+        };
+        t.addOnLayoutChangeListener((v, l, tp, r, b, ol, ot, or, ob) -> { if (r - l != or - ol) fit.run(); });
+        t.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void onTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void afterTextChanged(android.text.Editable e) { t.post(fit); }
+        });
+        t.post(fit);
     }
 }
