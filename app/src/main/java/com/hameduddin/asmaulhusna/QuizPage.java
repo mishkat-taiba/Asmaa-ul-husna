@@ -209,6 +209,7 @@ public final class QuizPage {
 
         // Options
         boolean arabicOptions = q.mode != QuizEngine.ARABIC_TO_MEANING;
+        LinearLayout pair = null; // on a short screen the answers go two by two
         for (int i = 0; i < q.options.length; i++) {
             final int pos = i;
             int opt = q.options[i];
@@ -218,13 +219,25 @@ public final class QuizPage {
                 if (i == q.correctPos) { fill = RIGHT; stroke = 0; color = Color.WHITE; }
                 else if (i == chosen) { fill = WRONG; stroke = 0; color = Color.WHITE; }
             }
-            TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 16, color, true);
+            TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, compact ? 15 : 16, color, true);
             b.setPadding(ui.dp(12), ui.dp(arabicOptions || compact ? 6 : 14), ui.dp(12), ui.dp(arabicOptions || compact ? 6 : 14));
             b.setBackground(ui.pill(fill, stroke, 16));
             b.setMinHeight(ui.dp(compact ? 52 : 60)); // all four options the same height
             b.setGravity(Gravity.CENTER);
             b.setOnClickListener(v -> { answer(p, pos); refresh.run(); });
-            col.addView(b, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+            if (compact) {
+                if (i % 2 == 0) {
+                    pair = ui.row();
+                    pair.setBaselineAligned(false);
+                    col.addView(pair, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0));
+                }
+                b.setMinHeight(ui.dp(64)); // room for a two-line meaning; both answers in a row the same height
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                lp.setMargins(ui.dp(3), ui.dp(3), ui.dp(3), ui.dp(3));
+                pair.addView(b, lp);
+            } else {
+                col.addView(b, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+            }
         }
 
         // Feedback and next
