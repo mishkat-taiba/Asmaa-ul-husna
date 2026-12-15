@@ -725,14 +725,15 @@ final class NamesData {
         "Ibn Hajar",
         "Ibn Hajar",
     };
-    static final String[] LIST_ID = {"tirmidhi", "ibnmajah", "ibnhajar", "mishkat", "combined"};
-    static final String[] LIST_TITLE = {"Imam al-Tirmidhi's narration", "Imam Ibn Majah's narration", "Ibn Hajar al-'Asqalani's list from the Qur'an", "Mishkat Taiba custom list", "All names from every list"};
-    static final String[] LIST_SHORT = {"Tirmidhi", "Ibn Majah", "Ibn Hajar", "Mishkat Taiba", "Combined"};
-    static final String[] LIST_SOURCE = {"Jami' at-Tirmidhi 3507", "Sunan Ibn Majah 3861", "Ibn Hajar, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410", "Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba", "Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861 and Ibn Hajar's list together"};
-    static final String[] LIST_TITLE_AR = {"رواية الإمام الترمذي", "رواية الإمام ابن ماجه", "قائمة ابن حجر العسقلاني من القرآن", "قائمة مشكاة طيبة", "جميع الأسماء من كل القوائم"};
-    static final String[] LIST_SOURCE_AR = {"جامع الترمذي 3507", "سنن ابن ماجه 3861", "ابن حجر، فتح الباري، كتاب الدعوات، شرح صحيح البخاري 6410", "على رواية الترمذي مع الأحد، بترتيب مشكاة طيبة", "جامع الترمذي 3507 وسنن ابن ماجه 3861 وقائمة ابن حجر"};
-    static final boolean[] LIST_ALLAH_NUMBERED = {true, true, true, false, false};
+    static final String[] LIST_ID = {"common", "tirmidhi", "ibnmajah", "ibnhajar", "mishkat", "combined"};
+    static final String[] LIST_TITLE = {"Common recitation, based on al-Tirmidhi", "Imam al-Tirmidhi's narration", "Imam Ibn Majah's narration", "Ibn Hajar al-'Asqalani's list from the Qur'an", "Mishkat Taiba custom list", "All names from every list"};
+    static final String[] LIST_SHORT = {"Common", "Tirmidhi", "Ibn Majah", "Ibn Hajar", "Mishkat Taiba", "Combined"};
+    static final String[] LIST_SOURCE = {"Jami' at-Tirmidhi 3507, as commonly recited: Allah unnumbered, al-Ahad after al-Wahid", "Jami' at-Tirmidhi 3507", "Sunan Ibn Majah 3861", "Ibn Hajar, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410", "Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba", "Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861 and Ibn Hajar's list together"};
+    static final String[] LIST_TITLE_AR = {"القائمة المشهورة على رواية الترمذي", "رواية الإمام الترمذي", "رواية الإمام ابن ماجه", "قائمة ابن حجر العسقلاني من القرآن", "قائمة مشكاة طيبة", "جميع الأسماء من كل القوائم"};
+    static final String[] LIST_SOURCE_AR = {"جامع الترمذي 3507 كما تُتلى عادةً: لفظ الجلالة دون رقم، والأحد بعد الواحد", "جامع الترمذي 3507", "سنن ابن ماجه 3861", "ابن حجر، فتح الباري، كتاب الدعوات، شرح صحيح البخاري 6410", "على رواية الترمذي مع الأحد، بترتيب مشكاة طيبة", "جامع الترمذي 3507 وسنن ابن ماجه 3861 وقائمة ابن حجر"};
+    static final boolean[] LIST_ALLAH_NUMBERED = {false, true, true, true, false, false};
     static final int[][] LIST = {
+        {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99},
         {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99},
         {0, 66, 68, 73, 74, 75, 76, 11, 12, 13, 3, 51, 5, 6, 7, 8, 9, 10, 1, 2, 30, 31, 26, 27, 19, 33, 104, 78, 41, 100, 62, 63, 69, 101, 36, 46, 102, 44, 88, 16, 47, 35, 65, 64, 77, 103, 82, 34, 32, 42, 80, 105, 48, 55, 50, 106, 107, 83, 58, 59, 49, 97, 53, 108, 91, 92, 96, 109, 22, 23, 20, 21, 24, 25, 86, 17, 110, 54, 111, 112, 113, 52, 114, 115, 116, 60, 61, 90, 87, 94, 117, 118, 119, 120, 93, 121, 122, 123, 124, 67},
         {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 80, 16, 137, 17, 18, 19, 32, 33, 45, 46, 62, 63, 26, 27, 30, 31, 36, 37, 125, 126, 127, 128, 42, 43, 102, 44, 52, 40, 38, 39, 47, 48, 97, 50, 55, 56, 51, 106, 53, 54, 88, 129, 108, 69, 70, 101, 117, 130, 131, 114, 95, 132, 73, 74, 75, 76, 133, 134, 28, 119, 135, 113, 81, 111, 60, 87, 136, 78, 93, 94, 34, 35, 82, 83, 138, 139, 79, 140, 105, 141, 66, 67, 68},

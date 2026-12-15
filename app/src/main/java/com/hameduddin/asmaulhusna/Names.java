@@ -10,7 +10,8 @@ package com.hameduddin.asmaulhusna;
 public final class Names {
     private Names() {}
 
-    public static final String DEFAULT_LIST = "tirmidhi";
+    /** The order most widely printed and recited: al-Tirmidhi's, Allah unnumbered, al-Ahad after al-Wahid. */
+    public static final String DEFAULT_LIST = "common";
     private static int active = 0;
 
     /** Switches the active list. Unknown ids fall back to the default list. */

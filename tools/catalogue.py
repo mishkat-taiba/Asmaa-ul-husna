@@ -229,6 +229,11 @@ IBN_HAJAR = ['allah', 'rahman', 'rahim', 'malik', 'quddus', 'salam', 'mumin', 'm
              'hafiz2', 'muntaqim', 'qaim', 'muhyi', 'jami', 'maleek', 'mutaali', 'nur', 'hadi', 'ghafur', 'shakur',
              'afuww', 'rauf', 'akram', 'ala', 'barr', 'hafi', 'rabb', 'ilah', 'wahid', 'ahad', 'samad']
 
+# The common recitation: al-Tirmidhi's order as most widely printed and recited. Allah stands above the list
+# unnumbered and al-Ahad follows al-Wahid (al-Ahad: Qur'an 112:1, and in Ibn Majah's narration), making 99 numbered.
+COMMON = ['allah'] + [k for k in TIRMIDHI[1:]]
+COMMON.insert(COMMON.index('samad'), 'ahad')
+
 # The custom list (Mishkat Taiba): Allah, then the common 99 with al-Ahad, al-Muntaqim after ar-Ra'uf.
 CUSTOM = ['allah'] + [k for k in TIRMIDHI[1:] if k != 'muntaqim']
 CUSTOM.insert(CUSTOM.index('samad'), 'ahad')
@@ -241,6 +246,8 @@ COMBINED += [k for k in IBN_MAJAH if k not in COMBINED]
 COMBINED += [k for k in IBN_HAJAR if k not in COMBINED]   # then those only in Ibn Hajar's list
 
 LISTS = [
+    dict(id='common', title="Common recitation, based on al-Tirmidhi", short='Common', allah_numbered=False, names=COMMON,
+         source="Jami' at-Tirmidhi 3507, as commonly recited: Allah unnumbered, al-Ahad after al-Wahid"),
     dict(id='tirmidhi', title="Imam al-Tirmidhi's narration", short='Tirmidhi', allah_numbered=True, names=TIRMIDHI,
          source="Jami' at-Tirmidhi 3507"),
     dict(id='ibnmajah', title="Imam Ibn Majah's narration", short='Ibn Majah', allah_numbered=True, names=IBN_MAJAH,

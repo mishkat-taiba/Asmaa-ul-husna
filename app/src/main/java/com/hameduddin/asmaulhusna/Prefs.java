@@ -14,6 +14,11 @@ public final class Prefs {
     public Prefs(Context c) {
         sp = c.getApplicationContext().getSharedPreferences("asma_prefs", Context.MODE_PRIVATE);
         migrate();
+        // The common recitation became the default in 2.9. Anyone already using the app keeps the list they
+        // had (al-Tirmidhi's, the old default), so their numbers and sets do not shift under them.
+        if (!sp.contains("names_list") && sp.getBoolean("intro_seen", false)) {
+            sp.edit().putString("names_list", "tirmidhi").apply();
+        }
         L.ar = arabic();
         Names.use(sp.getString("names_list", Names.DEFAULT_LIST));
     }

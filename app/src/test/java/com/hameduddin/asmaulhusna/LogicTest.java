@@ -40,7 +40,23 @@ public class LogicTest {
         assertEquals(142, Names.count());
         assertEquals(141, Names.total());
         Names.use("nonsense");
-        assertEquals("tirmidhi", Names.listId());
+        assertEquals("common", Names.listId());
+    }
+
+    @Test public void commonRecitationIsTirmidhiWithAhadAndAllahApart() {
+        Names.use("common");
+        assertFalse(Names.allahNumbered());
+        assertEquals(100, Names.count());
+        assertEquals(99, Names.total());
+        assertEquals("Ar-Rahman", Names.translit(1));
+        assertEquals("1", Names.num(1));
+        // al-Wahid, al-Ahad, as-Samad, then al-Tirmidhi's order unchanged (al-Muntaqim stays before al-'Afuww)
+        int w = Names.posOfKey("wahid");
+        assertEquals(w + 1, Names.posOfKey("ahad"));
+        assertEquals(w + 2, Names.posOfKey("samad"));
+        assertEquals(Names.posOfKey("tawwab") + 1, Names.posOfKey("muntaqim"));
+        assertEquals("As-Sabur", Names.translit(99));
+        assertEquals("99", Names.num(99));
     }
 
     @Test public void tirmidhiHasNoAhadAndCountsAllahFirst() {
