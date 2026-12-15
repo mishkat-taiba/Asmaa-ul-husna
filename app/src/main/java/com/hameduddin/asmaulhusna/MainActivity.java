@@ -449,6 +449,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     private void showTab(int t) {
         if (t == TAB_QUIZ && L.ar) t = TAB_SETS; // the quiz works with English meanings, so Arabic has none
+        // Recite: the screen stays on while the page is open, so it does not go dark in the middle of reciting
+        // (between names the phone is not touched). Other pages follow the phone's own screen timeout.
+        if (t == TAB_RECITE) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // Keep the scroll position only when the very same page redraws itself (e.g. after changing
         // a setting). Going to any other page, or opening a page again from the menu, starts at the top.
         String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex + ":" + comboIndex + ":" + themeIndex : "");
