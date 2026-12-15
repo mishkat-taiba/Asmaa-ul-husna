@@ -133,6 +133,7 @@ public final class RecitePage implements RecognitionListener {
         Recite.Grid g = grid(p);
         int len = g.size(), done = g.count(Recite.Grid.DONE), missed = g.count(Recite.Grid.MISSED);
         int next = g.next();
+        awake(want && mode != HAND && !(mode == CALL ? cur >= len : g.finished()));
 
         this.ui = ui;
         colours(ui);
@@ -980,10 +981,20 @@ public final class RecitePage implements RecognitionListener {
         refresh.run();
     }
 
+    /**
+     * The screen stays on only while a run is going in Voice or Take turns: between names the phone is not
+     * touched. By hand is tapping all the time, and a paused or stopped run follows the phone's own timeout.
+     */
+    private void awake(boolean on) {
+        int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+        if (on) a.getWindow().addFlags(f); else a.getWindow().clearFlags(f);
+    }
+
     /** Stops listening (leaving the page, or the app going to the background). */
     public void stop() {
         if (want) spentMs += System.currentTimeMillis() - startedAt;
         want = false;
+        awake(false);
         yourTurn = false;
         if (tapWait) { tapWait = false; cur++; } // the tapped name stands
         speechToken++;
