@@ -198,10 +198,10 @@ public final class Ui {
 
     /**
      * Standard heights, so controls side by side line up and do not change size when their label changes:
-     * a choice, switch, small button or search field is 44 dp; a setting shown with its caption is 56 dp;
-     * a main button is 52 dp. Labels stay on one line (shortened with … if they must) instead of wrapping.
+     * every choice, switch, setting, small button and search field is 44 dp; a main button is 52 dp.
+     * Labels stay on one line (shortened with … if they must) instead of wrapping.
      */
-    public static final int CONTROL_DP = 44, SETTING_DP = 56, BUTTON_DP = 52;
+    public static final int CONTROL_DP = 44, BUTTON_DP = 52;
     /** The space either side of a label in every button, choice and switch, so text never touches the edge. */
     public static final int PAD_H = 16;
     /** Choices sit three or four to a row, so they keep 12 dp either side, still clear of the edge. */

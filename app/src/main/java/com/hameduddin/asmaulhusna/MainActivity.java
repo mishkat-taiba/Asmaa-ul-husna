@@ -42,7 +42,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
-            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17;
+            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17, PAGE_S_BACKUP = 18;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -278,6 +278,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 case PAGE_S_DAILY: return "Name of the day";
                 case PAGE_S_ABOUT: return "About";
                 case PAGE_S_LISTS: return "About the lists";
+                case PAGE_S_BACKUP: return "Backup";
                 default: break;
             }
         }
@@ -301,7 +302,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(comboFrom == PAGE_THEME ? PAGE_THEME : PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && (morePage == PAGE_THEME || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS)) { showMore(PAGE_COMBOS); return true; }
-        if (tab == TAB_MORE && morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) { showMore(PAGE_SETTINGS); return true; }
+        if (tab == TAB_MORE && ((morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) || morePage == PAGE_S_BACKUP)) {
+            showMore(PAGE_SETTINGS); return true;
+        }
         if (tab == TAB_MORE && (morePage == PAGE_INTRO || morePage == PAGE_PROGRESS || morePage == PAGE_SETTINGS)) {
             showMore(PAGE_MENU); return true;
         }
@@ -879,7 +882,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 v -> { moveSet(1); showTab(TAB_CARDS); }));
         col.addView(setRow);
         boolean always = prefs.cardsAlwaysShow();
-        col.addView(Pickers.toggle(ui, "Meaning", new String[]{"Hidden until tapped", "Always shown"}, always ? 1 : 0, i -> {
+        col.addView(Pickers.toggle(ui, "Meaning", new String[]{"Shown on tap", "Always shown"}, always ? 1 : 0, i -> {
             prefs.setCardsAlwaysShow(i == 1);
             showTab(TAB_CARDS);
         }));
@@ -1142,6 +1145,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_S_ABOUT: return buildAbout();
             case PAGE_S_LISTS: return buildListsInfo();
             case PAGE_SETTINGS: return buildSettings();
+            case PAGE_S_BACKUP: return buildBackup();
             case PAGE_WELCOME: return buildWelcome();
             default: return buildMoreMenu();
         }
@@ -1865,6 +1869,71 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 .show();
     }
 
+    // ================================ Backup ================================
+
+    private static final int REQ_EXPORT = 21, REQ_IMPORT = 22;
+
+    /** Backup: what Android already does, and a file the user can save and load themselves. */
+    private View buildBackup() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 20);
+        col.addView(sectionTitle("Save to a file"));
+        col.addView(body("Saves your notes, your progress and your settings in one small file. Keep it in Google Drive, send it to yourself, or move it to a new phone. Nothing leaves the phone unless you choose to share the file."));
+        col.addView(ui.bigButton("Export", v -> {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+            i.setType(Backup.MIME);
+            i.putExtra(android.content.Intent.EXTRA_TITLE, Backup.fileName());
+            startActivityForResult(i, REQ_EXPORT);
+        }));
+        col.addView(sectionTitle("Load from a file"));
+        col.addView(body("Replaces what is on this phone with a file you exported before."));
+        col.addView(ui.smallButton("Import", v -> {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(i, REQ_IMPORT);
+        }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+        col.addView(sectionTitle("Automatic backup"));
+        col.addView(body("If backup is on in your phone's settings, Android also keeps a copy of the app's data in your Google account and puts it back when you reinstall the app or set up a new Android phone."));
+        return scroll;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void onActivityResult(int code, int result, android.content.Intent data) {
+        super.onActivityResult(code, result, data);
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        android.net.Uri uri = data.getData();
+        if (code == REQ_EXPORT) {
+            try {
+                Backup.write(this, uri);
+                Toast.makeText(this, L.t("Saved."), Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, L.t("Could not save the file."), Toast.LENGTH_LONG).show();
+            }
+        } else if (code == REQ_IMPORT) {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle(L.t("Replace what is on this phone?"))
+                    .setMessage(L.t("Your notes, progress and settings here will be replaced by the ones in the file."))
+                    .setPositiveButton(L.t("Replace"), (d, w) -> {
+                        try {
+                            Backup.read(this, uri);
+                            Toast.makeText(this, L.t("Loaded."), Toast.LENGTH_SHORT).show();
+                            NamesWidgetProvider.refreshAll(this);
+                            DailyNotifier.schedule(this);
+                            getIntent().putExtra("tab", TAB_MORE);
+                            getIntent().putExtra("page", PAGE_S_BACKUP);
+                            recreate();
+                        } catch (Exception e) {
+                            Toast.makeText(this, L.t("That file is not a backup from this app."), Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .setNegativeButton(L.t("Cancel"), null)
+                    .show();
+        }
+    }
+
     /** Settings home: five short sections, each on its own page. */
     private View buildSettings() {
         LinearLayout col = ui.column();
@@ -1896,8 +1965,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 {"Appearance", "Colour theme, Arabic font, text size"},
                 {"Widgets", "Add widgets, and their look and behaviour"},
                 {"Name of the day", "Daily notification and its time"},
+                {"Backup", "Save your notes and progress to a file, or load them"},
                 {"About", "Version, privacy, sources"}};
-        int[] pages = {PAGE_S_CLASS, PAGE_S_LOOK, PAGE_S_WIDGETS, PAGE_S_DAILY, PAGE_S_ABOUT};
+        int[] pages = {PAGE_S_CLASS, PAGE_S_LOOK, PAGE_S_WIDGETS, PAGE_S_DAILY, PAGE_S_BACKUP, PAGE_S_ABOUT};
         for (int i = 0; i < items.length; i++) {
             final int page = pages[i];
             LinearLayout row = ui.row();

@@ -123,19 +123,16 @@ final class Pickers {
         String value = L.t(labels[current]);
         if (caption == null) {
             t.setText("⇆  " + value);
-            t.setSingleLine(true);
         } else {
+            // One line, the same 44 dp as every other control: "Names: Hidden", the setting in grey, its value bold
             String cap = L.t(caption);
-            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(cap + "\n⇆  " + value);
-            sb.setSpan(new android.text.style.RelativeSizeSpan(0.86f), 0, cap.length(), 0);
-            sb.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), 0, cap.length(), 0);
-            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), cap.length() + 1, sb.length(), 0);
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder("⇆  " + cap + ": " + value);
+            int c0 = 3, c1 = c0 + cap.length() + 1;
+            sb.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), c0, c1, 0);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), c1, sb.length(), 0);
             t.setText(sb);
-            t.setSingleLine(false);
-            t.setMaxLines(2);
-            t.setMinHeight(ui.dp(Ui.SETTING_DP)); // every setting button the same height
-            t.setLineSpacing(0, 1.1f);
         }
+        t.setSingleLine(true);
         t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);
         t.setPadding(ui.dp(Ui.PAD_H), ui.dp(8), ui.dp(Ui.PAD_H), ui.dp(8));
         return t;
