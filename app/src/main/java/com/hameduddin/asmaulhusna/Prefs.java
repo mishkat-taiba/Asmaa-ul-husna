@@ -178,6 +178,9 @@ public final class Prefs {
     /** Recite: the score of the last finished run, by way of reciting and range ("" when none). */
     public String reciteLast(String key) { return sp.getString("recite_last_" + key, ""); }
     public void setReciteLast(String key, String score) { sp.edit().putString("recite_last_" + key, score).apply(); }
+    /** Names page: boxes instead of rows. */
+    public boolean namesGrid() { return sp.getBoolean("names_grid", false); }
+    public void setNamesGrid(boolean b) { sp.edit().putBoolean("names_grid", b).apply(); }
     public int reciteMode() { return sp.getInt("recite_mode", 0); }
     public void setReciteMode(int m) { sp.edit().putInt("recite_mode", m).apply(); }
     /** Call and response: the phone says the first name (and every other one after it). */

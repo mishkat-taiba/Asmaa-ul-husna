@@ -41,7 +41,7 @@ import java.util.Set;
  *                      when they are in the app, otherwise the phone's Arabic voice, otherwise it shows the name.
  */
 public final class RecitePage implements RecognitionListener {
-    private static final int PER_ROW = 5;
+    private int PER_ROW = 5; // 5 on a phone; more on a wide screen, in fives
     static final int VOICE = 0, HAND = 1, CALL = 2;
     private static final int PHONE = 3; // call and response: a name the phone said
 
@@ -128,6 +128,7 @@ public final class RecitePage implements RecognitionListener {
 
         this.ui = ui;
         colours(ui);
+        PER_ROW = ui.columns(64, 5, true);
         LinearLayout col = ui.column();
         this.col = col;
         int oldY = scroll != null ? scroll.getScrollY() : 0;

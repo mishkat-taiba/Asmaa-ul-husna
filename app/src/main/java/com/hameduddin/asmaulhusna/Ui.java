@@ -268,6 +268,20 @@ public final class Ui {
         return r;
     }
 
+    /** Widest a page of reading gets on a large screen, in px: longer lines are harder to read. */
+    public int readableWidth() { return dp(640); }
+
+    /**
+     * How many boxes fit across the screen at the same size as on a phone, so a bigger screen shows more
+     * boxes rather than bigger ones. At least min; with fives, a multiple of five (easier to count).
+     */
+    public int columns(int boxDp, int min, boolean fives) {
+        int w = ctx.getResources().getConfiguration().screenWidthDp - 24;
+        int n = Math.max(min, w / boxDp);
+        if (fives) n = Math.max(min, n - n % 5);
+        return n;
+    }
+
     public LinearLayout column() {
         LinearLayout c = new LinearLayout(ctx);
         c.setOrientation(LinearLayout.VERTICAL);
@@ -275,11 +289,16 @@ public final class Ui {
     }
 
     /** Pads a full-screen root view so content clears the status and navigation bars. */
-    public static void applyInsets(View root) {
+    public static void applyInsets(View root) { applyInsets(root, true); }
+
+    /**
+     * capWidth: on wide screens (tablets, unfolded foldables) keep the whole screen in a readable column.
+     * The main screen passes false and caps each page itself, so grids can use the full width for more boxes.
+     */
+    public static void applyInsets(View root, boolean capWidth) {
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            // On wide screens (tablets, unfolded foldables) keep content in a readable column.
             int screenDp = v.getResources().getConfiguration().screenWidthDp;
-            int extra = screenDp > 680 ? Math.round((screenDp - 640) / 2f
+            int extra = capWidth && screenDp > 680 ? Math.round((screenDp - 640) / 2f
                     * v.getResources().getDisplayMetrics().density) : 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 Insets i = insets.getInsets(WindowInsets.Type.systemBars()

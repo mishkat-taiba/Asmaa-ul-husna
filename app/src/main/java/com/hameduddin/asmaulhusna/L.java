@@ -349,6 +349,9 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("List", "قائمة");
+        a("Grid", "مربعات");
+        a("learned", "محفوظ");
         a("Previous name", "الاسم السابق");
         a("Next name", "الاسم التالي");
         a("Play the video", "شغّل المقطع");

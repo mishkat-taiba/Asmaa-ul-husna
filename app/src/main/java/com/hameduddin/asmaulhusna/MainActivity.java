@@ -85,7 +85,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         FrameLayout frame = new FrameLayout(this);
         frame.setBackgroundColor(ui.bg);
         frame.setLayoutDirection(L.dir());
-        Ui.applyInsets(frame);
+        Ui.applyInsets(frame, false); // pages cap their own width, so grids can use a wide screen
 
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
@@ -290,6 +290,16 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (!goBackInMore()) super.onBackPressed();
     }
 
+    /** Folding or unfolding (the activity is kept): lay the page out again for the new width. */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        frameRoot().requestApplyInsets();
+        showTab(tab);
+    }
+
+    private View frameRoot() { return getWindow().getDecorView(); }
+
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
@@ -419,7 +429,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         else if (t == TAB_RECITE) page = recite.build(ui);
         else if (t == TAB_LIST) page = buildList();
         else page = buildMore();
-        content.addView(page);
+        // On a wide screen, reading pages stay in a readable column; grids use the full width for more boxes.
+        boolean wide = t == TAB_RECITE || (t == TAB_LIST && prefs.namesGrid());
+        int cap = ui.readableWidth();
+        int screen = Math.round(getResources().getConfiguration().screenWidthDp * getResources().getDisplayMetrics().density);
+        content.addView(page, new FrameLayout.LayoutParams(wide || screen <= cap ? ViewGroup.LayoutParams.MATCH_PARENT : cap,
+                ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL));
         if (keepScroll > 0) {
             final int y = keepScroll;
             page.post(() -> page.scrollTo(0, y));
@@ -911,6 +926,54 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     // ================================ All names ================================
 
+    /**
+     * All names as boxes: number and vowelled Arabic, five across on a phone and more on a wide screen,
+     * read right to left. Tap a box to open the name. Learned names carry a tick; names outside the range are faded.
+     */
+    private void fillGrid(LinearLayout results) {
+        results.removeAllViews();
+        Mastery m = prefs.mastery();
+        java.util.List<Integer> show = new java.util.ArrayList<>();
+        if (!Names.allahNumbered() && Search.matches(0, query)) show.add(0);
+        for (int i = Names.first(); i < Names.count(); i++) if (Search.matches(i, query)) show.add(i);
+        if (show.isEmpty()) {
+            TextView none = ui.centered("No names match.", 15, ui.sub, false);
+            none.setPadding(0, ui.dp(24), 0, ui.dp(24));
+            results.addView(none);
+            return;
+        }
+        int per = ui.columns(66, 5, false);
+        for (int r = 0; r * per < show.size(); r++) {
+            LinearLayout row = ui.row();
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL); // the names read right to left in both languages
+            for (int c = 0; c < per; c++) {
+                int k = r * per + c;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(58), 1);
+                lp.setMargins(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(2));
+                if (k >= show.size()) { row.addView(new android.widget.Space(this), lp); continue; }
+                int idx = show.get(k);
+                LinearLayout box = ui.column();
+                box.setGravity(Gravity.CENTER);
+                box.setBackground(ui.pill(ui.card, idx == 0 ? ui.accent : ui.divider, 10));
+                boolean known = m.known(idx);
+                String n = Names.num(idx);
+                TextView num = ui.centered(known ? (n.isEmpty() ? "✓" : n + " ✓") : n, 11, ui.sub, false);
+                num.setIncludeFontPadding(false);
+                box.addView(num);
+                TextView ar = ui.arabic(Names.arabic(idx), 15, ui.primary);
+                ar.setSingleLine(true);
+                ar.setGravity(Gravity.CENTER);
+                ar.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+                box.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(32)));
+                box.setAlpha(prefs.inRange(idx) || idx == 0 ? 1f : 0.5f);
+                box.setContentDescription((n.isEmpty() ? "" : n + ", ") + Names.title(idx) + (known ? ", " + L.t("learned") : ""));
+                box.setOnClickListener(v -> openDetail(idx));
+                row.addView(box, lp);
+            }
+            results.addView(row);
+        }
+    }
+
     private View buildList() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
@@ -924,6 +987,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         search.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         search.setBackground(ui.pill(ui.card, ui.divider, 22));
         col.addView(search, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        col.addView(Pickers.toggle(ui, new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
+            prefs.setNamesGrid(i == 1);
+            showTab(TAB_LIST);
+        }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
 
         LinearLayout results = ui.column();
         col.addView(results);
@@ -946,6 +1013,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private void fillList(LinearLayout results) {
+        if (prefs.namesGrid()) { fillGrid(results); return; }
         results.removeAllViews();
         Mastery m = prefs.mastery();
         int shown = 0;
