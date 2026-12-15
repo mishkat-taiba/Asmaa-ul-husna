@@ -36,8 +36,8 @@ HADITH_AR = {
 }
 
 NOTE_AR = {
-    "Kanz al-'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi's narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi's Shu'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41. Its source is to be confirmed with the teacher.":
-        'كنز العمال 1937: بين قوسين بعد التواب، في رواية الترمذي كما أوردها المتقي الهندي (عن الترمذي وابن حبان والحاكم والبيهقي في شعب الإيمان). وليس في نص الترمذي 3507 ولا ابن حبان 808 ولا الحاكم 41. ويُراجَع مصدره مع الشيخ.',
+    "Kanz al-'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi's narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi's Shu'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41.":
+        'كنز العمال 1937: بين قوسين بعد التواب، في رواية الترمذي كما أوردها المتقي الهندي (عن الترمذي وابن حبان والحاكم والبيهقي في شعب الإيمان). وليس في نص الترمذي 3507 ولا ابن حبان 808 ولا الحاكم 41.',
     'The proper Name of Allah, the Name that gathers all the others.': 'اسم الله العَلَم، الجامع لمعاني الأسماء كلها.',
     'Related in meaning to an-Nur (24:35).': 'قريب في معناه من النور (24:35).',
     'The Qur\'an says "We will take retribution" and "Allah is Exalted in Might, Owner of Retribution".':

@@ -166,7 +166,7 @@ n('hafiz2', 'الْحَافِظُ', 'Al-Haafiz', 'The Guardian', [(12, 64, 'حف
 n('fatir', 'الْفَاطِرُ', 'Al-Fatir', 'The Originator', [(6, 14, 'فاطر')])
 n('sami2', 'السَّامِعُ', "As-Saami'", 'The Hearer', [], 'Its source is the list in Sunan Ibn Majah 3861.', 'The Qur\'an uses the related form as-Sami\'.')
 n('munim', 'الْمُنْعِمُ', "Al-Mun'im", 'The Bestower of Blessings', [], '',
-  'Kanz al-\'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi\'s narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi\'s Shu\'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41. Its source is to be confirmed with the teacher.')
+  'Kanz al-\'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi\'s narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi\'s Shu\'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41.')
 n('muti', 'الْمُعْطِي', "Al-Mu'ti", 'The Giver', [], 'Sahih al-Bukhari 844 (with al-Mani\').')
 n('kafi', 'الْكَافِي', 'Al-Kafi', 'The Sufficient', [(39, 36, 'بكاف')])
 n('abad', 'الْأَبَدُ', 'Al-Abad', 'The Eternal', [], 'Its source is the list in Sunan Ibn Majah 3861.', 'Not found in the Qur\'an as a name.')
