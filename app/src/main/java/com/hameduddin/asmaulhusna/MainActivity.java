@@ -450,6 +450,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (key.equals(shownKey) && !navigating && currentPage instanceof ScrollView) {
             keepScroll = currentPage.getScrollY();
         }
+        boolean arrived = navigating || !key.equals(shownKey); // came here, rather than the page redrawing itself
         navigating = false;
         shownKey = key;
         tab = t;
@@ -474,7 +475,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         else if (t == TAB_SETS) page = buildSets();
         else if (t == TAB_CARDS) page = buildCards();
         else if (t == TAB_QUIZ) page = quiz.build(ui);
-        else if (t == TAB_RECITE) page = recite.build(ui);
+        else if (t == TAB_RECITE) { if (arrived) recite.toTop(); page = recite.build(ui); }
         else if (t == TAB_LIST) page = buildList();
         else page = buildMore();
         // On a wide screen, reading pages stay in a readable column; grids use the full width for more boxes.
@@ -867,7 +868,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int firstName = prefs.nameAt(prefs.cardSetStart());
         int lastName = prefs.nameAt(prefs.cardSetStart() + cardsInCurrentSet() - 1);
         LinearLayout setRow = ui.row();
-        setRow.setPadding(0, ui.dp(12), 0, ui.dp(8));
+        setRow.setPadding(0, ui.dp(2), 0, ui.dp(4));
         int nn = prefs.cardSetSize();
         setRow.addView(arrow("‹ Set", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
                 v -> { moveSet(-1); showTab(TAB_CARDS); }));
@@ -891,7 +892,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             int idx = prefs.nameAt(prefs.cardSetStart() + inSet);
             TextView chip = ui.chip(Names.num(idx).isEmpty() ? "\u0627\u0644\u0644\u0647" : Names.num(idx), pos == prefs.cardInSet(), ui.primary,
                     v -> { prefs.setCardInSet(p); revealed = false; showTab(TAB_CARDS); });
-            chip.setPadding(0, ui.dp(8), 0, ui.dp(8));
+            chip.setPadding(0, ui.dp(6), 0, ui.dp(6));
             chips.add(chip);
         }
         col.addView(ui.grid(chips, chips.size() <= 5 ? chips.size() : 5));
@@ -900,8 +901,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int idx = prefs.nameAt(currentOffset());
         LinearLayout card = ui.column();
         card.setGravity(Gravity.CENTER);
-        card.setPadding(ui.dp(18), ui.dp(24), ui.dp(18), ui.dp(24));
-        card.setMinimumHeight(ui.dp(320));
+        card.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        card.setMinimumHeight(ui.dp(230));
         card.setBackground(ui.pill(ui.card, ui.divider, 24));
         card.setElevation(ui.dp(2));
         card.addView(ui.centered(Names.position(idx), 13, ui.accent, true));
@@ -909,12 +910,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         // In Arabic there is no meaning to reveal, so the card asks for the name itself.
         if (L.ar) ar.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
-        ar.setPadding(0, ui.dp(18), 0, ui.dp(18));
+        ar.setPadding(0, ui.dp(10), 0, ui.dp(10));
         ar.setSingleLine(true);
         ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
         ar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, Ui.AR_CARD * ui.fit() * 2.1f,
-                        getResources().getDisplayMetrics())) + ui.dp(36)));
+                        getResources().getDisplayMetrics())) + ui.dp(20)));
         card.addView(ar);
         // Every line is always there with a fixed number of lines; hidden lines are only made
         // invisible, so the Arabic never moves when the card is revealed.
@@ -929,15 +930,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
             card.addView(en);
         }
-        TextView hint = ui.centered("Tap to reveal  ·  swipe for next", 14, ui.sub, false);
+        // One tap reveals; once revealed, a tap opens the name's page (it replaces the separate button)
+        TextView hint = ui.centered(show ? "Tap for the full page  ·  swipe for next" : "Tap to reveal  ·  swipe for next", 14, ui.sub, false);
         hint.setPadding(0, ui.dp(8), 0, 0);
-        hint.setVisibility(show ? View.INVISIBLE : View.VISIBLE);
         card.addView(hint);
+        card.setContentDescription(L.t(show ? "Tap for the full page" : "Tap to reveal"));
 
         GestureDetector gd = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { return true; }
             @Override public boolean onSingleTapUp(MotionEvent e) {
-                revealed = !revealed;
+                if (show) { openDetail(idx); return true; }
+                revealed = true;
                 showTab(TAB_CARDS);
                 return true;
             }
@@ -955,7 +958,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             if (e.getAction() == MotionEvent.ACTION_UP) v.performClick();
             return handled;
         });
-        col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 12));
+        // The card takes whatever height is left, so the buttons below are on screen on any phone without
+        // scrolling. Only when there is truly no room (a small phone with very large text) does the page scroll.
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
+        clp.setMargins(0, ui.dp(8), 0, ui.dp(8));
+        col.addView(card, clp);
 
         LinearLayout ctl = ui.row();
         ctl.addView(ui.bigButton("‹ Prev", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
@@ -967,8 +974,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }), ui.weight());
         ctl.addView(ui.bigButton("Next ›", v -> { moveCard(1); showTab(TAB_CARDS); }), ui.weight());
         col.addView(ctl);
-        col.addView(ui.smallButton("Open details for this name", v -> openDetail(idx)),
-                ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 8));
         return scroll;
     }
 

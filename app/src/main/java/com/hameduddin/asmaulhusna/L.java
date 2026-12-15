@@ -349,6 +349,8 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("Tap for the full page  ·  swipe for next", "اضغط للصفحة الكاملة  ·  اسحب للتالي");
+        a("Tap for the full page", "اضغط للصفحة الكاملة");
         a("Home", "الرئيسية");
         a("By need", "بحسب الحاجة");
         a("Together", "المقترنة");

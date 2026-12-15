@@ -106,6 +106,12 @@ public final class RecitePage implements RecognitionListener {
         return withAllah(p) ? (i == 0 ? 0 : p.nameAt(i - 1)) : p.nameAt(i);
     }
 
+    /** Arriving on Recite from elsewhere: open at the top, not where the page was last scrolled. */
+    void toTop() {
+        scroll = null;
+        scrollTo = -1;
+    }
+
     private static int rangeKeyOf(Prefs p) { return p.rangeFrom() * 1000 + p.rangeLen() + Names.activeList() * 1000000; }
 
     private Recite.Grid grid(Prefs p) {
