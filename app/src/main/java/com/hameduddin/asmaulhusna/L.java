@@ -178,7 +178,7 @@ public final class L {
         a("1,000 questions answered", "1,000 سؤال");
 
         // Settings
-        a("Which list, names you are studying, names per set, opening page", "القائمة، والأسماء التي تدرسها، وعدد الأسماء في المجموعة، وصفحة البدء");
+        a("Which list, focus, names per set, opening page", "القائمة، والتركيز، وعدد الأسماء في المجموعة، وصفحة البدء");
         a("Colour theme, Arabic font, text size", "الألوان، والخط، وحجم النص");
         a("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.",
                 "العربية: الأسماء والآيات والأدعية بالعربية وحدها، والشرح بكلام الغزالي نفسه، والاتجاه من اليمين إلى اليسار.");
@@ -349,6 +349,12 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("Focus", "التركيز");
+        a("Focus: ", "التركيز: ");
+        a("Focus saved. Widgets updated.", "حُفظ التركيز. حُدّثت الأدوات.");
+        a("Choose names", "اختر الأسماء");
+        a("Learn, Recite, the widgets and the name of the day use only these names. For example, the names your class is on this month.", "يستعمل التعلّم والتسميع والأدوات واسم اليوم هذه الأسماء فقط. مثلًا الأسماء التي يدرسها صفّك هذا الشهر.");
+        a("Save", "حفظ");
         a("to", "إلى");
         a("names", "اسمًا");
         a("For sets and flashcards. Each widget keeps its own size.", "للمجموعات والبطاقات. لكل أداة حجمها الخاص.");

@@ -287,7 +287,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 case PAGE_S_LISTS: return "About the lists";
                 case PAGE_S_BACKUP: return "Backup";
                 case PAGE_S_LISTPICK: return "Which list";
-                case PAGE_S_RANGE: return "Study range";
+                case PAGE_S_RANGE: return "Focus";
                 default: break;
             }
         }
@@ -516,8 +516,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         boolean study = t == TAB_SETS || t == TAB_CARDS || t == TAB_QUIZ;
         subtitle.setVisibility(study ? View.VISIBLE : View.GONE);
         subtitle.setOnClickListener(v -> { navigating = true; showMore(PAGE_S_RANGE); }); // change it right there
-        subtitle.setText(L.t("Studying: " + Names.label(prefs.rangeFrom()) + " to " + Names.label(prefs.rangeTo())
-                + "  ·  " + prefs.rangeLen() + " names"));
+        subtitle.setText(L.t("Focus: ") + focusText());
     }
 
     private void openDetail(int idx) {
@@ -1499,7 +1498,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int knownRange = m.knownCount(prefs.rangeFrom(), prefs.rangeTo());
 
         col.addView(ui.text("My progress", 20, ui.primary, true));
-        col.addView(progressBar("Study range", knownRange, prefs.rangeLen()));
+        col.addView(progressBar("Focus", knownRange, prefs.rangeLen()));
         col.addView(progressBar("All " + Names.total() + " names", knownAll, Names.total()));
         TextView answered = ui.text(prefs.answered() + " quiz questions answered", 14, ui.sub, false);
         answered.setPadding(0, ui.dp(4), 0, ui.dp(8));
@@ -1734,6 +1733,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ui.primary));
         bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(ui.divider));
         pr.addView(bar, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        if (!focusAll()) { // a reminder that Learn and Recite use only some names; tap to change
+            TextView f = ui.text(L.t("Focus: ") + focusText(), 13, ui.accent, true);
+            f.setPadding(0, ui.dp(Ui.GAP_TIGHT), 0, 0);
+            f.setOnClickListener(v -> openFocus());
+            pr.addView(f);
+        }
         pr.setContentDescription(known + L.t(" of ") + total + " " + L.t("learned") + (last.isEmpty() ? "" : ". " + L.t("Last recite ") + last));
         pr.setOnClickListener(v -> { navigating = true; showMore(PAGE_PROGRESS); });
         col.addView(pr, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
@@ -1988,7 +1993,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         langLp.bottomMargin = ui.dp(16);
         col.addView(lang, langLp);
         String[][] items = {
-                {"Study", "Which list, names you are studying, names per set, opening page"},
+                {"Study", "Which list, focus, names per set, opening page"},
                 {"Appearance", "Colour theme, Arabic font, text size"},
                 {"Widgets", "Add widgets, and their look and behaviour"},
                 {"Name of the day", "Daily notification and its time"},
@@ -2024,8 +2029,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
         col.addView(valueRow("Which list", Names.listTitle(Names.activeList()), () -> showMore(PAGE_S_LISTPICK)));
-        col.addView(valueRow("Study range", L.t("Names ") + Names.label(prefs.rangeFrom()) + " " + L.t("to") + " "
-                + Names.label(prefs.rangeTo()) + "  ·  " + prefs.rangeLen() + " " + L.t("names"), () -> showMore(PAGE_S_RANGE)));
+        col.addView(valueRow("Focus", focusText(), () -> showMore(PAGE_S_RANGE)));
 
         TextView h = ui.text("Names per set", 16, ui.primary, true);
         h.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
@@ -2110,33 +2114,83 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return scroll;
     }
 
-    /** Study range: from and to, then save, which goes back to Study. */
+    /** All the names of the list, or only some: true when the focus is the whole list. */
+    private boolean focusAll() {
+        return prefs.rangeFrom() == Names.first() && prefs.rangeTo() == Names.count() - 1;
+    }
+
+    /** "All names · 100" or "Names 1 to 20 · 20 names", in the reader's language. */
+    String focusText() {
+        if (focusAll()) return L.t("All names") + "  ·  " + prefs.rangeLen();
+        return L.t("Names ") + Names.label(prefs.rangeFrom()) + " " + L.t("to") + " " + Names.label(prefs.rangeTo())
+                + "  ·  " + prefs.rangeLen() + " " + L.t("names");
+    }
+
+    /** Opens the Focus page (from Home or Recite). */
+    void openFocus() {
+        navigating = true;
+        showMore(PAGE_S_RANGE);
+    }
+
+    private void setFocus(int from, int to) {
+        prefs.setRange(from, to);
+        prefs.setCardSetStart(0);
+        prefs.setCardInSet(0);
+        prefs.setGridStart(0);
+        order = null;
+        NamesWidgetProvider.refreshAll(this);
+        navigating = true;
+        showMore(PAGE_S_CLASS);
+        Toast.makeText(this, L.t("Focus saved. Widgets updated."), Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Focus: which names Learn, Recite, the widgets and the name of the day use. Quick choices first (all, or
+     * a third of the list at a time), then any range by hand.
+     */
     private View buildRange() {
         LinearLayout col = ui.column();
-        ScrollView scroll = scrollColumn(col, 20);
-        col.addView(body("Choose the names you are studying now, for example a few at a time. Sets, flashcards, quiz and widgets use only these."));
-        int firstPos = Names.first();
-        String[] labels = new String[Names.count() - firstPos];
-        for (int i = 0; i < labels.length; i++) labels[i] = Names.num(i + firstPos) + "  " + Names.title(i + firstPos);
-        NumberPicker from = picker(labels, prefs.rangeFrom() - firstPos + 1);
-        NumberPicker to = picker(labels, prefs.rangeTo() - firstPos + 1);
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(body("Learn, Recite, the widgets and the name of the day use only these names. For example, the names your class is on this month."));
+        int a = Names.first(), last = Names.count() - 1, n = last - a + 1, k = n / 3;
+        int[][] quick = {{a, last}, {a, a + k - 1}, {a + k, a + 2 * k - 1}, {a + 2 * k, last}};
+        for (int q = 0; q < quick.length; q++) {
+            final int f = quick[q][0], t = quick[q][1];
+            boolean sel = prefs.rangeFrom() == f && prefs.rangeTo() == t;
+            String label = q == 0 ? L.t("All names") : L.t("Names ") + Names.label(f) + " " + L.t("to") + " " + Names.label(t);
+            LinearLayout row = ui.row();
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(ui.dp(Ui.CONTROL_DP + 8));
+            row.setPadding(ui.dp(16), ui.dp(8), ui.dp(12), ui.dp(8));
+            row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            TextView lt = ui.text(label, 15, sel ? ui.accent : ui.primary, true);
+            lt.setText(label);
+            row.addView(lt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            row.addView(ui.text((t - f + 1) + "", 13, ui.sub, false));
+            if (sel) {
+                TextView tick = ui.text("  ✓", 16, ui.accent, true);
+                row.addView(tick);
+            }
+            row.setContentDescription(label + (sel ? ", " + L.t("selected") : ""));
+            row.setOnClickListener(v -> setFocus(f, t));
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+        }
+
+        TextView h = ui.text("Choose names", 16, ui.primary, true);
+        h.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        col.addView(h);
+        String[] labels = new String[Names.count() - a];
+        for (int i = 0; i < labels.length; i++) labels[i] = Names.num(i + a) + "  " + Names.title(i + a);
+        NumberPicker from = picker(labels, prefs.rangeFrom() - a + 1);
+        NumberPicker to = picker(labels, prefs.rangeTo() - a + 1);
         LinearLayout pickers = ui.row();
         pickers.addView(labelled("From", from), ui.weight());
         pickers.addView(labelled("To", to), ui.weight());
         col.addView(pickers);
-        col.addView(ui.bigButton("Save range", v -> {
-            prefs.setRange(from.getValue() - 1 + firstPos, to.getValue() - 1 + firstPos);
-            prefs.setCardSetStart(0);
-            prefs.setCardInSet(0);
-            prefs.setGridStart(0);
-            order = null;
-            NamesWidgetProvider.refreshAll(this);
-            navigating = true;
-            showMore(PAGE_S_CLASS);
-            Toast.makeText(this, L.t("Range saved. Widgets updated."), Toast.LENGTH_SHORT).show();
-        }));
+        col.addView(ui.bigButton("Save", v -> setFocus(from.getValue() - 1 + a, to.getValue() - 1 + a)));
         return scroll;
     }
+
 
 
     private View buildLookSettings() {

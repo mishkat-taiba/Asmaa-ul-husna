@@ -236,6 +236,14 @@ public final class RecitePage implements RecognitionListener {
             card.addView(ok);
             col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
         }
+        if (subset == null && !(p.rangeFrom() == Names.first() && p.rangeTo() == Names.count() - 1)) {
+            // Reciting only the names in focus: say so, and let it be changed from here
+            TextView f = ui.text(L.t("Focus: ") + ((MainActivity) a).focusText(), 13, ui.accent, true);
+            f.setSingleLine(true);
+            f.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
+            f.setOnClickListener(v -> { stop(); ((MainActivity) a).openFocus(); });
+            col.addView(f);
+        }
         if (subset != null) { // practising only the names missed last time
             LinearLayout pr = ui.row();
             pr.setGravity(Gravity.CENTER_VERTICAL);
