@@ -349,6 +349,11 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("to", "إلى");
+        a("names", "اسمًا");
+        a("For sets and flashcards. Each widget keeps its own size.", "للمجموعات والبطاقات. لكل أداة حجمها الخاص.");
+        a("Where I left off", "حيث توقفت");
+        a("Scholars have listed the names in different ways. Your progress and notes stay with each name.", "سرد العلماء الأسماء على وجوه مختلفة. يبقى تقدّمك وملاحظاتك مع كل اسم.");
         a("Buzz on a miss", "اهتزاز عند الفوات");
         a("On", "مفعّل");
         a("Off", "متوقف");

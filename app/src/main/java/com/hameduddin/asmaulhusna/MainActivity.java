@@ -42,7 +42,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
-            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17, PAGE_S_BACKUP = 18;
+            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17, PAGE_S_BACKUP = 18, PAGE_S_LISTPICK = 19, PAGE_S_RANGE = 20;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -286,6 +286,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 case PAGE_S_ABOUT: return "About";
                 case PAGE_S_LISTS: return "About the lists";
                 case PAGE_S_BACKUP: return "Backup";
+                case PAGE_S_LISTPICK: return "Which list";
+                case PAGE_S_RANGE: return "Study range";
                 default: break;
             }
         }
@@ -306,7 +308,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private boolean goBackInMore() {
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
-        if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
+        if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_LISTPICK); return true; }
+        if (tab == TAB_MORE && (morePage == PAGE_S_LISTPICK || morePage == PAGE_S_RANGE)) { showMore(PAGE_S_CLASS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(comboFrom == PAGE_THEME ? PAGE_THEME : PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && (morePage == PAGE_THEME || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS)) { showMore(PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && ((morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) || morePage == PAGE_S_BACKUP)) {
@@ -512,6 +515,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Which names are being studied: shown only where it decides what is on the page
         boolean study = t == TAB_SETS || t == TAB_CARDS || t == TAB_QUIZ;
         subtitle.setVisibility(study ? View.VISIBLE : View.GONE);
+        subtitle.setOnClickListener(v -> { navigating = true; showMore(PAGE_S_RANGE); }); // change it right there
         subtitle.setText(L.t("Studying: " + Names.label(prefs.rangeFrom()) + " to " + Names.label(prefs.rangeTo())
                 + "  ·  " + prefs.rangeLen() + " names"));
     }
@@ -1164,6 +1168,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_S_LISTS: return buildListsInfo();
             case PAGE_SETTINGS: return buildSettings();
             case PAGE_S_BACKUP: return buildBackup();
+            case PAGE_S_LISTPICK: return buildListPick();
+            case PAGE_S_RANGE: return buildRange();
             case PAGE_WELCOME: return buildWelcome();
             default: return buildMoreMenu();
         }
@@ -2010,44 +2016,104 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return scroll;
     }
 
+    /**
+     * Study: four settings on one screen, no scrolling. Each shows its current value; the list and the range,
+     * which need more room to choose, open their own page (the usual Android settings pattern).
+     */
     private View buildClassSettings() {
         LinearLayout col = ui.column();
-        ScrollView scroll = scrollColumn(col, 20);
-        col.addView(sectionTitle("Which list"));
-        col.addView(body("Scholars have listed the names in different ways. Choose the list you want to learn. Your progress and notes stay with each name."));
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(valueRow("Which list", Names.listTitle(Names.activeList()), () -> showMore(PAGE_S_LISTPICK)));
+        col.addView(valueRow("Study range", L.t("Names ") + Names.label(prefs.rangeFrom()) + " " + L.t("to") + " "
+                + Names.label(prefs.rangeTo()) + "  ·  " + prefs.rangeLen() + " " + L.t("names"), () -> showMore(PAGE_S_RANGE)));
+
+        TextView h = ui.text("Names per set", 16, ui.primary, true);
+        h.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        col.addView(h);
+        TextView hb = ui.text("For sets and flashcards. Each widget keeps its own size.", 13, ui.sub, false);
+        hb.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP));
+        col.addView(hb);
+        col.addView(Pickers.choice(ui, new String[]{"3", "5", "9"}, prefs.gridSize() == 3 ? 0 : prefs.gridSize() == 5 ? 1 : 2, i -> {
+            prefs.setGridSize(i == 0 ? 3 : i == 1 ? 5 : 9);
+            prefs.setCardSetStart(0);
+            prefs.setCardInSet(0);
+            order = null;
+            showMore(PAGE_S_CLASS);
+        }));
+
+        TextView o = ui.text("When the app opens", 16, ui.primary, true);
+        o.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP));
+        col.addView(o);
+        col.addView(Pickers.choice(ui, new String[]{"Home", "Where I left off"}, prefs.openWhereLeft() ? 1 : 0, i -> {
+            prefs.setOpenWhereLeft(i == 1);
+            showMore(PAGE_S_CLASS);
+        }));
+        return scroll;
+    }
+
+    /** A setting that opens its own page: its name, its current value underneath, and an arrow. */
+    private View valueRow(String title, String value, Runnable go) {
+        LinearLayout row = ui.row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(ui.dp(16), ui.dp(12), ui.dp(12), ui.dp(12));
+        row.setMinimumHeight(ui.dp(72));
+        row.setBackground(ui.pill(ui.card, ui.divider, 16));
+        LinearLayout txt = ui.column();
+        txt.addView(ui.text(title, 16, ui.primary, true));
+        TextView v = ui.text(value, 13, ui.sub, false);
+        v.setText(value); // already in the reader's language
+        v.setPadding(0, ui.dp(2), 0, 0);
+        txt.addView(v);
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(chevron());
+        row.setContentDescription(L.t(title) + ": " + value);
+        row.setOnClickListener(x -> { navigating = true; go.run(); });
+        LinearLayout wrap = ui.column();
+        wrap.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        return wrap;
+    }
+
+    /** Which list: the lists, the one in use marked; choosing one goes back to Study. */
+    private View buildListPick() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+        col.addView(body("Scholars have listed the names in different ways. Your progress and notes stay with each name."));
         for (int l = 0; l < Names.lists(); l++) {
             final int list = l;
             boolean sel = l == Names.activeList();
             LinearLayout row = ui.row();
-            row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
             row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
             LinearLayout txt = ui.column();
             txt.addView(ui.text(Names.listTitle(l), 16, sel ? ui.accent : ui.primary, true));
             txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (sel) row.addView(ui.text("✓", 18, ui.accent, true));
+            row.setContentDescription(L.t(Names.listTitle(l)) + (sel ? ", " + L.t("selected") : ""));
             row.setOnClickListener(v -> {
-                if (list == Names.activeList()) return;
-                prefs.setNamesList(NamesData.LIST_ID[list]);
-                order = null;
-                query = "";
-                NamesWidgetProvider.refreshAll(this);
-                DailyNotifier.schedule(this);
+                if (list != Names.activeList()) {
+                    prefs.setNamesList(NamesData.LIST_ID[list]);
+                    order = null;
+                    query = "";
+                    NamesWidgetProvider.refreshAll(this);
+                    DailyNotifier.schedule(this);
+                    Toast.makeText(this, L.t(Names.listTitle(list) + ". Widgets updated."), Toast.LENGTH_SHORT).show();
+                }
+                navigating = true;
                 showMore(PAGE_S_CLASS);
-                Toast.makeText(this, L.t(Names.listTitle(list) + ". Widgets updated."), Toast.LENGTH_SHORT).show();
             });
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
-        col.addView(ui.smallButton("Why the lists differ", v -> showMore(PAGE_S_LISTS)));
+        col.addView(ui.smallButton("Why the lists differ", v -> { navigating = true; showMore(PAGE_S_LISTS); }),
+                ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 8));
+        return scroll;
+    }
 
-        col.addView(sectionTitle("When the app opens"));
-        col.addView(body("Home shows where you stopped, the name of the day and your progress. Choose the other to go straight back to the page you were on."));
-        col.addView(Pickers.toggle(ui, new String[]{"Open on Home", "Open where I left off"}, prefs.openWhereLeft() ? 1 : 0, i -> {
-            prefs.setOpenWhereLeft(i == 1);
-            showMore(PAGE_S_CLASS);
-        }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
-
-        col.addView(sectionTitle("Study range"));
+    /** Study range: from and to, then save, which goes back to Study. */
+    private View buildRange() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 20);
         col.addView(body("Choose the names you are studying now, for example a few at a time. Sets, flashcards, quiz and widgets use only these."));
         int firstPos = Names.first();
         String[] labels = new String[Names.count() - firstPos];
@@ -2065,21 +2131,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             prefs.setGridStart(0);
             order = null;
             NamesWidgetProvider.refreshAll(this);
+            navigating = true;
             showMore(PAGE_S_CLASS);
             Toast.makeText(this, L.t("Range saved. Widgets updated."), Toast.LENGTH_SHORT).show();
         }));
-
-        col.addView(sectionTitle("Names per set"));
-        col.addView(body("For Study in sets and Flashcards. Each widget keeps its own size."));
-        col.addView(Pickers.choice(ui, new String[]{"3", "5", "9"}, prefs.gridSize() == 3 ? 0 : prefs.gridSize() == 5 ? 1 : 2, i -> {
-            prefs.setGridSize(i == 0 ? 3 : i == 1 ? 5 : 9);
-            prefs.setCardSetStart(0);
-            prefs.setCardInSet(0);
-            order = null;
-            showMore(PAGE_S_CLASS);
-        }));
         return scroll;
     }
+
 
     private View buildLookSettings() {
         LinearLayout col = ui.column();
