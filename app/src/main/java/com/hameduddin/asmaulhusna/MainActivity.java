@@ -1587,6 +1587,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         TextView langHead = sectionTitle("Language");
         langHead.setText("Language · اللغة"); // in both languages: this is chosen before the language is
+        ui.bilingual(langHead);
         col.addView(langHead);
         col.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
             if ((i == 1) == prefs.arabic()) return;
@@ -1842,6 +1843,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout row = ui.row();
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
+        row.setMinimumHeight(ui.dp(72)); // every row the same height, whatever its text
         row.setBackground(ui.pill(ui.card, ui.divider, 16));
         android.widget.ImageView ic = new android.widget.ImageView(this);
         ic.setImageResource(icon);
@@ -1852,7 +1854,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         row.addView(ic, ilp);
         LinearLayout txt = ui.column();
         TextView t = ui.text(title, 16, ui.primary, true);
-        if (!translate) t.setText(title); // already in both languages
+        if (!translate) { t.setText(title); ui.bilingual(t); } // already in both languages
         txt.addView(t);
         txt.addView(ui.text(sub, 13, ui.sub, false));
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -1955,6 +1957,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         lang.setBackground(ui.pill(ui.card, ui.divider, 16));
         TextView langTitle = ui.text("Language", 16, ui.primary, true);
         langTitle.setText("Language · اللغة"); // in both languages, so it is found whichever one the reader knows
+        ui.bilingual(langTitle);
         langTitle.setPadding(0, 0, 0, ui.dp(8));
         lang.addView(langTitle);
         lang.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {

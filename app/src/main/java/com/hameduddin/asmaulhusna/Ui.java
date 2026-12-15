@@ -81,6 +81,29 @@ public final class Ui {
     /** The chosen Arabic font, or null for the phone default. */
     public android.graphics.Typeface arabicFace() { return arabicFace; }
 
+    /**
+     * Text mixing English and Arabic on one line ("Language · اللغة"). At the same point size Arabic letters
+     * look smaller than Latin ones, and the phone's fallback Arabic font is taller, which pushes the line apart.
+     * So each Arabic run is drawn in the app's Arabic font about 18% larger, and the line keeps the height of
+     * the Latin text (fallback line spacing off). Common practice for bilingual Latin/Arabic interfaces.
+     */
+    public void bilingual(TextView tv) {
+        CharSequence t = tv.getText();
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(t);
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\\s]*")
+                .matcher(t);
+        while (m.find()) {
+            sb.setSpan(new android.text.style.RelativeSizeSpan(1.18f), m.start(), m.end(), 0);
+            if (arabicFace != null && Build.VERSION.SDK_INT >= 28) {
+                sb.setSpan(new android.text.style.TypefaceSpan(arabicFace), m.start(), m.end(), 0);
+            }
+        }
+        tv.setText(sb);
+        tv.setIncludeFontPadding(false);
+        if (Build.VERSION.SDK_INT >= 28) tv.setFallbackLineSpacing(false);
+    }
+
     /** Arabic text in the chosen font, scaled by the Text size setting. */
     public TextView arabic(String s, float sp, int color) {
         TextView tv = name(s, sp, color, false);
