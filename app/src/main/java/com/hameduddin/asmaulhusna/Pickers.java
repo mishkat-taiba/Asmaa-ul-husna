@@ -133,6 +133,8 @@ final class Pickers {
             t.setText(sb);
         }
         t.setSingleLine(true);
+        // If a phone is too narrow for the whole label, shorten the setting's name, never its value
+        if (caption != null) t.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);
         t.setPadding(ui.dp(Ui.PAD_H), ui.dp(8), ui.dp(Ui.PAD_H), ui.dp(8));
         return t;
