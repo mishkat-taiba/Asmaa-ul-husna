@@ -199,9 +199,38 @@ final class Recite {
                 openSingle = best;
                 return false;
             }
+            if (best < 0) best = nearDue(w); // the phone wrote a word close to the name due (المبدع for المبدئ)
             if (best < 0) return tooFar(w); // opening words, the phone mishearing, or a name too far on
             done(best);
             return true;
+        }
+
+        /**
+         * When no name matches: the phone often writes a commoner word that sounds like the name due, sometimes
+         * another of the names (الوارث for الوالي, الغفور for العفو). Within two letters of the name due, or of a
+         * name just passed over, it counts as that name. Names of one word of three letters or more only.
+         */
+        private int nearDue(String w) {
+            if (filler(w) || w.length() < 3) return -1;
+            int due = next();
+            int from = Math.max(0, furthest - SKIP);
+            int best = -1;
+            for (int i = from; i < names.length && i <= (due < 0 ? furthest : due); i++) {
+                if (state[i] == DONE || names[i].length != 1 || names[i][0].length() < 3) continue;
+                if (i != due && state[i] != MISSED) continue;
+                if (!near(w, names[i][0])) continue;
+                if (best < 0 || closer(i, best)) best = i;
+            }
+            return best;
+        }
+
+        /** One letter apart, or two if the first letter is the same (ع and غ count as the same: عفو, غفور). */
+        private static boolean near(String w, String name) {
+            int d = distance(w, name);
+            if (d <= 1) return true;
+            char a = w.charAt(0), b = name.charAt(0);
+            boolean sameStart = a == b || ((a == 'ع' || a == 'غ') && (b == 'ع' || b == 'غ'));
+            return d == 2 && sameStart;
         }
 
         /** A name beyond the names that may be skipped: not accepted; the grid holds at the gap. */
