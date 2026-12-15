@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 29,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -2251,6 +2251,16 @@
       "source_ar": "في القرآن صيغة قريبة: السميع.\nمصدره القائمة في سنن ابن ماجه 3861."
     },
     {
+      "key": "munim",
+      "name": "Al-Mun'im",
+      "explanation": "",
+      "source": "In the Mishkat Taiba list. Not in the narrations of al-Tirmidhi or Ibn Majah, or in Ibn Hajar's list. Its source is to be confirmed with the teacher.",
+      "dua": "",
+      "class_notes": "",
+      "video": "",
+      "source_ar": "في قائمة مشكاة طيبة. وليس في روايتي الترمذي وابن ماجه ولا في قائمة ابن حجر. ويُراجَع مصدره مع الشيخ."
+    },
+    {
       "key": "muti",
       "name": "Al-Mu'ti",
       "explanation": "",
@@ -2661,7 +2671,7 @@
       },
       {
         "heading": "The lists in this app",
-        "text": "Common recitation, based on al-Tirmidhi: 100 names, Allah counted first, in al-Tirmidhi's order with al-Ahad after al-Wahid. This is the default.\n\nImam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nIbn Hajar al-'Asqalani's list from the Qur'an: 99 names, Allah counted first, in Ibn Hajar's order.\n\nMishkat Taiba custom list: 100 names, Allah counted first. Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba.\n\nAll names from every list: Allah, then 141 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration, then those found only in Ibn Hajar's list.\n\nYour quiz progress and notes stay with each name when you change the list.",
+        "text": "Common recitation, based on al-Tirmidhi: 100 names, Allah counted first, in al-Tirmidhi's order with al-Ahad after al-Wahid. This is the default.\n\nImam al-Tirmidhi's narration: 99 names, Allah counted first, in al-Tirmidhi's order.\n\nImam Ibn Majah's narration: 100 names, Allah counted first, in Ibn Majah's order, each name once.\n\nIbn Hajar al-'Asqalani's list from the Qur'an: 99 names, Allah counted first, in Ibn Hajar's order.\n\nMishkat Taiba custom list: 103 names, Allah counted first, as recited at Mishkat Taiba. Al-Tirmidhi's order with al-Ahad after al-Wahid, al-Mun'im after at-Tawwab, ar-Rabb before al-Muqsit and al-Mu'ti before al-Mani'.\n\nAll names from every list: Allah, then 142 names. Al-Tirmidhi's names in his order with al-Ahad, then the names found only in Ibn Majah's narration, then those found only in Ibn Hajar's list, then al-Mun'im from the Mishkat Taiba list.\n\nYour quiz progress and notes stay with each name when you change the list.",
         "reference": ""
       }
     ]
@@ -2754,7 +2764,7 @@
       },
       {
         "heading": "القوائم في هذا التطبيق",
-        "text": "القائمة المشهورة على رواية الترمذي: 100 اسم، أولها لفظ الجلالة، بترتيب الترمذي مع الأحد بعد الواحد. وهي الافتراضية.\n\nرواية الإمام الترمذي: 99 اسمًا، أولها لفظ الجلالة، بترتيب الترمذي.\n\nرواية الإمام ابن ماجه: 100 اسم، أولها لفظ الجلالة، بترتيب ابن ماجه، كل اسم مرة واحدة.\n\nقائمة ابن حجر العسقلاني من القرآن: 99 اسمًا، أولها لفظ الجلالة، بترتيب ابن حجر.\n\nقائمة مشكاة طيبة: 100 اسم، أولها لفظ الجلالة. على رواية الترمذي مع الأحد، بترتيب مشكاة طيبة.\n\nجميع الأسماء من كل القوائم: لفظ الجلالة ثم 141 اسمًا. أسماء الترمذي بترتيبه مع الأحد، ثم ما انفردت به رواية ابن ماجه، ثم ما انفردت به قائمة ابن حجر.\n\nيبقى تقدّمك وملاحظاتك مع كل اسم عند تغيير القائمة.",
+        "text": "القائمة المشهورة على رواية الترمذي: 100 اسم، أولها لفظ الجلالة، بترتيب الترمذي مع الأحد بعد الواحد. وهي الافتراضية.\n\nرواية الإمام الترمذي: 99 اسمًا، أولها لفظ الجلالة، بترتيب الترمذي.\n\nرواية الإمام ابن ماجه: 100 اسم، أولها لفظ الجلالة، بترتيب ابن ماجه، كل اسم مرة واحدة.\n\nقائمة ابن حجر العسقلاني من القرآن: 99 اسمًا، أولها لفظ الجلالة، بترتيب ابن حجر.\n\nقائمة مشكاة طيبة: 103 أسماء، أولها لفظ الجلالة، كما تُتلى في مشكاة طيبة. بترتيب الترمذي مع الأحد بعد الواحد، والمنعم بعد التواب، والرب قبل المقسط، والمعطي قبل المانع.\n\nجميع الأسماء من كل القوائم: لفظ الجلالة ثم 142 اسمًا. أسماء الترمذي بترتيبه مع الأحد، ثم ما انفردت به رواية ابن ماجه، ثم ما انفردت به قائمة ابن حجر، ثم المنعم من قائمة مشكاة طيبة.\n\nيبقى تقدّمك وملاحظاتك مع كل اسم عند تغيير القائمة.",
         "reference": ""
       }
     ]

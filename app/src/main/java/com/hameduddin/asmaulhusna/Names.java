@@ -50,7 +50,7 @@ public final class Names {
     /** "Tirmidhi, Ibn Majah": the narrations that list this name. */
     public static String listedIn(int pos) {
         String s = NamesData.LISTED_IN[cat(pos)];
-        return L.ar ? s.replace("Tirmidhi", "الترمذي").replace("Ibn Majah", "ابن ماجه").replace("Ibn Hajar", "ابن حجر").replace(", ", "، ") : s;
+        return L.ar ? s.replace("Tirmidhi", "الترمذي").replace("Ibn Majah", "ابن ماجه").replace("Ibn Hajar", "ابن حجر").replace("Mishkat Taiba", "مشكاة طيبة").replace(", ", "، ") : s;
     }
 
     /** Position of a catalogue name in the active list, or -1 when the list does not have it. */

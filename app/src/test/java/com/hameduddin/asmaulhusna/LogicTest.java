@@ -34,11 +34,11 @@ public class LogicTest {
         assertEquals("As-Samad", Names.translit(98));
         assertEquals("Al-Muhit", Names.translit(34));
         Names.use("mishkat");
-        assertEquals(100, Names.count());
-        assertEquals(100, Names.total());
+        assertEquals(103, Names.count());
+        assertEquals(103, Names.total());
         Names.use("combined");
-        assertEquals(142, Names.count());
-        assertEquals(141, Names.total());
+        assertEquals(143, Names.count());
+        assertEquals(142, Names.total());
         Names.use("nonsense");
         assertEquals("common", Names.listId());
     }
@@ -82,9 +82,15 @@ public class LogicTest {
         assertEquals(0, Names.first());
         assertEquals("1", Names.num(0));
         assertTrue(Names.posOfKey("ahad") > 0);
-        assertEquals("Al-Muntaqim", Names.translit(Names.posOfKey("rauf") + 1));
-        assertEquals("As-Sabur", Names.translit(99));
-        assertEquals("Name 100 of 100", Names.position(99));
+        // As recited in class (15 December 2026)
+        assertEquals("Al-Mun'im", Names.translit(Names.posOfKey("tawwab") + 1));
+        assertEquals("Al-Muntaqim", Names.translit(Names.posOfKey("munim") + 1));
+        assertEquals("Al-'Afuww", Names.translit(Names.posOfKey("muntaqim") + 1));
+        assertEquals("Ar-Rabb", Names.translit(Names.posOfKey("muqsit") - 1));
+        assertEquals("Al-Mu'ti", Names.translit(Names.posOfKey("mani") - 1));
+        assertEquals("Mishkat Taiba", Names.listedIn(Names.posOfKey("munim")));
+        assertEquals("As-Sabur", Names.translit(102));
+        assertEquals("Name 103 of 103", Names.position(102));
     }
 
 

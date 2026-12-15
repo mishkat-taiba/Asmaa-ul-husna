@@ -165,6 +165,8 @@ n('daim', 'الدَّائِمُ', "Ad-Da'im", 'The Everlasting', [], 'Its source
 n('hafiz2', 'الْحَافِظُ', 'Al-Haafiz', 'The Guardian', [(12, 64, 'حفظا')])
 n('fatir', 'الْفَاطِرُ', 'Al-Fatir', 'The Originator', [(6, 14, 'فاطر')])
 n('sami2', 'السَّامِعُ', "As-Saami'", 'The Hearer', [], 'Its source is the list in Sunan Ibn Majah 3861.', 'The Qur\'an uses the related form as-Sami\'.')
+n('munim', 'الْمُنْعِمُ', "Al-Mun'im", 'The Bestower of Blessings', [], '',
+  'In the Mishkat Taiba list. Not in the narrations of al-Tirmidhi or Ibn Majah, or in Ibn Hajar\'s list. Its source is to be confirmed with the teacher.')
 n('muti', 'الْمُعْطِي', "Al-Mu'ti", 'The Giver', [], 'Sahih al-Bukhari 844 (with al-Mani\').')
 n('kafi', 'الْكَافِي', 'Al-Kafi', 'The Sufficient', [(39, 36, 'بكاف')])
 n('abad', 'الْأَبَدُ', 'Al-Abad', 'The Eternal', [], 'Its source is the list in Sunan Ibn Majah 3861.', 'Not found in the Qur\'an as a name.')
@@ -235,15 +237,20 @@ COMMON = ['allah'] + [k for k in TIRMIDHI[1:]]
 COMMON.insert(COMMON.index('samad'), 'ahad')
 
 # The custom list (Mishkat Taiba): Allah, then the common 99 with al-Ahad, al-Muntaqim after ar-Ra'uf.
-CUSTOM = ['allah'] + [k for k in TIRMIDHI[1:] if k != 'muntaqim']
+# Mishkat Taiba: as recited in class (recording of 15 December 2026). Al-Tirmidhi's order with al-Ahad after
+# al-Wahid, al-Mun'im after at-Tawwab, ar-Rabb before al-Muqsit and al-Mu'ti before al-Mani'. 103 names with Allah.
+CUSTOM = ['allah'] + list(TIRMIDHI[1:])
 CUSTOM.insert(CUSTOM.index('samad'), 'ahad')
-CUSTOM.insert(CUSTOM.index('rauf') + 1, 'muntaqim')
+CUSTOM.insert(CUSTOM.index('muntaqim'), 'munim')
+CUSTOM.insert(CUSTOM.index('muqsit'), 'rabb')
+CUSTOM.insert(CUSTOM.index('mani'), 'muti')
 
 # Combined: every name from every list, Tirmidhi's order first, then those only in Ibn Majah, then Ibn Hajar.
 COMBINED = ['allah'] + [k for k in TIRMIDHI[1:]]
 COMBINED.insert(COMBINED.index('samad'), 'ahad')
 COMBINED += [k for k in IBN_MAJAH if k not in COMBINED]
 COMBINED += [k for k in IBN_HAJAR if k not in COMBINED]   # then those only in Ibn Hajar's list
+COMBINED += [k for k in CUSTOM if k not in COMBINED]      # then al-Mun'im, from the Mishkat Taiba list
 
 LISTS = [
     dict(id='common', title="Common recitation, based on al-Tirmidhi", short='Common', allah_numbered=True, names=COMMON,
@@ -255,9 +262,9 @@ LISTS = [
     dict(id='ibnhajar', title="Ibn Hajar al-'Asqalani's list from the Qur'an", short='Ibn Hajar', allah_numbered=True,
          names=IBN_HAJAR, source="Ibn Hajar, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410"),
     dict(id='mishkat', title='Mishkat Taiba custom list', short='Mishkat Taiba', allah_numbered=True, names=CUSTOM,
-         source='Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba'),
+         source="Al-Tirmidhi's order, with al-Ahad, al-Mun'im, ar-Rabb and al-Mu'ti, as recited at Mishkat Taiba"),
     dict(id='combined', title='All names from every list', short='Combined', allah_numbered=False, names=COMBINED,
-         source="Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861 and Ibn Hajar's list together"),
+         source="Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861, Ibn Hajar's list and the Mishkat Taiba list together"),
 ]
 
 if __name__ == '__main__':
