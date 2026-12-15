@@ -55,7 +55,7 @@ public final class RecitePage implements RecognitionListener {
     private static int rangeKey = -1;
     private static String heard = "";
     private static boolean showNames, buzzOn = true;
-    private static boolean helpOpen;      // the instructions, shown on first use and from the help button
+    private static boolean helpOpen;      // this way's instructions, shown on first use and from its help button
     private static int[] subset;          // "Practise the missed names": the positions in this run, or null for the range
     private static long startedAt, spentMs; // time spent reciting in this run
     private static String lastResult = ""; // the previous run's score, shown on the results card
@@ -149,6 +149,7 @@ public final class RecitePage implements RecognitionListener {
         View modes = Pickers.choice(ui, new String[]{"Voice", "By hand", "Take turns"}, mode, m -> {
             if (m == mode) return;
             stop();
+            helpOpen = false; // the help belongs to the way it was opened for
             new Prefs(a).setReciteMode(m);
             refresh.run();
         });
@@ -161,19 +162,7 @@ public final class RecitePage implements RecognitionListener {
                 : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it.",
                 12, ui.sub, false);
         foot.setLineSpacing(0, 1.2f);
-        // The instructions show on first use of each way, then only from the help button
-        if (!p.reciteHelpSeen(mode)) helpOpen = true;
-        if (helpOpen) {
-            LinearLayout card = ui.column();
-            card.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(6));
-            card.setBackground(ui.pill(ui.card, ui.divider, 12));
-            card.addView(foot);
-            TextView ok = ui.text("Got it", 14, ui.accent, true);
-            ok.setPadding(0, ui.dp(8), 0, ui.dp(6));
-            ok.setOnClickListener(v -> { new Prefs(a).setReciteHelpSeen(mode); helpOpen = false; refresh.run(); });
-            card.addView(ok);
-            col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
-        }
+
         // Settings for this way of reciting, each one button that switches between its two states
         if (mode == VOICE) {
             col.addView(pair(ui,
@@ -231,6 +220,19 @@ public final class RecitePage implements RecognitionListener {
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.addView(help, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
         col.addView(top);
+        // This way's instructions, just under the help button that opens them; shown by themselves on first use
+        if (!p.reciteHelpSeen(mode)) helpOpen = true;
+        if (helpOpen) {
+            LinearLayout card = ui.column();
+            card.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(6));
+            card.setBackground(ui.pill(ui.card, ui.divider, 12));
+            card.addView(foot);
+            TextView ok = ui.text("Got it", 14, ui.accent, true);
+            ok.setPadding(0, ui.dp(8), 0, ui.dp(6));
+            ok.setOnClickListener(v -> { new Prefs(a).setReciteHelpSeen(mode); helpOpen = false; refresh.run(); });
+            card.addView(ok);
+            col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        }
         if (subset != null) { // practising only the names missed last time
             LinearLayout pr = ui.row();
             pr.setGravity(Gravity.CENTER_VERTICAL);
