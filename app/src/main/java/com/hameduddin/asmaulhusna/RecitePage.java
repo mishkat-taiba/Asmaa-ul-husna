@@ -136,7 +136,7 @@ public final class RecitePage implements RecognitionListener {
                 ? "Say a name, then tap its box to check. Tap again if you had it wrong. Hold a box to open the name."
                 : mode == CALL
                 ? "The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name."
-                : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it. May use the internet.",
+                : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it.",
                 12, ui.sub, false);
         foot.setLineSpacing(0, 1.2f);
         foot.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
@@ -147,6 +147,16 @@ public final class RecitePage implements RecognitionListener {
                     Pickers.toggle(ui, new String[]{"Hide names", "Show names"}, showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }),
                     Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
         }
+        if (mode == VOICE && canDownload) {
+            col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
+                    ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
+        }
+        if (mode == VOICE && onDevice != null) {
+            TextView how = ui.text(onDevice ? "Recognition: on this phone." : "Recognition: online. Needs the internet.", 12, ui.sub, false);
+            how.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(6));
+            col.addView(how);
+        }
+
         if (mode == CALL) {
             col.addView(pair(ui,
                     Pickers.toggle(ui, new String[]{"The phone starts", "I start"}, p.callPhoneFirst() ? 0 : 1,
@@ -180,6 +190,11 @@ public final class RecitePage implements RecognitionListener {
         countView = ui.text(countText(p, g), 13, ui.text, true);
         top.addView(countView);
         col.addView(top);
+        // The result sits above the grid, where it is seen without scrolling past 99 boxes
+        boolean over = mode == CALL ? cur >= len : g.finished();
+        if (over || (!want && missed > 0 && mode != HAND)) {
+            col.addView(summary(ui, p, g), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
+        }
         firstRow = col.getChildCount();
         boxes = new LinearLayout[len];
         boxNames = new TextView[len];
@@ -199,10 +214,6 @@ public final class RecitePage implements RecognitionListener {
             col.addView(row);
         }
 
-        boolean over = mode == CALL ? cur >= len : g.finished();
-        if (over || (!want && missed > 0)) {
-            col.addView(summary(ui, p, g), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 8, 4));
-        }
 
         // Controls
         LinearLayout row = ui.row();
@@ -245,16 +256,6 @@ public final class RecitePage implements RecognitionListener {
         bar.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(4));
         bar.setBackgroundColor(ui.bg);
         bar.setElevation(ui.dp(6));
-        if (mode == VOICE && canDownload) {
-            col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
-                    ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
-        }
-        if (mode == VOICE && onDevice != null) {
-            TextView how = ui.text(onDevice ? "Recognition: on this phone." : "Recognition: online.", 12, ui.sub, false);
-            how.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), 0);
-            col.addView(how);
-        }
-
         // Keep the reciter's row in view; otherwise stay where the reader was.
         final int target = scrollTo, keep = oldY;
         scrollTo = -1;
@@ -323,9 +324,15 @@ public final class RecitePage implements RecognitionListener {
         boxNames[i].setTextColor(s == Recite.Grid.MISSED ? AMBER_TEXT : s == PHONE ? ui.sub : ui.primary);
     }
 
+    /** "10 / 99": the opening Allah box (in lists where Allah is not numbered) is not counted, so the total matches the list. */
     private String countText(Prefs p, Recite.Grid g) {
-        int out = mode == CALL ? yours(p, g.size()) : g.size(), missed = g.count(Recite.Grid.MISSED);
-        return g.count(Recite.Grid.DONE) + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : "");
+        int skip = withAllah(p) ? 1 : 0, done = 0, missed = 0;
+        for (int i = skip; i < g.size(); i++) {
+            if (g.state[i] == Recite.Grid.DONE) done++;
+            else if (g.state[i] == Recite.Grid.MISSED) missed++;
+        }
+        int out = mode == CALL ? yours(p, g.size()) : g.size() - skip;
+        return done + " / " + out + (missed > 0 ? "  ·  " + L.t("Missed: ") + missed : "");
     }
 
     /**
@@ -406,7 +413,7 @@ public final class RecitePage implements RecognitionListener {
     /** Call and response: how many of the names are yours to say. */
     private int yours(Prefs p, int len) {
         int n = 0;
-        for (int i = 0; i < len; i++) if (!phoneSays(p, i)) n++;
+        for (int i = withAllah(p) ? 1 : 0; i < len; i++) if (!phoneSays(p, i)) n++;
         return n;
     }
 
