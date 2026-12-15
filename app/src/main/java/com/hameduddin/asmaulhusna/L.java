@@ -178,7 +178,7 @@ public final class L {
         a("1,000 questions answered", "1,000 سؤال");
 
         // Settings
-        a("Which list, focus, names per set, opening page", "القائمة، والتركيز، وعدد الأسماء في المجموعة، وصفحة البدء");
+        a("Which list, names per set, opening page", "القائمة، وعدد الأسماء في المجموعة، وصفحة البدء");
         a("Colour theme, Arabic font, text size", "الألوان، والخط، وحجم النص");
         a("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.",
                 "العربية: الأسماء والآيات والأدعية بالعربية وحدها، والشرح بكلام الغزالي نفسه، والاتجاه من اليمين إلى اليسار.");

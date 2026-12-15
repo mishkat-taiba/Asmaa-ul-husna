@@ -60,18 +60,11 @@ public final class Prefs {
         e.putBoolean("keys_v2", true).apply();
     }
 
-    // ---- Study range: the names covered so far. Widgets and flashcards cycle within it. ----
-    /** Positions in the active list. An unnumbered Allah (position 0) is shown on its own, outside the range. */
-    public int rangeFrom() { return clamp(sp.getInt("range_from", Names.first())); }
-    public int rangeTo() { return Math.max(rangeFrom(), clamp(sp.getInt("range_to", Names.count() - 1))); }
+    // ---- The names studied: always the whole active list (a choosable range was removed in 2.9.13). ----
+    /** Positions in the active list. An unnumbered Allah (position 0) is shown on its own, outside it. */
+    public int rangeFrom() { return Names.first(); }
+    public int rangeTo() { return Names.count() - 1; }
     public int rangeLen() { return rangeTo() - rangeFrom() + 1; }
-
-    public void setRange(int from, int to) {
-        from = clamp(from);
-        to = clamp(to);
-        if (to < from) { int t = from; from = to; to = t; }
-        sp.edit().putInt("range_from", from).putInt("range_to", to).apply();
-    }
 
     /** Maps a position within the study range (wrapping around) to a name index. */
     public int nameAt(int offset) {
