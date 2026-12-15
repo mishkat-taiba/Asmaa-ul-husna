@@ -37,7 +37,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     public static final String EXTRA_SET_SIZE = "set_size";
     public static final String EXTRA_SET_START = "set_start";
 
-    private static final int TAB_SETS = 0, TAB_CARDS = 1, TAB_QUIZ = 2, TAB_LIST = 3, TAB_MORE = 4, TAB_RECITE = 5;
+    private static final int TAB_SETS = 0, TAB_CARDS = 1, TAB_QUIZ = 2, TAB_LIST = 3, TAB_MORE = 4, TAB_RECITE = 5, TAB_HOME = 6;
     /** Pages inside the More tab. */
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
@@ -134,12 +134,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         } else if (!handleIntent(getIntent())) {
             if (!prefs.introSeen()) {
                 showMore(PAGE_WELCOME); // first run: language, list, and where to start
-            } else if (prefs.lastTab() >= 0) {
-                // Reopen where the student left off.
+            } else if (prefs.openWhereLeft() && prefs.lastTab() >= 0) {
+                // The setting "Open where I left off"
                 morePage = prefs.lastPage();
                 showTab(prefs.lastTab());
             } else {
-                showTab(TAB_SETS);
+                showTab(TAB_HOME); // the usual behaviour, and the default
             }
         }
     }
@@ -148,11 +148,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             "Study in sets", "Flashcards", "Quiz", "Recite", "My progress", "Settings"};
     private static final int MENU_SETTINGS = 9;
 
-    /** The bottom bar: Learn, Cards, Recite, Names, More. Mirrored in Arabic. */
-    private static final String[] NAV_LABELS = {"Learn", "Cards", "Recite", "Names", "More"};
-    private static final int[] NAV_ICONS = {R.drawable.ic_nav_learn, R.drawable.ic_nav_cards, R.drawable.ic_nav_recite,
-            R.drawable.ic_nav_names, R.drawable.ic_nav_more};
-    private static final int[] NAV_TABS = {TAB_SETS, TAB_CARDS, TAB_RECITE, TAB_LIST, TAB_MORE};
+    /**
+     * The bottom bar, in the order the app is used: start, browse, study, test. Mirrored in Arabic.
+     * Names holds All names, By need and Together; Learn holds Sets, Cards and Quiz; More holds the rest.
+     */
+    private static final String[] NAV_LABELS = {"Home", "Names", "Learn", "Recite", "More"};
+    private static final int[] NAV_ICONS = {R.drawable.ic_nav_home, R.drawable.ic_nav_names, R.drawable.ic_nav_learn,
+            R.drawable.ic_nav_recite, R.drawable.ic_nav_more};
 
     private LinearLayout buildNav() {
         LinearLayout n = ui.row();
@@ -173,24 +175,58 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             item.addView(label);
             item.setContentDescription(L.t(NAV_LABELS[i]));
             item.setMinimumHeight(ui.dp(56));
-            item.setOnClickListener(v -> {
-                navigating = true;
-                if (NAV_TABS[k] == TAB_MORE) showMore(PAGE_MENU); else showTab(NAV_TABS[k]);
-            });
+            item.setOnClickListener(v -> { navigating = true; goToNav(k); });
             n.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
         return n;
     }
 
-    /** Which bar item the page belongs to; the quiz and every inner page belong to More. */
-    private int navIndex() {
-        switch (tab) {
-            case TAB_SETS: return 0;
-            case TAB_CARDS: return 1;
-            case TAB_RECITE: return 2;
-            case TAB_LIST: return 3;
-            default: return 4;
+    /** Each bar item opens the part of its section last used (Learn reopens Cards if that was last). */
+    private int lastLearn = TAB_SETS, lastNames = -1;
+    private View currentPage;
+
+    private void goToNav(int k) {
+        switch (k) {
+            case 0: showTab(TAB_HOME); break;
+            case 1: if (lastNames >= 0) showMore(lastNames); else showTab(TAB_LIST); break;
+            case 2: showTab(lastLearn == TAB_QUIZ && L.ar ? TAB_SETS : lastLearn); break;
+            case 3: showTab(TAB_RECITE); break;
+            default: showMore(PAGE_MENU); break;
         }
+    }
+
+    private boolean inNames() {
+        return tab == TAB_LIST || (tab == TAB_MORE && (morePage == PAGE_GROUPS || morePage == PAGE_GROUP
+                || morePage == PAGE_COMBOS || morePage == PAGE_COMBO || morePage == PAGE_THEME
+                || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS));
+    }
+
+    /** Which bar item the page belongs to. */
+    private int navIndex() {
+        if (tab == TAB_HOME) return 0;
+        if (inNames()) return 1;
+        if (tab == TAB_SETS || tab == TAB_CARDS || tab == TAB_QUIZ) return 2;
+        if (tab == TAB_RECITE) return 3;
+        return 4;
+    }
+
+    /** The switch at the top of Names and of Learn, between the parts of that section. */
+    private View sectionSwitch() {
+        if (tab == TAB_SETS || tab == TAB_CARDS || tab == TAB_QUIZ) {
+            String[] parts = L.ar ? new String[]{"Sets", "Cards"} : new String[]{"Sets", "Cards", "Quiz"};
+            int sel = tab == TAB_SETS ? 0 : tab == TAB_CARDS ? 1 : 2;
+            int[] tabs = {TAB_SETS, TAB_CARDS, TAB_QUIZ};
+            return Pickers.choice(ui, parts, sel, i -> { navigating = true; showTab(tabs[i]); });
+        }
+        boolean top = tab == TAB_LIST || (tab == TAB_MORE && (morePage == PAGE_GROUPS || morePage == PAGE_COMBOS));
+        if (top) {
+            int sel = tab == TAB_LIST ? 0 : morePage == PAGE_GROUPS ? 1 : 2;
+            return Pickers.choice(ui, new String[]{"All names", "By need", "Together"}, sel, i -> {
+                navigating = true;
+                if (i == 0) showTab(TAB_LIST); else showMore(i == 1 ? PAGE_GROUPS : PAGE_COMBOS);
+            });
+        }
+        return null;
     }
 
     private void paintNav() {
@@ -229,7 +265,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     /** Pages reached from another page: they show a back arrow. */
     private boolean isSubPage() {
-        return tab == TAB_QUIZ || (tab == TAB_MORE && morePage != PAGE_MENU && morePage != PAGE_WELCOME);
+        return tab == TAB_MORE && morePage != PAGE_MENU && morePage != PAGE_WELCOME
+                && morePage != PAGE_GROUPS && morePage != PAGE_COMBOS;
     }
 
     private String pageTitleText() {
@@ -246,7 +283,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
         if (tab == TAB_MORE && morePage == PAGE_MENU) return "More";
         if (tab == TAB_MORE && morePage == PAGE_WELCOME) return "Welcome";
-        if (tab == TAB_SETS) return "Learn";
+        if (tab == TAB_HOME) return "Asma ul Husna";
+        if (tab == TAB_SETS || tab == TAB_CARDS || tab == TAB_QUIZ) return "Learn";
+        if (tab == TAB_LIST || (tab == TAB_MORE && (morePage == PAGE_GROUPS || morePage == PAGE_COMBOS))) return "Names";
         return MENU_LABELS[currentMenuItem()];
     }
 
@@ -255,7 +294,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         showTab(TAB_MORE);
     }
 
-    /** Back goes up one level (a group to its list, a page under More to More), else to Learn. On Learn it leaves the app. */
+    /** Back goes up one level (a group to its list, a page under More to More), else to Home. On Home it leaves the app. */
     private boolean goBackInMore() {
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
@@ -263,13 +302,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(comboFrom == PAGE_THEME ? PAGE_THEME : PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && (morePage == PAGE_THEME || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS)) { showMore(PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) { showMore(PAGE_SETTINGS); return true; }
-        if (tab == TAB_QUIZ || (tab == TAB_MORE && morePage != PAGE_MENU)) { showMore(PAGE_MENU); return true; }
-        if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
+        if (tab == TAB_MORE && (morePage == PAGE_INTRO || morePage == PAGE_PROGRESS || morePage == PAGE_SETTINGS)) {
+            showMore(PAGE_MENU); return true;
+        }
+        if (tab != TAB_HOME) { showTab(TAB_HOME); return true; }
         return false;
     }
 
     private void updateBackHandling() {
-        boolean wantBack = tab != TAB_SETS;
+        boolean wantBack = tab != TAB_HOME;
         if (Build.VERSION.SDK_INT >= 33) {
             android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
             if (wantBack && backCallback == null) {
@@ -406,8 +447,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // a setting). Going to any other page, or opening a page again from the menu, starts at the top.
         String key = t + ":" + (t == TAB_MORE ? morePage + ":" + groupIndex + ":" + comboIndex + ":" + themeIndex : "");
         int keepScroll = 0;
-        if (key.equals(shownKey) && !navigating && content.getChildCount() > 0 && content.getChildAt(0) instanceof ScrollView) {
-            keepScroll = content.getChildAt(0).getScrollY();
+        if (key.equals(shownKey) && !navigating && currentPage instanceof ScrollView) {
+            keepScroll = currentPage.getScrollY();
         }
         navigating = false;
         shownKey = key;
@@ -420,10 +461,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         pageTitle.setPaddingRelative(ui.dp(isSubPage() ? 6 : 14), 0, 0, 0);
         paintNav();
         nav.setVisibility(t == TAB_MORE && morePage == PAGE_WELCOME ? View.GONE : View.VISIBLE);
-        if (t != TAB_MORE || !isSubPage()) prefs.setLast(t, morePage);
+        // Remember the last place of study (for Continue on Home, and "Open where I left off"); Home and More are not one.
+        if (t != TAB_HOME && !(t == TAB_MORE && (isSubPage() || morePage == PAGE_MENU || morePage == PAGE_WELCOME))) {
+            prefs.setLast(t, morePage);
+        }
+        if (t == TAB_SETS || t == TAB_CARDS || t == TAB_QUIZ) lastLearn = t;
+        if (t == TAB_LIST) lastNames = -1;
+        else if (t == TAB_MORE && (morePage == PAGE_GROUPS || morePage == PAGE_COMBOS)) lastNames = morePage;
         content.removeAllViews();
         View page;
-        if (t == TAB_SETS) page = buildSets();
+        if (t == TAB_HOME) page = buildHome();
+        else if (t == TAB_SETS) page = buildSets();
         else if (t == TAB_CARDS) page = buildCards();
         else if (t == TAB_QUIZ) page = quiz.build(ui);
         else if (t == TAB_RECITE) page = recite.build(ui);
@@ -433,7 +481,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         boolean wide = t == TAB_RECITE || (t == TAB_LIST && prefs.namesGrid());
         int cap = ui.readableWidth();
         int screen = Math.round(getResources().getConfiguration().screenWidthDp * getResources().getDisplayMetrics().density);
-        content.addView(page, new FrameLayout.LayoutParams(wide || screen <= cap ? ViewGroup.LayoutParams.MATCH_PARENT : cap,
+        currentPage = page;
+        View sw = sectionSwitch();
+        View shown = page;
+        if (sw != null) { // Names and Learn: the switch between their parts sits above the page
+            LinearLayout wrap = ui.column();
+            sw.setPadding(ui.dp(14), ui.dp(2), ui.dp(14), ui.dp(4));
+            wrap.addView(sw);
+            wrap.addView(page, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            shown = wrap;
+        }
+        content.addView(shown, new FrameLayout.LayoutParams(wide || screen <= cap ? ViewGroup.LayoutParams.MATCH_PARENT : cap,
                 ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL));
         if (keepScroll > 0) {
             final int y = keepScroll;
@@ -464,6 +522,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     /** Introduction as swipe-through pages: a title page, then one short page per section. */
     private View buildIntro() {
+        prefs.setIntroOpened();
         org.json.JSONObject in = Content.intro(this);
         org.json.JSONArray sections = in == null ? null : in.optJSONArray("sections");
         int pages = 1 + (sections == null ? 0 : sections.length());
@@ -1551,6 +1610,172 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return scroll;
     }
 
+    // ================================ Home ================================
+
+    /**
+     * Home answers "what should I do now?": carry on where you stopped, the name of the day, how far you are,
+     * and one suggestion. It is not a menu (the bottom bar is) and not a game: no streaks or points.
+     */
+    private View buildHome() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 16);
+
+        TextView date = ui.text(hijriToday(), 13, ui.sub, false);
+        date.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
+        col.addView(date);
+
+        // 1. Continue
+        String[] cont = continueText();
+        LinearLayout c = ui.column();
+        c.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        c.setBackground(ui.pill(ui.primary, 0, 18));
+        c.addView(ui.text(cont[0], 12, ui.bg, false));
+        TextView what = ui.text(cont[1], 17, ui.bg, true);
+        what.setPadding(0, ui.dp(2), 0, ui.dp(10));
+        c.addView(what);
+        TextView go = ui.text(cont[2], 14, ui.bg, true);
+        go.setPadding(ui.dp(16), ui.dp(7), ui.dp(16), ui.dp(7));
+        go.setBackground(ui.pill(0, ui.bg, 18));
+        LinearLayout goRow = ui.row();
+        goRow.addView(go);
+        c.addView(goRow);
+        c.setContentDescription(cont[0] + ". " + cont[1] + ". " + cont[2]);
+        c.setOnClickListener(v -> { navigating = true; resumeLast(); });
+        col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+
+        // 2. Name of the day
+        int idx = SetMath.dailyName(java.time.LocalDate.now().toEpochDay(), prefs.rangeFrom(), prefs.rangeLen());
+        LinearLayout d = ui.column();
+        d.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        d.setBackground(ui.pill(ui.card, ui.divider, 18));
+        String num = Names.num(idx);
+        d.addView(ui.text(L.t("Name of the day") + (num.isEmpty() ? "" : "  ·  " + num), 12, ui.sub, false));
+        TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
+        ar.setGravity(Gravity.CENTER);
+        ar.setPadding(0, ui.dp(8), 0, ui.dp(2));
+        d.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!L.ar) d.addView(ui.centered(Names.translit(idx) + "  ·  " + Names.meaning(idx), 15, ui.text, false));
+        String expl = firstSentence(Content.get(this, idx, Content.EXPLANATION));
+        if (!expl.isEmpty()) {
+            TextView e = L.ar ? ui.arabic(expl, Ui.AR_BODY, ui.sub) : ui.text(expl, 13, ui.sub, false);
+            if (L.ar) ui.arabicLines(e); else e.setLineSpacing(0, 1.2f);
+            e.setPadding(0, ui.dp(10), 0, 0);
+            d.addView(e);
+        }
+        d.setOnClickListener(v -> openDetail(idx));
+        col.addView(d, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+
+        // 3. Progress, in one line and a bar
+        Mastery m = prefs.mastery();
+        int total = Names.count() - Names.first();
+        int known = m.knownCount(Names.first(), Names.count() - 1);
+        LinearLayout pr = ui.column();
+        pr.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(14));
+        pr.setBackground(ui.pill(ui.card, ui.divider, 18));
+        LinearLayout line = ui.row();
+        line.addView(ui.text(known + L.t(" of ") + total + " " + L.t("learned"), 14, ui.text, true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        String last = prefs.reciteLastAny();
+        if (!last.isEmpty()) line.addView(ui.text(L.t("Last recite ") + last, 13, ui.sub, false));
+        pr.addView(line);
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(Math.max(1, total));
+        bar.setProgress(known);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ui.primary));
+        bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(ui.divider));
+        pr.addView(bar, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        pr.setContentDescription(known + L.t(" of ") + total + " " + L.t("learned") + (last.isEmpty() ? "" : ". " + L.t("Last recite ") + last));
+        pr.setOnClickListener(v -> { navigating = true; showMore(PAGE_PROGRESS); });
+        col.addView(pr, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+
+        // 4. One suggestion: the names missed last time, else the next set
+        String missed = prefs.reciteMissed();
+        if (!missed.isEmpty()) {
+            String[] parts = missed.split(",");
+            int[] pos = new int[parts.length];
+            for (int k = 0; k < parts.length; k++) pos[k] = Integer.parseInt(parts[k].trim());
+            col.addView(suggestion(L.t("Practise ") + pos.length + " " + L.t(pos.length == 1 ? "missed name" : "missed names"),
+                    "From your last recitation", () -> { RecitePage.practise(prefs, pos); showTab(TAB_RECITE); }),
+                    ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        }
+
+        // 5. Until it has been opened: the introduction
+        if (!prefs.introOpened()) {
+            col.addView(suggestion("New here? Read the introduction", "Why the names matter, and the promise",
+                    () -> { introPage = 0; showMore(PAGE_INTRO); }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
+        }
+        return scroll;
+    }
+
+    private View suggestion(String title, String sub, Runnable go) {
+        LinearLayout r = ui.row();
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(ui.dp(18), ui.dp(12), ui.dp(12), ui.dp(12));
+        r.setBackground(ui.pill((ui.accent & 0x00FFFFFF) | 0x26000000, 0, 18));
+        LinearLayout t = ui.column();
+        t.addView(ui.text(title, 15, ui.primary, true));
+        t.addView(ui.text(sub, 12, ui.sub, false));
+        r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        r.addView(chevron());
+        r.setOnClickListener(v -> { navigating = true; go.run(); });
+        return r;
+    }
+
+    /** What the Continue card says: a label, what it resumes, and its button. */
+    private String[] continueText() {
+        int last = prefs.lastTab();
+        String paused = RecitePage.paused(prefs);
+        if (last == TAB_RECITE || paused != null) {
+            return new String[]{L.t("Continue"), L.t("Recite") + (paused != null ? "  ·  " + L.t("paused at ") + paused : ""), L.t("Resume")};
+        }
+        if (last == TAB_CARDS) {
+            int n = prefs.cardSetSize(), start = prefs.cardSetStart();
+            return new String[]{L.t("Continue"), L.t("Cards") + "  ·  " + L.t("Set ") + (start / n + 1)
+                    + L.t(" of ") + setCount(), L.t("Resume")};
+        }
+        if (last == TAB_QUIZ && !L.ar) return new String[]{L.t("Continue"), L.t("Quiz"), L.t("Resume")};
+        int n = prefs.gridSize(), len = prefs.rangeLen(), start = prefs.gridSetStart(n);
+        int count = SetMath.setLength(start, n, len);
+        String span = Names.span(prefs.nameAt(start), prefs.nameAt(start + count - 1));
+        boolean fresh = last < 0;
+        return new String[]{L.t(fresh ? "Start" : "Continue"), L.t("Learn") + "  ·  " + L.t("Set ") + (start / n + 1)
+                + ": " + span, L.t(fresh ? "Begin" : "Resume")};
+    }
+
+    private void resumeLast() {
+        int last = prefs.lastTab();
+        if (last == TAB_RECITE || RecitePage.paused(prefs) != null) showTab(TAB_RECITE);
+        else if (last == TAB_CARDS) showTab(TAB_CARDS);
+        else if (last == TAB_QUIZ && !L.ar) showTab(TAB_QUIZ);
+        else showTab(TAB_SETS);
+    }
+
+    /** Today's date in the Hijri calendar (Umm al-Qura), in the app's language. */
+    private static String hijriToday() {
+        try {
+            android.icu.util.ULocale loc = new android.icu.util.ULocale((L.ar ? "ar" : "en") + "@calendar=islamic-umalqura");
+            android.icu.util.Calendar cal = android.icu.util.Calendar.getInstance(loc);
+            android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("EEEE, d MMMM y", loc);
+            f.setCalendar(cal);
+            return f.format(new java.util.Date()) + (L.ar ? " هـ" : " AH");
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** The first sentence of an explanation, for a short line under the name of the day. */
+    private static String firstSentence(String s) {
+        if (s == null) return "";
+        s = s.replaceAll("\\s+", " ").trim();
+        int end = -1;
+        for (String stop : new String[]{". ", "۔ ", ".", "؛"}) {
+            int k = s.indexOf(stop);
+            if (k > 20 && (end < 0 || k < end)) end = k;
+        }
+        if (end > 0 && end < 220) return s.substring(0, end + 1).trim();
+        return s.length() > 200 ? s.substring(0, s.lastIndexOf(' ', 200)) + "…" : s;
+    }
+
     /** A row's "go on" arrow, pointing the way the language reads. */
     private TextView chevron() {
         TextView t = ui.text(L.ar ? "‹" : "›", 22, ui.sub, false);
@@ -1558,17 +1783,14 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return t;
     }
 
-    /** More: the places that are not in the bottom bar, in three short groups. */
+    /** More: what is opened now and then: reading, your record, and Settings. */
     private View buildMoreMenu() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 18);
         Object[][] rows = {
-                {"Discover", null, 0},
+                {"Read", null, 0},
                 {"Introduction", "The names, the promise, and how to use the app", PAGE_INTRO},
-                {"Names by need", "Names to call on for what you are asking", PAGE_GROUPS},
-                {"Names together", "Names that come side by side in the Qur'an", PAGE_COMBOS},
-                {"Practise", null, 0},
-                {"Quiz", "Multiple choice on the meanings", -1},
+                {"Your record", null, 0},
                 {"My progress", "What you have learned and recited", PAGE_PROGRESS},
                 {"App", null, 0},
                 {"Settings", "Language, list, appearance, widgets, reminder", PAGE_SETTINGS}};
@@ -1629,7 +1851,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         langLp.bottomMargin = ui.dp(16);
         col.addView(lang, langLp);
         String[][] items = {
-                {"Study", "Which list, names you are studying, names per set"},
+                {"Study", "Which list, names you are studying, names per set, opening page"},
                 {"Appearance", "Colour theme, Arabic font, text size"},
                 {"Widgets", "Add widgets, and their look and behaviour"},
                 {"Name of the day", "Daily notification and its time"},
@@ -1685,6 +1907,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
         col.addView(ui.smallButton("Why the lists differ", v -> showMore(PAGE_S_LISTS)));
+
+        col.addView(sectionTitle("When the app opens"));
+        col.addView(body("Home shows where you stopped, the name of the day and your progress. Choose the other to go straight back to the page you were on."));
+        col.addView(Pickers.toggle(ui, new String[]{"Open on Home", "Open where I left off"}, prefs.openWhereLeft() ? 1 : 0, i -> {
+            prefs.setOpenWhereLeft(i == 1);
+            showMore(PAGE_S_CLASS);
+        }), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
 
         col.addView(sectionTitle("Study range"));
         col.addView(body("Choose the names you are studying now, for example a few at a time. Sets, flashcards, quiz and widgets use only these."));

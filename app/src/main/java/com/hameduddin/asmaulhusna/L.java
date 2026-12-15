@@ -178,7 +178,7 @@ public final class L {
         a("1,000 questions answered", "1,000 سؤال");
 
         // Settings
-        a("Which list, names you are studying, names per set", "القائمة، والأسماء التي تدرسها، وعدد الأسماء في المجموعة");
+        a("Which list, names you are studying, names per set, opening page", "القائمة، والأسماء التي تدرسها، وعدد الأسماء في المجموعة، وصفحة البدء");
         a("Colour theme, Arabic font, text size", "الألوان، والخط، وحجم النص");
         a("Arabic shows the names, the Qur'an and the du'as in Arabic only, with al-Ghazali's own words for the explanations, and reads right to left.",
                 "العربية: الأسماء والآيات والأدعية بالعربية وحدها، والشرح بكلام الغزالي نفسه، والاتجاه من اليمين إلى اليسار.");
@@ -349,6 +349,25 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("Home", "الرئيسية");
+        a("By need", "بحسب الحاجة");
+        a("Together", "المقترنة");
+        a("Sets", "المجموعات");
+        a("Resume", "تابِع");
+        a("Last recite ", "آخر تسميع ");
+        a("Practise ", "تمرّن على ");
+        a("missed name", "اسم فائت");
+        a("missed names", "أسماء فائتة");
+        a("From your last recitation", "من آخر تسميع");
+        a("New here? Read the introduction", "جديد هنا؟ اقرأ المقدمة");
+        a("paused at ", "متوقف عند ");
+        a("Read", "اقرأ");
+        a("Your record", "سجلّك");
+        a("When the app opens", "عند فتح التطبيق");
+        a("Open on Home", "افتح على الرئيسية");
+        a("Open where I left off", "افتح حيث توقفت");
+        a("Home shows where you stopped, the name of the day and your progress. Choose the other to go straight back to the page you were on.",
+                "تعرض الرئيسية أين توقفت، واسم اليوم، وتقدّمك. اختر الأخرى لتعود مباشرة إلى الصفحة التي كنت فيها.");
         a("List", "قائمة");
         a("Grid", "مربعات");
         a("learned", "محفوظ");
@@ -358,7 +377,6 @@ public final class L {
         a("Got it", "فهمت");
         a("How Recite works", "طريقة التسميع");
         a("Practising the names you missed.", "تتمرّن على الأسماء التي فاتتك.");
-        a("All names", "كل الأسماء");
         a("I had it wrong", "أخطأت فيه");
         a("recited", "سُمِّع");
         a("missed", "فات");

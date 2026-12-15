@@ -106,6 +106,8 @@ public final class RecitePage implements RecognitionListener {
         return withAllah(p) ? (i == 0 ? 0 : p.nameAt(i - 1)) : p.nameAt(i);
     }
 
+    private static int rangeKeyOf(Prefs p) { return p.rangeFrom() * 1000 + p.rangeLen() + Names.activeList() * 1000000; }
+
     private Recite.Grid grid(Prefs p) {
         if (grid == null || grid.size() != size(p)) {
             String[] ar = new String[size(p)];
@@ -120,7 +122,7 @@ public final class RecitePage implements RecognitionListener {
     public View build(Ui ui) {
         Prefs p = new Prefs(a);
         if (mode != p.reciteMode()) { stop(); mode = p.reciteMode(); rangeKey = -1; }
-        int key = p.rangeFrom() * 1000 + p.rangeLen() + Names.activeList() * 1000000;
+        int key = rangeKeyOf(p);
         if (key != rangeKey) { rangeKey = key; subset = null; reset(); }
         Recite.Grid g = grid(p);
         int len = g.size(), done = g.count(Recite.Grid.DONE), missed = g.count(Recite.Grid.MISSED);
@@ -513,6 +515,35 @@ public final class RecitePage implements RecognitionListener {
         String key = mode + ":" + rangeKey + (subset != null ? ":practice" : "");
         lastResult = p.reciteLast(key);
         p.setReciteLast(key, done + L.t(" of ") + out);
+        StringBuilder missed = new StringBuilder();
+        for (int i = 0; i < g.size(); i++) if (g.state[i] == Recite.Grid.MISSED) {
+            if (missed.length() > 0) missed.append(',');
+            missed.append(at(p, i));
+        }
+        p.setReciteFinished(done + " / " + out, missed.toString());
+    }
+
+    /** For Home: a run that was started and not finished, as "37 of 99", or null. */
+    static String paused(Prefs p) {
+        if (grid == null || (mode == CALL ? cur >= grid.size() : grid.finished())) return null;
+        int done = 0;
+        for (int i = 0; i < grid.size(); i++) if (grid.state[i] == Recite.Grid.DONE) done++;
+        return done == 0 ? null : done + L.t(" of ") + (grid.size() - (withAllah(p) ? 1 : 0));
+    }
+
+    /** From Home: a run of only the given names (the ones missed last time). */
+    static void practise(Prefs p, int[] positions) {
+        if (positions.length == 0) return;
+        rangeKey = rangeKeyOf(p); // so the page does not take this for a change of range and start over
+        subset = positions;
+        grid = null;
+        peeked.clear();
+        helped.clear();
+        spentMs = 0;
+        lastResult = "";
+        cur = 0;
+        lastTapped = -1;
+        heard = "";
     }
 
     private void reset() {

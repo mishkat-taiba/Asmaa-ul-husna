@@ -181,6 +181,18 @@ public final class Prefs {
     /** Names page: boxes instead of rows. */
     public boolean namesGrid() { return sp.getBoolean("names_grid", false); }
     public void setNamesGrid(boolean b) { sp.edit().putBoolean("names_grid", b).apply(); }
+    /** Settings: open where the user left off instead of on Home. Off by default. */
+    public boolean openWhereLeft() { return sp.getBoolean("open_where_left", false); }
+    public void setOpenWhereLeft(boolean b) { sp.edit().putBoolean("open_where_left", b).apply(); }
+    /** The introduction has been opened (Home stops suggesting it). */
+    public boolean introOpened() { return sp.getBoolean("intro_opened", false); }
+    public void setIntroOpened() { sp.edit().putBoolean("intro_opened", true).apply(); }
+    /** The last finished recitation: its score, and the names missed (positions, comma separated). */
+    public String reciteLastAny() { return sp.getString("recite_last_any", ""); }
+    public String reciteMissed() { return sp.getString("recite_missed", ""); }
+    public void setReciteFinished(String score, String missed) {
+        sp.edit().putString("recite_last_any", score).putString("recite_missed", missed).apply();
+    }
     public int reciteMode() { return sp.getInt("recite_mode", 0); }
     public void setReciteMode(int m) { sp.edit().putInt("recite_mode", m).apply(); }
     /** Call and response: the phone says the first name (and every other one after it). */
