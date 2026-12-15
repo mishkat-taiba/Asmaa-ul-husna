@@ -1055,13 +1055,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Search and the List / Grid switch share one row
         LinearLayout tools = ui.row();
         tools.setGravity(Gravity.CENTER_VERTICAL);
-        tools.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView view = Pickers.toggle(ui, "View", new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
+        tools.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.25f));
+        // Two ways of showing the names, so both are visible as choices
+        View view = Pickers.choice(ui, new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
+            if ((i == 1) == prefs.namesGrid()) return;
             prefs.setNamesGrid(i == 1);
             showTab(TAB_LIST);
         });
-        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        vlp.setMarginStart(ui.dp(8));
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.75f);
+        vlp.setMarginStart(ui.dp(6));
         tools.addView(view, vlp);
         col.addView(tools, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
 
@@ -1249,7 +1251,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ScrollView scroll = scrollColumn(col, 16);
         col.addView(body("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah. Tap a verse number to read the verse."));
         boolean byTheme = prefs.combosByTheme();
-        col.addView(Pickers.toggle(ui, "Order", new String[]{"By how often", "By theme"}, byTheme ? 1 : 0, k -> {
+        // Two different lists, so both are shown as choices (a flip button is only for a setting of one page)
+        col.addView(Pickers.choice(ui, new String[]{"By how often", "By theme"}, byTheme ? 1 : 0, k -> {
             prefs.setCombosByTheme(k == 1);
             showMore(PAGE_COMBOS);
         }));
