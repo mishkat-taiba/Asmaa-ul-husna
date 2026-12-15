@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 30,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
   "introduction": {
@@ -2254,11 +2254,11 @@
       "key": "munim",
       "name": "Al-Mun'im",
       "explanation": "",
-      "source": "In the Mishkat Taiba list. Not in the narrations of al-Tirmidhi or Ibn Majah, or in Ibn Hajar's list. Its source is to be confirmed with the teacher.",
+      "source": "Kanz al-'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi's narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi's Shu'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41. Its source is to be confirmed with the teacher.",
       "dua": "",
       "class_notes": "",
       "video": "",
-      "source_ar": "في قائمة مشكاة طيبة. وليس في روايتي الترمذي وابن ماجه ولا في قائمة ابن حجر. ويُراجَع مصدره مع الشيخ."
+      "source_ar": "كنز العمال 1937: بين قوسين بعد التواب، في رواية الترمذي كما أوردها المتقي الهندي (عن الترمذي وابن حبان والحاكم والبيهقي في شعب الإيمان). وليس في نص الترمذي 3507 ولا ابن حبان 808 ولا الحاكم 41. ويُراجَع مصدره مع الشيخ."
     },
     {
       "key": "muti",
