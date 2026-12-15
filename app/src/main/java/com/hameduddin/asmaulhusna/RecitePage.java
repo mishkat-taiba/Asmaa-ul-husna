@@ -167,8 +167,8 @@ public final class RecitePage implements RecognitionListener {
         // Settings for this way of reciting, each one button that switches between its two states
         if (mode == VOICE) {
             col.addView(pair(ui,
-                    Pickers.toggle(ui, new String[]{"Hide names", "Show names"}, showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }),
-                    Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
+                    Pickers.toggle(ui, "Names while reciting", new String[]{"Hidden", "Shown"}, showNames ? 1 : 0, i -> { showNames = i == 1; refresh.run(); }),
+                    Pickers.toggle(ui, "On a missed name", new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
         }
         if (mode == VOICE && canDownload) {
             col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
@@ -182,11 +182,11 @@ public final class RecitePage implements RecognitionListener {
 
         if (mode == CALL) {
             col.addView(pair(ui,
-                    Pickers.toggle(ui, new String[]{"The phone starts", "I start"}, p.callPhoneFirst() ? 0 : 1,
+                    Pickers.toggle(ui, "First name said by", new String[]{"The phone", "Me"}, p.callPhoneFirst() ? 0 : 1,
                             i -> { stop(); new Prefs(a).setCallPhoneFirst(i == 0); reset(); refresh.run(); }),
-                    Pickers.toggle(ui, new String[]{"Reply by voice", "Reply by tap"}, p.callByTap() ? 1 : 0,
+                    Pickers.toggle(ui, "I answer", new String[]{"Aloud", "By tapping"}, p.callByTap() ? 1 : 0,
                             i -> { boolean was = want; stop(); new Prefs(a).setCallByTap(i == 1); if (was) callStart(); else refresh.run(); })));
-            col.addView(Pickers.toggle(ui, new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }),
+            col.addView(Pickers.toggle(ui, "On a missed name", new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); }),
                     ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 2));
             // The phone's synthetic voice is a stand-in until the recordings are in the app
             LinearLayout note = ui.row();
@@ -324,7 +324,7 @@ public final class RecitePage implements RecognitionListener {
             @Override public boolean onPreDraw() { // placed before the first frame is drawn, so the page never jumps
                 sv.getViewTreeObserver().removeOnPreDrawListener(this);
                 sv.scrollTo(0, keep);
-                if (target >= 0) follow(target, false);
+                if (target >= 0 && want) follow(target, false); // only follow the reciter while a run is going
                 return true;
             }
         });
@@ -565,7 +565,7 @@ public final class RecitePage implements RecognitionListener {
         heard = "";
         message = "";
         messageWrong = false;
-        scrollTo = 0;
+        scrollTo = -1;
         cur = 0;
         lastTapped = -1;
         yourTurn = tapWait = false;

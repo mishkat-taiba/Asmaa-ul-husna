@@ -111,9 +111,31 @@ final class Pickers {
      * Used in place of two side-by-side buttons wherever a setting has only two states.
      */
     static TextView toggle(Ui ui, String[] labels, int current, IntConsumer onPick) {
-        TextView t = ui.chip("⇆  " + L.t(labels[current]), false, ui.accent, v -> onPick.accept(1 - current));
-        t.setSingleLine(true);
-        t.setPadding(ui.dp(8), ui.dp(10), ui.dp(8), ui.dp(10));
+        return toggle(ui, null, labels, current, onPick);
+    }
+
+    /**
+     * A setting with two states in one button. With a caption, the button reads as the setting and its
+     * value ("On a miss" over "Vibrate"), so it is clear what the value is about. A tap switches the value.
+     */
+    static TextView toggle(Ui ui, String caption, String[] labels, int current, IntConsumer onPick) {
+        TextView t = ui.chip("", false, ui.accent, v -> onPick.accept(1 - current));
+        String value = L.t(labels[current]);
+        if (caption == null) {
+            t.setText("⇆  " + value);
+            t.setSingleLine(true);
+        } else {
+            String cap = L.t(caption);
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(cap + "\n⇆  " + value);
+            sb.setSpan(new android.text.style.RelativeSizeSpan(0.86f), 0, cap.length(), 0);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), 0, cap.length(), 0);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), cap.length() + 1, sb.length(), 0);
+            t.setText(sb);
+            t.setMaxLines(2);
+            t.setLineSpacing(0, 1.1f);
+        }
+        t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);
+        t.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
         return t;
     }
 

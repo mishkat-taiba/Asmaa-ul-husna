@@ -879,7 +879,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 v -> { moveSet(1); showTab(TAB_CARDS); }));
         col.addView(setRow);
         boolean always = prefs.cardsAlwaysShow();
-        col.addView(Pickers.toggle(ui, new String[]{"Tap to reveal", "Always show meaning"}, always ? 1 : 0, i -> {
+        col.addView(Pickers.toggle(ui, "Meaning", new String[]{"Hidden until tapped", "Always shown"}, always ? 1 : 0, i -> {
             prefs.setCardsAlwaysShow(i == 1);
             showTab(TAB_CARDS);
         }));
@@ -1056,7 +1056,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout tools = ui.row();
         tools.setGravity(Gravity.CENTER_VERTICAL);
         tools.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView view = Pickers.toggle(ui, new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
+        TextView view = Pickers.toggle(ui, "View", new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
             prefs.setNamesGrid(i == 1);
             showTab(TAB_LIST);
         });
@@ -1249,7 +1249,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ScrollView scroll = scrollColumn(col, 16);
         col.addView(body("Names of Allah that come side by side in the Qur'an, counted where both refer to Allah. Tap a verse number to read the verse."));
         boolean byTheme = prefs.combosByTheme();
-        col.addView(Pickers.toggle(ui, new String[]{"By frequency", "By theme"}, byTheme ? 1 : 0, k -> {
+        col.addView(Pickers.toggle(ui, "Order", new String[]{"By how often", "By theme"}, byTheme ? 1 : 0, k -> {
             prefs.setCombosByTheme(k == 1);
             showMore(PAGE_COMBOS);
         }));
