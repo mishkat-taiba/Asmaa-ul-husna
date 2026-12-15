@@ -12,13 +12,19 @@ adb wait-for-device
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# No "isn't responding" boxes over the screens: the emulator's launcher is often slow just after boot
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure anr_show_background 0
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+sleep 20
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
 adb install -r -g "$APK" >/dev/null
 
 # prefs <lang> <theme> [extra xml]: the app's settings for the next screen
 prefs() {
   local x="<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>"
   x+="<string name=\"lang\">$1</string><int name=\"theme\" value=\"$2\" />"
-  x+="<boolean name=\"intro_seen\" value=\"true\" /><boolean name=\"intro_opened\" value=\"true\" />"
+  x+="<string name=\"names_list\">common</string><boolean name=\"intro_seen\" value=\"true\" /><boolean name=\"intro_opened\" value=\"true\" />"
   x+="<boolean name=\"recite_help_0\" value=\"true\" /><boolean name=\"recite_help_1\" value=\"true\" /><boolean name=\"recite_help_2\" value=\"true\" />"
   x+="${3:-}</map>"
   adb shell am force-stop $PKG
@@ -28,6 +34,7 @@ prefs() {
 # shot <dir> <name> <am start arguments...>
 shot() {
   local dir=$1 name=$2; shift 2
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
   adb shell am start -W -n $PKG/.MainActivity "$@" >/dev/null 2>&1
   sleep 2.5
   adb exec-out screencap -p > "$OUT/$dir/$name.png"

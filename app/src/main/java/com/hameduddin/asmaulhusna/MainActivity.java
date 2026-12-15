@@ -993,7 +993,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     /**
      * All names as boxes: number and vowelled Arabic, five across on a phone and more on a wide screen,
-     * read right to left. Tap a box to open the name. Learned names carry a tick; names outside the range are faded.
+     * read right to left. Tap a box to open the name. Learned names carry a tick.
      */
     private void fillGrid(LinearLayout results) {
         results.removeAllViews();
@@ -1092,7 +1092,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         });
 
         TextView src = ui.centered(Names.listTitle(Names.activeList()) + " (" + Names.listSource(Names.activeList())
-                + L.t("). Change it in Settings, Study. Faded names are outside your study range. ✓ = learned in the quiz."),
+                + L.t("). Change it in Settings, Study. ✓ = learned in the quiz."),
                 12, ui.sub, false);
         src.setPadding(0, ui.dp(12), 0, 0);
         col.addView(src);
@@ -2173,7 +2173,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
         col.addView(sectionTitle("Name of the day"));
-        col.addView(body("One name from your study range each day. It may arrive a few minutes after the time you choose."));
+        col.addView(body("One name each day. It may arrive a few minutes after the time you choose."));
         LinearLayout dailyRow = ui.row();
         android.widget.Switch daily = new android.widget.Switch(this);
         daily.setText(L.t("Daily notification"));

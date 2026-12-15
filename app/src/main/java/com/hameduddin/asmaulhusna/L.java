@@ -121,8 +121,8 @@ public final class L {
         // All names
         a("Search: name, meaning, Arabic or number", "ابحث بالاسم أو الرقم");
         a("No names match.", "لا توجد أسماء مطابقة.");
-        a("). Change it in Settings, Study. Faded names are outside your study range. ✓ = learned in the quiz.",
-                "). يمكن تغييرها من الإعدادات، الدراسة. الأسماء الباهتة خارج نطاق دراستك. ✓ = سُمِّع صحيحًا.");
+        a("). Change it in Settings, Study. ✓ = learned in the quiz.",
+                "). يمكن تغييرها من الإعدادات، الدراسة. ✓ = سُمِّع صحيحًا.");
 
         // Names by need
         a("Call upon Him by them (7:180). Choose what you are asking for.", "﴿فَادْعُوهُ بِهَا﴾ (7:180). اختر ما تسأل الله إياه.");
@@ -161,7 +161,6 @@ public final class L {
         a("59:22–24, 57:3, 62:1, Ayat al-Kursi, al-Ikhlas", "الحشر 22–24، الحديد 3، الجمعة 1، آية الكرسي، الإخلاص");
 
         // Progress
-        a("Study range", "نطاق الدراسة");
         a("Each square is a name: empty = new, light = practising, full = learned.",
                 "كل مربع اسم: فارغ = جديد، فاتح = قيد التعلّم، ممتلئ = محفوظ.");
         a("Milestones", "المراحل");
@@ -193,7 +192,6 @@ public final class L {
                 "اختر الأسماء التي تدرسها الآن، بضعة أسماء في كل مرة مثلًا. المجموعات والبطاقات والتسميع والأدوات تستعمل هذه الأسماء فقط.");
         a("From", "من");
         a("To", "إلى");
-        a("Save range", "حفظ النطاق");
         a("Range saved. Widgets updated.", "حُفظ النطاق وحُدّثت الأدوات.");
         a("Names per set", "عدد الأسماء في المجموعة");
         a("For Study in sets and Flashcards. Each widget keeps its own size.", "للدراسة في مجموعات والبطاقات. لكل أداة حجمها الخاص.");
@@ -220,8 +218,8 @@ public final class L {
         a("Lock screen", "شاشة القفل");
         a("Android 16 phones that allow lock screen widgets (for example recent Pixel updates): open the widget area on the lock screen, tap Edit or Customize, and add Asma ul Husna. Samsung allows only approved apps there; use the home screen widget instead.",
                 "في هواتف أندرويد 16 التي تسمح بأدوات شاشة القفل: افتح منطقة الأدوات في شاشة القفل، واضغط تعديل، ثم أضف أسماء الله الحسنى. سامسونج لا تسمح هناك إلا بتطبيقات معتمدة، فاستعمل أداة الشاشة الرئيسية.");
-        a("One name from your study range each day. It may arrive a few minutes after the time you choose.",
-                "اسم من نطاق دراستك كل يوم. قد يصل بعد الوقت الذي تختاره ببضع دقائق.");
+        a("One name each day. It may arrive a few minutes after the time you choose.",
+                "اسم كل يوم. قد يصل بعد الوقت الذي تختاره ببضع دقائق.");
         a("Daily notification", "التنبيه اليومي");
         a("Name of the day is on.", "تم تفعيل اسم اليوم.");
         a("Notifications are blocked. Allow them in the phone's Settings → Apps → Asma ul Husna.",
