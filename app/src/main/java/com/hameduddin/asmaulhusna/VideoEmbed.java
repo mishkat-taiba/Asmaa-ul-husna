@@ -78,10 +78,12 @@ final class VideoEmbed {
     }
 
     private void addPlayOverlay(FrameLayout frame, String caption) {
+        frame.setContentDescription(L.t(caption != null ? caption : "Play the video"));
         LinearLayout o = ui.column();
         o.setGravity(android.view.Gravity.CENTER);
         android.widget.ImageView play = new android.widget.ImageView(a);
         play.setImageResource(R.drawable.ic_play);
+        play.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         play.setColorFilter(Color.WHITE);
         play.setPadding(ui.dp(16), ui.dp(16), ui.dp(14), ui.dp(16));
         play.setBackground(ui.pill(0x99000000, 0xFFFFFFFF, 32));

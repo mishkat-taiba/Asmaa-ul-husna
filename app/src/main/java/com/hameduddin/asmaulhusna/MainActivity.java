@@ -42,7 +42,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private static final int PAGE_MENU = 0, PAGE_INTRO = 1, PAGE_GROUPS = 2, PAGE_GROUP = 3,
             PAGE_PROGRESS = 4, PAGE_SETTINGS = 5,
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
-            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16;
+            PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17;
     private int introPage = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
@@ -55,10 +55,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private FrameLayout content;
     private TextView subtitle;
     private TextView pageTitle;
-    private android.widget.ImageView menuButton;
-    private LinearLayout drawer;
-    private View scrim;
-    private boolean drawerOpen;
+    private android.widget.ImageView menuButton;   // the back arrow on pages reached from another page
+    private LinearLayout nav;                      // the bottom bar
+    private static final boolean drawerOpen = false;
     /** Set size from a widget tap, used until the user leaves the Sets page; 0 = use Settings. */
     private int widgetSetSize;
     private int tab = TAB_SETS;
@@ -81,7 +80,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ui = new Ui(this);
         ui.applyWindow(this);
 
-        // Layout: a top bar with the menu button, the page, and a slide-in menu on top.
+        // Layout: a top bar (title, and a back arrow on inner pages), the page, and a bottom bar
+        // with the five main places. Everything else is under More.
         FrameLayout frame = new FrameLayout(this);
         frame.setBackgroundColor(ui.bg);
         frame.setLayoutDirection(L.dir());
@@ -89,31 +89,23 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
-        // Fixed height, fixed-size icons and a one-line title, so the bar never moves between pages.
+        // Fixed height and a one-line title, so the bar never moves between pages.
         bar.setPadding(ui.dp(6), 0, ui.dp(10), 0);
         menuButton = new android.widget.ImageView(this);
-        menuButton.setImageResource(R.drawable.ic_menu);
+        menuButton.setImageResource(R.drawable.ic_back);
         menuButton.setColorFilter(ui.primary);
-        menuButton.setContentDescription(L.t("Menu"));
+        menuButton.setContentDescription(L.t("Back"));
         menuButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
-        menuButton.setOnClickListener(v -> {
-            if (isSubPage()) goBackInMore(); else openDrawer(true);
-        });
+        menuButton.setOnClickListener(v -> goBackInMore());
         bar.addView(menuButton, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
-        pageTitle = ui.text("", 18, ui.text, true);
-        pageTitle.setPaddingRelative(ui.dp(8), 0, 0, 0);
+        pageTitle = ui.text("", 20, ui.text, true);
+        pageTitle.setPaddingRelative(ui.dp(10), 0, 0, 0);
         pageTitle.setSingleLine(true);
         pageTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         pageTitle.setIncludeFontPadding(false);
         pageTitle.setGravity(Gravity.CENTER_VERTICAL);
+        pageTitle.setAccessibilityHeading(true);
         bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ui.dp(44), 1));
-        android.widget.ImageView gear = new android.widget.ImageView(this);
-        gear.setImageResource(R.drawable.ic_settings);
-        gear.setColorFilter(ui.primary);
-        gear.setContentDescription(L.t("Settings"));
-        gear.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9));
-        gear.setOnClickListener(v -> { openDrawer(false); navigating = true; showMore(PAGE_SETTINGS); });
-        bar.addView(gear, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
         root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         subtitle = ui.text("", 12, ui.sub, false);
         subtitle.setSingleLine(true);
@@ -123,19 +115,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         content = new FrameLayout(this);
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        nav = buildNav();
+        root.addView(nav, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         frame.addView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        scrim = new View(this);
-        scrim.setBackgroundColor(0x66000000);
-        scrim.setVisibility(View.GONE);
-        scrim.setOnClickListener(v -> openDrawer(false));
-        frame.addView(scrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        drawer = buildDrawer();
-        FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(ui.dp(290), ViewGroup.LayoutParams.MATCH_PARENT);
-        dlp.gravity = Gravity.START;
-        drawer.setVisibility(View.GONE);
-        frame.addView(drawer, dlp);
         setContentView(frame);
 
         quiz = new QuizPage(this, () -> showTab(TAB_QUIZ));
@@ -151,8 +133,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             showTab(keepTab);
         } else if (!handleIntent(getIntent())) {
             if (!prefs.introSeen()) {
-                prefs.setIntroSeen();
-                showMore(PAGE_INTRO);
+                showMore(PAGE_WELCOME); // first run: language, list, and where to start
             } else if (prefs.lastTab() >= 0) {
                 // Reopen where the student left off.
                 morePage = prefs.lastPage();
@@ -165,54 +146,65 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     private static final String[] MENU_LABELS = {"Introduction", "All names", "Names by need", "Names together",
             "Study in sets", "Flashcards", "Quiz", "Recite", "My progress", "Settings"};
-    private static final int MENU_LEARN = 4, MENU_QUIZ = 6, MENU_SETTINGS = 9;
+    private static final int MENU_SETTINGS = 9;
 
-    private LinearLayout buildDrawer() {
-        LinearLayout d = ui.column();
-        d.setBackgroundColor(ui.card);
-        d.setElevation(ui.dp(12));
-        d.setPadding(ui.dp(8), ui.dp(16), ui.dp(8), ui.dp(16));
-        d.setClickable(true); // taps on empty space don't fall through to the page
-        LinearLayout head = ui.logo(false, 18);
-        head.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12));
-        d.addView(head);
-        for (int i = 0; i < MENU_LABELS.length; i++) {
-            final int item = i;
-            if (i == MENU_QUIZ && L.ar) continue; // the quiz works with English meanings
-            if (i == 0 || i == MENU_LEARN) {
-                TextView h = ui.text(i == 0 ? "DISCOVER" : "LEARN", 12, ui.accent, true);
-                h.setLetterSpacing(0.1f);
-                h.setPadding(ui.dp(16), ui.dp(i == 0 ? 8 : 18), ui.dp(16), ui.dp(4));
-                d.addView(h);
-            }
-            if (i == MENU_SETTINGS) {
-                View line = new View(this);
-                line.setBackgroundColor(ui.divider);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(1));
-                lp.setMargins(ui.dp(12), ui.dp(14), ui.dp(12), ui.dp(8));
-                d.addView(line, lp);
-            }
-            TextView t = ui.text(MENU_LABELS[i], 17, ui.text, false);
-            t.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-            t.setTag(i);
-            t.setOnClickListener(v -> { openDrawer(false); navigating = true; goToMenuItem(item); });
-            d.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    /** The bottom bar: Learn, Cards, Recite, Names, More. Mirrored in Arabic. */
+    private static final String[] NAV_LABELS = {"Learn", "Cards", "Recite", "Names", "More"};
+    private static final int[] NAV_ICONS = {R.drawable.ic_nav_learn, R.drawable.ic_nav_cards, R.drawable.ic_nav_recite,
+            R.drawable.ic_nav_names, R.drawable.ic_nav_more};
+    private static final int[] NAV_TABS = {TAB_SETS, TAB_CARDS, TAB_RECITE, TAB_LIST, TAB_MORE};
+
+    private LinearLayout buildNav() {
+        LinearLayout n = ui.row();
+        n.setBackgroundColor(ui.card);
+        n.setElevation(ui.dp(8));
+        n.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(8));
+        for (int i = 0; i < NAV_LABELS.length; i++) {
+            final int k = i;
+            LinearLayout item = ui.column();
+            item.setGravity(Gravity.CENTER);
+            android.widget.ImageView icon = new android.widget.ImageView(this);
+            icon.setImageResource(NAV_ICONS[i]);
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            icon.setPadding(ui.dp(16), ui.dp(3), ui.dp(16), ui.dp(3));
+            item.addView(icon, new LinearLayout.LayoutParams(ui.dp(60), ui.dp(30)));
+            TextView label = ui.centered(NAV_LABELS[i], 12, ui.sub, false);
+            label.setSingleLine(true);
+            item.addView(label);
+            item.setContentDescription(L.t(NAV_LABELS[i]));
+            item.setMinimumHeight(ui.dp(56));
+            item.setOnClickListener(v -> {
+                navigating = true;
+                if (NAV_TABS[k] == TAB_MORE) showMore(PAGE_MENU); else showTab(NAV_TABS[k]);
+            });
+            n.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
-        return d;
+        return n;
     }
 
-    private void goToMenuItem(int item) {
-        switch (item) {
-            case 0: introPage = 0; showMore(PAGE_INTRO); break;
-            case 1: showTab(TAB_LIST); break;
-            case 2: showMore(PAGE_GROUPS); break;
-            case 3: showMore(PAGE_COMBOS); break;
-            case 4: showTab(TAB_SETS); break;
-            case 5: showTab(TAB_CARDS); break;
-            case 6: showTab(TAB_QUIZ); break;
-            case 7: showTab(TAB_RECITE); break;
-            case 8: showMore(PAGE_PROGRESS); break;
-            default: showMore(PAGE_SETTINGS); break;
+    /** Which bar item the page belongs to; the quiz and every inner page belong to More. */
+    private int navIndex() {
+        switch (tab) {
+            case TAB_SETS: return 0;
+            case TAB_CARDS: return 1;
+            case TAB_RECITE: return 2;
+            case TAB_LIST: return 3;
+            default: return 4;
+        }
+    }
+
+    private void paintNav() {
+        int sel = navIndex();
+        for (int i = 0; i < nav.getChildCount(); i++) {
+            LinearLayout item = (LinearLayout) nav.getChildAt(i);
+            android.widget.ImageView icon = (android.widget.ImageView) item.getChildAt(0);
+            TextView label = (TextView) item.getChildAt(1);
+            boolean on = i == sel;
+            icon.setColorFilter(on ? ui.primary : ui.sub);
+            icon.setBackground(on ? ui.pill((ui.primary & 0x00FFFFFF) | 0x1F000000, 0, 15) : null);
+            label.setTextColor(on ? ui.primary : ui.sub);
+            label.setTypeface(on ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT);
+            item.setSelected(on);
         }
     }
 
@@ -229,15 +221,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                     case PAGE_GROUPS: case PAGE_GROUP: return 2;
                     case PAGE_COMBOS: case PAGE_COMBO: case PAGE_THEME: case PAGE_PASSAGES: case PAGE_DESCS: return 3;
                     case PAGE_PROGRESS: return 8;
+                    case PAGE_MENU: return -1;
                     default: return MENU_SETTINGS;
                 }
         }
     }
 
+    /** Pages reached from another page: they show a back arrow. */
     private boolean isSubPage() {
-        return tab == TAB_MORE && (morePage == PAGE_GROUP || morePage == PAGE_COMBO || morePage == PAGE_THEME
-                || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS
-                || (morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS));
+        return tab == TAB_QUIZ || (tab == TAB_MORE && morePage != PAGE_MENU && morePage != PAGE_WELCOME);
     }
 
     private String pageTitleText() {
@@ -252,34 +244,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                 default: break;
             }
         }
+        if (tab == TAB_MORE && morePage == PAGE_MENU) return "More";
+        if (tab == TAB_MORE && morePage == PAGE_WELCOME) return "Welcome";
+        if (tab == TAB_SETS) return "Learn";
         return MENU_LABELS[currentMenuItem()];
-    }
-
-    private void openDrawer(boolean open) {
-        if (open == drawerOpen) return;
-        drawerOpen = open;
-        int w = ui.dp(290) * (L.ar ? -1 : 1);
-        if (open) {
-            for (int i = 0; i < drawer.getChildCount(); i++) {
-                View c = drawer.getChildAt(i);
-                if (c.getTag() instanceof Integer) {
-                    boolean sel = (Integer) c.getTag() == currentMenuItem();
-                    ((TextView) c).setTextColor(sel ? ui.primary : ui.text);
-                    ((TextView) c).setTypeface(sel ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT);
-                    c.setBackground(sel ? ui.pill((ui.primary & 0x00FFFFFF) | 0x1A000000, 0, 12) : null);
-                }
-            }
-            drawer.setVisibility(View.VISIBLE);
-            scrim.setVisibility(View.VISIBLE);
-            drawer.setTranslationX(-w);
-            scrim.setAlpha(0f);
-            drawer.animate().translationX(0).setDuration(180).start();
-            scrim.animate().alpha(1f).setDuration(180).start();
-        } else {
-            drawer.animate().translationX(-w).setDuration(160).withEndAction(() -> drawer.setVisibility(View.GONE)).start();
-            scrim.animate().alpha(0f).setDuration(160).withEndAction(() -> scrim.setVisibility(View.GONE)).start();
-        }
-        updateBackHandling();
     }
 
     private void showMore(int page) {
@@ -287,21 +255,21 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         showTab(TAB_MORE);
     }
 
-    /** Back closes the menu, goes up from a group to the list of groups, else returns to Sets. On Sets it leaves the app. */
+    /** Back goes up one level (a group to its list, a page under More to More), else to Learn. On Learn it leaves the app. */
     private boolean goBackInMore() {
-        if (drawerOpen) { openDrawer(false); return true; }
         navigating = true;
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_CLASS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_COMBO) { showMore(comboFrom == PAGE_THEME ? PAGE_THEME : PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && (morePage == PAGE_THEME || morePage == PAGE_PASSAGES || morePage == PAGE_DESCS)) { showMore(PAGE_COMBOS); return true; }
         if (tab == TAB_MORE && morePage >= PAGE_S_CLASS && morePage <= PAGE_S_LISTS) { showMore(PAGE_SETTINGS); return true; }
+        if (tab == TAB_QUIZ || (tab == TAB_MORE && morePage != PAGE_MENU)) { showMore(PAGE_MENU); return true; }
         if (tab != TAB_SETS) { showTab(TAB_SETS); return true; }
         return false;
     }
 
     private void updateBackHandling() {
-        boolean wantBack = drawerOpen || tab != TAB_SETS;
+        boolean wantBack = tab != TAB_SETS;
         if (Build.VERSION.SDK_INT >= 33) {
             android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
             if (wantBack && backCallback == null) {
@@ -343,7 +311,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (tab != TAB_SETS || drawerOpen) return super.dispatchTouchEvent(ev);
+        if (tab != TAB_SETS) return super.dispatchTouchEvent(ev);
         switch (ev.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 downX = ev.getX(); downY = ev.getY(); swiping = false;
@@ -437,9 +405,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (t != TAB_RECITE && recite != null) recite.stop();
         if (t != TAB_SETS) widgetSetSize = 0;
         pageTitle.setText(L.t(pageTitleText()));
-        // On a page reached from another page, the menu button becomes a back arrow.
-        menuButton.setImageResource(isSubPage() ? R.drawable.ic_back : R.drawable.ic_menu);
-        menuButton.setContentDescription(L.t(isSubPage() ? "Back" : "Menu"));
+        // A back arrow only on a page reached from another page; the five main places are in the bottom bar.
+        menuButton.setVisibility(isSubPage() ? View.VISIBLE : View.GONE);
+        pageTitle.setPaddingRelative(ui.dp(isSubPage() ? 6 : 14), 0, 0, 0);
+        paintNav();
+        nav.setVisibility(t == TAB_MORE && morePage == PAGE_WELCOME ? View.GONE : View.VISIBLE);
         if (t != TAB_MORE || !isSubPage()) prefs.setLast(t, morePage);
         content.removeAllViews();
         View page;
@@ -455,6 +425,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             page.post(() -> page.scrollTo(0, y));
         }
         updateBackHandling();
+        // Which names are being studied: shown only where it decides what is on the page
+        boolean study = t == TAB_SETS || t == TAB_CARDS || t == TAB_QUIZ;
+        subtitle.setVisibility(study ? View.VISIBLE : View.GONE);
         subtitle.setText(L.t("Studying: " + Names.label(prefs.rangeFrom()) + " to " + Names.label(prefs.rangeTo())
                 + "  ·  " + prefs.rangeLen() + " names"));
     }
@@ -1025,7 +998,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             case PAGE_S_DAILY: return buildDailySettings();
             case PAGE_S_ABOUT: return buildAbout();
             case PAGE_S_LISTS: return buildListsInfo();
-            default: return buildSettings();
+            case PAGE_SETTINGS: return buildSettings();
+            case PAGE_WELCOME: return buildWelcome();
+            default: return buildMoreMenu();
         }
     }
 
@@ -1063,7 +1038,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             String note = g.optString(L.ar ? "note_ar" : "note", "");
             if (!note.isEmpty()) txt.addView(ui.text(note, 13, ui.sub, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            row.addView(ui.text("›", 22, ui.sub, false));
+            row.addView(chevron());
             row.setOnClickListener(v -> { groupIndex = gi; showMore(PAGE_GROUP); });
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
@@ -1184,7 +1159,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         txt.addView(ui.text(title, 16, ui.primary, true));
         txt.addView(ui.text(sub, 13, ui.sub, false));
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        row.addView(ui.text("›", 22, ui.sub, false));
+        row.addView(chevron());
         row.setOnClickListener(l);
         row.setLayoutParams(ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         return row;
@@ -1293,7 +1268,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         row.addView(countBadge(p.refs.length));
-        row.addView(ui.text("›", 22, ui.sub, false));
+        row.addView(chevron());
         row.setOnClickListener(v -> { comboIndex = i; comboFrom = morePage; showMore(PAGE_COMBO); });
         return row;
     }
@@ -1329,7 +1304,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             if (pos < 0) txt.addView(ui.text("Form found in the Qur'an, not in this list", 12, ui.accent, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (pos >= 0) {
-                row.addView(ui.text("›", 22, ui.sub, false));
+                row.addView(chevron());
                 row.setOnClickListener(v -> openDetail(pos));
             }
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
@@ -1443,6 +1418,123 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return tv;
     }
 
+    /** First run: three choices that fit the app to the person before they start. All can be changed in Settings. */
+    private View buildWelcome() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 20);
+        LinearLayout logo = ui.logo(true, 22);
+        logo.setPadding(0, ui.dp(8), 0, ui.dp(12));
+        col.addView(logo);
+
+        col.addView(sectionTitle("Language"));
+        col.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
+            if ((i == 1) == prefs.arabic()) return;
+            prefs.setArabic(i == 1);
+            NamesWidgetProvider.refreshAll(this);
+            recreateKeepingTab();
+        }));
+
+        col.addView(sectionTitle("Which list do you follow?"));
+        col.addView(body("If you are not sure, keep the first. You can change it later in Settings."));
+        for (int l = 0; l < Names.lists(); l++) {
+            final int list = l;
+            boolean sel = l == Names.activeList();
+            LinearLayout row = ui.row();
+            row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
+            row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            LinearLayout txt = ui.column();
+            txt.addView(ui.text(Names.listTitle(l), 16, sel ? ui.accent : ui.primary, true));
+            txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
+            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            if (sel) row.addView(ui.text("✓", 18, ui.accent, true));
+            row.setContentDescription(L.t(Names.listTitle(l)) + (sel ? ", " + L.t("selected") : ""));
+            row.setOnClickListener(v -> {
+                if (list == Names.activeList()) return;
+                prefs.setNamesList(NamesData.LIST_ID[list]);
+                NamesWidgetProvider.refreshAll(this);
+                showMore(PAGE_WELCOME);
+            });
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        }
+
+        col.addView(sectionTitle("Where would you like to start?"));
+        String[][] starts = {{"Learn the names", "A few names at a time, with meanings"},
+                {"Read the introduction", "Why the names matter, and the promise"},
+                {"Recite from memory", "Say the names in order and see which you know"}};
+        for (int k = 0; k < starts.length; k++) {
+            final int go = k;
+            LinearLayout row = ui.row();
+            row.setPadding(ui.dp(16), ui.dp(14), ui.dp(12), ui.dp(14));
+            row.setBackground(ui.pill(ui.card, ui.divider, 16));
+            LinearLayout txt = ui.column();
+            txt.addView(ui.text(starts[k][0], 16, ui.primary, true));
+            txt.addView(ui.text(starts[k][1], 13, ui.sub, false));
+            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            row.addView(chevron());
+            row.setOnClickListener(v -> {
+                prefs.setIntroSeen();
+                navigating = true;
+                if (go == 0) showTab(TAB_SETS);
+                else if (go == 1) { introPage = 0; showMore(PAGE_INTRO); }
+                else showTab(TAB_RECITE);
+            });
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        }
+        return scroll;
+    }
+
+    /** A row's "go on" arrow, pointing the way the language reads. */
+    private TextView chevron() {
+        TextView t = ui.text(L.ar ? "‹" : "›", 22, ui.sub, false);
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return t;
+    }
+
+    /** More: the places that are not in the bottom bar, in three short groups. */
+    private View buildMoreMenu() {
+        LinearLayout col = ui.column();
+        ScrollView scroll = scrollColumn(col, 18);
+        Object[][] rows = {
+                {"Discover", null, 0},
+                {"Introduction", "The names, the promise, and how to use the app", PAGE_INTRO},
+                {"Names by need", "Names to call on for what you are asking", PAGE_GROUPS},
+                {"Names together", "Names that come side by side in the Qur'an", PAGE_COMBOS},
+                {"Practise", null, 0},
+                {"Quiz", "Multiple choice on the meanings", -1},
+                {"My progress", "What you have learned and recited", PAGE_PROGRESS},
+                {"App", null, 0},
+                {"Settings", "Language, list, appearance, widgets, reminder", PAGE_SETTINGS}};
+        for (Object[] r : rows) {
+            String title = (String) r[0];
+            if (r[1] == null) {
+                TextView h = ui.text(title.toUpperCase(java.util.Locale.ROOT), 12, ui.accent, true);
+                if (L.ar) h.setText(L.t(title));
+                h.setLetterSpacing(0.08f);
+                h.setPadding(ui.dp(6), ui.dp(col.getChildCount() == 0 ? 4 : 16), ui.dp(6), ui.dp(6));
+                h.setAccessibilityHeading(true);
+                col.addView(h);
+                continue;
+            }
+            int page = (Integer) r[2];
+            if (page == -1 && L.ar) continue; // the quiz works with English meanings
+            LinearLayout row = ui.row();
+            row.setPadding(ui.dp(16), ui.dp(14), ui.dp(12), ui.dp(14));
+            row.setBackground(ui.pill(ui.card, ui.divider, 16));
+            LinearLayout txt = ui.column();
+            txt.addView(ui.text(title, 16, ui.primary, true));
+            txt.addView(ui.text((String) r[1], 13, ui.sub, false));
+            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            row.addView(chevron());
+            row.setOnClickListener(v -> {
+                navigating = true;
+                if (page == -1) showTab(TAB_QUIZ);
+                else { if (page == PAGE_INTRO) introPage = 0; showMore(page); }
+            });
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        }
+        return scroll;
+    }
+
     /** Settings home: five short sections, each on its own page. */
     private View buildSettings() {
         LinearLayout col = ui.column();
@@ -1484,8 +1576,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             txt.addView(ui.text(items[i][0], 16, ui.primary, true));
             txt.addView(ui.text(items[i][1], 13, ui.sub, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            row.addView(ui.text("›", 22, ui.sub, false));
-            row.setOnClickListener(v -> showMore(page));
+            row.addView(chevron());
+            row.setOnClickListener(v -> { navigating = true; showMore(page); });
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
         String version = "";

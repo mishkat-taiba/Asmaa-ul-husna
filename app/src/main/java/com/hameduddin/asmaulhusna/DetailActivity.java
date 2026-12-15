@@ -62,8 +62,11 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         bar.addView(ui.smallButton("‹ Back", v -> finish()));
         counter = ui.centered("", 14, ui.sub, true);
         bar.addView(counter, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        bar.addView(ui.smallButton("‹", v -> go(-1)));
+        TextView prev = ui.smallButton("‹", v -> go(-1));
+        prev.setContentDescription(L.t("Previous name"));
+        bar.addView(prev);
         TextView next = ui.smallButton("›", v -> go(1));
+        next.setContentDescription(L.t("Next name"));
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.setMarginStart(ui.dp(6));

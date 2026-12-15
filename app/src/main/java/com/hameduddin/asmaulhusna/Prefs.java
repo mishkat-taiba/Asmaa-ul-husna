@@ -172,6 +172,12 @@ public final class Prefs {
     /** Take turns: the name of the phone's Arabic voice chosen ("" = the first one). */
     public String callVoice() { return sp.getString("call_voice", ""); }
     public void setCallVoice(String v) { sp.edit().putString("call_voice", v).apply(); }
+    /** Recite: the instructions for a way of reciting have been seen once. */
+    public boolean reciteHelpSeen(int mode) { return sp.getBoolean("recite_help_" + mode, false); }
+    public void setReciteHelpSeen(int mode) { sp.edit().putBoolean("recite_help_" + mode, true).apply(); }
+    /** Recite: the score of the last finished run, by way of reciting and range ("" when none). */
+    public String reciteLast(String key) { return sp.getString("recite_last_" + key, ""); }
+    public void setReciteLast(String key, String score) { sp.edit().putString("recite_last_" + key, score).apply(); }
     public int reciteMode() { return sp.getInt("recite_mode", 0); }
     public void setReciteMode(int m) { sp.edit().putInt("recite_mode", m).apply(); }
     /** Call and response: the phone says the first name (and every other one after it). */
