@@ -35,7 +35,7 @@ public class LogicTest {
         assertEquals("Al-Muhit", Names.translit(34));
         Names.use("mishkat");
         assertEquals(100, Names.count());
-        assertEquals(99, Names.total());
+        assertEquals(100, Names.total());
         Names.use("combined");
         assertEquals(142, Names.count());
         assertEquals(141, Names.total());
@@ -43,21 +43,22 @@ public class LogicTest {
         assertEquals("common", Names.listId());
     }
 
-    @Test public void commonRecitationIsTirmidhiWithAhadAndAllahApart() {
+    @Test public void commonRecitationIsTirmidhiWithAhadAllahFirst() {
         Names.use("common");
-        assertFalse(Names.allahNumbered());
+        assertTrue(Names.allahNumbered());   // Allah is name 1, as in al-Tirmidhi's narration
         assertEquals(100, Names.count());
-        assertEquals(99, Names.total());
+        assertEquals(100, Names.total());
+        assertEquals("1", Names.num(0));
         assertEquals("Ar-Rahman", Names.translit(1));
-        assertEquals("1", Names.num(1));
         // al-Wahid, al-Ahad, as-Samad, then al-Tirmidhi's order unchanged (al-Muntaqim stays before al-'Afuww)
         int w = Names.posOfKey("wahid");
         assertEquals(w + 1, Names.posOfKey("ahad"));
         assertEquals(w + 2, Names.posOfKey("samad"));
         assertEquals(Names.posOfKey("tawwab") + 1, Names.posOfKey("muntaqim"));
         assertEquals("As-Sabur", Names.translit(99));
-        assertEquals("99", Names.num(99));
+        assertEquals("100", Names.num(99));
     }
+
 
     @Test public void tirmidhiHasNoAhadAndCountsAllahFirst() {
         Names.use("tirmidhi");
@@ -77,16 +78,15 @@ public class LogicTest {
 
     @Test public void mishkatListMatchesTheHandout() {
         Names.use("mishkat");
-        assertFalse(Names.allahNumbered());
-        assertEquals(1, Names.first());
-        assertEquals("", Names.num(0));
-        assertEquals("The Greatest Name", Names.position(0));
-        assertEquals("Allah, 1–8", Names.span(0, 8));
+        assertTrue(Names.allahNumbered());   // Allah counted as name 1
+        assertEquals(0, Names.first());
+        assertEquals("1", Names.num(0));
         assertTrue(Names.posOfKey("ahad") > 0);
         assertEquals("Al-Muntaqim", Names.translit(Names.posOfKey("rauf") + 1));
         assertEquals("As-Sabur", Names.translit(99));
-        assertEquals("Name 99 of 99", Names.position(99));
+        assertEquals("Name 100 of 100", Names.position(99));
     }
+
 
     @Test public void ibnMajahNamesEachOnce() {
         Names.use("ibnmajah");

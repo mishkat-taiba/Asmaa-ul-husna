@@ -131,7 +131,9 @@ final class Pickers {
             sb.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), 0, cap.length(), 0);
             sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), cap.length() + 1, sb.length(), 0);
             t.setText(sb);
+            t.setSingleLine(false);
             t.setMaxLines(2);
+            t.setMinHeight(ui.dp(Ui.SETTING_DP)); // every setting button the same height
             t.setLineSpacing(0, 1.1f);
         }
         t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);

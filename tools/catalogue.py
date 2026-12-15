@@ -229,8 +229,8 @@ IBN_HAJAR = ['allah', 'rahman', 'rahim', 'malik', 'quddus', 'salam', 'mumin', 'm
              'hafiz2', 'muntaqim', 'qaim', 'muhyi', 'jami', 'maleek', 'mutaali', 'nur', 'hadi', 'ghafur', 'shakur',
              'afuww', 'rauf', 'akram', 'ala', 'barr', 'hafi', 'rabb', 'ilah', 'wahid', 'ahad', 'samad']
 
-# The common recitation: al-Tirmidhi's order as most widely printed and recited. Allah stands above the list
-# unnumbered and al-Ahad follows al-Wahid (al-Ahad: Qur'an 112:1, and in Ibn Majah's narration), making 99 numbered.
+# The common recitation: al-Tirmidhi's order as most widely printed and recited, with al-Ahad after al-Wahid
+# (al-Ahad: Qur'an 112:1, and in Ibn Majah's narration). Allah is counted as name 1, as in al-Tirmidhi, so 100 in all.
 COMMON = ['allah'] + [k for k in TIRMIDHI[1:]]
 COMMON.insert(COMMON.index('samad'), 'ahad')
 
@@ -246,15 +246,15 @@ COMBINED += [k for k in IBN_MAJAH if k not in COMBINED]
 COMBINED += [k for k in IBN_HAJAR if k not in COMBINED]   # then those only in Ibn Hajar's list
 
 LISTS = [
-    dict(id='common', title="Common recitation, based on al-Tirmidhi", short='Common', allah_numbered=False, names=COMMON,
-         source="Jami' at-Tirmidhi 3507, as commonly recited: Allah unnumbered, al-Ahad after al-Wahid"),
+    dict(id='common', title="Common recitation, based on al-Tirmidhi", short='Common', allah_numbered=True, names=COMMON,
+         source="Jami' at-Tirmidhi 3507, as commonly recited, with al-Ahad after al-Wahid"),
     dict(id='tirmidhi', title="Imam al-Tirmidhi's narration", short='Tirmidhi', allah_numbered=True, names=TIRMIDHI,
          source="Jami' at-Tirmidhi 3507"),
     dict(id='ibnmajah', title="Imam Ibn Majah's narration", short='Ibn Majah', allah_numbered=True, names=IBN_MAJAH,
          source='Sunan Ibn Majah 3861'),
     dict(id='ibnhajar', title="Ibn Hajar al-'Asqalani's list from the Qur'an", short='Ibn Hajar', allah_numbered=True,
          names=IBN_HAJAR, source="Ibn Hajar, Fath al-Bari, Kitab al-Da'awat, on Sahih al-Bukhari 6410"),
-    dict(id='mishkat', title='Mishkat Taiba custom list', short='Mishkat Taiba', allah_numbered=False, names=CUSTOM,
+    dict(id='mishkat', title='Mishkat Taiba custom list', short='Mishkat Taiba', allah_numbered=True, names=CUSTOM,
          source='Based on al-Tirmidhi, with al-Ahad, arranged by Mishkat Taiba'),
     dict(id='combined', title='All names from every list', short='Combined', allah_numbered=False, names=COMBINED,
          source="Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861 and Ibn Hajar's list together"),

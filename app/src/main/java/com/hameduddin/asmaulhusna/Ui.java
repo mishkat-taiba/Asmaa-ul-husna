@@ -196,11 +196,20 @@ public final class Ui {
      * 18 and 20 page and card headings · 24 to 28 a name shown large. Arabic is drawn 12% larger throughout.
      */
 
+    /**
+     * Standard heights, so controls side by side line up and do not change size when their label changes:
+     * a choice, switch, small button or search field is 44 dp; a setting shown with its caption is 56 dp;
+     * a main button is 52 dp. Labels stay on one line (shortened with … if they must) instead of wrapping.
+     */
+    public static final int CONTROL_DP = 44, SETTING_DP = 56, BUTTON_DP = 52;
+
     /** A choice or switch: 14 sp, bold only when selected, so the controls do not outweigh the content. */
     public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
         TextView c = centered(label, 14, selected ? Color.WHITE : text, selected);
         c.setPadding(dp(12), dp(6), dp(12), dp(6));
-        c.setMinHeight(dp(44)); // comfortable touch target
+        c.setMinHeight(dp(CONTROL_DP)); // comfortable touch target
+        c.setSingleLine(true);
+        c.setEllipsize(android.text.TextUtils.TruncateAt.END);
         c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : divider, 22));
         c.setOnClickListener(l);
         return c;
@@ -220,7 +229,9 @@ public final class Ui {
 
     public TextView smallButton(String label, View.OnClickListener l) {
         TextView b = centered(label, 14, primary, true);
-        b.setMinHeight(dp(44));
+        b.setMinHeight(dp(CONTROL_DP));
+        b.setSingleLine(true);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setPadding(dp(14), dp(10), dp(14), dp(10));
         b.setBackground(pill(card, divider, 22));
         b.setOnClickListener(l);
@@ -229,7 +240,10 @@ public final class Ui {
 
     public TextView bigButton(String label, View.OnClickListener l) {
         TextView b = centered(label, 15, Color.WHITE, true);
-        b.setPadding(dp(12), dp(14), dp(12), dp(14));
+        b.setPadding(dp(12), dp(10), dp(12), dp(10));
+        b.setMinHeight(dp(BUTTON_DP));
+        b.setSingleLine(true);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setBackground(pill(primary, 0, 22));
         b.setOnClickListener(l);
         b.setLayoutParams(margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
