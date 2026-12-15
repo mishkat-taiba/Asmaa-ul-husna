@@ -1069,14 +1069,14 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Search and the List / Grid switch share one row
         LinearLayout tools = ui.row();
         tools.setGravity(Gravity.CENTER_VERTICAL);
-        tools.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.25f));
+        tools.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.1f));
         // Two ways of showing the names, so both are visible as choices
         View view = Pickers.choice(ui, new String[]{"List", "Grid"}, prefs.namesGrid() ? 1 : 0, i -> {
             if ((i == 1) == prefs.namesGrid()) return;
             prefs.setNamesGrid(i == 1);
             showTab(TAB_LIST);
         });
-        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.75f);
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f);
         vlp.setMarginStart(ui.dp(6));
         tools.addView(view, vlp);
         col.addView(tools, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));

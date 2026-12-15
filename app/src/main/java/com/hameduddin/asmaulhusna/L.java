@@ -70,7 +70,7 @@ public final class L {
     static {
         // Menu and page titles
         a("Introduction", "المقدمة");
-        a("All names", "جميع الأسماء");
+        a("All names", "كل الأسماء");
         a("Names by need", "الأسماء بحسب الحاجة");
         a("Names together", "أسماء مقترنة");
         a("Study in sets", "الدراسة في مجموعات");
@@ -394,7 +394,7 @@ public final class L {
         a("Tap for the full page  ·  swipe for next", "اضغط للصفحة الكاملة  ·  اسحب للتالي");
         a("Tap for the full page", "اضغط للصفحة الكاملة");
         a("Home", "الرئيسية");
-        a("By need", "بحسب الحاجة");
+        a("By need", "الحاجات");
         a("Together", "المقترنة");
         a("Sets", "المجموعات");
         a("Resume", "تابِع");
@@ -413,7 +413,7 @@ public final class L {
         a("Home shows where you stopped, the name of the day and your progress. Choose the other to go straight back to the page you were on.",
                 "تعرض الرئيسية أين توقفت، واسم اليوم، وتقدّمك. اختر الأخرى لتعود مباشرة إلى الصفحة التي كنت فيها.");
         a("List", "قائمة");
-        a("Grid", "مربعات");
+        a("Grid", "شبكة");
         a("learned", "محفوظ");
         a("Previous name", "الاسم السابق");
         a("Next name", "الاسم التالي");
