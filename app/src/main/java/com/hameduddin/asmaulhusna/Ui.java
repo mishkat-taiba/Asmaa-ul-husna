@@ -202,11 +202,15 @@ public final class Ui {
      * a main button is 52 dp. Labels stay on one line (shortened with … if they must) instead of wrapping.
      */
     public static final int CONTROL_DP = 44, SETTING_DP = 56, BUTTON_DP = 52;
+    /** The space either side of a label in every button, choice and switch, so text never touches the edge. */
+    public static final int PAD_H = 16;
+    /** Choices sit three or four to a row, so they keep 12 dp either side, still clear of the edge. */
+    public static final int PAD_CHOICE = 12;
 
     /** A choice or switch: 14 sp, bold only when selected, so the controls do not outweigh the content. */
     public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
         TextView c = centered(label, 14, selected ? Color.WHITE : text, selected);
-        c.setPadding(dp(12), dp(6), dp(12), dp(6));
+        c.setPadding(dp(PAD_CHOICE), dp(6), dp(PAD_CHOICE), dp(6));
         c.setMinHeight(dp(CONTROL_DP)); // comfortable touch target
         c.setSingleLine(true);
         c.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -232,7 +236,7 @@ public final class Ui {
         b.setMinHeight(dp(CONTROL_DP));
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        b.setPadding(dp(14), dp(10), dp(14), dp(10));
+        b.setPadding(dp(PAD_H), dp(8), dp(PAD_H), dp(8));
         b.setBackground(pill(card, divider, 22));
         b.setOnClickListener(l);
         return b;
@@ -240,7 +244,7 @@ public final class Ui {
 
     public TextView bigButton(String label, View.OnClickListener l) {
         TextView b = centered(label, 15, Color.WHITE, true);
-        b.setPadding(dp(12), dp(10), dp(12), dp(10));
+        b.setPadding(dp(PAD_H), dp(10), dp(PAD_H), dp(10));
         b.setMinHeight(dp(BUTTON_DP));
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);

@@ -137,7 +137,7 @@ final class Pickers {
             t.setLineSpacing(0, 1.1f);
         }
         t.setContentDescription((caption == null ? "" : L.t(caption) + ": ") + value);
-        t.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
+        t.setPadding(ui.dp(Ui.PAD_H), ui.dp(8), ui.dp(Ui.PAD_H), ui.dp(8));
         return t;
     }
 

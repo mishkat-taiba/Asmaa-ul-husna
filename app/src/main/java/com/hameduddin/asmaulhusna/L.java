@@ -408,7 +408,7 @@ public final class L {
         a("Time: ", "المدة: ");
         a("Last time: ", "المرة السابقة: ");
         a("Missed so far: ", "فات حتى الآن: ");
-        a("Practise the missed names", "تمرّن على الأسماء الفائتة");
+        a("Practise missed names", "تمرّن على الفائتة");
         a("Allow the microphone", "اسمح باستخدام الميكروفون");
         a("Recite listens while you say the names, to mark the ones you know. Nothing is recorded or kept. Android will ask you next.",
                 "يستمع التسميع وأنت تقول الأسماء ليعلّم ما تحفظه. لا يُسجَّل شيء ولا يُحفظ. سيسألك أندرويد بعد ذلك.");
@@ -437,7 +437,7 @@ public final class L {
         a("Experimental: the phone's computer voice stands in until real recordings of the names are added.",
                 "تجريبي: صوت الهاتف الآلي مؤقت حتى تُضاف تسجيلات حقيقية للأسماء.");
         a("Change voice", "تغيير الصوت");
-        a("Download Arabic for faster recognition", "نزّل العربية لتعرّف أسرع");
+        a("Download Arabic (faster)", "نزّل العربية (أسرع)");
         a("Recognition: on this phone.", "التعرّف: على الهاتف نفسه.");
         a("Recognition: online. Needs the internet.", "التعرّف: عبر الإنترنت، ويحتاج اتصالًا.");
         a("Downloading Arabic. Once it is on the phone, names will show sooner.", "يجري تنزيل العربية. بعد اكتماله تظهر الأسماء أسرع.");

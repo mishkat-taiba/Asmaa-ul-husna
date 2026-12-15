@@ -56,7 +56,7 @@ public final class RecitePage implements RecognitionListener {
     private static String heard = "";
     private static boolean showNames, buzzOn = true;
     private static boolean helpOpen;      // this way's instructions, shown on first use and from its help button
-    private static int[] subset;          // "Practise the missed names": the positions in this run, or null for the range
+    private static int[] subset;          // "Practise missed names": the positions in this run, or null for the range
     private static long startedAt, spentMs; // time spent reciting in this run
     private static String lastResult = ""; // the previous run's score, shown on the results card
     private boolean yourTurn, tapWait;
@@ -171,7 +171,7 @@ public final class RecitePage implements RecognitionListener {
                     Pickers.toggle(ui, "On a missed name", new String[]{"Vibrate", "No vibration"}, buzzOn ? 0 : 1, i -> { buzzOn = i == 0; refresh.run(); })));
         }
         if (mode == VOICE && canDownload) {
-            col.addView(ui.smallButton("Download Arabic for faster recognition", v -> downloadArabic()),
+            col.addView(ui.smallButton("Download Arabic (faster)", v -> downloadArabic()),
                     ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
         }
         if (mode == VOICE && onDevice != null) {
