@@ -2,6 +2,7 @@
 import json, sys
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from catalogue import N, LISTS, Q
+import ghazali_leads as LEADS
 import arabic as AR
 
 ROOT = __import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'app', 'src', 'main')
@@ -85,11 +86,12 @@ for k in keys:
     entry['source_ar'] = source_text_ar(e)
     if k in GHZ['text']:
         entry['explanation_ar'] = GHZ['text'][k]
+        entry['lead_ar'] = LEADS.lead(GHZ['text'][k])   # first sentence, with editorial punctuation, for Home
         src = GHZ['from'].get(k)
         entry['explanation_source_ar'] = AR.GHAZALI_SOURCE_AR if not src else \
             AR.GHAZALI_SOURCE_AR[:-1] + '، من شرحه لاسم ' + __import__('re').sub('[\u064b-\u0652\u0670]', '', N[src]['arabic']) + '.'
     else:
-        entry.pop('explanation_ar', None); entry.pop('explanation_source_ar', None)
+        entry.pop('explanation_ar', None); entry.pop('explanation_source_ar', None); entry.pop('lead_ar', None)
     new.append(entry)
 d['names'] = new
 # groups: name numbers -> keys (old numbers referred to the custom list positions)

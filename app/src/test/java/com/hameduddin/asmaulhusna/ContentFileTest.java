@@ -59,11 +59,20 @@ public class ContentFileTest {
             assertEquals("entry " + key + " is labelled for a different name", NamesData.TR[cat], n.get("name"));
             // Arabic mode: every name has its source in Arabic; Arabic text carries no Latin letters or edition markup
             assertFalse("no Arabic source for " + key, String.valueOf(n.get("source_ar")).trim().isEmpty());
-            for (String k : new String[]{"source_ar", "explanation_ar", "explanation_source_ar"}) {
+            for (String k : new String[]{"source_ar", "explanation_ar", "explanation_source_ar", "lead_ar"}) {
                 Object v = n.get(k);
                 if (v == null) continue;
                 assertFalse(k + " of " + key + " has Latin letters or markup: " + v,
                         ((String) v).matches("(?s).*[A-Za-z@#|~].*"));
+            }
+            // Home's Arabic line: al-Ghazali's opening sentence, his words unchanged, only punctuation added
+            if (n.get("explanation_ar") != null) {
+                String lead = String.valueOf(n.get("lead_ar"));
+                assertTrue("no lead_ar for " + key, lead.endsWith("."));
+                String bare = lead.replaceAll("[،؛:.]", "").replaceAll("\\s+", " ").trim();
+                String text = ((String) n.get("explanation_ar")).replaceAll("\\s+", " ").trim();
+                assertTrue("lead_ar of " + key + " is not the start of the explanation: " + lead,
+                        text.equals(bare) || text.startsWith(bare + " "));
             }
             if (n.get("explanation_ar") != null)
                 assertFalse("explanation_ar of " + key + " still has the servant's share",

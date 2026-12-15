@@ -39,7 +39,7 @@ function table(widths, header, rows) {
 
 const children = [];
 children.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Asma ul Husna app: sources and method')] }));
-children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 2.0.1 of the app, November 2026.'));
+children.push(p('This document records where the data in the app comes from, how the counts were made, and, in the annexes, every verse that was counted or left out. Version 2.8.1 of the app, December 2026.'));
 
 children.push(h1('1. Sources'));
 children.push(h2('1.1 Qur\'an text'));
@@ -81,6 +81,7 @@ children.push(bullet('Du\'as: only from the Qur\'an or hadith. No du\'a is compo
 children.push(h2('1.7 Arabic mode'));
 [
   'Explanations: al-Ghazali\'s own words from al-Maqsad al-Asna (the same OpenITI text as 1.6). For each name the paragraphs that explain its meaning are taken as they stand, stopping where he turns to the believer\'s share (tanbih). Nothing is reworded. Names he explains under another name say so (for example al-Qadim, from his explanation of al-Baqi). Script: tools/ghazali_ar.py.',
+  'Editorial punctuation: both digital copies of al-Maqsad al-Asna (OpenITI JK000036 and Shamela0006465, both from al-Jabi\'s edition) have no punctuation in the explanations. For the name of the day on Home, the opening sentence of each explanation was marked by hand: his words exactly as they stand, with commas, semicolons, a colon and a closing full stop added. A test confirms the words are unchanged. To be reviewed by the teacher. Script: tools/ghazali_leads.py.',
   'Sources of each name, notes on the Qur\'an counts, the introduction and the notes on the lists: the English text translated into Arabic for the app, with hadith and verses quoted in their original wording. Surah names from the quran-json package. Script and text: tools/arabic.py.',
   'Verses open in Arabic only. Du\'as show the Arabic and the source, without the English.',
 ].forEach(t => children.push(bullet(t)));

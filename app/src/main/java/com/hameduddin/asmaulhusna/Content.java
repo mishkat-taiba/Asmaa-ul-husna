@@ -30,6 +30,8 @@ public final class Content {
     public static final String CLASS_NOTES = "class_notes";
     /** Link to a video explanation: a YouTube link, or a direct .mp4 file. */
     public static final String VIDEO = "video";
+    /** Arabic only: the first sentence of al-Ghazali's explanation, with editorial punctuation (lead_ar). */
+    public static final String LEAD = "lead";
 
     private static final String CACHE = "content.json";
     private static JSONObject[] byIndex;

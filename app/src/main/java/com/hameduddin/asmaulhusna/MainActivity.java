@@ -1655,7 +1655,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ar.setPadding(0, ui.dp(8), 0, ui.dp(2));
         d.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!L.ar) d.addView(ui.centered(Names.translit(idx) + "  ·  " + Names.meaning(idx), 15, ui.text, false));
-        String expl = firstSentence(Content.get(this, idx, Content.EXPLANATION));
+        // English: the explanation's first sentence. Arabic: al-Ghazali's opening sentence, marked by hand
+        // because the Arabic text has no punctuation of its own.
+        String expl = L.ar ? Content.get(this, idx, Content.LEAD) : firstSentence(Content.get(this, idx, Content.EXPLANATION));
         if (!expl.isEmpty()) {
             TextView e = L.ar ? ui.arabic(expl, Ui.AR_BODY, ui.sub) : ui.text(expl, 13, ui.sub, false);
             if (L.ar) ui.arabicLines(e); else e.setLineSpacing(0, 1.2f);
