@@ -208,6 +208,8 @@ public final class RecitePage implements RecognitionListener {
         top.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
         String status = !message.isEmpty() ? message : statusText(p);
         TextView st = ui.text(status, 13, messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub, want);
+        st.setSingleLine(true); // one line whatever it says, so nothing below moves
+        st.setEllipsize(android.text.TextUtils.TruncateAt.END);
         statusView = st;
         top.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         countView = ui.text(countText(p, g), 13, ui.text, true);
@@ -248,7 +250,8 @@ public final class RecitePage implements RecognitionListener {
         }
         // The result sits above the grid, where it is seen without scrolling past 99 boxes
         boolean over = mode == CALL ? cur >= len : g.finished();
-        if (over || (!want && missed > 0 && mode != HAND)) {
+        // Only at the end of a run: pausing leaves the page exactly as it was (missed names are already amber)
+        if (over) {
             col.addView(summary(ui, p, g), ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 4));
         }
         firstRow = col.getChildCount();
@@ -414,7 +417,9 @@ public final class RecitePage implements RecognitionListener {
         Recite.Grid g = grid(p);
         if (peeked.remove(i)) { update(); return; }
         peeked.add(i);
-        if (g.state[i] != Recite.Grid.DONE && helped.add(i)) {
+        // Looking before a run has begun is just looking; once reciting has started, a name looked at counts as missed
+        boolean begun = want || g.count(Recite.Grid.DONE) + g.count(Recite.Grid.MISSED) > 0;
+        if (begun && g.state[i] != Recite.Grid.DONE && helped.add(i)) {
             if (g.state[i] == Recite.Grid.TODO) { g.state[i] = Recite.Grid.MISSED; record(p, i, false); }
         }
         update();
@@ -880,6 +885,7 @@ public final class RecitePage implements RecognitionListener {
         }
         if (onDevice == null) { checkOnDevice(this::start); return; }
         if (grid != null && grid.finished()) reset();
+        if (grid != null && grid.count(Recite.Grid.DONE) + grid.count(Recite.Grid.MISSED) == 0) peeked.clear(); // a fresh run starts hidden
         want = true;
         startedAt = System.currentTimeMillis();
         errors = 0;
