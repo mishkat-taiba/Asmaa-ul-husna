@@ -247,7 +247,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
         notesCard();
 
-        TextView hint = ui.centered("Swipe left or right for the next name", 12, ui.sub, false);
+        TextView hint = ui.centered("Swipe left or right for the next name", 13, ui.sub, false);
         hint.setPadding(0, ui.dp(16), 0, 0);
         body.addView(hint);
     }

@@ -38,7 +38,7 @@ final class Pickers {
             g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
             sw.setBackground(g);
             sw.addView(ui.centered("الله", 20, t.primary, false));
-            sw.addView(ui.centered(t.name, 12, t.accent, true));
+            sw.addView(ui.centered(t.name, 13, t.accent, true));
             sw.setOnClickListener(v -> onPick.accept(k));
             items.add(sw);
         }
@@ -118,7 +118,7 @@ final class Pickers {
     }
 
     static TextView title(Ui ui, String s) {
-        TextView tv = ui.text(s, 17, ui.primary, true);
+        TextView tv = ui.text(s, 16, ui.primary, true);
         tv.setPadding(0, ui.dp(18), 0, ui.dp(4));
         return tv;
     }

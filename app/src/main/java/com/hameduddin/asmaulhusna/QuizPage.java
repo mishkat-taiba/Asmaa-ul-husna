@@ -217,7 +217,7 @@ public final class QuizPage {
                 if (i == q.correctPos) { fill = RIGHT; stroke = 0; color = Color.WHITE; }
                 else if (i == chosen) { fill = WRONG; stroke = 0; color = Color.WHITE; }
             }
-            TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 17, color, true);
+            TextView b = arabicOptions ? ui.arabic(text, Ui.AR_OPTION, color) : ui.name(text, 16, color, true);
             b.setPadding(ui.dp(12), ui.dp(arabicOptions ? 6 : 14), ui.dp(12), ui.dp(arabicOptions ? 6 : 14));
             b.setBackground(ui.pill(fill, stroke, 16));
             b.setMinHeight(ui.dp(60)); // all four options the same height

@@ -185,7 +185,7 @@ public final class RecitePage implements RecognitionListener {
                     ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
         }
         if (mode == VOICE && onDevice != null) {
-            TextView how = ui.text(onDevice ? "Recognition: on this phone." : "Recognition: online. Needs the internet.", 12, ui.sub, false);
+            TextView how = ui.text(onDevice ? "Recognition: on this phone." : "Recognition: online. Needs the internet.", 13, ui.sub, false);
             how.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(6));
             col.addView(how);
         }
@@ -203,7 +203,7 @@ public final class RecitePage implements RecognitionListener {
             note.setGravity(Gravity.CENTER_VERTICAL);
             note.setPadding(ui.dp(12), ui.dp(8), ui.dp(8), ui.dp(8));
             note.setBackground(ui.pill(AMBER_FILL, AMBER_EDGE, 12));
-            TextView nt = ui.text("Experimental: the phone's computer voice stands in until real recordings of the names are added.", 12, ui.text, false);
+            TextView nt = ui.text("Experimental: the phone's computer voice stands in until real recordings of the names are added.", 13, ui.text, false);
             nt.setLineSpacing(0, 1.15f);
             note.addView(nt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             TextView change = ui.text("Change voice", 13, ui.accent, true);
@@ -466,7 +466,7 @@ public final class RecitePage implements RecognitionListener {
         if (over) {
             int out = mode == CALL ? yours(p, g.size()) : g.size() - skip;
             TextView head = ui.text(missed == 0 ? L.t("Completed. Alhamdulillah.")
-                    : L.t("Recited ") + done + L.t(" of ") + out, 17, ui.primary, true);
+                    : L.t("Recited ") + done + L.t(" of ") + out, 16, ui.primary, true);
             head.setAccessibilityHeading(true);
             c.addView(head);
             StringBuilder line = new StringBuilder();

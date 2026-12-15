@@ -190,9 +190,16 @@ public final class Ui {
         return g;
     }
 
+    /*
+     * Type scale used across the app (sp): 11 small labels in boxes · 13 notes and secondary lines ·
+     * 14 controls (chips, switches, small buttons, search) · 15 body and big buttons · 16 row and section titles ·
+     * 18 and 20 page and card headings · 24 to 28 a name shown large. Arabic is drawn 12% larger throughout.
+     */
+
+    /** A choice or switch: 14 sp, bold only when selected, so the controls do not outweigh the content. */
     public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
-        TextView c = centered(label, 14, selected ? Color.WHITE : text, true);
-        c.setPadding(dp(12), dp(8), dp(12), dp(8));
+        TextView c = centered(label, 14, selected ? Color.WHITE : text, selected);
+        c.setPadding(dp(12), dp(6), dp(12), dp(6));
         c.setMinHeight(dp(44)); // comfortable touch target
         c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : divider, 22));
         c.setOnClickListener(l);

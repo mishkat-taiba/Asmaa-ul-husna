@@ -13,8 +13,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.
-        versionCode = 42
-        versionName = "2.8.2"
+        versionCode = 43
+        versionName = "2.8.3"
     }
 
     // The release (Play Store) build is signed with your upload key.
