@@ -347,6 +347,8 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("List: ", "القائمة: ");
+        a("Change", "تغيير");
         a("Focus", "التركيز");
         a("Focus: ", "التركيز: ");
         a("Focus saved. Widgets updated.", "حُفظ التركيز. حُدّثت الأدوات.");

@@ -1087,6 +1087,19 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         tools.addView(view, vlp);
         col.addView(tools, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
 
+        // Which list these names come from, and a way to change it, where the names are seen
+        TextView listLine = ui.text("", 13, ui.accent, true);
+        String lt = Names.listTitle(Names.activeList());
+        listLine.setText(L.t("List: ") + lt + "  ·  " + L.t("Change") + " ›");
+        listLine.setSingleLine(true);
+        listLine.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+        listLine.setMinHeight(ui.dp(Ui.CONTROL_DP));
+        listLine.setGravity(Gravity.CENTER_VERTICAL);
+        listLine.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+        listLine.setContentDescription(L.t("Which list") + ": " + lt + ". " + L.t("Change"));
+        listLine.setOnClickListener(x -> { navigating = true; showMore(PAGE_S_LISTPICK); });
+        col.addView(listLine);
+
         LinearLayout results = ui.column();
         col.addView(results);
         fillList(results);
@@ -2015,7 +2028,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildClassSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(valueRow("Which list", Names.listTitle(Names.activeList()), () -> showMore(PAGE_S_LISTPICK)));
+        col.addView(listCard());
 
         TextView h = ui.text("Names per set", 16, ui.primary, true);
         h.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
@@ -2058,6 +2071,41 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         row.addView(chevron());
         row.setContentDescription(L.t(title) + ": " + value);
         row.setOnClickListener(x -> { navigating = true; go.run(); });
+        LinearLayout wrap = ui.column();
+        wrap.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+        return wrap;
+    }
+
+    /**
+     * The list in use, set apart from the other settings (tinted, with a book icon and "Change"): it decides
+     * which names, and in which order, the whole app shows.
+     */
+    private View listCard() {
+        LinearLayout row = ui.row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
+        row.setMinimumHeight(ui.dp(72));
+        row.setBackground(ui.pill((ui.accent & 0x00FFFFFF) | 0x1F000000, ui.accent, 16));
+        android.widget.ImageView ic = new android.widget.ImageView(this);
+        ic.setImageResource(R.drawable.ic_book);
+        ic.setColorFilter(ui.accent);
+        ic.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26));
+        ilp.setMarginEnd(ui.dp(14));
+        row.addView(ic, ilp);
+        LinearLayout txt = ui.column();
+        txt.addView(ui.text("Which list", 13, ui.sub, true));
+        String title = Names.listTitle(Names.activeList());
+        TextView v = ui.text(title, 16, ui.primary, true);
+        v.setText(title); // already in the reader's language
+        v.setPadding(0, ui.dp(2), 0, 0);
+        txt.addView(v);
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView change = ui.text("Change", 14, ui.accent, true);
+        change.setPadding(ui.dp(8), 0, ui.dp(4), 0);
+        row.addView(change);
+        row.setContentDescription(L.t("Which list") + ": " + title + ". " + L.t("Change"));
+        row.setOnClickListener(x -> { navigating = true; showMore(PAGE_S_LISTPICK); });
         LinearLayout wrap = ui.column();
         wrap.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         return wrap;
