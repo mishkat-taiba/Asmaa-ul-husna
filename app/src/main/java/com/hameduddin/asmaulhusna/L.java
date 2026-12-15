@@ -347,6 +347,9 @@ public final class L {
         a("No vibration", "بلا اهتزاز");
         a("Go back to ", "ارجع إلى ");
         a("Learn", "تعلّم");
+        a("Scholars have listed the names in different ways. The list decides which names you see, and in what order, everywhere in the app.", "رتّب العلماء الأسماء بطرق مختلفة. والقائمة تحدد الأسماء التي تراها وترتيبها في التطبيق كله.");
+        a("Choose a list", "اختر قائمة");
+        a("In use: ", "المستعملة: ");
         a("List: ", "القائمة: ");
         a("Change", "تغيير");
         a("Focus", "التركيز");

@@ -2022,16 +2022,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     /**
-     * Study: three settings on one screen, no scrolling. Each shows its current value; the list,
-     * which needs more room to choose, opens its own page (the usual Android settings pattern).
+     * Study: three settings on one screen. The list comes last and opens its own page, since it needs more room to choose.
      */
     private View buildClassSettings() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(listCard());
-
         TextView h = ui.text("Names per set", 16, ui.primary, true);
-        h.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        h.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
         col.addView(h);
         TextView hb = ui.text("For sets and flashcards. Each widget keeps its own size.", 13, ui.sub, false);
         hb.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP));
@@ -2051,6 +2048,20 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             prefs.setOpenWhereLeft(i == 1);
             showMore(PAGE_S_CLASS);
         }));
+
+        // Which list: last, styled like the other settings, with a word on what it changes and a full-width button
+        TextView w = ui.text("Which list", 16, ui.primary, true);
+        w.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        col.addView(w);
+        TextView wb = ui.text("Scholars have listed the names in different ways. The list decides which names you see, and in what order, everywhere in the app.", 13, ui.sub, false);
+        wb.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        col.addView(wb);
+        String lt = Names.listTitle(Names.activeList());
+        TextView now = ui.text("", 14, ui.primary, true);
+        now.setText(L.t("In use: ") + lt);
+        now.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP));
+        col.addView(now);
+        col.addView(ui.bigButton("Choose a list", x -> { navigating = true; showMore(PAGE_S_LISTPICK); }));
         return scroll;
     }
 
@@ -2071,41 +2082,6 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         row.addView(chevron());
         row.setContentDescription(L.t(title) + ": " + value);
         row.setOnClickListener(x -> { navigating = true; go.run(); });
-        LinearLayout wrap = ui.column();
-        wrap.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
-        return wrap;
-    }
-
-    /**
-     * The list in use, set apart from the other settings (tinted, with a book icon and "Change"): it decides
-     * which names, and in which order, the whole app shows.
-     */
-    private View listCard() {
-        LinearLayout row = ui.row();
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
-        row.setMinimumHeight(ui.dp(72));
-        row.setBackground(ui.pill((ui.accent & 0x00FFFFFF) | 0x1F000000, ui.accent, 16));
-        android.widget.ImageView ic = new android.widget.ImageView(this);
-        ic.setImageResource(R.drawable.ic_book);
-        ic.setColorFilter(ui.accent);
-        ic.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26));
-        ilp.setMarginEnd(ui.dp(14));
-        row.addView(ic, ilp);
-        LinearLayout txt = ui.column();
-        txt.addView(ui.text("Which list", 13, ui.sub, true));
-        String title = Names.listTitle(Names.activeList());
-        TextView v = ui.text(title, 16, ui.primary, true);
-        v.setText(title); // already in the reader's language
-        v.setPadding(0, ui.dp(2), 0, 0);
-        txt.addView(v);
-        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView change = ui.text("Change", 14, ui.accent, true);
-        change.setPadding(ui.dp(8), 0, ui.dp(4), 0);
-        row.addView(change);
-        row.setContentDescription(L.t("Which list") + ": " + title + ". " + L.t("Change"));
-        row.setOnClickListener(x -> { navigating = true; showMore(PAGE_S_LISTPICK); });
         LinearLayout wrap = ui.column();
         wrap.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         return wrap;
