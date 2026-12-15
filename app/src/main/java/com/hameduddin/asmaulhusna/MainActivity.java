@@ -124,6 +124,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         recite = new RecitePage(this, () -> { if (tab == TAB_RECITE) showTab(TAB_RECITE); });
         int keepTab = savedInstanceState != null ? savedInstanceState.getInt("tab", -1)
                 : getIntent().getIntExtra("tab", -1);
+        // Test builds only (never in the Play Store build): the screenshot run opens a name's page directly.
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                && getIntent().hasExtra("open_name")) {
+            int open = getIntent().getIntExtra("open_name", 0);
+            getIntent().removeExtra("open_name");
+            content.post(() -> openDetail(open));
+        }
         if (keepTab >= 0) {
             morePage = savedInstanceState != null ? savedInstanceState.getInt("page", PAGE_MENU)
                     : getIntent().getIntExtra("page", PAGE_MENU);
