@@ -148,7 +148,7 @@ final class Pickers {
 
     static TextView note(Ui ui, String s) {
         TextView tv = ui.text(s, 14, ui.sub, false);
-        tv.setLineSpacing(0, 1.2f);
+        tv.setLineSpacing(0, Ui.LINE_SMALL);
         tv.setPadding(0, 0, 0, ui.dp(6));
         return tv;
     }

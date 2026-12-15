@@ -300,10 +300,10 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         }
         if (with.length() > 0) {
             TextView t = ui.text("Comes together with", 14, ui.accent, true);
-            t.setPadding(0, ui.dp(12), 0, ui.dp(2));
+            t.setPadding(0, ui.dp(12), 0, ui.dp(4));
             c.addView(t);
             TextView w = ui.text(with.toString(), 15 * ui.scale, ui.text, false);
-            w.setLineSpacing(0, 1.3f);
+            w.setLineSpacing(0, Ui.LINE_BODY);
             c.addView(w);
         }
     }
@@ -320,26 +320,27 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(d.optString("arabic"), Ui.AR_BODY, ui.primary);
         ui.arabicLines(ar);
         ar.setTextIsSelectable(true);
-        ar.setPadding(0, ui.dp(6), 0, ui.dp(8));
+        ar.setPadding(0, ui.dp(Ui.GAP_TIGHT), 0, ui.dp(Ui.GAP_BLOCK));
         c.addView(ar);
         String tr = L.ar ? "" : d.optString("translation", "");
         if (!tr.isEmpty()) {
             TextView t = ui.text(tr, 16 * ui.scale, ui.text, false);
-            t.setLineSpacing(0, 1.3f);
+            t.setLineSpacing(0, Ui.LINE_BODY);
             t.setTextIsSelectable(true);
             c.addView(t);
         }
         String note = L.ar ? "" : d.optString("note", "");
         if (!note.isEmpty()) {
             TextView n = ui.text(note, 14 * ui.scale, ui.sub, false);
-            n.setPadding(0, ui.dp(6), 0, 0);
+            n.setLineSpacing(0, Ui.LINE_SMALL);
+            n.setPadding(0, ui.dp(Ui.GAP), 0, 0);
             c.addView(n);
         }
         String ref = d.optString("reference", "");
         if (!ref.isEmpty()) {
             TextView r = ui.text("", 13, ui.accent, false);
             VerseText.linkify(this, ui, r, ref);
-            r.setPadding(0, ui.dp(6), 0, 0);
+            r.setPadding(0, ui.dp(Ui.GAP), 0, 0);
             c.addView(r);
         }
     }
@@ -351,8 +352,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, label.length() + 1, 0);
         TextView t = ui.text("", 16 * ui.scale, ui.text, false);
         t.setText(sb);
-        t.setLineSpacing(0, 1.3f);
-        t.setPadding(0, ui.dp(6), 0, 0);
+        t.setLineSpacing(0, Ui.LINE_BODY);
+        t.setPadding(0, ui.dp(8), 0, 0);
         return t;
     }
 
@@ -362,12 +363,12 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         boolean shortList = refs.length > 24;
         TextView r = ui.text("", 14 * ui.scale, ui.accent, false);
         VerseText.linkify(this, ui, r, QuranData.refLine(refs, shortList ? 24 : 0));
-        r.setLineSpacing(0, 1.45f);
+        r.setLineSpacing(0, Ui.LINE_LINKS);
         r.setPadding(0, ui.dp(4), 0, 0);
         c.addView(r);
         if (!shortList) return;
         TextView more = ui.text("Show all " + refs.length + " verses", 13, ui.primary, true);
-        more.setPadding(0, ui.dp(6), 0, ui.dp(2));
+        more.setPadding(0, ui.dp(8), 0, ui.dp(4));
         c.addView(more);
         more.setOnClickListener(v -> {
             VerseText.linkify(this, ui, r, QuranData.refLine(refs, 0));
@@ -380,12 +381,12 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout c = card(title);
         boolean empty = text.isEmpty();
         TextView tv = ui.text(empty ? "To be added." : text, 16 * ui.scale, empty ? ui.sub : ui.text, false);
-        tv.setLineSpacing(0, 1.3f);
+        tv.setLineSpacing(0, Ui.LINE_BODY);
         if (L.ar && !empty) {
             // Long Arabic reads best in the Arabic font, a little larger, with room between lines.
             if (ui.arabicFace() != null) tv.setTypeface(ui.arabicFace());
             tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 19 * ui.scale);
-            tv.setLineSpacing(0, 1.45f);
+            ui.arabicLines(tv);
         }
         tv.setTextIsSelectable(true);
         if (!empty) VerseText.linkify(this, ui, tv, text); // verse references open the verse

@@ -555,7 +555,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             String sub = in == null ? "The Most Beautiful Names of Allah" : in.optString("subtitle", "");
             if (!sub.isEmpty()) page.addView(ui.centered(sub, 16, ui.sub, false));
             TextView hint = ui.centered("Swipe to begin", 13, ui.accent, true);
-            hint.setPadding(0, ui.dp(28), 0, 0);
+            hint.setPadding(0, ui.dp(24), 0, 0);
             page.addView(hint);
         } else {
             org.json.JSONObject sec = sections.optJSONObject(introPage - 1);
@@ -576,13 +576,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             }
             if (!text.isEmpty()) {
                 TextView tv = ui.centered(text, 16 * ui.scale, ui.text, false);
-                tv.setLineSpacing(0, 1.35f);
+                tv.setLineSpacing(0, Ui.LINE_SMALL);
                 page.addView(tv);
             }
             if (!ref.isEmpty()) {
                 TextView r = ui.centered(ref, 13, ui.sub, false);
                 r.setTypeface(android.graphics.Typeface.defaultFromStyle(android.graphics.Typeface.ITALIC));
-                r.setPadding(0, ui.dp(10), 0, 0);
+                r.setPadding(0, ui.dp(12), 0, 0);
                 page.addView(r);
             }
         }
@@ -611,7 +611,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Dots
         LinearLayout dots = ui.row();
         dots.setGravity(Gravity.CENTER);
-        dots.setPadding(0, ui.dp(12), 0, ui.dp(10));
+        dots.setPadding(0, ui.dp(12), 0, ui.dp(12));
         for (int i = 0; i < pages; i++) {
             View dot = new View(this);
             dot.setBackground(ui.pill(i == introPage ? ui.primary : ui.divider, 0, 6));
@@ -663,7 +663,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int prev = SetMath.prevSet(start, n, len), next = SetMath.nextSet(start, n, len);
         int setNo = start / n + 1, sets = SetMath.lastSetStart(n, len) / n + 1;
         LinearLayout nav = ui.row();
-        nav.setPadding(0, ui.dp(8), 0, ui.dp(6));
+        nav.setPadding(0, ui.dp(8), 0, ui.dp(8));
         // Right to left: the left arrow goes forward, the right arrow goes back.
         nav.addView(arrow("‹", next >= 0, v -> { prefs.setGridStart(next); showTab(TAB_SETS); }));
         LinearLayout mid = ui.column();
@@ -871,7 +871,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         int firstName = prefs.nameAt(prefs.cardSetStart());
         int lastName = prefs.nameAt(prefs.cardSetStart() + cardsInCurrentSet() - 1);
         LinearLayout setRow = ui.row();
-        setRow.setPadding(0, ui.dp(2), 0, ui.dp(4));
+        setRow.setPadding(0, ui.dp(4), 0, ui.dp(4));
         int nn = prefs.cardSetSize();
         setRow.addView(arrow("‹ Set", SetMath.prevSet(prefs.cardSetStart(), nn, prefs.rangeLen()) >= 0,
                 v -> { moveSet(-1); showTab(TAB_CARDS); }));
@@ -895,7 +895,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             int idx = prefs.nameAt(prefs.cardSetStart() + inSet);
             TextView chip = ui.chip(Names.num(idx).isEmpty() ? "\u0627\u0644\u0644\u0647" : Names.num(idx), pos == prefs.cardInSet(), ui.primary,
                     v -> { prefs.setCardInSet(p); revealed = false; showTab(TAB_CARDS); });
-            chip.setPadding(0, ui.dp(6), 0, ui.dp(6));
+            chip.setPadding(0, ui.dp(8), 0, ui.dp(8));
             chips.add(chip);
         }
         col.addView(ui.grid(chips, chips.size() <= 5 ? chips.size() : 5));
@@ -913,7 +913,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         // In Arabic there is no meaning to reveal, so the card asks for the name itself.
         if (L.ar) ar.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
-        ar.setPadding(0, ui.dp(10), 0, ui.dp(10));
+        ar.setPadding(0, ui.dp(12), 0, ui.dp(12));
         ar.setSingleLine(true);
         ar.setAutoSizeTextTypeUniformWithConfiguration(14, Math.round(Ui.AR_CARD * ui.fit()), 1, TypedValue.COMPLEX_UNIT_SP);
         ar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -928,7 +928,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             tr.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
             card.addView(tr);
             TextView en = ui.name(Names.meaning(idx), 18, ui.sub, false);
-            en.setPadding(0, ui.dp(6), 0, 0);
+            en.setPadding(0, ui.dp(8), 0, 0);
             en.setLines(2);
             en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
             card.addView(en);
@@ -1217,7 +1217,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         String note = g.optString(L.ar ? "note_ar" : "note", "");
         if (!note.isEmpty()) {
             TextView n = ui.text(note, 14, ui.sub, false);
-            n.setPadding(0, ui.dp(2), 0, ui.dp(8));
+            n.setPadding(0, ui.dp(4), 0, ui.dp(8));
             col.addView(n);
         }
 
@@ -1235,13 +1235,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             String tr = L.ar ? "" : dua.optString("translation", "");
             if (!tr.isEmpty()) {
                 TextView t = ui.centered(tr, 15 * ui.scale, ui.text, false);
-                t.setLineSpacing(0, 1.3f);
+                t.setLineSpacing(0, Ui.LINE_BODY);
                 c.addView(t);
             }
             String ref = dua.optString(L.ar ? "reference_ar" : "reference", "");
             if (!ref.isEmpty()) {
                 TextView r = ui.centered(ref, 13, ui.sub, false);
-                r.setPadding(0, ui.dp(6), 0, 0);
+                r.setPadding(0, ui.dp(8), 0, 0);
                 c.addView(r);
             }
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
@@ -1361,7 +1361,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             ui.arabicLines(a);
             c.addView(a);
             TextView t = ui.text(tr.toString(), 14 * ui.scale, ui.text, false);
-            t.setLineSpacing(0, 1.3f);
+            t.setLineSpacing(0, Ui.LINE_BODY);
             if (!L.ar) c.addView(t);
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
         }
@@ -1392,7 +1392,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             c.addView(top);
             TextView r = ui.text("", 14, ui.accent, false);
             VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
-            r.setLineSpacing(0, 1.4f);
+            r.setLineSpacing(0, Ui.LINE_LINKS);
             r.setPadding(0, ui.dp(4), 0, 0);
             c.addView(r);
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
@@ -1450,7 +1450,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (!L.ar) col.addView(ui.name(QuranData.pairName(this, p), 20, ui.text, true));
         TextView cnt = ui.centered(L.t(p.refs.length + (p.refs.length == 1 ? " time" : " times") + " in the Qur'an  ·  ") + QuranData.themeLabel(this, p.theme),
                 13, ui.sub, false);
-        cnt.setPadding(0, ui.dp(4), 0, ui.dp(10));
+        cnt.setPadding(0, ui.dp(4), 0, ui.dp(12));
         col.addView(cnt);
         for (String k : new String[]{p.a, p.b}) {
             int pos = Names.posOfKey(k);
@@ -1471,7 +1471,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(sectionTitle("Verses"));
         TextView r = ui.text("", 15 * ui.scale, ui.accent, false);
         VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
-        r.setLineSpacing(0, 1.5f);
+        r.setLineSpacing(0, Ui.LINE_LINKS);
         col.addView(r);
         return scroll;
     }
@@ -1566,13 +1566,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     private TextView sectionTitle(String s) {
         TextView tv = ui.text(s, 18, ui.primary, true);
-        tv.setPadding(0, ui.dp(22), 0, ui.dp(4));
+        tv.setPadding(0, ui.dp(24), 0, ui.dp(4));
         return tv;
     }
 
     private TextView body(String s) {
         TextView tv = ui.text(s, 14, ui.sub, false);
-        tv.setLineSpacing(0, 1.2f);
+        tv.setLineSpacing(0, Ui.LINE_SMALL);
         tv.setPadding(0, 0, 0, ui.dp(8));
         return tv;
     }
@@ -1666,7 +1666,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         c.setBackground(ui.pill(ui.primary, 0, 18));
         c.addView(ui.text(cont[0], 13, ui.bg, false));
         TextView what = ui.text(cont[1], 16, ui.bg, true);
-        what.setPadding(0, ui.dp(2), 0, ui.dp(10));
+        what.setPadding(0, ui.dp(4), 0, ui.dp(12));
         c.addView(what);
         TextView go = ui.text(cont[2], 14, ui.bg, true);
         go.setPadding(ui.dp(16), ui.dp(7), ui.dp(16), ui.dp(7));
@@ -1687,7 +1687,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         d.addView(ui.text(L.t("Name of the day") + (num.isEmpty() ? "" : "  ·  " + num), 13, ui.sub, false));
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         ar.setGravity(Gravity.CENTER);
-        ar.setPadding(0, ui.dp(8), 0, ui.dp(2));
+        ar.setPadding(0, ui.dp(8), 0, ui.dp(4));
         d.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!L.ar) d.addView(ui.centered(Names.translit(idx) + "  ·  " + Names.meaning(idx), 15, ui.text, false));
         // English: the explanation's first sentence. Arabic: al-Ghazali's opening sentence, marked by hand
@@ -1695,8 +1695,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         String expl = L.ar ? Content.get(this, idx, Content.LEAD) : firstSentence(Content.get(this, idx, Content.EXPLANATION));
         if (!expl.isEmpty()) {
             TextView e = L.ar ? ui.arabic(expl, Ui.AR_BODY, ui.sub) : ui.text(expl, 13, ui.sub, false);
-            if (L.ar) ui.arabicLines(e); else e.setLineSpacing(0, 1.2f);
-            e.setPadding(0, ui.dp(10), 0, 0);
+            if (L.ar) ui.arabicLines(e); else e.setLineSpacing(0, Ui.LINE_SMALL);
+            e.setPadding(0, ui.dp(12), 0, 0);
             d.addView(e);
         }
         d.setOnClickListener(v -> openDetail(idx));
@@ -1998,7 +1998,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         String version = "";
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         TextView ver = ui.centered("Version " + version, 13, ui.sub, false);
-        ver.setPadding(0, ui.dp(14), 0, 0);
+        ver.setPadding(0, ui.dp(16), 0, 0);
         col.addView(ver);
         return scroll;
     }
@@ -2195,7 +2195,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             if (s == null) continue;
             col.addView(sectionTitle(s.optString("heading", "")));
             TextView t = ui.text(s.optString("text", ""), 15 * ui.scale, ui.text, false);
-            t.setLineSpacing(0, 1.3f);
+            t.setLineSpacing(0, Ui.LINE_BODY);
             t.setTextIsSelectable(true);
             col.addView(t);
             String ref = s.optString("reference", "");

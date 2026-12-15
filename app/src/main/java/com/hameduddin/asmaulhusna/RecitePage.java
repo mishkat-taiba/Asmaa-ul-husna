@@ -162,7 +162,7 @@ public final class RecitePage implements RecognitionListener {
                 ? "The phone says a name and you say the next. If you miss, it buzzes and says the right one. Hold a box to open the name."
                 : "Recite at your own pace. One or two skipped names turn amber. Skip more and it waits for you to go back. Tap a box to peek; hold to open it.",
                 12, ui.sub, false);
-        foot.setLineSpacing(0, 1.2f);
+        foot.setLineSpacing(0, Ui.LINE_SMALL);
 
         // Settings for this way of reciting, each one button that switches between its two states
         if (mode == VOICE) {
@@ -194,7 +194,7 @@ public final class RecitePage implements RecognitionListener {
             note.setPadding(ui.dp(12), ui.dp(8), ui.dp(8), ui.dp(8));
             note.setBackground(ui.pill(AMBER_FILL, AMBER_EDGE, 12));
             TextView nt = ui.text("Experimental: the phone's computer voice stands in until real recordings of the names are added.", 13, ui.text, false);
-            nt.setLineSpacing(0, 1.15f);
+            nt.setLineSpacing(0, Ui.LINE_SMALL);
             note.addView(nt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             TextView change = ui.text("Change voice", 13, ui.accent, true);
             change.setPadding(ui.dp(10), ui.dp(8), ui.dp(4), ui.dp(8));
@@ -231,7 +231,7 @@ public final class RecitePage implements RecognitionListener {
             card.setBackground(ui.pill(ui.card, ui.divider, 12));
             card.addView(foot);
             TextView ok = ui.text("Got it", 14, ui.accent, true);
-            ok.setPadding(0, ui.dp(8), 0, ui.dp(6));
+            ok.setPadding(0, ui.dp(8), 0, ui.dp(8));
             ok.setOnClickListener(v -> { new Prefs(a).setReciteHelpSeen(mode); helpOpen = false; refresh.run(); });
             card.addView(ok);
             col.addView(card, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));

@@ -125,8 +125,20 @@ public final class Ui {
 
     public void arabicLines(TextView tv, int font) {
         float em = Theme.FONT_LINE_EM[Math.max(0, Math.min(Theme.FONT_LINE_EM.length - 1, font))];
-        tv.setLineSpacing(0, Math.max(0.72f, Math.min(1.15f, 1.75f / em)));
+        // Vowelled Arabic needs about twice its size from one line to the next, so marks above and below
+        // never crowd the next line; each font is scaled to that, whatever its own built-in line height.
+        tv.setLineSpacing(0, Math.max(0.8f, Math.min(1.3f, ARABIC_LINE_EM / em)));
     }
+
+    /*
+     * Vertical rhythm, the same everywhere:
+     *   lines of English: 1.3 × for body text (15 sp and up), 1.25 × for notes; 1.5 × for rows of tappable
+     *   verse numbers (room for a finger); Arabic over several lines: about 2 em (arabicLines);
+     *   space between parts: 4 dp from a heading to its text, 8 dp between related lines (a note, a source),
+     *   12 dp between blocks (the Arabic and its translation).
+     */
+    public static final float LINE_BODY = 1.3f, LINE_SMALL = 1.25f, LINE_LINKS = 1.5f, ARABIC_LINE_EM = 2.0f;
+    public static final int GAP_TIGHT = 4, GAP = 8, GAP_BLOCK = 12;
 
     /**
      * Puts one line of Arabic in a box of fixed height, centred, so that boxes holding different
@@ -194,6 +206,8 @@ public final class Ui {
         tv.setText(L.t(s));
         // Arabic reads better a little larger than Latin text of the same size.
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, L.ar ? sp * 1.12f : sp);
+        // Text long enough to run over several lines gets the standard spacing between its lines
+        if (s != null && s.length() > 36) tv.setLineSpacing(0, sp >= 15 ? LINE_BODY : LINE_SMALL);
         tv.setTextColor(color);
         if (bold) tv.setTypeface(Typeface.DEFAULT_BOLD);
         return tv;

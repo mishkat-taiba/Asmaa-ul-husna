@@ -164,10 +164,10 @@ public final class QuizPage {
         TextView score = ui.centered("This session: " + sessionRight + " of " + sessionTotal
                 + "   ·   Learned: " + mastery.knownCount(p.rangeFrom(), p.rangeTo()) + " of " + p.rangeLen(),
                 13, ui.sub, false);
-        score.setPadding(0, ui.dp(10), 0, ui.dp(2));
+        score.setPadding(0, ui.dp(12), 0, ui.dp(4));
         col.addView(score);
         TextView reset = ui.centered("Reset quiz", 13, ui.accent, true);
-        reset.setPadding(0, ui.dp(2), 0, ui.dp(8));
+        reset.setPadding(0, ui.dp(4), 0, ui.dp(8));
         reset.setOnClickListener(v -> resetDialog(p));
         col.addView(reset);
 
@@ -231,7 +231,7 @@ public final class QuizPage {
             boolean right = chosen == q.correctPos;
             TextView fb = ui.centered(right ? "Correct" : "The answer is " + Names.translit(idx)
                     + ", " + Names.meaning(idx), 15, right ? RIGHT : WRONG, true);
-            fb.setPadding(0, ui.dp(10), 0, ui.dp(4));
+            fb.setPadding(0, ui.dp(12), 0, ui.dp(4));
             col.addView(fb);
             LinearLayout row = ui.row();
             row.addView(ui.bigButton("Details", v -> a.startActivity(DetailActivity.intent(a, idx))), ui.weight());

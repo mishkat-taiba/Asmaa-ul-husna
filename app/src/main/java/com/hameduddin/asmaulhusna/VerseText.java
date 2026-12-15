@@ -104,7 +104,7 @@ final class VerseText {
             col.addView(ar);
             if (L.ar) continue; // Arabic only
             TextView en = ui.text((to > from ? "(" + v + ") " : "") + x.optString(1), 16 * ui.scale, ui.text, false);
-            en.setLineSpacing(0, 1.35f);
+            en.setLineSpacing(0, Ui.LINE_SMALL);
             en.setTextIsSelectable(true);
             col.addView(en);
         }
