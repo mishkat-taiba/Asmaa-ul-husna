@@ -150,6 +150,7 @@ public final class RecitePage implements RecognitionListener {
             if (m == mode) return;
             stop();
             helpOpen = false; // the help belongs to the way it was opened for
+            toTop(); // a different page: start at its top, with the switch in view
             new Prefs(a).setReciteMode(m);
             refresh.run();
         });
