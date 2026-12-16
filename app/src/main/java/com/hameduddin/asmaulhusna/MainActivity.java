@@ -63,6 +63,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private int morePage = PAGE_MENU;
     private int groupIndex = 0;
     private int comboIndex = 0, themeIndex = 0, comboFrom = 12;
+    // Back goes to the page that was on screen before, like a browser: {tab, page, group, combo, theme, comboFrom}
+    private final java.util.ArrayDeque<int[]> history = new java.util.ArrayDeque<>();
+    private int[] lastShown;
+    private boolean goingBack;
     private String query = "";
     private QuizPage quiz;
     private RecitePage recite;
@@ -297,9 +301,26 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         showTab(TAB_MORE);
     }
 
-    /** Back goes up one level (a group to its list, a page under More to More), else to Home. On Home it leaves the app. */
+    /**
+     * Back goes to the page that was on screen before (the bottom tabs included). With nothing before it (the
+     * app just opened on a page), it goes up one level: a group to its list, a page under More to More, else
+     * Home. On Home with nothing before, it leaves the app.
+     */
     private boolean goBackInMore() {
         navigating = true;
+        if (!history.isEmpty()) {
+            int[] p = history.pop();
+            groupIndex = p[2]; comboIndex = p[3]; themeIndex = p[4]; comboFrom = p[5];
+            if (p[1] >= 0) morePage = p[1];
+            goingBack = true;
+            try { showTab(p[0]); } finally { goingBack = false; }
+            return true;
+        }
+        goingBack = true;
+        try { return goUp(); } finally { goingBack = false; }
+    }
+
+    private boolean goUp() {
         if (tab == TAB_MORE && morePage == PAGE_GROUP) { showMore(PAGE_GROUPS); return true; }
         if (tab == TAB_MORE && morePage == PAGE_S_LISTS) { showMore(PAGE_S_LISTPICK); return true; }
         if (tab == TAB_MORE && (morePage == PAGE_S_LISTPICK)) { showMore(PAGE_S_CLASS); return true; }
@@ -316,7 +337,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private void updateBackHandling() {
-        boolean wantBack = tab != TAB_HOME;
+        boolean wantBack = tab != TAB_HOME || !history.isEmpty();
         if (Build.VERSION.SDK_INT >= 33) {
             android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
             if (wantBack && backCallback == null) {
@@ -449,6 +470,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     private void showTab(int t) {
         if (t == TAB_QUIZ && L.ar) t = TAB_SETS; // the quiz works with English meanings, so Arabic has none
+        int[] here = {t, t == TAB_MORE ? morePage : -1, groupIndex, comboIndex, themeIndex, comboFrom};
+        if (!goingBack && lastShown != null && !java.util.Arrays.equals(lastShown, here)
+                && !(lastShown[0] == TAB_MORE && lastShown[1] == PAGE_WELCOME)) {
+            history.push(lastShown);
+            while (history.size() > 40) history.removeLast();
+        }
+        lastShown = here;
         // Only a running Recite keeps the screen on (RecitePage sets it); every other page uses the phone's timeout
         if (t != TAB_RECITE) getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // Keep the scroll position only when the very same page redraws itself (e.g. after changing
@@ -2116,8 +2144,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
                     DailyNotifier.schedule(this);
                     Toast.makeText(this, L.t(Names.listTitle(list) + ". Widgets updated."), Toast.LENGTH_SHORT).show();
                 }
-                navigating = true;
-                showMore(PAGE_S_CLASS);
+                goBackInMore(); // to the page the list was chosen from: Names, Study or the welcome page
             });
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
