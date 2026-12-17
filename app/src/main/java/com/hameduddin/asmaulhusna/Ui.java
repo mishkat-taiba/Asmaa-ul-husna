@@ -18,6 +18,13 @@ import android.widget.TextView;
 public final class Ui {
     public final int bg, card, primary, accent, text, sub, divider;
     /**
+     * Gold for text: the theme's gold, deepened on light themes until it reads at 4.5:1 or more on both the page
+     * and the cards (WCAG AA for normal text). Fills keep the brighter gold.
+     */
+    public final int link;
+    /** The edge of an option not selected: deepened until it shows at 3:1 on the page and cards (WCAG 1.4.11). */
+    public final int outline;
+    /**
      * One colour rule for controls across the app. Gold (the theme's accent) marks what does something when
      * tapped: main buttons (gold fill), minor buttons (gold outline and text), the Continue card. Green (the
      * theme's primary) marks what is selected or on: the chosen option, a section switch, the current card,
@@ -26,6 +33,24 @@ public final class Ui {
      */
     public int action() { return accent; }
     public int selected() { return primary; }
+
+    /** The colour, darkened on a light page (lightened on a dark one) until it has the given contrast on bg and card. */
+    private int readable(int c, double target) {
+        int out = c;
+        for (int i = 0; i < 40 && (contrast(out, bg) < target || contrast(out, card) < target); i++) {
+            float f = dark ? 1.06f : 0.94f;
+            int r = Math.min(255, Math.round(((out >> 16) & 0xFF) * f + (dark ? 4 : 0)));
+            int g = Math.min(255, Math.round(((out >> 8) & 0xFF) * f + (dark ? 4 : 0)));
+            int b = Math.min(255, Math.round((out & 0xFF) * f + (dark ? 4 : 0)));
+            out = 0xFF000000 | (r << 16) | (g << 8) | b;
+        }
+        return out;
+    }
+
+    public static double contrast(int a, int b) {
+        double x = lum(a), y = lum(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
 
     /** White or near-black, whichever has more contrast on the given fill. */
     public static int on(int fill) {
@@ -59,6 +84,8 @@ public final class Ui {
         Theme t = p.theme();
         bg = t.bg; card = t.card; primary = t.primary; accent = t.accent;
         text = t.text; sub = t.sub; divider = t.divider; dark = t.dark;
+        link = readable(accent, 4.5);
+        outline = readable(divider, 3.0);
         scale = p.textScale();
         int f = p.arabicFont();
         arabicFont = f;
@@ -264,7 +291,7 @@ public final class Ui {
      * every choice, switch, setting, small button and search field is 44 dp; a main button is 52 dp.
      * Labels stay on one line (shortened with … if they must) instead of wrapping.
      */
-    public static final int CONTROL_DP = 44, BUTTON_DP = 52;
+    public static final int CONTROL_DP = 48, BUTTON_DP = 52;
     /** The space either side of a label in every button, choice and switch, so text never touches the edge. */
     public static final int PAD_H = 16;
     /** Choices sit three or four to a row, so they keep 12 dp either side, still clear of the edge. */
@@ -279,7 +306,9 @@ public final class Ui {
         c.setMinHeight(dp(CONTROL_DP)); // comfortable touch target
         c.setSingleLine(true);
         c.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : divider, 22));
+        c.setBackground(pill(selected ? selectedColor : card, selected ? 0 : outline, 22));
+        c.setSelected(selected); // read out as "selected" by TalkBack
+        buttonRole(c);
         c.setOnClickListener(l);
         return c;
     }
@@ -306,14 +335,46 @@ public final class Ui {
     }
 
     public TextView smallButton(String label, View.OnClickListener l) {
-        TextView b = centered(label, 14, action(), true); // a minor action: gold text and outline, unlike an option
+        TextView b = centered(label, 14, link, true); // a minor action: gold text and outline, unlike an option
         b.setMinHeight(dp(CONTROL_DP));
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setPadding(dp(PAD_H), dp(8), dp(PAD_H), dp(8));
-        b.setBackground(pill(card, action(), 22));
+        b.setBackground(pill(card, link, 22));
+        buttonRole(b);
         b.setOnClickListener(l);
         return b;
+    }
+
+    /**
+     * A main button of lower emphasis (Material's outlined button): the same size as bigButton, gold outline
+     * and text. Used beside a filled button, so each screen has one filled main action.
+     */
+    public TextView outlineButton(String label, View.OnClickListener l) {
+        TextView b = centered(label, 15, link, true);
+        b.setPadding(dp(PAD_H), dp(10), dp(PAD_H), dp(10));
+        b.setMinHeight(dp(BUTTON_DP));
+        b.setSingleLine(true);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(card);
+        g.setCornerRadius(dp(22));
+        g.setStroke(dp(2), link);
+        b.setBackground(g);
+        buttonRole(b);
+        b.setOnClickListener(l);
+        b.setLayoutParams(margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
+        return b;
+    }
+
+    /** Screen readers say "button" for it (custom controls are TextViews). */
+    public static void buttonRole(View v) {
+        v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(android.widget.Button.class.getName());
+            }
+        });
     }
 
     public TextView bigButton(String label, View.OnClickListener l) {
@@ -323,6 +384,7 @@ public final class Ui {
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setBackground(pill(action(), 0, 22));
+        buttonRole(b);
         b.setOnClickListener(l);
         b.setLayoutParams(margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
         return b;

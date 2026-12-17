@@ -197,7 +197,7 @@ public final class RecitePage implements RecognitionListener {
             TextView nt = ui.text("Experimental: the phone's computer voice stands in until real recordings of the names are added.", 13, ui.text, false);
             nt.setLineSpacing(0, Ui.LINE_SMALL);
             note.addView(nt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            TextView change = ui.text("Change voice", 13, ui.accent, true);
+            TextView change = ui.text("Change voice", 13, ui.link, true);
             change.setPadding(ui.dp(10), ui.dp(8), ui.dp(4), ui.dp(8));
             change.setOnClickListener(v -> voiceDialog());
             note.addView(change);
@@ -208,7 +208,7 @@ public final class RecitePage implements RecognitionListener {
         LinearLayout top = ui.row();
         top.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
         String status = !message.isEmpty() ? message : statusText(p);
-        TextView st = ui.text(status, 13, messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub, want);
+        TextView st = ui.text(status, 13, messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.link : ui.sub, want);
         st.setSingleLine(true); // one line whatever it says, so nothing below moves
         st.setEllipsize(android.text.TextUtils.TruncateAt.END);
         statusView = st;
@@ -232,7 +232,7 @@ public final class RecitePage implements RecognitionListener {
             card.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(6));
             card.setBackground(ui.pill(ui.card, ui.divider, 12));
             card.addView(foot);
-            TextView ok = ui.text("Got it", 14, ui.accent, true);
+            TextView ok = ui.text("Got it", 14, ui.link, true);
             ok.setPadding(0, ui.dp(8), 0, ui.dp(8));
             ok.setOnClickListener(v -> { new Prefs(a).setReciteHelpSeen(mode); helpOpen = false; refresh.run(); });
             card.addView(ok);
@@ -244,7 +244,7 @@ public final class RecitePage implements RecognitionListener {
             pr.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
             pr.addView(ui.text("Practising the names you missed.", 13, ui.sub, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            TextView all = ui.text("All names", 13, ui.accent, true);
+            TextView all = ui.text("All names", 13, ui.link, true);
             all.setPadding(ui.dp(10), ui.dp(8), ui.dp(4), ui.dp(8));
             all.setOnClickListener(v -> { stop(); subset = null; reset(); refresh.run(); });
             pr.addView(all);
@@ -286,9 +286,9 @@ public final class RecitePage implements RecognitionListener {
         Runnable go = () -> { if (mode == CALL) callStart(); else start(); };
         Runnable again = () -> { stop(); reset(); refresh.run(); };
         if (mode == HAND) {
-            if (started) row.addView(ui.bigButton("Start again", v -> again.run()), ui.weight());
+            if (started) row.addView(ui.outlineButton("Start again", v -> again.run()), ui.weight());
         } else if (want && mode == CALL && tapWait) {
-            row.addView(ui.bigButton("I had it wrong", v -> callTap(cur)), ui.weight());
+            row.addView(ui.outlineButton("I had it wrong", v -> callTap(cur)), ui.weight());
             row.addView(ui.bigButton("Pause", v -> pause()), ui.weight());
         } else if (want) {
             row.addView(ui.bigButton("Pause", v -> pause()), ui.weight());
@@ -296,7 +296,7 @@ public final class RecitePage implements RecognitionListener {
             row.addView(ui.bigButton("Start again", v -> { again.run(); go.run(); }), ui.weight());
         } else if (started) {
             row.addView(ui.bigButton("Continue", v -> go.run()), ui.weight());
-            row.addView(ui.bigButton("Start again", v -> { again.run(); go.run(); }), ui.weight());
+            row.addView(ui.outlineButton("Start again", v -> { again.run(); go.run(); }), ui.weight());
         } else {
             row.addView(ui.bigButton("Start", v -> go.run()), ui.weight());
         }
@@ -451,7 +451,7 @@ public final class RecitePage implements RecognitionListener {
         int here = mode == CALL ? cur : mode == HAND ? lastTapped : g.next();
         for (int i = 0; i < boxes.length; i++) paint(p, g, i, here);
         statusView.setText(!message.isEmpty() ? message : statusText(p));
-        statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.accent : ui.sub);
+        statusView.setTextColor(messageWrong || (mode == VOICE && g.holding && want) ? AMBER_TEXT : want ? ui.link : ui.sub);
         countView.setText(countText(p, g));
         if (heardView != null) heardView.setText(heard.isEmpty() ? "…" : heard);
         if (scrollTo >= 0) { follow(scrollTo, true); scrollTo = -1; }

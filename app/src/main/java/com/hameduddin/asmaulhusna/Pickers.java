@@ -124,7 +124,7 @@ final class Pickers {
         if (caption == null) {
             t.setText("⇆ " + value);
         } else {
-            // One line, the same 44 dp as every other control: "Names: Hidden", the setting in grey, its value bold
+            // One line, the same 48 dp as every other control: "Names: Hidden", the setting in grey, its value bold
             String cap = L.t(caption);
             android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder("⇆ " + cap + ": " + value);
             int c0 = 2, c1 = c0 + cap.length() + 1;

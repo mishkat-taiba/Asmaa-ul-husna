@@ -153,7 +153,7 @@ public final class QuizPage {
             chip.setPadding(ui.dp(4), 0, ui.dp(4), 0);
             chip.setMaxLines(1);
             chip.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
-            chip.setMinHeight(ui.dp(44));
+            chip.setMinHeight(ui.dp(Ui.CONTROL_DP));
             chip.setGravity(android.view.Gravity.CENTER);
             modes.add(chip);
         }
@@ -167,7 +167,7 @@ public final class QuizPage {
         boolean compact = ui.shortScreen(); // a small phone or large text: all four answers stay on screen
         score.setPadding(0, ui.dp(compact ? 6 : 12), 0, ui.dp(compact ? 2 : 4));
         col.addView(score);
-        TextView reset = ui.centered("Reset quiz", 13, ui.accent, true);
+        TextView reset = ui.centered("Reset quiz", 13, ui.link, true);
         reset.setPadding(0, ui.dp(compact ? 2 : 4), 0, ui.dp(compact ? 4 : 8));
         reset.setOnClickListener(v -> resetDialog(p));
         col.addView(reset);
@@ -181,23 +181,23 @@ public final class QuizPage {
         int idx = q.answer;
         switch (q.mode) {
             case QuizEngine.ARABIC_TO_MEANING:
-                TextView qa = ui.centered("What does this name mean?", 13, ui.accent, true);
+                TextView qa = ui.centered("What does this name mean?", 13, ui.link, true);
                 qa.setPadding(0, 0, 0, ui.dp(compact ? 6 : 14));
                 card.addView(qa);
                 card.addView(ui.arabic(Names.arabic(idx), Ui.AR_QUIZ, ui.primary));
                 break;
             case QuizEngine.MEANING_TO_ARABIC:
-                TextView qm = ui.centered("Which name means:", 13, ui.accent, true);
+                TextView qm = ui.centered("Which name means:", 13, ui.link, true);
                 qm.setPadding(0, 0, 0, ui.dp(12));
                 card.addView(qm);
                 card.addView(ui.name(Names.meaning(idx), 24, ui.text, true));
                 break;
             case QuizEngine.TRANSLIT_TO_ARABIC:
-                card.addView(ui.centered("Which is this name in Arabic?", 13, ui.accent, true));
+                card.addView(ui.centered("Which is this name in Arabic?", 13, ui.link, true));
                 card.addView(ui.name(Names.translit(idx), 28, ui.text, true));
                 break;
             default:
-                card.addView(ui.centered("Listen. Which name is it?", 13, ui.accent, true));
+                card.addView(ui.centered("Listen. Which name is it?", 13, ui.link, true));
                 TextView play = ui.smallButton("▶︎ Play again", v -> AudioPlayer.get(a).play(new int[]{idx}, 1));
                 LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -248,7 +248,7 @@ public final class QuizPage {
             fb.setPadding(0, ui.dp(12), 0, ui.dp(4));
             col.addView(fb);
             LinearLayout row = ui.row();
-            row.addView(ui.bigButton("Details", v -> a.startActivity(DetailActivity.intent(a, idx))), ui.weight());
+            row.addView(ui.outlineButton("Details", v -> a.startActivity(DetailActivity.intent(a, idx))), ui.weight());
             row.addView(ui.bigButton("Next ›", v -> { next(p); refresh.run(); }), ui.weight());
             col.addView(row);
         } else {

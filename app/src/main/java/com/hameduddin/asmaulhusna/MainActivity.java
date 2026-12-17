@@ -100,7 +100,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         menuButton.setContentDescription(L.t("Back"));
         menuButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         menuButton.setOnClickListener(v -> goBackInMore());
-        bar.addView(menuButton, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        bar.addView(menuButton, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         pageTitle = ui.text("", 20, ui.text, true);
         pageTitle.setPaddingRelative(ui.dp(10), 0, 0, 0);
         pageTitle.setSingleLine(true);
@@ -108,7 +108,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         pageTitle.setIncludeFontPadding(false);
         pageTitle.setGravity(Gravity.CENTER_VERTICAL);
         pageTitle.setAccessibilityHeading(true);
-        bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ui.dp(44), 1));
+        bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
         root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
 
         content = new FrameLayout(this);
@@ -565,7 +565,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout top = ui.row();
         top.addView(ui.text((introPage + 1) + " of " + pages, 13, ui.sub, false),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView skip = ui.text("Skip", 15, ui.accent, true);
+        TextView skip = ui.text("Skip", 15, ui.link, true);
         skip.setPadding(ui.dp(12), ui.dp(8), ui.dp(4), ui.dp(8));
         skip.setOnClickListener(v -> { navigating = true; showTab(TAB_LIST); });
         top.addView(skip);
@@ -582,7 +582,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             page.addView(logo);
             String sub = in == null ? "The Most Beautiful Names of Allah" : in.optString("subtitle", "");
             if (!sub.isEmpty()) page.addView(ui.centered(sub, 16, ui.sub, false));
-            TextView hint = ui.centered("Swipe to begin", 13, ui.accent, true);
+            TextView hint = ui.centered("Swipe to begin", 13, ui.link, true);
             hint.setPadding(0, ui.dp(24), 0, 0);
             page.addView(hint);
         } else {
@@ -592,7 +592,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             String text = sec == null ? "" : sec.optString("text", "");
             String ref = sec == null ? "" : sec.optString("reference", "");
             if (!heading.isEmpty()) {
-                TextView h = ui.centered(heading, 18, ui.accent, true);
+                TextView h = ui.centered(heading, 18, ui.link, true);
                 h.setPadding(0, 0, 0, ui.dp(14));
                 page.addView(h);
             }
@@ -756,7 +756,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         t.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         t.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(6));
         t.setBackground(ui.pill(ui.card, playing ? ui.accent : ui.divider, 16));
-        TextView num = ui.centered(Names.num(idx), 11, ui.accent, true);
+        TextView num = ui.centered(Names.num(idx), 11, ui.link, true);
         num.setIncludeFontPadding(false);
         t.addView(num);
         // Arabic shrinks to fit long names (e.g. Dhu al-Jalal wa-l-Ikram) so every box stays the same size
@@ -792,7 +792,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout row = ui.row();
         row.setPadding(ui.dp(12), ui.dp(12), ui.dp(14), ui.dp(12));
         row.setBackground(ui.pill(ui.card, playing ? ui.accent : ui.divider, 16));
-        row.addView(ui.text(Names.num(idx), 13, ui.accent, true),
+        row.addView(ui.text(Names.num(idx), 13, ui.link, true),
                 new LinearLayout.LayoutParams(ui.dp(32), ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout mid = ui.column();
         if (L.ar) {
@@ -944,7 +944,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         float arSp = compact ? 30 : Ui.AR_CARD;
         card.setBackground(ui.pill(ui.card, ui.divider, 24));
         card.setElevation(ui.dp(2));
-        card.addView(ui.centered(Names.position(idx), 13, ui.accent, true));
+        card.addView(ui.centered(Names.position(idx), 13, ui.link, true));
         boolean show = revealed || prefs.cardsAlwaysShow();
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_CARD, ui.primary);
         // In Arabic there is no meaning to reveal, so the card asks for the name itself.
@@ -1004,8 +1004,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(card, clp);
 
         LinearLayout ctl = ui.row();
-        ctl.addView(ui.bigButton("‹ Prev", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
-        ctl.addView(ui.bigButton(order == null ? "Shuffle" : "In order", v -> {
+        ctl.addView(ui.outlineButton("‹ Prev", v -> { moveCard(-1); showTab(TAB_CARDS); }), ui.weight());
+        ctl.addView(ui.outlineButton(order == null ? "Shuffle" : "In order", v -> {
             order = order == null ? shuffled(cardsInCurrentSet()) : null;
             prefs.setCardInSet(0);
             revealed = false;
@@ -1099,7 +1099,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         search.setTextColor(ui.text);
         search.setHintTextColor(ui.sub);
         search.setText(query);
-        search.setMinHeight(ui.dp(44));
+        search.setMinHeight(ui.dp(Ui.CONTROL_DP));
         search.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
         search.setBackground(ui.pill(ui.card, ui.divider, 22));
         // Search and the List / Grid switch share one row
@@ -1118,7 +1118,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(tools, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
 
         // Which list these names come from, and a way to change it, where the names are seen
-        TextView listLine = ui.text("", 13, ui.accent, true);
+        TextView listLine = ui.text("", 13, ui.link, true);
         String lt = Names.listTitle(Names.activeList());
         listLine.setText(L.t("List: ") + lt + "  ·  " + L.t("Change") + " ›");
         listLine.setSingleLine(true);
@@ -1277,7 +1277,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             LinearLayout c = ui.column();
             c.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
             c.setBackground(ui.pill(ui.card, ui.accent, 16));
-            c.addView(ui.text("Du'a", 14, ui.accent, true));
+            c.addView(ui.text("Du'a", 14, ui.link, true));
             TextView ar = ui.arabic(dua.optString("arabic", ""), Ui.AR_BODY, ui.primary);
             ui.arabicLines(ar);
             ar.setPadding(0, ui.dp(8), 0, ui.dp(8));
@@ -1297,7 +1297,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
         }
 
-        TextView h = ui.text("Names", 15, ui.accent, true);
+        TextView h = ui.text("Names", 15, ui.link, true);
         h.setPadding(ui.dp(4), ui.dp(10), 0, ui.dp(2));
         col.addView(h);
         int[] names = groupNames(g);
@@ -1398,7 +1398,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             LinearLayout c = ui.column();
             c.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
             c.setBackground(ui.pill(ui.card, ui.divider, 14));
-            TextView head = ui.text("", 14, ui.accent, true);
+            TextView head = ui.text("", 14, ui.link, true);
             VerseText.linkify(this, ui, head, p.title + "  ·  " + p.ref);
             c.addView(head);
             StringBuilder ar = new StringBuilder(), tr = new StringBuilder();
@@ -1440,7 +1440,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             top.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             top.addView(countBadge(p.refs.length));
             c.addView(top);
-            TextView r = ui.text("", 14, ui.accent, false);
+            TextView r = ui.text("", 14, ui.link, false);
             VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
             r.setLineSpacing(0, Ui.LINE_LINKS);
             r.setPadding(0, ui.dp(4), 0, 0);
@@ -1451,7 +1451,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     private TextView countBadge(int n) {
-        TextView t = ui.centered(String.valueOf(n), 15, ui.accent, true);
+        TextView t = ui.centered(String.valueOf(n), 15, ui.link, true);
         t.setMinWidth(ui.dp(44));
         t.setPadding(ui.dp(6), 0, 0, 0);
         return t;
@@ -1472,7 +1472,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             txt.addView(ui.text(QuranData.meaning(this, p.a) + " · " + QuranData.meaning(this, p.b), 13, ui.sub, false));
         }
         if (Names.posOfKey(p.a) < 0 || Names.posOfKey(p.b) < 0) {
-            TextView n = ui.text("Includes a form found in the Qur'an, not in this list", 13, ui.accent, false);
+            TextView n = ui.text("Includes a form found in the Qur'an, not in this list", 13, ui.link, false);
             txt.addView(n);
         }
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -1510,7 +1510,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             LinearLayout txt = ui.column();
             txt.addView(ui.text(L.ar ? QuranData.plain(QuranData.arabic(this, k)) : QuranData.translit(this, k), 16, ui.primary, true));
             if (!L.ar) txt.addView(ui.text(QuranData.meaning(this, k), 13, ui.sub, false));
-            if (pos < 0) txt.addView(ui.text("Form found in the Qur'an, not in this list", 13, ui.accent, false));
+            if (pos < 0) txt.addView(ui.text("Form found in the Qur'an, not in this list", 13, ui.link, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (pos >= 0) {
                 row.addView(chevron());
@@ -1519,7 +1519,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
         col.addView(sectionTitle("Verses"));
-        TextView r = ui.text("", 15 * ui.scale, ui.accent, false);
+        TextView r = ui.text("", 15 * ui.scale, ui.link, false);
         VerseText.linkify(this, ui, r, QuranData.refLine(p.refs, 0));
         r.setLineSpacing(0, Ui.LINE_LINKS);
         col.addView(r);
@@ -2060,6 +2060,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ScrollView scroll = scrollColumn(col, 16);
         TextView h = ui.text("Names per set", 16, ui.primary, true);
         h.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        h.setAccessibilityHeading(true); // screen readers can jump between settings
         col.addView(h);
         TextView hb = ui.text("For sets and flashcards. Each widget keeps its own size.", 13, ui.sub, false);
         hb.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP));
@@ -2074,6 +2075,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         TextView o = ui.text("When the app opens", 16, ui.primary, true);
         o.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP));
+        o.setAccessibilityHeading(true); // screen readers can jump between settings
         col.addView(o);
         col.addView(Pickers.choice(ui, new String[]{"Home", "Where I left off"}, prefs.openWhereLeft() ? 1 : 0, i -> {
             prefs.setOpenWhereLeft(i == 1);
@@ -2083,6 +2085,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Which list: last, styled like the other settings, with a word on what it changes and a full-width button
         TextView w = ui.text("Which list", 16, ui.primary, true);
         w.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(Ui.GAP_TIGHT));
+        w.setAccessibilityHeading(true); // screen readers can jump between settings
         col.addView(w);
         TextView wb = ui.text("Scholars have listed the names in different ways. The list decides which names you see, and in what order, everywhere in the app.", 13, ui.sub, false);
         wb.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(Ui.GAP_TIGHT));
@@ -2283,7 +2286,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             col.addView(t);
             String ref = s.optString("reference", "");
             if (!ref.isEmpty()) {
-                TextView r = ui.text(ref, 13, ui.accent, false);
+                TextView r = ui.text(ref, 13, ui.link, false);
                 r.setPadding(0, ui.dp(4), 0, ui.dp(4));
                 col.addView(r);
             }

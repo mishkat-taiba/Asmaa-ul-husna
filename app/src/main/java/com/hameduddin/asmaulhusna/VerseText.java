@@ -68,7 +68,7 @@ final class VerseText {
             sb.setSpan(new ClickableSpan() {
                 @Override public void onClick(View w) { show(a, ui, ref); }
                 @Override public void updateDrawState(TextPaint ds) {
-                    ds.setColor(ui.accent);
+                    ds.setColor(ui.link);
                     ds.setUnderlineText(true);
                 }
             }, m.start(), m.end(), 0);
@@ -93,7 +93,7 @@ final class VerseText {
         LinearLayout col = ui.column();
         col.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(12));
         col.setBackground(ui.pill(ui.card, 0, 20));
-        col.addView(ui.text("Surah " + surah + "  ·  " + ref, 15, ui.accent, true));
+        col.addView(ui.text("Surah " + surah + "  ·  " + ref, 15, ui.link, true));
         for (int v = from; v <= to; v++) {
             JSONArray x = verse(a, s, v);
             if (x == null) continue;

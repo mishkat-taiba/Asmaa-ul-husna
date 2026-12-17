@@ -216,7 +216,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         playButton.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         playButton.setOnClickListener(v -> togglePlay());
         android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(
-                ui.dp(44), ui.dp(44), android.view.Gravity.END | android.view.Gravity.TOP);
+                ui.dp(48), ui.dp(48), android.view.Gravity.END | android.view.Gravity.TOP);
         plp.topMargin = ui.dp(22);
         head.addView(playButton, plp);
         updatePlayButton();
@@ -256,7 +256,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         LinearLayout c = ui.column();
         c.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
         c.setBackground(ui.pill(ui.card, ui.divider, 16));
-        TextView t = ui.text(title, 15, ui.accent, true);
+        TextView t = ui.text(title, 15, ui.link, true);
         t.setPadding(0, 0, 0, ui.dp(6));
         c.addView(t);
         body.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
@@ -299,7 +299,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
             with.append(QuranData.pairName(this, p)).append("  ·  ").append(p.refs.length);
         }
         if (with.length() > 0) {
-            TextView t = ui.text("Comes together with", 14, ui.accent, true);
+            TextView t = ui.text("Comes together with", 14, ui.link, true);
             t.setPadding(0, ui.dp(12), 0, ui.dp(4));
             c.addView(t);
             TextView w = ui.text(with.toString(), 15 * ui.scale, ui.text, false);
@@ -338,7 +338,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         }
         String ref = d.optString("reference", "");
         if (!ref.isEmpty()) {
-            TextView r = ui.text("", 13, ui.accent, false);
+            TextView r = ui.text("", 13, ui.link, false);
             VerseText.linkify(this, ui, r, ref);
             r.setPadding(0, ui.dp(Ui.GAP), 0, 0);
             c.addView(r);
@@ -361,7 +361,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
     private void refsView(LinearLayout c, String[] refs) {
         if (refs.length == 0) return;
         boolean shortList = refs.length > 24;
-        TextView r = ui.text("", 14 * ui.scale, ui.accent, false);
+        TextView r = ui.text("", 14 * ui.scale, ui.link, false);
         VerseText.linkify(this, ui, r, QuranData.refLine(refs, shortList ? 24 : 0));
         r.setLineSpacing(0, Ui.LINE_LINKS);
         r.setPadding(0, ui.dp(4), 0, 0);
