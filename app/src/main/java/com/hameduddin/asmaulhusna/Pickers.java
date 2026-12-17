@@ -38,7 +38,7 @@ final class Pickers {
             g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.selected() : ui.divider);
             sw.setBackground(g);
             sw.addView(ui.centered("الله", 20, t.primary, false));
-            sw.addView(ui.centered(t.name, 13, t.accent, true));
+            sw.addView(ui.centered(t.name, 13, Ui.contrast(t.accent, t.bg) >= 4.5 ? t.accent : t.text, true)); // readable on its own colour
             sw.setOnClickListener(v -> onPick.accept(k));
             items.add(sw);
         }
