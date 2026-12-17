@@ -24,7 +24,8 @@ public final class Theme {
         new Theme("Rose", false, 0xFFF9F1F2, 0xFFFFFFFF, 0xFF7B2D43, 0xFFB0656F, 0xFF2B1C20, 0xFF7A6066, 0xFFEBD8DC),
         new Theme("Ink", false, 0xFFFFFFFF, 0xFFF4F4F4, 0xFF000000, 0xFF444444, 0xFF000000, 0xFF4A4A4A, 0xFFDDDDDD),
         // Madinah green, Slate, Desert night and Paper follow the Salah Time widget's themes
-        new Theme("Madinah green", true, 0xFF0E1C18, 0xFF152B25, 0xFFA8D5BE, 0xFFC8B47A, 0xFFEAF2EC, 0xFF8FA89E, 0xFF1F3A32),
+        // Madinah green: a dark theme in the hue of the Green Dome (#17663F, the app icon's colour)
+        new Theme("Madinah green", true, 0xFF0B1F16, 0xFF11301F, 0xFF9FD8B8, 0xFFC8B47A, 0xFFEAF2EC, 0xFF8FB0A0, 0xFF1B4532),
         new Theme("Midnight", true, 0xFF0F1A2B, 0xFF182640, 0xFFE8D5A3, 0xFFC9A45C, 0xFFEEF1F6, 0xFFA7B2C4, 0xFF26344F),
         new Theme("Black", true, 0xFF000000, 0xFF141414, 0xFFFFFFFF, 0xFFD6B377, 0xFFF2F2F2, 0xFFB0B0B0, 0xFF2A2A2A),
         new Theme("Slate", true, 0xFF16181C, 0xFF22252B, 0xFFBFCADA, 0xFFF6DF94, 0xFFECEEF1, 0xFF9CA1A9, 0xFF2E3239),
