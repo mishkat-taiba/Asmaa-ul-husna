@@ -31,7 +31,9 @@ public final class Ui {
      * the list in use. White with a thin grey border is an option not selected. Text on a fill is white or
      * near-black, whichever reads better on it.
      */
-    public int action() { return accent; }
+    public int action() { return actionFill; }
+    /** The gold of main buttons: on light themes deepened until white text reads at 4.5:1; light gold on dark ones. */
+    private final int actionFill;
     public int selected() { return primary; }
 
     /** The colour, darkened on a light page (lightened on a dark one) until it has the given contrast on bg and card. */
@@ -45,6 +47,10 @@ public final class Ui {
             out = 0xFF000000 | (r << 16) | (g << 8) | b;
         }
         return out;
+    }
+
+    private static int scale(int c, float f) {
+        return 0xFF000000 | (Math.round(((c >> 16) & 0xFF) * f) << 16) | (Math.round(((c >> 8) & 0xFF) * f) << 8) | Math.round((c & 0xFF) * f);
     }
 
     public static double contrast(int a, int b) {
@@ -85,6 +91,9 @@ public final class Ui {
         bg = t.bg; card = t.card; primary = t.primary; accent = t.accent;
         text = t.text; sub = t.sub; divider = t.divider; dark = t.dark;
         link = readable(accent, 4.5);
+        int af = accent;
+        for (int i = 0; !dark && i < 40 && contrast(af, Color.WHITE) < 4.5; i++) af = scale(af, 0.94f);
+        actionFill = af;
         outline = readable(divider, 3.0);
         scale = p.textScale();
         int f = p.arabicFont();

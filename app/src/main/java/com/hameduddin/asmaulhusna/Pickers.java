@@ -25,7 +25,7 @@ final class Pickers {
             same.setPadding(ui.dp(4), ui.dp(18), ui.dp(4), ui.dp(18));
             items.add(same);
         }
-        for (int i = 0; i < Theme.ALL.length; i++) {
+        for (int i : Theme.ORDER) {
             final int k = i;
             Theme t = Theme.ALL[i];
             boolean sel = i == current;

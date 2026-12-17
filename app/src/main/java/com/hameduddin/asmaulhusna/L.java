@@ -248,13 +248,16 @@ public final class L {
         a("Naskh", "النسخ");
         a("Nastaliq", "النستعليق");
         a("Kufi", "الكوفي");
-        a("Emerald", "زمردي");
+        a("Madinah day", "المدينة نهارًا");
+        a("Paper", "ورقي");
+        a("Slate", "أردوازي");
+        a("Desert night", "ليل الصحراء");
         a("Classic", "كلاسيكي");
         a("Desert", "صحراوي");
         a("Ocean", "بحري");
         a("Rose", "وردي");
         a("Ink", "حبر");
-        a("Emerald Night", "زمردي ليلي");
+        a("Madinah green", "أخضر المدينة");
         a("Midnight", "منتصف الليل");
         a("Black", "أسود");
         a("Theme", "الألوان");
