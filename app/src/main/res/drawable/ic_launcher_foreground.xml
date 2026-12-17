@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The app mark: an interlaced eight-pointed star inside a larger one (two squares each), gold and pale gold. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Eight-pointed star: two overlapping squares -->
     <path
-        android:fillColor="#D6B377"
-        android:pathData="M32,32 L76,32 L76,76 L32,76 Z M54,22.9 L85.1,54 L54,85.1 L22.9,54 Z" />
+        android:pathData="M71.68,71.68 L36.32,71.68 L36.32,36.32 L71.68,36.32 Z"
+        android:strokeColor="#D6B377"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="miter"
+        android:strokeMiterLimit="10" />
     <path
-        android:fillColor="#1F4D3A"
-        android:pathData="M54,44 A10,10 0 1,1 53.99,44 Z" />
+        android:pathData="M54.00,79.00 L29.00,54.00 L54.00,29.00 L79.00,54.00 Z"
+        android:strokeColor="#F0DCAE"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="miter"
+        android:strokeMiterLimit="10" />
+    <path
+        android:pathData="M62.49,62.49 L45.51,62.49 L45.51,45.51 L62.49,45.51 Z"
+        android:strokeColor="#D6B377"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="miter"
+        android:strokeMiterLimit="10" />
+    <path
+        android:pathData="M54.00,66.00 L42.00,54.00 L54.00,42.00 L66.00,54.00 Z"
+        android:strokeColor="#F0DCAE"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="miter"
+        android:strokeMiterLimit="10" />
 </vector>
