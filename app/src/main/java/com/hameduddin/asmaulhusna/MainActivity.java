@@ -63,6 +63,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private int morePage = PAGE_MENU;
     private int groupIndex = 0;
     private int comboIndex = 0, themeIndex = 0, comboFrom = 12;
+    private LinearLayout topBar;
     // Back goes to the page that was on screen before, like a browser: {tab, page, group, combo, theme, comboFrom}
     private final java.util.ArrayDeque<int[]> history = new java.util.ArrayDeque<>();
     private int[] lastShown;
@@ -92,6 +93,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
+        topBar = bar;
         // Fixed height and a one-line title, so the bar never moves between pages.
         bar.setPadding(ui.dp(6), 0, ui.dp(10), 0);
         menuButton = new android.widget.ImageView(this);
@@ -493,6 +495,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (t != TAB_RECITE && recite != null) recite.stop();
         if (t != TAB_SETS) widgetSetSize = 0;
         pageTitle.setText(L.t(pageTitleText()));
+        topBar.setVisibility(t == TAB_HOME ? View.GONE : View.VISIBLE); // Home shows the logo and name instead
         // A back arrow only on a page reached from another page; the five main places are in the bottom bar.
         menuButton.setVisibility(isSubPage() ? View.VISIBLE : View.GONE);
         pageTitle.setPaddingRelative(ui.dp(isSubPage() ? 6 : 14), 0, 0, 0);
@@ -1702,6 +1705,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildHome() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
+
+        // The app's mark and name, as the page's heading
+        LinearLayout brand = ui.logo(false, 20);
+        brand.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        brand.setPadding(ui.dp(4), ui.dp(16), ui.dp(4), ui.dp(12));
+        brand.setContentDescription("Asma ul Husna");
+        LinearLayout brandRow = ui.row();
+        brandRow.addView(brand);
+        col.addView(brandRow);
 
         TextView date = ui.text(hijriToday(), 13, ui.sub, false);
         date.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
