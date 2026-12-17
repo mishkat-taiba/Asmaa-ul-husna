@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <!-- Madinah green (#17663F): the Green Dome's green, as it looks in shade -->
-    <solid android:color="#17663F" />
+    <!-- Madinah green (#1A5A42): a deep green between the app's green and the Green Dome's -->
+    <solid android:color="#1A5A42" />
 </shape>
