@@ -656,10 +656,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         buttons.addView(back);
         buttons.addView(new android.widget.Space(this), new LinearLayout.LayoutParams(0, 1, 1));
         boolean last = introPage == pages - 1;
-        TextView next = last ? ui.centered("Begin", 15, Color.WHITE, true) : ui.centered("Next ›", 15, Color.WHITE, true);
-        next.setPadding(ui.dp(22), ui.dp(12), ui.dp(22), ui.dp(12));
-        next.setBackground(ui.pill(ui.primary, 0, 22));
-        next.setMinHeight(ui.dp(44));
+        TextView next = ui.centered(last ? "Begin" : "Next ›", 15, Ui.on(ui.action()), true);
+        next.setPadding(ui.dp(22), ui.dp(10), ui.dp(22), ui.dp(10));
+        next.setBackground(ui.pill(ui.action(), 0, 22));
+        next.setMinHeight(ui.dp(Ui.BUTTON_DP)); // the same height as every main button
         ui.widthFor(next, "Begin", "Next ›");
         next.setOnClickListener(v -> {
             if (last) showTab(TAB_LIST);
@@ -1651,12 +1651,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             boolean sel = l == Names.activeList();
             LinearLayout row = ui.row();
             row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
-            row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            row.setBackground(ui.pill(ui.card, sel ? ui.selected() : ui.divider, 14));
             LinearLayout txt = ui.column();
-            txt.addView(ui.text(Names.listTitle(l), 16, sel ? ui.accent : ui.primary, true));
+            txt.addView(ui.text(Names.listTitle(l), 16, ui.primary, true));
             txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (sel) row.addView(ui.text("✓", 18, ui.accent, true));
+            if (sel) row.addView(ui.text("✓", 18, ui.selected(), true));
             row.setContentDescription(L.t(Names.listTitle(l)) + (sel ? ", " + L.t("selected") : ""));
             row.setOnClickListener(v -> {
                 if (list == Names.activeList()) return;
@@ -1711,14 +1711,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         String[] cont = continueText();
         LinearLayout c = ui.column();
         c.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
-        c.setBackground(ui.pill(ui.primary, 0, 18));
-        c.addView(ui.text(cont[0], 13, ui.bg, false));
-        TextView what = ui.text(cont[1], 16, ui.bg, true);
+        int onGold = Ui.on(ui.action()); // the Continue card is an action: gold
+        c.setBackground(ui.pill(ui.action(), 0, 18));
+        c.addView(ui.text(cont[0], 13, onGold, false));
+        TextView what = ui.text(cont[1], 16, onGold, true);
         what.setPadding(0, ui.dp(4), 0, ui.dp(12));
         c.addView(what);
-        TextView go = ui.text(cont[2], 14, ui.bg, true);
+        TextView go = ui.text(cont[2], 14, onGold, true);
         go.setPadding(ui.dp(16), ui.dp(7), ui.dp(16), ui.dp(7));
-        go.setBackground(ui.pill(0, ui.bg, 18));
+        go.setBackground(ui.pill(0, onGold, 18));
         LinearLayout goRow = ui.row();
         goRow.addView(go);
         c.addView(goRow);
@@ -2128,12 +2129,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             LinearLayout row = ui.row();
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
-            row.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            row.setBackground(ui.pill(ui.card, sel ? ui.selected() : ui.divider, 14));
             LinearLayout txt = ui.column();
-            txt.addView(ui.text(Names.listTitle(l), 16, sel ? ui.accent : ui.primary, true));
+            txt.addView(ui.text(Names.listTitle(l), 16, ui.primary, true));
             txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (sel) row.addView(ui.text("✓", 18, ui.accent, true));
+            if (sel) row.addView(ui.text("✓", 18, ui.selected(), true));
             row.setContentDescription(L.t(Names.listTitle(l)) + (sel ? ", " + L.t("selected") : ""));
             row.setOnClickListener(v -> {
                 if (list != Names.activeList()) {
@@ -2175,11 +2176,11 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             sw.setGravity(Gravity.CENTER);
             sw.setClipChildren(false);
             sw.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
-            sw.setBackground(ui.pill(ui.card, sel ? ui.accent : ui.divider, 14));
+            sw.setBackground(ui.pill(ui.card, sel ? ui.selected() : ui.divider, 14));
             TextView sample = ui.arabicIn(i, "الرَّحْمَٰنُ", Ui.AR_SAMPLE, ui.primary);
             sample.setIncludeFontPadding(false);
             sw.addView(ui.arabicBox(sample, Ui.AR_SAMPLE * ui.fit()));
-            sw.addView(ui.centered(Theme.FONT_NAMES[i], 13, sel ? ui.accent : ui.sub, true));
+            sw.addView(ui.centered(Theme.FONT_NAMES[i], 13, sel ? ui.selected() : ui.sub, true));
             sw.setOnClickListener(v -> { prefs.setArabicFont(k); recreateKeepingTab(); });
             fontItems.add(sw);
         }

@@ -17,6 +17,32 @@ import android.widget.TextView;
 /** Small helpers for building screens in code, with the app's colours. */
 public final class Ui {
     public final int bg, card, primary, accent, text, sub, divider;
+    /**
+     * One colour rule for controls across the app. Gold (the theme's accent) marks what does something when
+     * tapped: main buttons (gold fill), minor buttons (gold outline and text), the Continue card. Green (the
+     * theme's primary) marks what is selected or on: the chosen option, a section switch, the current card,
+     * the list in use. White with a thin grey border is an option not selected. Text on a fill is white or
+     * near-black, whichever reads better on it.
+     */
+    public int action() { return accent; }
+    public int selected() { return primary; }
+
+    /** White or near-black, whichever has more contrast on the given fill. */
+    public static int on(int fill) {
+        double l = lum(fill);
+        double withWhite = 1.05 / (l + 0.05), withDark = (l + 0.05) / (lum(0xFF1A1A1A) + 0.05);
+        return withWhite >= withDark ? Color.WHITE : 0xFF1A1A1A;
+    }
+
+    private static double lum(int c) {
+        double r = ch((c >> 16) & 0xFF), g = ch((c >> 8) & 0xFF), b = ch(c & 0xFF);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    private static double ch(int v) {
+        double x = v / 255.0;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    }
 
     // One set of Arabic sizes (sp) used everywhere; the Text size setting scales them together.
     public static final float AR_DETAIL = 40, AR_CARD = 38, AR_QUIZ = 36, AR_INTRO_TITLE = 32,
@@ -245,8 +271,10 @@ public final class Ui {
     public static final int PAD_CHOICE = 12;
 
     /** A choice or switch: 14 sp, bold only when selected, so the controls do not outweigh the content. */
+    /** An option: green when selected, whatever colour the caller passes (kept so callers need not change). */
     public TextView chip(String label, boolean selected, int selectedColor, View.OnClickListener l) {
-        TextView c = centered(label, 14, selected ? Color.WHITE : text, selected);
+        selectedColor = selected();
+        TextView c = centered(label, 14, selected ? on(selectedColor) : text, selected);
         c.setPadding(dp(PAD_CHOICE), dp(6), dp(PAD_CHOICE), dp(6));
         c.setMinHeight(dp(CONTROL_DP)); // comfortable touch target
         c.setSingleLine(true);
@@ -278,23 +306,23 @@ public final class Ui {
     }
 
     public TextView smallButton(String label, View.OnClickListener l) {
-        TextView b = centered(label, 14, primary, true);
+        TextView b = centered(label, 14, action(), true); // a minor action: gold text and outline, unlike an option
         b.setMinHeight(dp(CONTROL_DP));
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setPadding(dp(PAD_H), dp(8), dp(PAD_H), dp(8));
-        b.setBackground(pill(card, divider, 22));
+        b.setBackground(pill(card, action(), 22));
         b.setOnClickListener(l);
         return b;
     }
 
     public TextView bigButton(String label, View.OnClickListener l) {
-        TextView b = centered(label, 15, Color.WHITE, true);
+        TextView b = centered(label, 15, on(action()), true);
         b.setPadding(dp(PAD_H), dp(10), dp(PAD_H), dp(10));
         b.setMinHeight(dp(BUTTON_DP));
         b.setSingleLine(true);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        b.setBackground(pill(primary, 0, 22));
+        b.setBackground(pill(action(), 0, 22));
         b.setOnClickListener(l);
         b.setLayoutParams(margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 6));
         return b;

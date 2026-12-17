@@ -35,7 +35,7 @@ final class Pickers {
             GradientDrawable g = new GradientDrawable();
             g.setColor(t.bg);
             g.setCornerRadius(ui.dp(14));
-            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
+            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.selected() : ui.divider);
             sw.setBackground(g);
             sw.addView(ui.centered("الله", 20, t.primary, false));
             sw.addView(ui.centered(t.name, 13, t.accent, true));
@@ -63,12 +63,12 @@ final class Pickers {
             g.setShape(GradientDrawable.OVAL);
             if (i == 0) g.setColors(new int[]{preview.primary, preview.bg});
             else g.setColor(Theme.COLORS[i]);
-            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.accent : ui.divider);
+            g.setStroke(ui.dp(sel ? 3 : 1), sel ? ui.selected() : ui.divider);
             dot.setBackground(g);
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
             dlp.gravity = Gravity.CENTER_HORIZONTAL;
             sw.addView(dot, dlp);
-            sw.addView(ui.centered(Theme.COLOR_NAMES[i], 11, sel ? ui.accent : ui.sub, sel));
+            sw.addView(ui.centered(Theme.COLOR_NAMES[i], 11, sel ? ui.selected() : ui.sub, sel));
             sw.setOnClickListener(v -> onPick.accept(k));
             items.add(sw);
         }
