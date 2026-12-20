@@ -436,6 +436,21 @@ public class LogicTest {
 
     private static String plain(String ar) { return ar.replaceAll("[\\u064B-\\u065F\\u0670]", "").replace("ٱ", "ا"); }
 
+    @Test public void aNamePassedOverIsTakenFromAnotherGuess() {
+        // Allah, ar-Rahman, (ar-Rahim dropped by the phone), al-Malik: ar-Rahim turns amber
+        Recite.Grid g = gridFor("common");
+        say(g, "الله الرحمن الملك");
+        assertEquals(Recite.Grid.MISSED, g.state[2]);
+        // The phone's second guess for the same stretch has it
+        boolean got = false;
+        for (String w : Recite.words("الله الرحمن الرحيم الملك")) got |= g.rescue(w);
+        assertTrue(got);
+        assertEquals(Recite.Grid.DONE, g.state[2]);
+        // A name far behind, or one not yet reached, is never taken this way
+        assertFalse(g.rescue(Recite.words("السميع")[0]));
+        Names.use("tirmidhi");
+    }
+
     private static Recite.Grid gridFor(String list) {
         Names.use(list);
         String[] ar = new String[Names.count()];

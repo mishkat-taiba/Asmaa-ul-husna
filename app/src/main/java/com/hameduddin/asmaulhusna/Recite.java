@@ -152,6 +152,26 @@ final class Recite {
             return -1;
         }
 
+        /**
+         * A second chance for a name just passed over (amber): a word from one of the phone's other guesses for the
+         * same stretch of speech. Only an amber one-word name close behind the reciter, and only a close match.
+         */
+        boolean rescue(String w) {
+            newlyDone.clear();
+            newlyMissed.clear();
+            newlyHeld = false;
+            if (w.isEmpty() || filler(w)) return false;
+            for (int i = Math.max(0, furthest - SKIP - 2); i <= furthest && i < names.length; i++) {
+                if (state[i] != MISSED || names[i].length != 1) continue;
+                if (w.equals(names[i][0]) || same(w, names[i][0])) {
+                    state[i] = DONE;
+                    newlyDone.add(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         /** Takes one normalised word. Returns true if anything changed. */
         boolean hear(String w) {
             newlyDone.clear();

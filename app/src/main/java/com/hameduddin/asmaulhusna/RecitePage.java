@@ -1032,7 +1032,14 @@ public final class RecitePage implements RecognitionListener {
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA");
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA");
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        // Several guesses for each stretch: a name missing from the first guess is often in another one
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        if (Build.VERSION.SDK_INT >= 33) { // lean the recogniser towards the names of the list in use
+            java.util.ArrayList<String> bias = new java.util.ArrayList<>();
+            Prefs bp = new Prefs(a);
+            for (int k = 0; k < size(bp); k++) bias.add(QuranData.plain(Names.arabic(at(bp, k))));
+            i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, bias);
+        }
         boolean call = mode == CALL;
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, call ? 1500L : 4000L);
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, call ? 1200L : 3000L);
@@ -1069,7 +1076,9 @@ public final class RecitePage implements RecognitionListener {
         errors = 0;
         String text = best(b);
         if (mode == CALL) { callHeard(text == null ? "" : text, true); return; }
+        alts = others(b);
         if (text != null) hear(text, true);
+        alts = null;
         if (want) handler.postDelayed(this::restartListening, 100);
     }
 
@@ -1078,7 +1087,9 @@ public final class RecitePage implements RecognitionListener {
     public void onSegmentResults(Bundle b) {
         errors = 0;
         String text = best(b);
+        alts = others(b);
         if (text != null) hear(text, true);
+        alts = null;
         used = 0; seen.clear(); // the next stretch starts its own words
     }
 
@@ -1126,6 +1137,14 @@ public final class RecitePage implements RecognitionListener {
             recognizer = null;
         }
         handler.postDelayed(this::restartListening, 250);
+    }
+
+    /** The phone's other guesses for a finished stretch of speech (set only while it is being heard). */
+    private java.util.List<String> alts;
+
+    private static java.util.List<String> others(Bundle b) {
+        java.util.ArrayList<String> r = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return r == null || r.size() < 2 ? null : r.subList(1, r.size());
     }
 
     private static String best(Bundle b) {
@@ -1187,6 +1206,19 @@ public final class RecitePage implements RecognitionListener {
         used = Math.max(used, upTo);
         seen.clear();
         for (int k = 0; k < Math.min(used, words.length); k++) seen.add(words[k]);
+        // A name passed over may be in one of the phone's other guesses for this stretch: take it from there
+        if (last && alts != null && mode == VOICE) {
+            for (String alt : alts) for (String w : Recite.words(alt)) {
+                if (!g.rescue(w)) continue;
+                changed = true;
+                if (m == null) m = p.mastery();
+                for (int i : g.newlyDone) {
+                    if (helped.contains(i)) g.state[i] = Recite.Grid.MISSED;
+                    else m.record(at(p, i), true); // counted once as missed already; now also as recited
+                    peeked.remove(i);
+                }
+            }
+        }
         if (g.furthest == g.size() - 1) { // the last name heard: anything left is missed, and the round ends
             g.close();
             if (m == null && !g.newlyMissed.isEmpty()) m = p.mastery();
