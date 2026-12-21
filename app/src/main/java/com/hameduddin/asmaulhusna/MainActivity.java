@@ -1482,7 +1482,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         txt.addView(a);
         if (!L.ar) {
             txt.addView(ui.text(QuranData.pairName(this, p), 15, ui.text, true));
-            txt.addView(ui.text(QuranData.meaning(this, p.a) + " · " + QuranData.meaning(this, p.b), 13, ui.sub, false));
+            if (prefs.translitOn()) // otherwise the line above is already the meanings
+                txt.addView(ui.text(QuranData.meaning(this, p.a) + " · " + QuranData.meaning(this, p.b), 13, ui.sub, false));
         }
         if (Names.posOfKey(p.a) < 0 || Names.posOfKey(p.b) < 0) {
             TextView n = ui.text("Includes a form found in the Qur'an, not in this list", 13, ui.link, false);

@@ -73,7 +73,7 @@ run_condition() { # <name> <lang> <theme> <font scale> <wm size> <density>
   prefs $lang $theme; shot $c 15-progress --ei $T 4 --ei $P 4
   prefs $lang $theme; shot $c 16-settings --ei $T 4 --ei $P 5
   prefs $lang $theme; shot $c 17-settings-study --ei $T 4 --ei $P 6; scrolled $c 17b-settings-study
-  prefs $lang $theme; shot $c 18-settings-look --ei $T 4 --ei $P 7
+  prefs $lang $theme; shot $c 18-settings-look --ei $T 4 --ei $P 7; scrolled $c 18b-settings-look
   prefs $lang $theme; shot $c 19-settings-widgets --ei $T 4 --ei $P 8
   prefs $lang $theme; shot $c 20-settings-daily --ei $T 4 --ei $P 9
   prefs $lang $theme; shot $c 21-settings-backup --ei $T 4 --ei $P 18

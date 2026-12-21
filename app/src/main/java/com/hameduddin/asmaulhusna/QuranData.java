@@ -188,6 +188,11 @@ final class QuranData {
     /** "Al-Ghafur ar-Rahim", or "الغفور الرحيم" in Arabic */
     static String pairName(Context c, Pair p) {
         if (L.ar) return plain(arabic(c, p.a)) + " " + plain(arabic(c, p.b));
+        if (!new Prefs(c).translitOn()) { // no transliteration: the two meanings
+            String m = meaning(c, p.b);
+            if (m.startsWith("The ")) m = "the " + m.substring(4);
+            return meaning(c, p.a) + ", " + m;
+        }
         String b = translit(c, p.b);
         if (!b.isEmpty()) b = Character.toLowerCase(b.charAt(0)) + b.substring(1);
         return translit(c, p.a) + " " + b;
