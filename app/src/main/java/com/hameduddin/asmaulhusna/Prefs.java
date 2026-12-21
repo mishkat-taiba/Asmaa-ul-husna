@@ -179,6 +179,9 @@ public final class Prefs {
     /** Names page: boxes instead of rows. */
     public boolean namesGrid() { return sp.getBoolean("names_grid", false); }
     public void setNamesGrid(boolean b) { sp.edit().putBoolean("names_grid", b).apply(); }
+    /** Appearance: show the Latin spelling of each name (Ar-Rahman). On by default. */
+    public boolean translitOn() { return sp.getBoolean("translit_on", true); }
+    public void setTranslitOn(boolean b) { sp.edit().putBoolean("translit_on", b).apply(); }
     /** Settings: open where the user left off instead of on Home. Off by default. */
     public boolean openWhereLeft() { return sp.getBoolean("open_where_left", false); }
     public void setOpenWhereLeft(boolean b) { sp.edit().putBoolean("open_where_left", b).apply(); }

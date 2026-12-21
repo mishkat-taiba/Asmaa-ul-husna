@@ -151,7 +151,7 @@ public abstract class NamesWidgetProvider extends AppWidgetProvider {
         int[] dropMeaningBelow = {0, 0, 0, 90, 0, 170, 0, 0, 0, 190};
         float fit = Math.max(1f, scale * ctx.getResources().getConfiguration().fontScale);
         boolean noMeaning = h > 0 && h < dropMeaningBelow[n] * fit;
-        boolean noTranslit = h > 0 && h < dropTranslitBelow[n] * fit;
+        boolean noTranslit = !p.translitOn() || (h > 0 && h < dropTranslitBelow[n] * fit);
 
         // Colours and transparency
         rv.setInt(R.id.bg_image, "setColorFilter", t.bg);

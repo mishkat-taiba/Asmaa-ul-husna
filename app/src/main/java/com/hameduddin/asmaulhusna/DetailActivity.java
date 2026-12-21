@@ -197,12 +197,14 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_DETAIL, ui.primary);
         ar.setOnClickListener(v -> togglePlay());
         names.addView(ar);
+        boolean tl = prefs.translitOn();
         TextView tr = ui.name(Names.translit(idx), 24, ui.text, true);
         tr.setPadding(0, gap, 0, 0);
-        TextView meaning = ui.name(Names.meaning(idx), 18, ui.sub, false);
+        // Without the transliteration the meaning is the main line
+        TextView meaning = tl ? ui.name(Names.meaning(idx), 18, ui.sub, false) : ui.name(Names.meaning(idx), 22, ui.text, true);
         meaning.setPadding(0, gap, 0, ui.dp(12));
         if (!L.ar) {
-            names.addView(tr);
+            if (tl) names.addView(tr);
             names.addView(meaning);
         } else {
             ar.setPadding(0, 0, 0, ui.dp(12));

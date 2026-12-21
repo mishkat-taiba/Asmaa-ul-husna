@@ -25,7 +25,7 @@ public final class ShareImage {
 
     public static void share(Activity a, int idx, Ui ui) {
         try {
-            Bitmap bmp = render(idx, new Prefs(a).theme(), ui.arabicFace());
+            Bitmap bmp = render(idx, new Prefs(a).theme(), ui.arabicFace(), new Prefs(a).translitOn());
             File dir = new File(a.getCacheDir(), ShareProvider.DIR);
             if (!dir.exists() && !dir.mkdirs()) throw new java.io.IOException("no cache dir");
             String fileName = "name_" + idx + ".png";
@@ -38,7 +38,7 @@ public final class ShareImage {
             Intent send = new Intent(Intent.ACTION_SEND)
                     .setType("image/png")
                     .putExtra(Intent.EXTRA_STREAM, uri)
-                    .putExtra(Intent.EXTRA_TEXT, Names.translit(idx) + ": " + Names.meaning(idx))
+                    .putExtra(Intent.EXTRA_TEXT, (new Prefs(a).translitOn() ? Names.translit(idx) : Names.arabic(idx)) + ": " + Names.meaning(idx))
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             send.setClipData(ClipData.newRawUri(Names.translit(idx), uri));
             a.startActivity(Intent.createChooser(send, L.t("Share") + " " + Names.title(idx)));
@@ -47,7 +47,9 @@ public final class ShareImage {
         }
     }
 
-    static Bitmap render(int idx, Theme t, Typeface arabicFace) {
+    static Bitmap render(int idx, Theme t, Typeface arabicFace) { return render(idx, t, arabicFace, true); }
+
+    static Bitmap render(int idx, Theme t, Typeface arabicFace, boolean translit) {
         Bitmap bmp = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         c.drawColor(t.bg);
@@ -63,9 +65,11 @@ public final class ShareImage {
         y = draw(c, L.t(Names.position(idx)), 40, t.accent, Typeface.DEFAULT_BOLD, width, y) + 70;
         y = draw(c, Names.arabic(idx), Names.arabic(idx).length() > 14 ? 120 : 170, t.primary,
                 arabicFace != null ? arabicFace : Typeface.DEFAULT, width, y) + 60;
-        if (!L.ar) {
+        if (!L.ar && translit) {
             y = draw(c, Names.translit(idx), 72, t.text, Typeface.DEFAULT_BOLD, width, y) + 24;
             draw(c, Names.meaning(idx), 52, t.sub, Typeface.DEFAULT, width, y);
+        } else if (!L.ar) { // the meaning is the main line
+            draw(c, Names.meaning(idx), 60, t.text, Typeface.DEFAULT_BOLD, width, y);
         }
 
         draw(c, L.t("Asma ul Husna"), 34, t.accent, Typeface.DEFAULT_BOLD, width, H - 160);

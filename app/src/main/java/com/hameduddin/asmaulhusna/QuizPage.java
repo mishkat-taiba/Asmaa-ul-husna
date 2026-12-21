@@ -243,8 +243,8 @@ public final class QuizPage {
         // Feedback and next
         if (chosen >= 0) {
             boolean right = chosen == q.correctPos;
-            TextView fb = ui.centered(right ? "Correct" : "The answer is " + Names.translit(idx)
-                    + ", " + Names.meaning(idx), 15, right ? RIGHT : WRONG, true);
+            TextView fb = ui.centered(right ? "Correct" : "The answer is " + (p.translitOn() ? Names.translit(idx) + ", " : "")
+                    + Names.meaning(idx), 15, right ? RIGHT : WRONG, true);
             fb.setPadding(0, ui.dp(12), 0, ui.dp(4));
             col.addView(fb);
             LinearLayout row = ui.row();

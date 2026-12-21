@@ -778,13 +778,15 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         TextView tr = ui.name(Names.translit(idx), roomy ? 13 : 11, ui.text, true);
         tr.setLines(1);
         tr.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        TextView en = ui.name(Names.meaning(idx), roomy ? 12 : 10, ui.sub, false);
+        boolean tl = prefs.translitOn();
+        TextView en = tl ? ui.name(Names.meaning(idx), roomy ? 12 : 10, ui.sub, false)
+                : ui.name(Names.meaning(idx), roomy ? 13 : 11, ui.text, true); // the meaning is the main line
         en.setLines(2);
         en.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tr.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
         en.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
         if (!L.ar) {
-            t.addView(tr);
+            if (tl) t.addView(tr);
             t.addView(en);
         }
         t.setOnClickListener(v -> openDetail(idx));
@@ -808,11 +810,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             row.setOnClickListener(v -> openDetail(idx));
             return row;
         }
+        boolean tl = prefs.translitOn();
         TextView tr = ui.text(Names.translit(idx), 16 * ui.scale, ui.text, true);
-        TextView en = ui.text(Names.meaning(idx), 13 * ui.scale, ui.sub, false);
+        TextView en = tl ? ui.text(Names.meaning(idx), 13 * ui.scale, ui.sub, false)
+                : ui.text(Names.meaning(idx), 16 * ui.scale, ui.text, true); // the meaning is the main line
         tr.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
         en.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
-        mid.addView(tr);
+        if (tl) mid.addView(tr);
         mid.addView(en);
         row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_LIST, ui.primary);
@@ -962,11 +966,13 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         // Every line is always there with a fixed number of lines; hidden lines are only made
         // invisible, so the Arabic never moves when the card is revealed.
         if (!L.ar) {
+            boolean tl = prefs.translitOn();
             TextView tr = ui.name(Names.translit(idx), compact ? 22 : 26, ui.text, true);
             tr.setSingleLine(true);
             tr.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
-            card.addView(tr);
-            TextView en = ui.name(Names.meaning(idx), compact ? 16 : 18, ui.sub, false);
+            if (tl) card.addView(tr);
+            TextView en = tl ? ui.name(Names.meaning(idx), compact ? 16 : 18, ui.sub, false)
+                    : ui.name(Names.meaning(idx), compact ? 20 : 22, ui.text, true); // the meaning is the main line
             en.setPadding(0, ui.dp(compact ? 4 : 8), 0, 0);
             en.setLines(2);
             en.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
@@ -1165,7 +1171,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             head.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
             head.setBackground(ui.pill(ui.card, ui.accent, 18));
             head.addView(ui.arabic(Names.arabic(0), Ui.AR_CARD, ui.primary));
-            if (!L.ar) head.addView(ui.centered(Names.translit(0) + "  ·  " + Names.meaning(0), 14, ui.sub, false));
+            if (!L.ar) head.addView(ui.centered(prefs.translitOn() ? Names.translit(0) + "  ·  " + Names.meaning(0) : Names.meaning(0), 14, ui.sub, false));
             head.setOnClickListener(v -> openDetail(0));
             results.addView(head, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
             shown++;
@@ -1415,7 +1421,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             c.addView(a);
             TextView t = ui.text(tr.toString(), 14 * ui.scale, ui.text, false);
             t.setLineSpacing(0, Ui.LINE_BODY);
-            if (!L.ar) c.addView(t);
+            if (!L.ar && prefs.translitOn()) c.addView(t);
             col.addView(c, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 4, 4));
         }
         return scroll;
@@ -1437,8 +1443,12 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             a.setGravity(Gravity.START);
             txt.addView(a);
             if (!L.ar) {
-                txt.addView(ui.text(p.translit, 15, ui.text, true));
-                txt.addView(ui.text(p.meaning, 13, ui.sub, false));
+                if (prefs.translitOn()) {
+                    txt.addView(ui.text(p.translit, 15, ui.text, true));
+                    txt.addView(ui.text(p.meaning, 13, ui.sub, false));
+                } else {
+                    txt.addView(ui.text(p.meaning, 15, ui.text, true));
+                }
             }
             top.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             top.addView(countBadge(p.refs.length));
@@ -1511,7 +1521,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             row.setPadding(ui.dp(14), ui.dp(10), ui.dp(10), ui.dp(10));
             row.setBackground(ui.pill(ui.card, ui.divider, 14));
             LinearLayout txt = ui.column();
-            txt.addView(ui.text(L.ar ? QuranData.plain(QuranData.arabic(this, k)) : QuranData.translit(this, k), 16, ui.primary, true));
+            if (L.ar || !prefs.translitOn()) txt.addView(ui.arabic(QuranData.plain(QuranData.arabic(this, k)), Ui.AR_LIST, ui.primary));
+            else txt.addView(ui.text(QuranData.translit(this, k), 16, ui.primary, true));
             if (!L.ar) txt.addView(ui.text(QuranData.meaning(this, k), 13, ui.sub, false));
             if (pos < 0) txt.addView(ui.text("Form found in the Qur'an, not in this list", 13, ui.link, false));
             row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -1750,7 +1761,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ar.setGravity(Gravity.CENTER);
         ar.setPadding(0, ui.dp(8), 0, ui.dp(4));
         d.addView(ar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (!L.ar) d.addView(ui.centered(Names.translit(idx) + "  ·  " + Names.meaning(idx), 15, ui.text, false));
+        if (!L.ar) d.addView(ui.centered(prefs.translitOn() ? Names.translit(idx) + "  ·  " + Names.meaning(idx) : Names.meaning(idx), 15, ui.text, false));
         // English: the explanation's first sentence. Arabic: al-Ghazali's opening sentence, marked by hand
         // because the Arabic text has no punctuation of its own.
         String expl = L.ar ? Content.get(this, idx, Content.LEAD) : firstSentence(Content.get(this, idx, Content.EXPLANATION));
@@ -2209,6 +2220,17 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             recreateKeepingTab();
         }));
         col.addView(body("Applies to the app and the widgets."));
+
+        if (!L.ar) { // Arabic mode never shows the transliteration
+            col.addView(sectionTitle("Transliteration"));
+            col.addView(body("The Latin spelling of each name, such as Ar-Rahman. The Arabic and the meaning stay."));
+            col.addView(Pickers.choice(ui, new String[]{"Shown", "Hidden"}, prefs.translitOn() ? 0 : 1, k -> {
+                prefs.setTranslitOn(k == 0);
+                NamesWidgetProvider.refreshAll(this);
+                recreateKeepingTab();
+            }));
+            col.addView(body("Applies to the lists, cards, quiz, Home and widgets."));
+        }
         return scroll;
     }
 

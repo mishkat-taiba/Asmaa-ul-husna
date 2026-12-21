@@ -26,7 +26,7 @@ prefs() {
   x+="<string name=\"lang\">$1</string><int name=\"theme\" value=\"$2\" />"
   x+="<string name=\"names_list\">common</string><boolean name=\"intro_seen\" value=\"true\" /><boolean name=\"intro_opened\" value=\"true\" />"
   x+="<boolean name=\"recite_help_0\" value=\"true\" /><boolean name=\"recite_help_1\" value=\"true\" /><boolean name=\"recite_help_2\" value=\"true\" />"
-  x+="${3:-}</map>"
+  x+="${3:-}${EXTRA:-}</map>"
   adb shell am force-stop $PKG
   echo "$x" | adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cat > shared_prefs/asma_prefs.xml'"
 }
@@ -93,5 +93,6 @@ run_condition phone-dark    en   6     1.0   1080x2400  420
 run_condition large-font    en   0     1.3   1080x2400  420
 run_condition small-phone   en   0     1.0   720x1280   320
 run_condition foldable-open en   0     1.0   2156x2344  420
+EXTRA='<boolean name="translit_on" value="false" />' run_condition no-translit en 0 1.0 1080x2400 420
 adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0
 ls "$OUT"
