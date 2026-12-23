@@ -5,7 +5,7 @@
 # per condition, screens/sheet-<condition>.png.
 set -u
 APK=${1:-AsmaUlHusna-test.apk}
-PKG=com.mishkat.asmalhusna          # the app ID
+PKG=com.mishkat.asmaaulhusna          # the app ID
 ACT=com.hameduddin.asmaulhusna.MainActivity   # the class name inside it
 OUT=screens
 mkdir -p "$OUT"

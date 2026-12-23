@@ -9,11 +9,11 @@ android {
     defaultConfig {
         // The Play Store app ID. It is PERMANENT after the first upload to Google Play,
         // so set your final choice here before that.
-        applicationId = "com.mishkat.asmalhusna"
+        applicationId = "com.mishkat.asmaaulhusna"
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.
-        versionCode = 87
+        versionCode = 88
         versionName = "1.0 beta 1"
     }
 
