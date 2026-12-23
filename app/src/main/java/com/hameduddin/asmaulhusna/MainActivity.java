@@ -1695,7 +1695,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             row.setBackground(ui.pill(ui.card, sel ? ui.selected() : ui.divider, 14));
             String title = WELCOME_LISTS[l], count = NamesData.LIST[l].length + " names";
             row.addView(ui.text(title, 15, ui.primary, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            row.addView(ui.text(count, 14, ui.sub, false));
+            row.addView(ui.text(String.valueOf(NamesData.LIST[l].length), 14, ui.sub, false)); // the grey line above says what it counts
             TextView tick = ui.text(sel ? "✓" : "", 18, ui.selected(), true);
             tick.setGravity(Gravity.END);
             row.addView(tick, new LinearLayout.LayoutParams(ui.dp(26), ViewGroup.LayoutParams.WRAP_CONTENT));
