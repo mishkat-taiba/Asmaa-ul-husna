@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
   "groups_note": "Names by need: each group lists name keys and one du'a with its source.",
   "introduction": {
@@ -27,7 +27,7 @@
       {
         "heading": "Calling on Allah by His Names",
         "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
-        "text": "\"To Allah belong the most beautiful names, so call on Him by them.\" Al-Qurtubi reports that this verse was revealed about a Muslim who called \"Ya Rahman, ya Rahim\" in his du'a, and that al-Ash'ari, al-Baqillani and al-Khattabi held the ninety-nine to be the names we are taught to use in du'a. The Prophet (peace be upon him) shows the way: he ends a request with the Name that matches it. Asking for forgiveness and mercy, he closes with \"You are al-Ghafur, ar-Rahim.\" Each name's page gives a du'a from the Qur'an or hadith that uses it.",
+        "text": "\"To Allah belong the most beautiful names, so call on Him by them.\" Al-Qurtubi reports that this verse was revealed about a Muslim who called \"Ya Rahman, ya Rahim\" in his du'a, and that al-Ash'ari, al-Baqillani and al-Khattabi held the ninety-nine to be the names we are taught to use in du'a. The Prophet (peace be upon him) shows the way: he ends a request with the Name that matches it. Asking for forgiveness and mercy, he closes with \"You are al-Ghafur, ar-Rahim.\" Many names' pages give a du'a from the Qur'an or hadith that suits the name.",
         "reference": "Qur'an 7:180; al-Qurtubi, al-Asna fi Sharh Asma' Allah al-Husna; Sahih al-Bukhari 834"
       },
       {
@@ -2717,7 +2717,7 @@
       {
         "heading": "دعاء الله بأسمائه",
         "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
-        "text": "ذكر القرطبي أن الآية نزلت في رجل من المسلمين كان يقول في دعائه: يا رحمن يا رحيم، وأن الأشعري والباقلاني والخطابي جعلوا التسعة والتسعين هي الأسماء التي نُدعى إلى الدعاء بها. والنبي ﷺ يبيّن الطريق: يختم سؤاله بالاسم الموافق له، فإذا سأل المغفرة والرحمة ختم بقوله: «إنك أنت الغفور الرحيم». وفي صفحة كل اسم دعاء من القرآن أو الحديث فيه ذلك الاسم.",
+        "text": "ذكر القرطبي أن الآية نزلت في رجل من المسلمين كان يقول في دعائه: يا رحمن يا رحيم، وأن الأشعري والباقلاني والخطابي جعلوا التسعة والتسعين هي الأسماء التي نُدعى إلى الدعاء بها. والنبي ﷺ يبيّن الطريق: يختم سؤاله بالاسم الموافق له، فإذا سأل المغفرة والرحمة ختم بقوله: «إنك أنت الغفور الرحيم». وفي صفحات كثير من الأسماء دعاء من القرآن أو الحديث يناسب الاسم.",
         "reference": "القرآن 7:180؛ القرطبي، الأسنى في شرح أسماء الله الحسنى؛ صحيح البخاري 834"
       },
       {

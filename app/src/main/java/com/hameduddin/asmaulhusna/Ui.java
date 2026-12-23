@@ -132,6 +132,7 @@ public final class Ui {
         ar.setPadding(0, dp(englishSp * 0.3f), 0, dp(englishSp * 0.06f));
         if (!L.ar) words.addView(en);
         else ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.5f); // in Arabic the Arabic title stands alone
+        if (stacked) { en.setGravity(Gravity.CENTER); ar.setGravity(Gravity.CENTER); } // each line fills the width
         words.addView(ar);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(starPx, starPx);
         if (stacked) slp.bottomMargin = dp(englishSp * 0.8f); else slp.setMarginEnd(dp(englishSp * 0.7f));

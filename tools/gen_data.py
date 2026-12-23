@@ -117,6 +117,8 @@ for s in d['introduction']['sections']:
                      "Recite: say the names in order and see which ones you missed.\n"
                      "More: your progress, this introduction and Settings.\n"
                      "Tap any name for its explanation, its source and a du'a.")
+    s['text'] = s['text'].replace("Each name's page gives a du'a from the Qur'an or hadith that uses it.",
+                                  "Many names' pages give a du'a from the Qur'an or hadith that suits the name.")
     if s['heading'] == 'About the lists':
         s['text'] = ("The hadith gives the number but does not list the names. The lists come from other narrations, mainly those of "
                      "al-Tirmidhi and Ibn Majah, and they differ. This app starts with the common recitation: al-Tirmidhi's narration with "

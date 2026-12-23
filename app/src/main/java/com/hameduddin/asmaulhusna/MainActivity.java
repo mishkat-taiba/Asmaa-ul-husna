@@ -2336,7 +2336,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         LinearLayout logo = ui.logo(true, 22);
         col.addView(logo);
-        col.addView(ui.centered(L.t("Version ") + version, 14, ui.sub, false));
+        col.addView(ui.centered(L.t("Version ") + "\u2066" + version + "\u2069", 14, ui.sub, false));
 
         LinearLayout gift = ui.column(); // the dedication, set apart in a card
         gift.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
