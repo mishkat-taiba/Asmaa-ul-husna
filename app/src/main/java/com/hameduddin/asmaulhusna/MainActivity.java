@@ -1658,7 +1658,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(intro);
 
         TextView langHead = sectionTitle("Language");
-        langHead.setText(L.ar ? "اللغة · Language" : "Language · اللغة"); // in both languages: this is chosen before the language is
+        langHead.setText(languageTitle()); // in both languages: this is chosen before the language is
         ui.bilingual(langHead);
         langHead.setPadding(0, ui.dp(16), 0, ui.dp(4));
         col.addView(langHead);
@@ -1930,6 +1930,9 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     }
 
     /** A row's "go on" arrow, pointing the way the language reads. */
+    /** "Language" in both languages, so it is found whichever one the app is in; the one in use comes first. */
+    private static String languageTitle() { return L.ar ? "اللغة · Language" : "Language · اللغة"; }
+
     private TextView chevron() {
         TextView t = ui.text("›", 20, ui.sub, false); // Android mirrors it by itself in Arabic
         t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -1944,7 +1947,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private View buildMoreMenu() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 16);
-        col.addView(moreRow(R.drawable.ic_language, "Language · اللغة", L.ar ? "العربية" : "English",
+        col.addView(moreRow(R.drawable.ic_language, languageTitle(), L.ar ? "العربية" : "English",
                 this::languageDialog, false));
         col.addView(moreRow(R.drawable.ic_book, "Introduction", "The names, the promise, and how to use the app",
                 () -> { introPage = 0; showMore(PAGE_INTRO); }, true));
@@ -1985,7 +1988,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
     private void languageDialog() {
         String[] items = {"English", "العربية"};
         new android.app.AlertDialog.Builder(this)
-                .setTitle("Language · اللغة")
+                .setTitle(languageTitle())
                 .setSingleChoiceItems(items, prefs.arabic() ? 1 : 0, (d, w) -> {
                     d.dismiss();
                     if ((w == 1) == prefs.arabic()) return;
@@ -2072,7 +2075,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         lang.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         lang.setBackground(ui.pill(ui.card, ui.divider, 16));
         TextView langTitle = ui.text("Language", 16, ui.primary, true);
-        langTitle.setText("Language · اللغة"); // in both languages, so it is found whichever one the reader knows
+        langTitle.setText(languageTitle()); // in both languages, so it is found whichever one the reader knows
         ui.bilingual(langTitle);
         langTitle.setPadding(0, 0, 0, ui.dp(8));
         lang.addView(langTitle);
@@ -2113,7 +2116,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         }
         String version = "";
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        TextView ver = ui.centered("Version " + version, 13, ui.sub, false);
+        TextView ver = ui.centered("Version \u2066" + version + "\u2069", 13, ui.sub, false);
         ver.setPadding(0, ui.dp(16), 0, 0);
         col.addView(ver);
         return scroll;
