@@ -195,7 +195,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         names.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
         names.setPadding(ui.dp(36), ui.dp(12), ui.dp(36), 0);
         TextView ar = ui.arabic(Names.arabic(idx), Ui.AR_DETAIL, ui.primary);
-        ar.setOnClickListener(v -> togglePlay());
+        boolean audio = AudioPlayer.hasAudio(this, idx); // no play button until this name has a recording
+        if (audio) ar.setOnClickListener(v -> togglePlay());
         names.addView(ar);
         boolean tl = prefs.translitOn();
         TextView tr = ui.name(Names.translit(idx), 24, ui.text, true);
@@ -220,7 +221,7 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(
                 ui.dp(48), ui.dp(48), android.view.Gravity.END | android.view.Gravity.TOP);
         plp.topMargin = ui.dp(22);
-        head.addView(playButton, plp);
+        if (audio) head.addView(playButton, plp);
         updatePlayButton();
         body.addView(head);
 
@@ -234,8 +235,9 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         info.addView(ui.smallButton("Share", v -> ShareImage.share(this, idx, ui)));
         body.addView(info, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 6));
 
-        LinearLayout vc = card("Video explanation");
-        vc.addView(videoEmbed.create(Content.get(this, idx, Content.VIDEO)));
+        // Video and Notes appear on a name's page once they have content
+        String video = Content.get(this, idx, Content.VIDEO);
+        if (!video.isEmpty()) card("Video explanation").addView(videoEmbed.create(video));
 
         String expl = Content.get(this, idx, Content.EXPLANATION);
         String explSrc = Content.get(this, idx, "explanation_source");
@@ -246,7 +248,8 @@ public class DetailActivity extends Activity implements AudioPlayer.Listener {
         section("Where it is from", src);
         quranCard(idx);
         duaCard(idx);
-        section("Notes", Content.get(this, idx, Content.CLASS_NOTES));
+        String notes = Content.get(this, idx, Content.CLASS_NOTES);
+        if (!notes.isEmpty()) section("Notes", notes);
         notesCard();
 
         TextView hint = ui.centered("Swipe left or right for the next name", 13, ui.sub, false);
