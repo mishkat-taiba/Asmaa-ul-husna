@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.
-        versionCode = 91
+        versionCode = 92
         versionName = "1.0 beta 1"
     }
 

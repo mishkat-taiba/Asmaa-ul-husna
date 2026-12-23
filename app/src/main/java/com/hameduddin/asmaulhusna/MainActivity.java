@@ -1658,7 +1658,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         col.addView(intro);
 
         TextView langHead = sectionTitle("Language");
-        langHead.setText("Language · اللغة"); // in both languages: this is chosen before the language is
+        langHead.setText(L.ar ? "اللغة · Language" : "Language · اللغة"); // in both languages: this is chosen before the language is
         ui.bilingual(langHead);
         langHead.setPadding(0, ui.dp(16), 0, ui.dp(4));
         col.addView(langHead);
