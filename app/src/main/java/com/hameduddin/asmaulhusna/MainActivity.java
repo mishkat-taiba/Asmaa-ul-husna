@@ -2334,19 +2334,62 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         ScrollView scroll = scrollColumn(col, 20);
         String version = "";
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        col.addView(sectionTitle("Asma ul Husna"));
-        col.addView(body("Version " + version));
+        LinearLayout logo = ui.logo(true, 22);
+        col.addView(logo);
+        col.addView(ui.centered(L.t("Version ") + version, 14, ui.sub, false));
+
+        LinearLayout gift = ui.column(); // the dedication, set apart in a card
+        gift.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        gift.setBackground(ui.pill(ui.card, ui.divider, 16));
+        gift.addView(ui.text("Sadaqah Jariyah", 18, ui.primary, true));
+        TextView ded = ui.text("This app is completely free to use. It is published as Sadaqah Jariyah (ongoing charity) for Habiba Begum.", 16, ui.text, false);
+        ded.setPadding(0, ui.dp(4), 0, ui.dp(8));
+        gift.addView(ded);
+        gift.addView(ui.text("Please remember her in your du'as.", 16, ui.text, false));
+        col.addView(gift, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 16));
+
+        col.addView(sectionTitle("Help make it better"));
+        col.addView(body("This is a beta version. Please tell us what works, what does not, and any mistake you find in the names, meanings or sources. We take all feedback into account, and we appreciate your support in helping make this app better."));
+        final String v = version;
+        col.addView(ui.bigButton("Send feedback", x -> sendFeedback(v)));
+
+        col.addView(sectionTitle("Free to use"));
+        col.addView(body("No ads, no purchases, no account."));
         col.addView(sectionTitle("Sources"));
-        col.addView(body("You are learning: " + Names.listTitle(Names.activeList()) + " (" + Names.listSource(Names.activeList()) + "). "
+        col.addView(body("Explanations: based on al-Ghazali, al-Maqsad al-Asna; al-Khattabi, Sha'n al-Du'a; and al-Bayhaqi, al-Asma' wa al-Sifat. Verses in English: Marmaduke Pickthall (1930). "
                 + "The hadith that Allah has ninety-nine names is in Sahih al-Bukhari (2736, 6410) and Sahih Muslim (2677). "
                 + "Each name's page shows where it is from in the Qur'an or hadith."));
-        col.addView(ui.smallButton("About the lists", v -> showMore(PAGE_S_LISTS)));
+        col.addView(ui.smallButton("About the lists", x -> showMore(PAGE_S_LISTS)));
         col.addView(sectionTitle("Privacy"));
-        col.addView(body("No account, no ads, no tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). "
-                + "Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));
-        col.addView(sectionTitle("Fonts"));
-        col.addView(body("Naskh: Scheherazade New by SIL. Logo: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License."));
+        col.addView(body("No tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). In Recite, your phone's speech service turns your voice into text. The app keeps no recording. Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube."));
+        col.addView(ui.smallButton("Privacy policy", x -> openWeb(getString(R.string.privacy_url))));
+        col.addView(sectionTitle("Credits"));
+        col.addView(body("Published by Mishkat Taiba."));
+        col.addView(body("Qur'an word data: Quranic Arabic Corpus (corpus.quran.com)."));
+        col.addView(body("Fonts: Scheherazade New, Noto Naskh Arabic, Noto Nastaliq Urdu and Reem Kufi, under the SIL Open Font License."));
         return scroll;
+    }
+
+    /** Opens the user's own email app with the version and phone filled in; if there is none, shows the address. */
+    private void sendFeedback(String version) {
+        String to = getString(R.string.feedback_email);
+        String about = "\n\n\n---\nAsma ul Husna " + version + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
+        Intent i = new Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:" + to
+                + "?subject=" + android.net.Uri.encode("Asma ul Husna: feedback") + "&body=" + android.net.Uri.encode(about)));
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            new android.app.AlertDialog.Builder(this).setTitle(L.t("Send feedback")).setMessage(to)
+                    .setPositiveButton(L.t("Done"), null).show();
+        }
+    }
+
+    private void openWeb(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void setDaily(boolean on) {

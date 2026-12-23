@@ -240,6 +240,36 @@ public final class L {
                 "لا حساب ولا إعلانات ولا تتبّع. يُحفظ تقدّمك وملاحظاتك على هذا الهاتف (وفي نسختك الاحتياطية في أندرويد إن كنت تستعملها). تُنزّل الشروح المحدّثة من صفحة التطبيق على GitHub، وتُشغّل المقاطع من YouTube.");
         a("Naskh: Scheherazade New by SIL. Logo: Noto Naskh Arabic. Nastaliq: Noto Nastaliq Urdu. Kufi: Reem Kufi. All under the SIL Open Font License.",
                 "النسخ: Scheherazade New من SIL. الشعار: Noto Naskh Arabic. النستعليق: Noto Nastaliq Urdu. الكوفي: Reem Kufi. وكلها برخصة SIL المفتوحة للخطوط.");
+        a("Sadaqah Jariyah",
+                "صدقة جارية");
+        a("This app is completely free to use. It is published as Sadaqah Jariyah (ongoing charity) for Habiba Begum.",
+                "هذا التطبيق مجاني تمامًا، وهو منشور صدقةً جاريةً عن حبيبة بيگم.");
+        a("Please remember her in your du'as.",
+                "نرجو أن تذكروها في دعائكم.");
+        a("Help make it better",
+                "ساعدنا على تحسينه");
+        a("This is a beta version. Please tell us what works, what does not, and any mistake you find in the names, meanings or sources. We take all feedback into account, and we appreciate your support in helping make this app better.",
+                "هذه نسخة تجريبية. أخبرنا بما يعمل جيدًا وما لا يعمل، وبأي خطأ تجده في الأسماء أو المعاني أو المصادر. نأخذ كل الملاحظات بعين الاعتبار، ونقدّر دعمكم في تحسين هذا التطبيق.");
+        a("Send feedback",
+                "أرسل ملاحظاتك");
+        a("Free to use",
+                "مجاني");
+        a("No ads, no purchases, no account.",
+                "لا إعلانات ولا مشتريات ولا حساب.");
+        a("Explanations: based on al-Ghazali, al-Maqsad al-Asna; al-Khattabi, Sha'n al-Du'a; and al-Bayhaqi, al-Asma' wa al-Sifat. Verses in English: Marmaduke Pickthall (1930). ",
+                "الشروح: الغزالي، المقصد الأسنى؛ والخطابي، شأن الدعاء؛ والبيهقي، الأسماء والصفات. ");
+        a("No tracking. Your progress and notes are kept on this phone (and in your own Android backup, if you use it). In Recite, your phone's speech service turns your voice into text. The app keeps no recording. Updated notes are downloaded from the app's GitHub page. Videos are played from YouTube.",
+                "لا تتبّع. يُحفظ تقدّمك وملاحظاتك على هذا الهاتف (وفي نسختك الاحتياطية في أندرويد إن كنت تستعملها). في التسميع تحوّل خدمة الكلام في هاتفك صوتك إلى نص، ولا يحتفظ التطبيق بأي تسجيل. تُنزّل الشروح المحدّثة من صفحة التطبيق على GitHub، وتُشغّل المقاطع من YouTube.");
+        a("Privacy policy",
+                "سياسة الخصوصية");
+        a("Credits",
+                "شكر وتقدير");
+        a("Published by Mishkat Taiba.",
+                "الناشر: مشكاة طيبة.");
+        a("Qur'an word data: Quranic Arabic Corpus (corpus.quran.com).",
+                "بيانات ألفاظ القرآن: المدوّنة اللغوية للقرآن الكريم (corpus.quran.com).");
+        a("Fonts: Scheherazade New, Noto Naskh Arabic, Noto Nastaliq Urdu and Reem Kufi, under the SIL Open Font License.",
+                "الخطوط: Scheherazade New وNoto Naskh Arabic وNoto Nastaliq Urdu وReem Kufi، برخصة SIL المفتوحة للخطوط.");
         a("Version ", "الإصدار ");
         a("Recognition: the phone's own speech service.", "التعرّف على الصوت: خدمة الكلام في الهاتف.");
 
@@ -451,8 +481,8 @@ public final class L {
         a("Missed so far: ", "فات حتى الآن: ");
         a("Practise missed names", "تمرّن على الفائتة");
         a("Allow the microphone", "اسمح باستخدام الميكروفون");
-        a("Recite listens while you say the names, to mark the ones you know. Nothing is recorded or kept. Android will ask you next.",
-                "يستمع التسميع وأنت تقول الأسماء ليعلّم ما تحفظه. لا يُسجَّل شيء ولا يُحفظ. سيسألك أندرويد بعد ذلك.");
+        a("Recite listens while you say the names, to mark the ones you know. Your voice goes to your phone's own speech service (on most phones, Google's), which turns it into text, on the phone or on its servers. This app keeps no recording. Android will ask you next.",
+                "يستمع التسميع وأنت تقول الأسماء ليعلّم ما تحفظه. يُرسَل صوتك إلى خدمة الكلام في هاتفك (وهي في أكثر الهواتف خدمة Google)، فتحوّله إلى نص على الهاتف أو على خوادمها. ولا يحتفظ التطبيق بأي تسجيل. سيسألك أندرويد بعد ذلك.");
         a("Not now", "ليس الآن");
         a("Welcome", "أهلًا وسهلًا");
         a("Which list do you follow?", "أيّ قائمة تتّبع؟");

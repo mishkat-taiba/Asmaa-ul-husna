@@ -1,7 +1,7 @@
 {
-  "version": 31,
+  "version": 33,
   "_how_to_edit": "Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show 'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".",
-  "groups_note": "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher.",
+  "groups_note": "Names by need: each group lists name keys and one du'a with its source.",
   "introduction": {
     "title": "Al-Asma ul-Husna",
     "subtitle": "The Most Beautiful Names of Allah",
@@ -39,13 +39,13 @@
       {
         "heading": "About the lists",
         "arabic": "",
-        "text": "The hadith gives the number but does not list the names. The lists come from other narrations, mainly those of al-Tirmidhi and Ibn Majah, and they differ. This app starts with al-Tirmidhi's narration. You can choose another list in Settings, Study, where the differences and the scholars' views are explained.",
+        "text": "The hadith gives the number but does not list the names. The lists come from other narrations, mainly those of al-Tirmidhi and Ibn Majah, and they differ. This app starts with the common recitation: al-Tirmidhi's narration with al-Ahad added. You can choose another list in Settings, Study, where the differences and the scholars' views are explained.",
         "reference": "Jami' at-Tirmidhi 3507; Sunan Ibn Majah 3861"
       },
       {
         "heading": "How to use this app",
         "arabic": "",
-        "text": "Open the menu (☰) at the top left.\nDiscover: the full list, and names grouped by need.\nLearn: study in sets, flashcards, the quiz, and reciting the names in order.\nTap any name for its explanation, du'a, video and recitation.",
+        "text": "Names: the full list, names by need, and names that come together in the Qur'an.\nLearn: study in sets, flashcards and the quiz.\nRecite: say the names in order and see which ones you missed.\nMore: your progress, this introduction and Settings.\nTap any name for its explanation, its source and a du'a.",
         "reference": ""
       }
     ]
@@ -1471,7 +1471,7 @@
     {
       "key": "ahad",
       "name": "Al-Ahad",
-      "explanation": "",
+      "explanation": "Al-Ahad, the One, is He who is unique in what He is, and no one shares in it with Him. Al-Khattabi explains how it differs from al-Wahid: al-Wahid is the One who is single in His Essence, with no other beside Him. Al-Ahad is the One who is single in meaning, so that no one has a share in it.",
       "source": "Qur'an 112:1 (Al-Ikhlas)",
       "dua": {
         "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
@@ -1481,7 +1481,11 @@
       },
       "class_notes": "",
       "video": "",
-      "source_ar": "سورة الإخلاص 112:1"
+      "source_ar": "سورة الإخلاص 112:1",
+      "explanation_source": "Based on al-Khattabi, Sha'n al-Du'a.",
+      "explanation_ar": "الفرق بين الواحد والأحد أن الواحد هو المنفرد بالذات لا يضامه آخر، والأحد هو المنفرد بالمعنى لا يشاركه فيه أحد.",
+      "explanation_source_ar": "الخطابي، شأن الدعاء.",
+      "lead_ar": "الفرق بين الواحد والأحد أن الواحد هو المنفرد بالذات لا يضامه آخر، والأحد هو المنفرد بالمعنى لا يشاركه فيه أحد."
     },
     {
       "key": "samad",
@@ -2118,7 +2122,7 @@
     {
       "key": "rabb",
       "name": "Ar-Rabb",
-      "explanation": "",
+      "explanation": "Ar-Rabb, the Lord, is the One who brings everything He creates to the full measure He has set for it. Al-Halimi gives the example of a human being: a drop, then a clot, then flesh and bone, then a living child, small and weak, whom Allah raises stage by stage. Everything He created is like this, and He sustains it. Al-Khattabi reports two more meanings: the Master, and the Owner of all things.",
       "source": "Qur'an 1:2 (Al-Fatihah)",
       "dua": {
         "arabic": "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
@@ -2128,7 +2132,11 @@
       },
       "class_notes": "",
       "video": "",
-      "source_ar": "سورة الفاتحة 1:2"
+      "source_ar": "سورة الفاتحة 1:2",
+      "explanation_source": "Based on al-Halimi, as quoted in al-Bayhaqi, al-Asma' wa al-Sifat, and al-Khattabi, Sha'n al-Du'a.",
+      "explanation_ar": "قال الحليمي في معنى الرب: هو المبلغ كل ما أبدع حد كماله الذي قدره له.\n\nوقال الخطابي: قد روي عن غير واحد من أهل التفسير أن معنى الرب: السيد. وقيل: إن الرب: المالك، وعلى هذا تستقيم الإضافة على العموم.",
+      "explanation_source_ar": "البيهقي، الأسماء والصفات، عن الحليمي؛ الخطابي، شأن الدعاء.",
+      "lead_ar": "قال الحليمي في معنى الرب: هو المبلغ كل ما أبدع حد كماله الذي قدره له."
     },
     {
       "key": "mubin",
@@ -2253,17 +2261,21 @@
     {
       "key": "munim",
       "name": "Al-Mun'im",
-      "explanation": "",
-      "source": "Kanz al-'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi's narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi's Shu'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41.",
+      "explanation": "Al-Mun'im, the Bestower of Blessings, is the One from whom every blessing comes. The Qur'an says: 'Whatever blessing you have, it is from Allah' (16:53). Al-Halimi uses this word to explain Dhu al-Fadl, the Possessor of Bounty: He is the One who bestows what He is not obliged to give.",
+      "source": "Kanz al-'Ummal 1937: in brackets after at-Tawwab, in al-Tirmidhi's narration as al-Muttaqi al-Hindi gives it (from al-Tirmidhi, Ibn Hibban, al-Hakim and al-Bayhaqi's Shu'ab al-Iman). Not in the texts of al-Tirmidhi 3507, Ibn Hibban 808 or al-Hakim 41. Al-Bayhaqi also reports, with a broken chain (munqati'), that when something pleased the Prophet (peace be upon him) he said: \"Praise be to Allah, al-Mun'im al-Mufdil, by whose blessing good things are completed\" (al-Asma' wa al-Sifat 150).",
       "dua": "",
       "class_notes": "",
       "video": "",
-      "source_ar": "كنز العمال 1937: بين قوسين بعد التواب، في رواية الترمذي كما أوردها المتقي الهندي (عن الترمذي وابن حبان والحاكم والبيهقي في شعب الإيمان). وليس في نص الترمذي 3507 ولا ابن حبان 808 ولا الحاكم 41."
+      "source_ar": "كنز العمال 1937: بين قوسين بعد التواب، في رواية الترمذي كما أوردها المتقي الهندي (عن الترمذي وابن حبان والحاكم والبيهقي في شعب الإيمان). وليس في نص الترمذي 3507 ولا ابن حبان 808 ولا الحاكم 41. وروى البيهقي بإسناد منقطع أن النبي ﷺ كان إذا جاءه شيء يعجبه قال: «الحمد لله المنعم المفضل الذي بنعمته تتم الصالحات» (الأسماء والصفات 150).",
+      "explanation_source": "Based on Qur'an 16:53 and al-Halimi, as quoted in al-Bayhaqi, al-Asma' wa al-Sifat.",
+      "explanation_ar": "قال الله تعالى: ﴿وَمَا بِكُمْ مِنْ نِعْمَةٍ فَمِنَ اللَّهِ﴾.\n\nوقال الحليمي في معنى ذي الفضل: وهو المنعم بما لا يلزمه.",
+      "explanation_source_ar": "سورة النحل 16:53؛ البيهقي، الأسماء والصفات، عن الحليمي.",
+      "lead_ar": "قال الله تعالى: ﴿وَمَا بِكُمْ مِنْ نِعْمَةٍ فَمِنَ اللَّهِ﴾."
     },
     {
       "key": "muti",
       "name": "Al-Mu'ti",
-      "explanation": "",
+      "explanation": "Al-Mu'ti, the Giver, is the One who places His blessings within His servants' reach. The name is paired with al-Mani', the Withholder. Al-Khattabi explains that Allah owns both giving and withholding. His withholding is not miserliness. It is wisdom, and His giving is generosity and mercy.",
       "source": "Sahih al-Bukhari 844 (with al-Mani').",
       "dua": {
         "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
@@ -2273,7 +2285,11 @@
       },
       "class_notes": "",
       "video": "",
-      "source_ar": "صحيح البخاري 844 (مع المانع)."
+      "source_ar": "صحيح البخاري 844 (مع المانع).",
+      "explanation_source": "Based on al-Halimi, as quoted in al-Bayhaqi, al-Asma' wa al-Sifat, and al-Khattabi, Sha'n al-Du'a.",
+      "explanation_ar": "قال الحليمي: فالمعطي هو الممكن من نعمه، والمانع هو الحائل دون نعمه.\n\nوقال الخطابي: فهو سبحانه يملك المنع والعطاء، وليس منعه الشيء بخلا به، لكن منعه حكمة، وعطاؤه جود ورحمة.",
+      "explanation_source_ar": "البيهقي، الأسماء والصفات، عن الحليمي؛ الخطابي، شأن الدعاء.",
+      "lead_ar": "قال الحليمي: فالمعطي هو الممكن من نعمه، والمانع هو الحائل دون نعمه."
     },
     {
       "key": "kafi",
@@ -2632,7 +2648,7 @@
   ],
   "lists_info": {
     "title": "About the lists",
-    "note": "Draft for review by a teacher.",
+    "note": "",
     "sections": [
       {
         "heading": "The hadith of the ninety-nine names",
@@ -2713,13 +2729,13 @@
       {
         "heading": "عن القوائم",
         "arabic": "",
-        "text": "ذكر الحديث العدد ولم يسرد الأسماء. وجاء السرد في روايات أخرى، أشهرها روايتا الترمذي وابن ماجه، وهما مختلفتان. يبدأ هذا التطبيق برواية الترمذي، ويمكنك اختيار قائمة أخرى من الإعدادات، الدراسة، حيث بيان الاختلاف وأقوال العلماء.",
+        "text": "ذكر الحديث العدد ولم يسرد الأسماء. وجاء السرد في روايات أخرى، أشهرها روايتا الترمذي وابن ماجه، وهما مختلفتان. يبدأ هذا التطبيق بالقائمة المشهورة، وهي رواية الترمذي مع زيادة الأحد، ويمكنك اختيار قائمة أخرى من الإعدادات، الدراسة، حيث بيان الاختلاف وأقوال العلماء.",
         "reference": "جامع الترمذي 3507؛ سنن ابن ماجه 3861"
       },
       {
         "heading": "طريقة استعمال التطبيق",
         "arabic": "",
-        "text": "افتح القائمة (☰) في أعلى الشاشة.\nاكتشف: القائمة كاملة، والأسماء بحسب الحاجة.\nتعلّم: الدراسة في مجموعات، والبطاقات، والتسميع.\nاضغط على أي اسم لشرحه ودعائه ومقطعه وتلاوته.",
+        "text": "الأسماء: القائمة كاملة، والأسماء بحسب الحاجة، والأسماء المقترنة في القرآن.\nتعلّم: الدراسة في مجموعات، والبطاقات.\nالتسميع: قل الأسماء بالترتيب لترى ما فاتك منها.\nالمزيد: التقدّم وهذه المقدمة والإعدادات.\nاضغط على أي اسم لشرحه ومصدره ودعاء به.",
         "reference": ""
       }
     ]

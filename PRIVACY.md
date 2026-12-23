@@ -1,8 +1,8 @@
 # Privacy Policy: Asma ul Husna
 
-Last updated: 14 December 2026
+Last updated: 23 December 2026
 
-Asma ul Husna is a learning app for the 99 Names of Allah.
+Asma ul Husna is a free learning app for the 99 Names of Allah, published by Mishkat Taiba.
 
 **Data collected:** none. The app does not collect, store on any server, share or sell any personal or device information. It has no accounts, no advertising and no analytics.
 
@@ -16,6 +16,8 @@ Asma ul Husna is a learning app for the 99 Names of Allah.
 
 **Notifications:** the optional "Name of the day" notification is created on your phone. Nothing is sent to us.
 
+**Feedback:** if you tap Send feedback, your own email app opens with the app version and your phone model filled in. Nothing is sent unless you send that email. We use it only to reply and to improve the app.
+
 **Children:** the app collects no data from anyone, including children.
 
-**Contact:** [your email address]
+**Contact:** mishkat.taiba@gmail.com

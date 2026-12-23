@@ -13,4 +13,7 @@
     <!-- Optional: web address of content.json so class notes update without a new app release.
          Example: https://raw.githubusercontent.com/YOUR-USERNAME/asma-ul-husna/main/app/src/main/assets/content.json -->
     <string name="content_url" translatable="false">https://raw.githubusercontent.com/mishkat-taiba/Asmaa-ul-husna/main/app/src/main/assets/content.json</string>
+    <!-- About page: where feedback goes, and the privacy policy (Google Play needs this page to stay public). -->
+    <string name="feedback_email" translatable="false">mishkat.taiba@gmail.com</string>
+    <string name="privacy_url" translatable="false">https://github.com/mishkat-taiba/Asmaa-ul-husna/blob/main/PRIVACY.md</string>
 </resources>

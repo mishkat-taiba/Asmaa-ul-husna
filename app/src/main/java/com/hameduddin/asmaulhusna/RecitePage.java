@@ -958,7 +958,7 @@ public final class RecitePage implements RecognitionListener {
     private void askMic() {
         new android.app.AlertDialog.Builder(a)
                 .setTitle(L.t("Allow the microphone"))
-                .setMessage(L.t("Recite listens while you say the names, to mark the ones you know. Nothing is recorded or kept. Android will ask you next."))
+                .setMessage(L.t("Recite listens while you say the names, to mark the ones you know. Your voice goes to your phone's own speech service (on most phones, Google's), which turns it into text, on the phone or on its servers. This app keeps no recording. Android will ask you next."))
                 .setPositiveButton(L.t("Continue"), (d, w) ->
                         a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MainActivity.REQ_MIC))
                 .setNegativeButton(L.t("Not now"), null)

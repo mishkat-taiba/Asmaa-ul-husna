@@ -5,7 +5,8 @@
 # per condition, screens/sheet-<condition>.png.
 set -u
 APK=${1:-AsmaUlHusna-test.apk}
-PKG=com.hameduddin.asmaulhusna
+PKG=com.mishkat.asmalhusna          # the app ID
+ACT=com.hameduddin.asmaulhusna.MainActivity   # the class name inside it
 OUT=screens
 mkdir -p "$OUT"
 adb wait-for-device
@@ -35,7 +36,7 @@ prefs() {
 shot() {
   local dir=$1 name=$2; shift 2
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
-  adb shell am start -W -n $PKG/.MainActivity "$@" >/dev/null 2>&1
+  adb shell am start -W -n $PKG/$ACT "$@" >/dev/null 2>&1
   sleep 2.5
   adb exec-out screencap -p > "$OUT/$dir/$name.png"
 }
@@ -77,7 +78,7 @@ run_condition() { # <name> <lang> <theme> <font scale> <wm size> <density>
   prefs $lang $theme; shot $c 19-settings-widgets --ei $T 4 --ei $P 8
   prefs $lang $theme; shot $c 20-settings-daily --ei $T 4 --ei $P 9
   prefs $lang $theme; shot $c 21-settings-backup --ei $T 4 --ei $P 18
-  prefs $lang $theme; shot $c 22-settings-about --ei $T 4 --ei $P 10
+  prefs $lang $theme; shot $c 22-settings-about --ei $T 4 --ei $P 10; scrolled $c 22b-settings-about
   prefs $lang $theme; shot $c 23-welcome --ei $T 4 --ei $P 17
   prefs $lang $theme; shot $c 24-name-page --ei $T 6 --ei open_name 4; scrolled $c 24b-name-page; scrolled $c 24c-name-page; scrolled $c 24d-name-page
   # One contact sheet per condition

@@ -4,6 +4,7 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from catalogue import N, LISTS, Q
 import ghazali_leads as LEADS
 import arabic as AR
+import extra_explanations as XE
 
 ROOT = __import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'app', 'src', 'main')
 SURAH = {s['id']: s['transliteration'] for s in Q}
@@ -91,6 +92,10 @@ for k in keys:
         src = GHZ['from'].get(k)
         entry['explanation_source_ar'] = AR.GHAZALI_SOURCE_AR if not src else \
             AR.GHAZALI_SOURCE_AR[:-1] + '، من شرحه لاسم ' + __import__('re').sub('[\u064b-\u0652\u0670]', '', N[src]['arabic']) + '.'
+    elif k in XE.E:   # not in al-Ghazali: from al-Khattabi and al-Bayhaqi
+        x = XE.E[k]
+        entry['explanation'], entry['explanation_source'] = x['en'], x['src']
+        entry['explanation_ar'], entry['explanation_source_ar'], entry['lead_ar'] = x['ar'], x['src_ar'], XE.LEAD_AR[k]
     else:
         entry.pop('explanation_ar', None); entry.pop('explanation_source_ar', None); entry.pop('lead_ar', None)
     new.append(entry)
@@ -104,12 +109,24 @@ for g in d.get('groups', []):
     t, note, ref = AR.GROUPS_AR[g['title']]
     g['title_ar'], g['note_ar'] = t, note
     if g.get('dua'): g['dua']['reference_ar'] = ref
+d['lists_info']['note'] = ''
+for s in d['introduction']['sections']:
+    if s['heading'] == 'How to use this app':
+        s['text'] = ("Names: the full list, names by need, and names that come together in the Qur'an.\n"
+                     "Learn: study in sets, flashcards and the quiz.\n"
+                     "Recite: say the names in order and see which ones you missed.\n"
+                     "More: your progress, this introduction and Settings.\n"
+                     "Tap any name for its explanation, its source and a du'a.")
+    if s['heading'] == 'About the lists':
+        s['text'] = ("The hadith gives the number but does not list the names. The lists come from other narrations, mainly those of "
+                     "al-Tirmidhi and Ibn Majah, and they differ. This app starts with the common recitation: al-Tirmidhi's narration with "
+                     "al-Ahad added. You can choose another list in Settings, Study, where the differences and the scholars' views are explained.")
 d['introduction_ar'] = AR.INTRO_AR
 d['lists_info_ar'] = AR.LISTS_INFO_AR
 d['_how_to_edit'] = ("Each name is identified by its \"key\" (for example \"rahman\"). Fill in its fields; empty fields show "
                      "'To be added.' Increase \"version\" by 1 every time you change this file so phones pick up the new copy. "
                      "Type \\n for a new line. For a video, paste a YouTube link (or a direct .mp4 link) into \"video\".")
-d['groups_note'] = "Names by need: each group lists name keys and one du'a with its source. Draft for review by a teacher."
+d['groups_note'] = "Names by need: each group lists name keys and one du'a with its source."
 before = json.dumps(json.load(open(p, encoding='utf-8')), sort_keys=True)
 if json.dumps(d, sort_keys=True) != before:
     d['version'] = d.get('version', 1) + 1

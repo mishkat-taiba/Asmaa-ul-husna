@@ -70,7 +70,7 @@ public class ContentFileTest {
                 String lead = String.valueOf(n.get("lead_ar"));
                 assertTrue("no lead_ar for " + key, lead.endsWith("."));
                 String bare = lead.replaceAll("[،؛:.]", "").replaceAll("\\s+", " ").trim();
-                String text = ((String) n.get("explanation_ar")).replaceAll("\\s+", " ").trim();
+                String text = ((String) n.get("explanation_ar")).replaceAll("[،؛:.]", "").replaceAll("\\s+", " ").trim();
                 assertTrue("lead_ar of " + key + " is not the start of the explanation: " + lead,
                         text.equals(bare) || text.startsWith(bare + " "));
             }
