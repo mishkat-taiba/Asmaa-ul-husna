@@ -87,13 +87,12 @@ run_condition() { # <name> <lang> <theme> <font scale> <wm size> <density>
   fi
 }
 
-#              name         lang theme font  size       density
-run_condition phone-en      en   0     1.0   1080x2400  420
-run_condition phone-ar      ar   0     1.0   1080x2400  420
-run_condition phone-dark    en   6     1.0   1080x2400  420
-run_condition large-font    en   0     1.3   1080x2400  420
-run_condition small-phone   en   0     1.0   720x1280   320
-run_condition foldable-open en   0     1.0   2156x2344  420
-EXTRA='<boolean name="translit_on" value="false" />' run_condition no-translit en 0 1.0 1080x2400 420
-adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0
+adb shell settings put global sysui_demo_allowed 1
+D="adb shell am broadcast -a com.android.systemui.demo -e command"
+$D enter >/dev/null; $D clock -e hhmm 1000 >/dev/null; $D notifications -e visible false >/dev/null; $D battery -e level 100 -e plugged false >/dev/null
+run_condition fold-square en 0 1.0 2160x2160 400
+run_condition fold-4x3 en 0 1.0 2560x1920 400
+run_condition fold-outer en 0 1.0 1200x1920 480
+run_condition tablet en 0 1.0 1440x2560 320
+adb shell wm size reset; adb shell wm density reset
 ls "$OUT"
