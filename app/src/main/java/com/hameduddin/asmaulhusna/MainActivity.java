@@ -1931,7 +1931,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
 
     /** A row's "go on" arrow, pointing the way the language reads. */
     private TextView chevron() {
-        TextView t = ui.text(L.ar ? "‹" : "›", 20, ui.sub, false);
+        TextView t = ui.text("›", 20, ui.sub, false); // Android mirrors it by itself in Arabic
         t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return t;
     }
