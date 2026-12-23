@@ -79,7 +79,8 @@ run_condition() { # <name> <lang> <theme> <font scale> <wm size> <density>
   prefs $lang $theme; shot $c 20-settings-daily --ei $T 4 --ei $P 9
   prefs $lang $theme; shot $c 21-settings-backup --ei $T 4 --ei $P 18
   prefs $lang $theme; shot $c 22-settings-about --ei $T 4 --ei $P 10; scrolled $c 22b-settings-about
-  prefs $lang $theme; shot $c 23-welcome --ei $T 4 --ei $P 17
+  prefs $lang $theme; shot $c 23-welcome --ei $T 4 --ei $P 17; scrolled $c 23b-welcome
+  prefs $lang $theme; shot $c 23c-welcome-start --ei $T 4 --ei $P 17 --ei step 1
   prefs $lang $theme; shot $c 24-name-page --ei $T 6 --ei open_name 4; scrolled $c 24b-name-page; scrolled $c 24c-name-page; scrolled $c 24d-name-page
   # One contact sheet per condition
   if command -v montage >/dev/null; then

@@ -485,6 +485,15 @@ public final class L {
                 "يستمع التسميع وأنت تقول الأسماء ليعلّم ما تحفظه. يُرسَل صوتك إلى خدمة الكلام في هاتفك (وهي في أكثر الهواتف خدمة Google)، فتحوّله إلى نص على الهاتف أو على خوادمها. ولا يحتفظ التطبيق بأي تسجيل. سيسألك أندرويد بعد ذلك.");
         a("Not now", "ليس الآن");
         a("Welcome", "أهلًا وسهلًا");
+        a("Set the app up your way. You can change all of this later in Settings.", "هيّئ التطبيق كما يناسبك. ويمكنك تغيير ذلك كله لاحقًا من الإعدادات.");
+        a("How many names at a time?", "كم اسمًا في كل مرة؟");
+        a("If you are not sure, keep the first. The number shows how many names of Allah are in each list.", "إن لم تكن متأكدًا فأبقِ الأولى. والعدد هو عدد أسماء الله في كل قائمة.");
+        a("Common recitation", "القائمة المشهورة");
+        a("Imam al-Tirmidhi's narration", "رواية الإمام الترمذي");
+        a("Imam Ibn Majah's narration", "رواية الإمام ابن ماجه");
+        a("Ibn Hajar's list from the Qur'an", "قائمة ابن حجر من القرآن");
+        a("Mishkat Taiba list", "قائمة مشكاة طيبة");
+        a("All names from every list", "جميع الأسماء من كل القوائم");
         a("Which list do you follow?", "أيّ قائمة تتّبع؟");
         a("If you are not sure, keep the first. You can change it later in Settings.", "إن لم تكن متأكدًا فأبقِ الأولى. يمكنك تغييرها لاحقًا من الإعدادات.");
         a("Where would you like to start?", "من أين تحب أن تبدأ؟");

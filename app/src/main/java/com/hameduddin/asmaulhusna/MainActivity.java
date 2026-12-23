@@ -44,6 +44,8 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             PAGE_S_CLASS = 6, PAGE_S_LOOK = 7, PAGE_S_WIDGETS = 8, PAGE_S_DAILY = 9, PAGE_S_ABOUT = 10, PAGE_S_LISTS = 11,
             PAGE_COMBOS = 12, PAGE_COMBO = 13, PAGE_THEME = 14, PAGE_PASSAGES = 15, PAGE_DESCS = 16, PAGE_WELCOME = 17, PAGE_S_BACKUP = 18, PAGE_S_LISTPICK = 19;
     private int introPage = 0;
+    /** First run: 0 = set up (language, names at a time, list), 1 = where to start. */
+    private int welcomeStep = 0;
     private String shownKey = "";
     /** Set when the user navigates (menu, back, links) so the next page opens at the top. */
     private boolean navigating;
@@ -135,6 +137,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             morePage = savedInstanceState != null ? savedInstanceState.getInt("page", PAGE_MENU)
                     : getIntent().getIntExtra("page", PAGE_MENU);
             groupIndex = savedInstanceState != null ? savedInstanceState.getInt("group", 0) : 0;
+            welcomeStep = savedInstanceState != null ? savedInstanceState.getInt("welcome", 0) : getIntent().getIntExtra("step", 0);
             getIntent().removeExtra("tab");
             getIntent().removeExtra("page");
             showTab(keepTab);
@@ -310,6 +313,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
      */
     private boolean goBackInMore() {
         navigating = true;
+        if (tab == TAB_MORE && morePage == PAGE_WELCOME && welcomeStep == 1) { welcomeStep = 0; showMore(PAGE_WELCOME); return true; }
         if (!history.isEmpty()) {
             int[] p = history.pop();
             groupIndex = p[2]; comboIndex = p[3]; themeIndex = p[4]; comboFrom = p[5];
@@ -376,6 +380,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         out.putInt("tab", tab);
         out.putInt("page", morePage);
         out.putInt("group", groupIndex);
+        out.putInt("welcome", welcomeStep);
     }
 
     @Override
@@ -495,7 +500,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         if (t != TAB_RECITE && recite != null) recite.stop();
         if (t != TAB_SETS) widgetSetSize = 0;
         pageTitle.setText(L.t(pageTitleText()));
-        topBar.setVisibility(t == TAB_HOME ? View.GONE : View.VISIBLE); // Home shows the logo and name instead
+        topBar.setVisibility(t == TAB_HOME || (t == TAB_MORE && morePage == PAGE_WELCOME) ? View.GONE : View.VISIBLE); // Home and the first screen show the logo and name instead
         // A back arrow only on a page reached from another page; the five main places are in the bottom bar.
         menuButton.setVisibility(isSubPage() ? View.VISIBLE : View.GONE);
         pageTitle.setPaddingRelative(ui.dp(isSubPage() ? 6 : 14), 0, 0, 0);
@@ -1640,17 +1645,22 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
         return tv;
     }
 
-    /** First run: three choices that fit the app to the person before they start. All can be changed in Settings. */
+    /** First run: language, names at a time and list, then where to start. All can be changed in Settings. */
     private View buildWelcome() {
         LinearLayout col = ui.column();
         ScrollView scroll = scrollColumn(col, 20);
-        LinearLayout logo = ui.logo(true, 22);
-        logo.setPadding(0, ui.dp(8), 0, ui.dp(12));
+        LinearLayout logo = ui.logo(false, 20);
+        logo.setPadding(0, ui.dp(8), 0, ui.dp(8));
         col.addView(logo);
+        if (welcomeStep == 1) return welcomeStart(col, scroll);
+
+        TextView intro = ui.centered("Set the app up your way. You can change all of this later in Settings.", 14, ui.sub, false);
+        col.addView(intro);
 
         TextView langHead = sectionTitle("Language");
         langHead.setText("Language · اللغة"); // in both languages: this is chosen before the language is
         ui.bilingual(langHead);
+        langHead.setPadding(0, ui.dp(16), 0, ui.dp(4));
         col.addView(langHead);
         col.addView(Pickers.choice(ui, new String[]{"English", "العربية"}, prefs.arabic() ? 1 : 0, i -> {
             if ((i == 1) == prefs.arabic()) return;
@@ -1659,29 +1669,57 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             recreateKeepingTab();
         }));
 
-        col.addView(sectionTitle("Which list do you follow?"));
-        col.addView(body("If you are not sure, keep the first. You can change it later in Settings."));
+        TextView many = sectionTitle("How many names at a time?");
+        many.setPadding(0, ui.dp(14), 0, ui.dp(4));
+        col.addView(many);
+        int size = prefs.gridSize();
+        col.addView(Pickers.choice(ui, new String[]{"3 names", "5 names", "9 names"}, size == 3 ? 0 : size == 5 ? 1 : 2, i -> {
+            prefs.setGridSize(i == 0 ? 3 : i == 1 ? 5 : 9);
+            prefs.setCardSetStart(0);
+            prefs.setCardInSet(0);
+            order = null;
+            showMore(PAGE_WELCOME);
+        }));
+
+        TextView which = sectionTitle("Which list do you follow?");
+        which.setPadding(0, ui.dp(14), 0, ui.dp(4));
+        col.addView(which);
+        col.addView(body("If you are not sure, keep the first. The number shows how many names of Allah are in each list."));
         for (int l = 0; l < Names.lists(); l++) {
             final int list = l;
             boolean sel = l == Names.activeList();
             LinearLayout row = ui.row();
-            row.setPadding(ui.dp(14), ui.dp(11), ui.dp(10), ui.dp(11));
+            row.setMinimumHeight(ui.dp(Ui.CONTROL_DP));
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(ui.dp(14), ui.dp(6), ui.dp(12), ui.dp(6));
             row.setBackground(ui.pill(ui.card, sel ? ui.selected() : ui.divider, 14));
-            LinearLayout txt = ui.column();
-            txt.addView(ui.text(Names.listTitle(l), 16, ui.primary, true));
-            txt.addView(ui.text(listSummary(l), 13, ui.sub, false));
-            row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (sel) row.addView(ui.text("✓", 18, ui.selected(), true));
-            row.setContentDescription(L.t(Names.listTitle(l)) + (sel ? ", " + L.t("selected") : ""));
+            String title = WELCOME_LISTS[l], count = NamesData.LIST[l].length + " names";
+            row.addView(ui.text(title, 15, ui.primary, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            row.addView(ui.text(count, 14, ui.sub, false));
+            TextView tick = ui.text(sel ? "✓" : "", 18, ui.selected(), true);
+            tick.setGravity(Gravity.END);
+            row.addView(tick, new LinearLayout.LayoutParams(ui.dp(26), ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.setContentDescription(L.t(title) + ", " + L.t(count) + (sel ? ", " + L.t("selected") : ""));
+            Ui.buttonRole(row);
             row.setOnClickListener(v -> {
                 if (list == Names.activeList()) return;
                 prefs.setNamesList(NamesData.LIST_ID[list]);
                 NamesWidgetProvider.refreshAll(this);
                 showMore(PAGE_WELCOME);
             });
-            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
+            col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 3));
         }
+        TextView go = ui.bigButton("Continue", v -> { welcomeStep = 1; navigating = true; showMore(PAGE_WELCOME); });
+        LinearLayout.LayoutParams glp = ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 10);
+        col.addView(go, glp);
+        return scroll;
+    }
 
+    /** Short names of the lists for the first screen, in the order of NamesData.LIST_ID; Settings gives the full titles and sources. */
+    private static final String[] WELCOME_LISTS = {"Common recitation", "Imam al-Tirmidhi's narration", "Imam Ibn Majah's narration",
+            "Ibn Hajar's list from the Qur'an", "Mishkat Taiba list", "All names from every list"};
+
+    private View welcomeStart(LinearLayout col, ScrollView scroll) {
         col.addView(sectionTitle("Where would you like to start?"));
         String[][] starts = {{"Learn the names", "A few names at a time, with meanings"},
                 {"Read the introduction", "Why the names matter, and the promise"},
@@ -1698,6 +1736,7 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             row.addView(chevron());
             row.setOnClickListener(v -> {
                 prefs.setIntroSeen();
+                welcomeStep = 0;
                 navigating = true;
                 if (go == 0) showTab(TAB_SETS);
                 else if (go == 1) { introPage = 0; showMore(PAGE_INTRO); }
@@ -1705,6 +1744,10 @@ public class MainActivity extends Activity implements AudioPlayer.Listener {
             });
             col.addView(row, ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, 0, 5));
         }
+        TextView back = ui.smallButton("‹ Back", v -> goBackInMore());
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = ui.dp(16);
+        col.addView(back, blp);
         return scroll;
     }
 
