@@ -109,6 +109,7 @@ public final class Ui {
      */
     public LinearLayout logo(boolean stacked, float englishSp) {
         LinearLayout box = stacked ? column() : row();
+        box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR); // the logo is not mirrored in Arabic
         box.setGravity(Gravity.CENTER);
         android.widget.ImageView star = new android.widget.ImageView(ctx);
         star.setImageResource(R.drawable.logo_star);
@@ -130,8 +131,7 @@ public final class Ui {
         try { ar.setTypeface(ctx.getResources().getFont(R.font.naskh_bold)); } catch (Exception ignored) { }
         ar.setIncludeFontPadding(false);
         ar.setPadding(0, dp(englishSp * 0.3f), 0, dp(englishSp * 0.06f));
-        if (!L.ar) words.addView(en);
-        else ar.setTextSize(TypedValue.COMPLEX_UNIT_SP, englishSp * 1.5f); // in Arabic the Arabic title stands alone
+        words.addView(en); // the same logo in English and Arabic
         if (stacked) { en.setGravity(Gravity.CENTER); ar.setGravity(Gravity.CENTER); } // each line fills the width
         words.addView(ar);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(starPx, starPx);
